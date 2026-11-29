@@ -1,7 +1,8 @@
 import { apiClient } from '../../../shared/lib/apiClient';
+import type { ContextSectionKey, ContextSheet, DocumentRule, OfferInput } from '../lib/context';
 import type {
-  AnalysisQuota, Cadrage, CadrageForm, CadrageVersionSummary, DocumentPatch, DocumentTypeDef, ImportSummary,
-  OnboardingAnalysis, OnboardingDocument, OnboardingNotice, OnboardingProject, OnboardingProjectSummary, SavedCadrage,
+  AnalysisQuota, DocumentPatch, DocumentTypeDef, ImportSummary,
+  OnboardingAnalysis, OnboardingDocument, OnboardingNotice, OnboardingProject, OnboardingProjectSummary,
 } from '../types';
 import type { AuditResponse } from '../lib/audit';
 import type { CardAction } from '../lib/reading';
@@ -47,29 +48,38 @@ export const onboardingApi = {
   updateDocument:  (projectId: string, documentId: string, patch: DocumentPatch) =>
     apiClient.patch<OnboardingDocument>(`${BASE}/projects/${projectId}/documents/${documentId}`, patch),
   /** Les 7 types du projet, triés par rang. */
+  /** Relance le classement d'un document (lot 2b) : rendu `en_attente`. */
+  reclassifyDocument: (projectId: string, documentId: string) =>
+    apiClient.post<OnboardingDocument>(`${BASE}/projects/${projectId}/documents/${documentId}/classification`, {}),
   listDocumentTypes: (projectId: string) =>
     apiClient.get<DocumentTypeDef[]>(`${BASE}/projects/${projectId}/document-types`),
   /** 204. */
   deleteDocument:  (projectId: string, documentId: string) =>
     apiClient.delete<void>(`${BASE}/projects/${projectId}/documents/${documentId}`),
 
-  listCadrages: (projectId: string) =>
-    apiClient.get<CadrageVersionSummary[]>(`${BASE}/projects/${projectId}/cadrages`),
-  /** Dernière version si `version` est omis ; 404 s'il n'y en a aucune. */
-  getCadrage:   (projectId: string, version?: number) =>
-    apiClient.get<Cadrage>(`${BASE}/projects/${projectId}/cadrages/${version ?? 'current'}`),
-  /** Crée une nouvelle version structurée (les versions sont immuables). */
-  saveCadrage:  (projectId: string, form: CadrageForm) =>
-    apiClient.post<SavedCadrage>(`${BASE}/projects/${projectId}/cadrages`, { form }),
-  /** Crée une nouvelle version libre : le texte part tel quel au pipeline. */
-  saveFreeCadrage: (projectId: string, text: string, sourceFilename: string | null) =>
-    apiClient.post<SavedCadrage>(`${BASE}/projects/${projectId}/cadrages`, { kind: 'free', text, sourceFilename }),
+  // ── Fiche de cadrage du parcours cible (lot 2b) : chaque écriture rend la fiche entière.
+  getContext: (projectId: string) => apiClient.get<ContextSheet>(`${BASE}/projects/${projectId}/context`),
+  updateContextSection: (projectId: string, key: 'entreprise' | 'changements', content: string) =>
+    apiClient.put<ContextSheet>(`${BASE}/projects/${projectId}/context/sections/${key}`, { content }),
+  validateContextSection: (projectId: string, key: ContextSectionKey) =>
+    apiClient.post<ContextSheet>(`${BASE}/projects/${projectId}/context/sections/${key}/validation`, {}),
+  addOffer: (projectId: string, offer: OfferInput) =>
+    apiClient.post<ContextSheet>(`${BASE}/projects/${projectId}/context/offers`, offer),
+  updateOffer: (projectId: string, offerId: string, offer: Partial<OfferInput>) =>
+    apiClient.patch<ContextSheet>(`${BASE}/projects/${projectId}/context/offers/${offerId}`, offer),
+  removeOffer: (projectId: string, offerId: string) =>
+    apiClient.delete<ContextSheet>(`${BASE}/projects/${projectId}/context/offers/${offerId}`),
+  addAudience: (projectId: string, name: string) =>
+    apiClient.post<ContextSheet>(`${BASE}/projects/${projectId}/context/audiences`, { name }),
+  updateAudience: (projectId: string, audienceId: string, name: string) =>
+    apiClient.patch<ContextSheet>(`${BASE}/projects/${projectId}/context/audiences/${audienceId}`, { name }),
+  removeAudience: (projectId: string, audienceId: string) =>
+    apiClient.delete<ContextSheet>(`${BASE}/projects/${projectId}/context/audiences/${audienceId}`),
+  moveDocumentType: (projectId: string, key: string, direction: 'up' | 'down') =>
+    apiClient.post<ContextSheet>(`${BASE}/projects/${projectId}/context/document-types/${key}/move`, { direction }),
+  setDocumentTypeRule: (projectId: string, key: string, rule: DocumentRule) =>
+    apiClient.patch<ContextSheet>(`${BASE}/projects/${projectId}/context/document-types/${key}`, { rule }),
 
-  /**
-   * 202 : l'analyse part en file. Fige la fiche courante et les documents du
-   * projet. Refus : NO_DOCUMENTS, CADRAGE_REQUIRED, ANALYSIS_IN_PROGRESS,
-   * ANALYSIS_QUOTA_EXCEEDED.
-   */
   launchAnalysis: (projectId: string) =>
     apiClient.post<OnboardingAnalysis>(`${BASE}/projects/${projectId}/analyses`, {}),
   /** La plus récente d'abord ; le quota de l'organisation en meta. */

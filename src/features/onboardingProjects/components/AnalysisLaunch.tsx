@@ -8,10 +8,8 @@ import { ApiError } from '../../../shared/lib/apiClient';
 import { onboardingApi } from '../api/onboardingApi';
 import { analysisFailureMessage, isAnalysisActive } from '../lib/analysisStatus';
 import { isCorpusTooLarge } from '../lib/volume';
+import { ANALYSIS_NOTE, type ContextSectionKey, type ContextSheet } from '../lib/context';
 import type { OnboardingAnalysis, OnboardingProject } from '../types';
-
-/** La note de la barre d'action à l'étape 2 (US 2.1). L'e-mail de fin viendra au lot 2. */
-export const ANALYSIS_NOTE = 'L\'analyse prend jusqu\'à une heure. Nous vous prévenons par e-mail.';
 
 const plural = (n: number, one: string, many: string) => `${n} ${n > 1 ? many : one}`;
 
@@ -32,18 +30,26 @@ function failureNote(code: string | null): string {
 
 interface AnalysisLaunchProps {
   project:    OnboardingProject;
-  /** La fiche a des modifications non enregistrées : l'enregistrement passe d'abord. */
-  disabled?:  boolean;
+  /** La fiche telle que le back la rend : elle dit si le lancement est possible, et sinon pourquoi. */
+  sheet:      Pick<ContextSheet, 'launch' | 'prefill'>;
+  /** Une rubrique obligatoire est à valider : l'écran y amène, sans rien lancer. */
+  onBlocked:  (section: ContextSectionKey) => void;
+  /** « Finir plus tard » : la fiche est déjà enregistrée, on revient à « Mes projets ». */
+  onLater:    () => void;
+  /** Le back a refusé le lancement au nom de la fiche : l'écran la relit. */
+  onRefused:  () => void;
   /** L'analyse est lancée : la page relit le projet et ouvre l'étape 3. */
   onLaunched: () => void;
 }
 
 /**
- * Étape 2, action principale (lot 1 « Socle ») : « Valider et lancer l'analyse » lance l'analyse
- * existante, avec la confirmation existante. Plus d'onglet Analyse : ni quota, ni historique, ni
- * appels à l'IA (règle transverse 4). Une analyse interrompue se dit ici, d'où l'on relance.
+ * Étape 2, barre d'action (US 2.1, maquette Main) : « Finir plus tard » (secondaire) et « Valider et
+ * lancer l'analyse » (principale). Tant qu'une rubrique obligatoire est à valider, le bouton amène à
+ * elle sans rien lancer (`launch.section`, lu dans la fiche du back) ; sinon la confirmation, puis le
+ * lancement : le back fige une copie de la fiche. Ni quota, ni historique, ni appels à l'IA (règle
+ * transverse 4). Une analyse interrompue se dit ici, d'où l'on relance.
  */
-export function AnalysisLaunch({ project, disabled = false, onLaunched }: AnalysisLaunchProps) {
+export function AnalysisLaunch({ project, sheet, onBlocked, onLater, onRefused, onLaunched }: AnalysisLaunchProps) {
   const toast = useToast();
   const [analyses,   setAnalyses]   = useState<OnboardingAnalysis[] | null>(null);
   const [confirming, setConfirming] = useState(false);
@@ -67,6 +73,7 @@ export function AnalysisLaunch({ project, disabled = false, onLaunched }: Analys
   const active = latest !== null && isAnalysisActive(latest);
 
   const askLaunch = async () => {
+    if (sheet.launch.section) { onBlocked(sheet.launch.section); return; }
     const audited = analyses?.find(a => a.status === 'succeeded');
     if (!audited) { setAnswersCount(0); setConfirming(true); return; }
     setChecking(true);
@@ -90,6 +97,7 @@ export function AnalysisLaunch({ project, disabled = false, onLaunched }: Analys
     } catch (err) {
       setConfirming(false);
       if (err instanceof ApiError && err.code === 'CORPUS_TOO_LARGE') setLaunchError(err.message);
+      else if (err instanceof ApiError && err.code.startsWith('CONTEXT_')) { toast.error(err.message); onRefused(); }
       else toast.error(err instanceof Error ? err.message : 'Impossible de lancer l\'analyse. Réessayez.');
       void load().catch(() => {});
     } finally {
@@ -99,9 +107,10 @@ export function AnalysisLaunch({ project, disabled = false, onLaunched }: Analys
 
   const blocker =
     project.documentsCount === 0 ? 'Importez au moins un document pour lancer l\'analyse.'
-    : project.cadrageVersion === null ? 'Enregistrez la fiche de cadrage pour lancer l\'analyse.'
     : active ? 'L\'analyse est en cours : nous vous prévenons par e-mail quand elle est terminée.'
     : isCorpusTooLarge(project) ? 'Les documents dépassent ce qu\'une analyse peut lire : retirez-en à l\'étape « Documents ».'
+    // Un refus de la fiche autre qu'une rubrique à valider (pré-remplissage en cours…) : son message.
+    : !sheet.launch.allowed && !sheet.launch.section ? (sheet.launch.message ?? 'La fiche n\'est pas prête.')
     : null;
 
   return (
@@ -112,23 +121,22 @@ export function AnalysisLaunch({ project, disabled = false, onLaunched }: Analys
         </p>
       )}
       {launchError && <p className="obp-alert" role="alert">{launchError}</p>}
-      {!disabled && (
-        <ActionBarContent note={blocker ?? ANALYSIS_NOTE}>
+      <ActionBarContent note={blocker ?? ANALYSIS_NOTE}>
+          <Button variant="secondary" size="md" onClick={onLater}>Finir plus tard</Button>
           <Button
             variant="primary" size="md" disabled={blocker !== null || analyses === null}
             loading={checking} onClick={() => void askLaunch()}
           >
             Valider et lancer l'analyse<ArrowRight size={16} aria-hidden="true" />
           </Button>
-        </ActionBarContent>
-      )}
+      </ActionBarContent>
 
       {confirming && (
         <ConfirmDialog
           title="Lancer l'analyse ?"
           description={
             answersNotice(answersCount)
-            + `Les ${plural(project.documentsCount, 'document', 'documents')} du projet et la fiche de cadrage seront figés : `
+            + `Les ${plural(project.documentsCount, 'document', 'documents')} du projet et votre contexte métier seront figés : `
             + 'vous ne pourrez plus retirer ces documents. '
             + ANALYSIS_NOTE
           }

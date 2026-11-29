@@ -15,6 +15,18 @@ const session: AuthSession = {
   organization: { id: 'o1', name: 'Test', slug: 'test', plan: 'free', enabledModules: ['onboarding'] },
 };
 
+const SHEET = {
+  prefill: { status: 'sans_objet' }, documentsCount: 0, validatedCount: 0, totalCount: 5,
+  sections: {
+    entreprise:  { status: 'a_valider', origin: null, modifiedByUser: false, content: '', sources: [] },
+    offres:      { status: 'a_valider', origin: null, modifiedByUser: false, items: [] },
+    publics:     { status: 'a_valider', origin: null, modifiedByUser: false, items: [] },
+    documents:   { status: 'a_valider', origin: 'knowdesk', modifiedByUser: false, types: [] },
+    changements: { status: 'facultatif', origin: null, modifiedByUser: false, content: '', sources: [] },
+  },
+  launch: { allowed: false, code: 'CONTEXT_NOT_VALIDATED', message: 'x', section: 'entreprise' },
+};
+
 vi.mock('./shared/lib/apiClient', () => ({
   ApiError: class extends Error {},
   apiClient: {
@@ -23,6 +35,7 @@ vi.mock('./shared/lib/apiClient', () => ({
       if (path === '/onboarding/projects/p1') return Promise.resolve(project);
       if (path === '/onboarding/notice') return Promise.resolve({ version: 'v', text: 'Texte', sha256: 'h', acceptedAt: null });
       if (path.endsWith('/documents')) return Promise.resolve([]);
+      if (path === '/onboarding/projects/p1/context') return Promise.resolve(SHEET);
       return Promise.reject(new Error(`appel inattendu : ${path}`));
     }),
     getWithMeta: vi.fn((path: string) => {

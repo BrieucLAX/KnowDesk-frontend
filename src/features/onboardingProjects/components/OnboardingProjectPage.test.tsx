@@ -6,7 +6,7 @@ vi.mock('../api/onboardingApi', () => ({
   onboardingApi: {
     getProject: vi.fn(), renameProject: vi.fn(),
     getNotice: vi.fn(), listDocuments: vi.fn(), deleteDocument: vi.fn(), uploadDocuments: vi.fn(), listDocumentTypes: vi.fn(), updateDocument: vi.fn(),
-    getCadrage: vi.fn(), listCadrages: vi.fn(), saveCadrage: vi.fn(), saveFreeCadrage: vi.fn(),
+    getContext: vi.fn(),
     listAnalyses: vi.fn(), getAnalysis: vi.fn(), launchAnalysis: vi.fn(),
     getAudit: vi.fn(), getAuditImage: vi.fn(), listAuditImages: vi.fn(), listDecisions: vi.fn(), listCorrections: vi.fn(),
   },
@@ -22,6 +22,7 @@ import type { ProjectStatus } from '../types';
 import type { OnboardingAnalysis, OnboardingProject } from '../types';
 import PILOTE_2 from './clarify/fixtures/audit-0.8.0-pilote-2.response.json';
 import { useAuthStore } from '../../../store/authStore';
+import { sheet, validatedSheet } from './contextTestUtils';
 import type { AuthSession } from '../../auth/types';
 
 const MB = 1024 * 1024;
@@ -77,8 +78,7 @@ beforeEach(() => {
   vi.mocked(onboardingApi.getNotice).mockResolvedValue({ version: 'v', text: 'Texte', sha256: 'h', acceptedAt: '2026-09-27T08:00:00Z' });
   vi.mocked(onboardingApi.listDocuments).mockResolvedValue([]);
   vi.mocked(onboardingApi.listDocumentTypes).mockResolvedValue([]);
-  vi.mocked(onboardingApi.getCadrage).mockRejectedValue(new ApiError('NOT_FOUND', 'Aucun cadrage.', 404));
-  vi.mocked(onboardingApi.listCadrages).mockResolvedValue([]);
+  vi.mocked(onboardingApi.getContext).mockReset().mockResolvedValue(sheet());
   vi.mocked(onboardingApi.listAnalyses).mockReset().mockResolvedValue({ data: [], meta: { quota: { used: 0, max: 5 } } });
   vi.mocked(onboardingApi.listDecisions).mockReset().mockResolvedValue(state([]));
   vi.mocked(onboardingApi.getAudit).mockReset().mockResolvedValue(RESPONSE_2);
@@ -124,17 +124,11 @@ describe('Page projet : structure d\'écran (lot 1 « Socle », règles transver
     expect(onTabChange.mock.calls).toEqual([['relecture'], ['audit']]);
   });
 
-  it('garde-fou : la fiche modifiée et non enregistrée, une autre étape demande « Quitter sans enregistrer ? »', async () => {
+  it('la fiche s\'enregistre au fil de l\'eau : changer d\'étape ne demande rien', async () => {
     const { onTabChange } = renderPage('cadrage');
-    fireEvent.change(await screen.findByLabelText(/Texte de la fiche/), { target: { value: 'Nos offres' } });
+    await screen.findByRole('heading', { name: 'Votre entreprise' });
     fireEvent.click(step(/^Questions/));
-    const dialog = await screen.findByRole('dialog', { name: 'Quitter sans enregistrer ?' });
-    fireEvent.click(within(dialog).getByRole('button', { name: 'Rester' }));
-    expect(onTabChange).not.toHaveBeenCalled();
-    expect(screen.getByLabelText(/Texte de la fiche/)).toHaveValue('Nos offres');
-
-    fireEvent.click(step(/^Questions/));
-    fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Quitter sans enregistrer' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
     expect(onTabChange).toHaveBeenCalledWith('audit');
   });
 });
@@ -190,21 +184,28 @@ describe('Page projet : stepper lu dans le statut du projet (lot 1 « Socle »)'
 });
 
 describe('Page projet : une seule action principale, qui mène à l\'étape suivante', () => {
-  it('Contexte métier : « Valider et lancer l\'analyse », grisé avec le même message qu\'avant ; note sur la durée et l\'e-mail', async () => {
-    vi.mocked(onboardingApi.getProject).mockResolvedValue(project({ cadrageVersion: null }));
-    renderPage('cadrage');
+  it('Contexte métier : « Finir plus tard » et « Valider et lancer l\'analyse » ; note sur la durée et l\'e-mail', async () => {
+    const onBack = vi.fn();
+    renderPage('cadrage', { onBack });
     const launch = await within(await bar()).findByRole('button', { name: /Valider et lancer l'analyse/ });
-    expect(launch).toBeDisabled();
-    expect(within(await bar()).getByText('Enregistrez la fiche de cadrage pour lancer l\'analyse.')).toBeInTheDocument();
+    expect(within(await bar()).getByText('L\'analyse prend jusqu\'à une heure. Nous vous prévenons par e-mail.')).toBeInTheDocument();
     expect(screen.getAllByRole('button', { name: /Valider et lancer l'analyse/ })).toHaveLength(1);
+    await waitFor(() => expect(launch).toBeEnabled());
+    fireEvent.click(within(await bar()).getByRole('button', { name: 'Finir plus tard' }));
+    expect(onBack).toHaveBeenCalled();
   });
 
-  it('Contexte métier : la fiche enregistrée, l\'analyse se lance avec la confirmation existante, puis l\'étape 3 s\'ouvre', async () => {
-    vi.mocked(onboardingApi.getProject).mockResolvedValue(project({ cadrageVersion: 2 }));
+  it('Contexte métier : la phrase d\'introduction donne le nombre de documents', async () => {
+    vi.mocked(onboardingApi.getProject).mockResolvedValue(project({ documentsCount: 33 }));
+    renderPage('cadrage');
+    expect(await screen.findByText('Nous avons préparé un brouillon à partir de vos 33 documents. Vérifiez-le et complétez ce qui manque.')).toBeInTheDocument();
+  });
+
+  it('Contexte métier : toutes les rubriques validées, l\'analyse se lance avec la confirmation, puis l\'étape 3 s\'ouvre', async () => {
+    vi.mocked(onboardingApi.getContext).mockResolvedValue(validatedSheet());
     vi.mocked(onboardingApi.launchAnalysis).mockResolvedValue(analysis({ status: 'queued' }));
     const { onTabChange } = renderPage('cadrage');
     await waitFor(async () => expect(await within(await bar()).findByRole('button', { name: /Valider et lancer l'analyse/ })).toBeEnabled());
-    expect(within(await bar()).getByText('L\'analyse prend jusqu\'à une heure. Nous vous prévenons par e-mail.')).toBeInTheDocument();
     fireEvent.click(within(await bar()).getByRole('button', { name: /Valider et lancer l'analyse/ }));
     const dialog = await screen.findByRole('dialog', { name: 'Lancer l\'analyse ?' });
     expect(dialog).toHaveTextContent('seront figés');
@@ -214,25 +215,12 @@ describe('Page projet : une seule action principale, qui mène à l\'étape suiv
     await waitFor(() => expect(onTabChange).toHaveBeenCalledWith('audit'));
   });
 
-  it('Contexte métier : la fiche modifiée, l\'action principale devient « Enregistrer la fiche » (une seule à la fois)', async () => {
-    vi.mocked(onboardingApi.getProject).mockResolvedValue(project({ cadrageVersion: 2 }));
+  it('Contexte métier : ni « Version N », ni historique, ni choix texte libre / formulaire', async () => {
     renderPage('cadrage');
-    fireEvent.change(await screen.findByLabelText(/Texte de la fiche/), { target: { value: 'Nos offres' } });
-    const save = await within(await bar()).findByRole('button', { name: 'Enregistrer la fiche' });
-    expect(within(await bar()).queryByRole('button', { name: /Valider et lancer l'analyse/ })).toBeNull();
-    vi.mocked(onboardingApi.saveFreeCadrage).mockResolvedValue({
-      version: 3, kind: 'free', sourceFilename: null, createdAt: '2026-11-22T10:00:00Z', createdBy: 'u1', markdown: 'Nos offres', form: null, missingDocuments: [],
-    });
-    fireEvent.click(save);
-    await waitFor(() => expect(onboardingApi.saveFreeCadrage).toHaveBeenCalledWith('p1', 'Nos offres', null));
-  });
-
-  it('Contexte métier : ni « Version N » ni historique des versions', async () => {
-    vi.mocked(onboardingApi.getProject).mockResolvedValue(project({ cadrageVersion: 2 }));
-    renderPage('cadrage');
-    await screen.findByLabelText(/Texte de la fiche/);
+    await screen.findByRole('heading', { name: 'Votre entreprise' });
     expect(screen.queryByText(/Version \d/)).toBeNull();
     expect(screen.queryByText(/Historique/)).toBeNull();
+    expect(screen.queryByText(/Texte libre|Formulaire structuré|Markdown/)).toBeNull();
   });
 
   it('Questions pendant l\'analyse : une attente simple, sans chiffre technique, et pas de barre', async () => {

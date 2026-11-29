@@ -173,50 +173,96 @@
   font-size: 13px; line-height: 1.4; color: var(--color-danger);
 }
 
-/* ── Fiche de cadrage ────────────────────────────────────────── */
-.obp-cadrage { display: flex; flex-direction: column; gap: 20px; }
-.obp-cadrage__bar {
-  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-}
-.obp-cadrage__bar--end { justify-content: flex-end; }
-.obp-dirty { color: var(--brand-700); font-weight: 600; }
+/* ── Contexte métier (lot 2b, maquette Main.dc.html) ───────────── */
+.obp-context { display: flex; flex-direction: column; gap: 24px; }
+.obp-context-progress { display: flex; align-items: center; justify-content: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+.obp-context-progress__segments { display: flex; gap: 4px; }
+.obp-context-progress__segment { width: 28px; height: 8px; border-radius: 8px; background: var(--line); }
+.obp-context-progress__segment--done    { background: var(--success); }
+.obp-context-progress__segment--current { background: var(--primary); }
+.obp-context-progress__label { font-size: 13px; font-weight: 600; color: var(--ink); }
 
-.obp-cadrage-section {
+.obp-context-section {
+  display: flex; flex-direction: column; gap: 16px;
+  padding: 24px; background: var(--surface-raised);
+  border: 1px solid var(--line); border-radius: var(--radius-xl);
+  scroll-margin-top: 24px;
+}
+.obp-context-section:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.obp-context-section--current  { border: 2px solid var(--primary); }
+.obp-context-section--optional { border-style: dashed; border-color: var(--line-strong); }
+.obp-context-section--compact  { gap: 8px; padding: 20px 24px; }
+.obp-context-section__head { display: flex; align-items: center; gap: 16px; }
+.obp-context-section__heading { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+.obp-context-section__eyebrow { font-size: 12px; font-weight: 700; color: var(--primary); letter-spacing: 0.04em; text-transform: uppercase; }
+.obp-context-section__title { margin: 0; font-size: 18px; line-height: 26px; font-weight: 600; color: var(--ink); }
+.obp-context-section__subtitle { font-size: 13px; color: var(--ink-muted); }
+.obp-context-section__heading .kd-mention { margin-top: 2px; }
+.obp-context-section__edit { align-self: flex-start; }
+
+.obp-context-body { display: flex; flex-direction: column; gap: 12px; }
+.obp-context-text { margin: 0; white-space: pre-line; color: var(--ink); }
+.obp-context-help { margin: 0; font-size: 14px; line-height: 22px; color: var(--ink-muted); }
+.obp-context-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.obp-context-actions--split { justify-content: space-between; }
+.obp-context-actions--split .obp-context-help { font-size: 13px; line-height: 20px; max-width: 480px; }
+
+.obp-context-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.obp-context-tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 8px 14px; border-radius: var(--radius-md); border: 1px solid var(--line);
+  font-size: 14px; color: var(--ink); background: transparent;
+}
+.obp-context-tags > li.obp-context-tag:has(> .obp-context-tag__button) { padding: 0; }
+.obp-context-tag__button {
+  font: inherit; color: inherit; background: none; border: none; cursor: pointer;
+  padding: 8px 14px; border-radius: inherit; display: inline-flex; align-items: center; gap: 4px; text-align: left;
+}
+.obp-context-tag__button:hover { background: var(--surface); }
+.obp-context-tag--by-you { background: var(--primary-soft); border-color: transparent; color: var(--primary); }
+.obp-context-tag--by-you .obp-context-tag__button:hover { background: transparent; }
+.obp-context-tag__by-you { margin-left: 4px; }
+.obp-context-tag--add {
+  font: inherit; font-size: 13px; font-weight: 600; color: var(--primary); cursor: pointer;
+  border: 1px dashed var(--line-strong);
+}
+
+.obp-context-editor {
   display: flex; flex-direction: column; gap: 12px;
-  min-width: 0; /* un fieldset prend sinon la largeur de son contenu le plus large et déborde sur téléphone */
-  margin: 0; padding: 20px 24px;
-  background: var(--neutral-0);
-  border: 1px solid var(--neutral-200); border-radius: var(--radius-lg);
+  padding: 16px; border-radius: var(--radius-md); background: var(--surface);
 }
-.obp-cadrage-section__title + * { clear: both; }
-.obp-cadrage-section__title {
-  /* Flottante : la légende passe dans la carte, sous sa bordure, avec sa pastille (lot 7b). */
-  float: left; width: 100%;
-  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
-  padding: 0;
-  font-size: 15px; font-weight: 600; color: var(--neutral-900);
-}
-.obp-cadrage-section__optional {
-  padding: 1px 8px; border-radius: var(--radius-full);
-  background: var(--surface); border: 1px solid var(--line);
-  font-size: 12px; font-weight: 600; color: var(--ink-muted);
-}
-.obp-cadrage-section__errors {
-  margin-left: 8px; padding: 1px 8px; border-radius: var(--radius-full);
-  background: var(--color-danger-bg); color: var(--color-danger);
-  font-size: 12px; font-weight: 600;
-}
+.obp-context-checks { border: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.obp-context-check { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; }
 
-.obp-cadrage-item {
-  display: flex; flex-direction: column; gap: 10px;
-  padding: 14px 16px;
-  background: var(--neutral-50);
-  border: 1px solid var(--neutral-100); border-radius: var(--radius-md);
+.obp-context-extracts { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.obp-context-extracts__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.obp-context-extract { padding: 10px 14px; border-left: 3px solid var(--line-strong); background: var(--surface); border-radius: 0 8px 8px 0; }
+.obp-context-extract__quote { margin: 0; font-size: 14px; color: var(--ink); }
+.obp-context-extract__source { font-size: 12px; color: var(--ink-muted); }
+
+.obp-context-ranking { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.obp-context-ranking__row {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 8px 12px; border-radius: var(--radius-md); background: var(--surface);
 }
-.obp-cadrage-item__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.obp-cadrage-item__title { font-size: 13px; font-weight: 600; color: var(--neutral-700); overflow-wrap: anywhere; }
-.obp-cadrage-item__actions { display: flex; gap: 4px; }
-.obp-cadrage-sub { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+.obp-context-ranking__n {
+  flex: none; width: 28px; height: 28px; border-radius: 8px; background: var(--surface-raised);
+  border: 1px solid var(--line); font-size: 13px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.obp-context-ranking__name { flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; }
+.obp-context-ranking__label { font-weight: 600; font-size: 14px; }
+.obp-context-ranking__count { font-size: 13px; color: var(--ink-muted); }
+.obp-context-ranking__rule { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-muted); }
+.obp-context-ranking__moves { display: flex; gap: 4px; }
+.obp-context-ranking--compact { flex-direction: row; flex-wrap: wrap; gap: 8px 16px; font-size: 14px; }
+.obp-context-ranking--compact li { display: inline-flex; align-items: center; gap: 8px; }
+
+.obp-context-waiting {
+  display: flex; flex-direction: column; gap: 12px; padding: 24px;
+  border: 1px solid var(--line); border-radius: var(--radius-xl); background: var(--surface-raised);
+}
+.obp-context-waiting p { margin: 0; color: var(--ink-muted); }
 
 .obp-textarea { height: auto; min-height: 64px; resize: vertical; line-height: 1.5; padding: 10px var(--space-4); }
 

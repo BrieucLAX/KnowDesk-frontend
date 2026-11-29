@@ -5,7 +5,7 @@ import { act, render, screen, fireEvent, waitFor, within } from '@testing-librar
 vi.mock('../api/onboardingApi', () => ({
   onboardingApi: {
     getNotice: vi.fn(), acceptNotice: vi.fn(), listDocuments: vi.fn(), deleteDocument: vi.fn(), uploadDocuments: vi.fn(),
-    updateDocument: vi.fn(), listDocumentTypes: vi.fn(),
+    updateDocument: vi.fn(), listDocumentTypes: vi.fn(), reclassifyDocument: vi.fn(),
   },
 }));
 
@@ -54,6 +54,28 @@ describe('DocumentsTab (étape 1, lot 2a)', () => {
     ]);
     for (const fn of [onboardingApi.deleteDocument, onboardingApi.uploadDocuments, onboardingApi.updateDocument, onboardingApi.acceptNotice]) {
       vi.mocked(fn).mockReset();
+    }
+  });
+
+  // ── Reclassement d'un document en échec (lot 2b) ───────────────
+  it('un document dont le classement a échoué : « Relancer le classement », il repasse en classement et la liste se relit', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      const failed = makeDocument({ id: 'd3', filename: 'note.pdf', documentType: null, classificationStatus: 'echec', toVerify: true });
+      vi.mocked(onboardingApi.listDocuments).mockResolvedValue([failed]);
+      vi.mocked(onboardingApi.reclassifyDocument).mockResolvedValue({ ...failed, classificationStatus: 'en_attente' });
+      render(<DocumentsTab project={project} onChanged={() => {}} />);
+      const untyped = await screen.findByRole('region', { name: 'Type à choisir' });
+      // Un document classé sans erreur n'a pas le bouton.
+      expect(screen.getAllByRole('button', { name: /Relancer le classement/ })).toHaveLength(1);
+      fireEvent.click(within(untyped).getByRole('button', { name: 'Relancer le classement de note.pdf' }));
+      await waitFor(() => expect(onboardingApi.reclassifyDocument).toHaveBeenCalledWith('p1', 'd3'));
+      expect(await screen.findByRole('region', { name: 'En cours de classement' })).toBeInTheDocument();
+      vi.mocked(onboardingApi.listDocuments).mockClear();
+      await act(async () => { await vi.advanceTimersByTimeAsync(CLASSIFICATION_POLL_MS + 100); });
+      expect(onboardingApi.listDocuments).toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
     }
   });
 

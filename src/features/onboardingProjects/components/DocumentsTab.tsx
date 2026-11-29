@@ -101,6 +101,17 @@ export function DocumentsTab({ project, onChanged, onContinue }: DocumentsTabPro
     }
   }, [project.id, toast]);
 
+  /** Relance le classement d'un document en échec : il repasse « En cours de classement », la liste se relit. */
+  const reclassify = useCallback(async (doc: OnboardingDocument) => {
+    try {
+      const saved = await onboardingApi.reclassifyDocument(project.id, doc.id);
+      setDocuments(prev => (prev ?? []).map(d => d.id === saved.id ? saved : d));
+    } catch (err) {
+      toast.error(err instanceof Error ? getErrorMessage(err) : 'Le classement n\'a pas pu être relancé. Réessayez.');
+      throw err;
+    }
+  }, [project.id, toast]);
+
   /**
    * Retrait d'un document, tant qu'aucune analyse ne l'a figé. Un refus du
    * back (DOCUMENT_LOCKED, document cité par la fiche de cadrage…) est
@@ -144,7 +155,8 @@ export function DocumentsTab({ project, onChanged, onContinue }: DocumentsTabPro
   const total = view.readable.length;
 
   const item = (d: OnboardingDocument) => (
-    <DocumentItem key={d.id} document={d} types={types} onUpdate={patch => update(d, patch)} onRemove={() => setRemoving(d)} />
+    <DocumentItem key={d.id} document={d} types={types} onUpdate={patch => update(d, patch)} onRemove={() => setRemoving(d)}
+      onReclassify={() => reclassify(d)} />
   );
 
   return (
