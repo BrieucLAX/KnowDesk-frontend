@@ -24,8 +24,7 @@ import { NO_BASE_TO_PREPARE, type ExistingBase, type ReadingCard } from '../../l
 import type { OnboardingAnalysis, OnboardingProject } from '../../types';
 import ELYRA from '../clarify/fixtures/audit-0.16.0-elyra-v2-lecture-4.response.json';
 import PLAN_ELYRA from './fixtures/plan-0.1.0-elyra.response.json';
-import BOARD from '../../fixtures/plan-board-0.3.0.response.json';
-import type { PlanBoard } from '../../lib/planBoard';
+import { boards, planContent03 } from '../../fixtures';
 
 /**
  * Plan d'une base à construire (plan-construire-v1, lot B ; décisions du porteur du 2026-11-14).
@@ -255,8 +254,8 @@ describe('« Nouvelle base » en mode construire : le plan en lecture seule', ()
 });
 
 describe('Lot 4 : un plan 0.3.0 se modifie directement et se valide (US 4.1, 4.5)', () => {
-  const board = BOARD as unknown as PlanBoard;
-  const content: PlanContent = { planId: board.planId, schemaVersion: '0.3.0', plan: {}, createdAt: '2026-11-29T10:00:00Z', commentable: true };
+  const board = boards.propose();
+  const content: PlanContent = planContent03;
 
   it('l\'étape 4 montre la planche, sans « Modifier le plan » ni version ; valider mène à l\'étape 5', async () => {
     vi.mocked(onboardingApi.listAnalyses).mockResolvedValue({ data: [analysis], meta: { quota: { used: 1, max: 5 } } });

@@ -1,0 +1,7 @@
+{
+  "data": null,
+  "error": {
+    "code": "PLAN_VALIDATED",
+    "message": "Ce plan est validé : la rédaction des articles est lancée."
+  }
+}

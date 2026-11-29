@@ -1,13 +1,13 @@
 import { describe, it, expect } from 'vitest';
 import { boardBusy, boardLead, discardedLabel, sourcesLine, summaryLabel, type PlanBoard } from './planBoard';
-import { hasPlan } from './plan';
-import BOARD from '../fixtures/plan-board-0.3.0.response.json';
+import { hasPlan, readPlan } from './plan';
+import { boards, planContent03 } from '../fixtures';
 
-const board = BOARD as unknown as PlanBoard;
+const board = boards.propose();
 
 describe('Plan de la base (lot 4) : libellés', () => {
   it('synthèse : tous les publics, puis un segment par public de la fiche, même à zéro', () => {
-    expect(summaryLabel(board)).toBe('2 articles pour tous les publics · 1 pour Particuliers · 1 pour Professionnels · 0 pour Collectivités');
+    expect(summaryLabel(board)).toBe('6 articles pour tous les publics · 0 pour Particuliers · 1 pour Professionnels · 1 pour Collectivités');
     expect(summaryLabel({ summary: { total: 1, allAudiences: 1, byAudience: [] } })).toBe('1 article pour tous les publics');
   });
 
@@ -27,8 +27,10 @@ describe('Plan de la base (lot 4) : libellés', () => {
   });
 
   it('en-tête de l\'étape et relecture tant que KnowDesk cherche', () => {
-    expect(boardLead(board)).toMatch(/^4 articles répartis en 2 catégories\. /);
+    expect(boardLead(board)).toMatch(/^8 articles répartis en 3 catégories\. /);
     expect(boardBusy(board)).toBe(false);
+    expect(boardBusy(boards.addEnCours())).toBe(true);
+    expect(boardBusy(boards.suggestEnCours())).toBe(true);
     const busy = JSON.parse(JSON.stringify(board)) as PlanBoard;
     busy.categories[0].articles[0].sourcesStatus = 'en_cours';
     expect(boardBusy(busy)).toBe(true);
@@ -39,5 +41,12 @@ describe('Plan de la base (lot 4) : libellés', () => {
     expect(hasPlan('0.17.0', null)).toBe(true);
     expect(hasPlan('0.16.0', { mode: 'correct' } as never)).toBe(false);
     expect(hasPlan('0.16.0', { mode: 'build' } as never)).toBe(true);
+  });
+
+  it('le plan 0.3.0 réel se lit aussi à l\'étape 5 (nombre d\'articles du plan)', () => {
+    const plan = readPlan(planContent03.plan);
+    expect(plan).not.toBeNull();
+    expect(plan!.chapters.flatMap(c => c.subjects).length).toBeGreaterThan(0);
+    expect(plan!.chapters.flatMap(c => c.subjects).every(s => s.question !== '')).toBe(true);
   });
 });
