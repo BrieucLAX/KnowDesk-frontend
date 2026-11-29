@@ -53,6 +53,7 @@ export const refusals = {
  */
 import type { ReviewArticle, ReviewState } from '../lib/review';
 import type { PlanBoard as Board } from '../lib/planBoard';
+import type { BuildKnowledgeBaseCreation, BuildKnowledgeBasePreview, BuildKnowledgeBaseState } from '../lib/knowledgeBase';
 import REVIEW_INITIAL from './review-initiale.response.json';
 import REVIEW_VALIDATED from './review-apres-c-est-juste.response.json';
 import REVIEW_CORRECTED from './review-apres-correction.response.json';
@@ -134,4 +135,21 @@ export const reopen = {
 export const advisorsRefusals = {
   usage: REVIEW_USAGE_REFUSED.body.error,
   text:  REVIEW_TEXT_REFUSED.body.error,
+};
+
+/*
+ * « Créer la base de connaissance » sur une rédaction 0.4.0 relue (back fd2ebd5) : l'état avant,
+ * l'aperçu, la création lancée, l'état après la création ; telles que les routes les rendent (`data`).
+ */
+import KB_BEFORE from './review-kb-etat-avant.response.json';
+import KB_PREVIEW from './review-kb-apercu.response.json';
+import KB_CREATED from './review-kb-creation-lancee.response.json';
+import KB_AFTER from './review-kb-etat-apres-creation.response.json';
+
+const kbData = <T,>(r: { body: { data: unknown } }) => (): T => JSON.parse(JSON.stringify(r.body.data)) as T;
+export const reviewKnowledgeBase = {
+  before:  kbData<BuildKnowledgeBaseState>(KB_BEFORE),
+  preview: kbData<BuildKnowledgeBasePreview>(KB_PREVIEW),
+  created: kbData<BuildKnowledgeBaseCreation>(KB_CREATED),
+  after:   kbData<BuildKnowledgeBaseState>(KB_AFTER),
 };

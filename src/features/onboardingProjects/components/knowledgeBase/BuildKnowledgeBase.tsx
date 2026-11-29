@@ -126,7 +126,11 @@ export function BuildKnowledgeBase({ projectId, buildId, knowledgeEnabled, onOpe
           {dayOf(c.build.createdAt)} : {plural(c.counts.articles, 'article publié', 'articles publiés')},{' '}
           {plural(c.counts.categories, 'catégorie', 'catégories')}.
         </p>
-        <p className="obp-muted">Les articles sont internes : votre équipe les voit, le chatbot public ne les voit pas.</p>
+        <p className="obp-muted">
+          {fromReview
+            ? 'Les articles « Clients et conseillers » peuvent être montrés aux clients, sans leur partie réservée aux conseillers ; les articles « Réservé aux conseillers » restent internes.'
+            : 'Les articles sont internes : votre équipe les voit, le chatbot public ne les voit pas.'}
+        </p>
         {onOpenKnowledge && (
           <ActionBarContent note="La base de connaissance est créée.">
             <Button variant="primary" size="md" onClick={onOpenKnowledge}>Ouvrir la base de connaissance</Button>
@@ -249,7 +253,7 @@ export function BuildKnowledgeBase({ projectId, buildId, knowledgeEnabled, onOpe
               <summary id="obp-kb-build-more">
                 {plural(p.toVerify.length, 'phrase à vérifier reste', 'phrases à vérifier restent')} dans les articles
               </summary>
-              <p className="obp-muted">Elles seront publiées sans marque. Relisez-les dans « Articles rédigés » avant de créer la base.</p>
+              <p className="obp-muted">Elles seront publiées sans marque. Relisez-les dans {fromReview ? 'la liste des articles' : '« Articles rédigés »'} avant de créer la base.</p>
               <ul className="obp-kb__examples">
                 {p.toVerify.map((t, i) => <li key={`${i}-${t.text}`}><strong>{t.title}</strong> : « {t.text} »</li>)}
               </ul>

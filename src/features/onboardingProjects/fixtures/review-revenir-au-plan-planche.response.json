@@ -1,5 +1,5 @@
 {
-  "planId": "c8f14867-8c9b-4161-9de1-94e0f0cc289c",
+  "planId": "ec03ecb0-bf79-42a7-9b7c-72d9be4ce8f4",
   "generation": 1,
   "reviewStatus": "propose",
   "editable": true,
@@ -30,7 +30,7 @@
     "count": 15,
     "passages": [
       {
-        "id": "e2a24075-4df0-43c8-8229-c7c87fc3dd8c",
+        "id": "2b17e45c-d3c0-4fd5-8331-c1afdb86fdbb",
         "documentId": "doc_cgv",
         "documentPath": "CGV_2024.pdf",
         "page": 1,
@@ -38,7 +38,7 @@
         "excerpt": "Conditions générales de vente"
       },
       {
-        "id": "71c0abe5-7bbe-4781-90a8-f492910cf0a1",
+        "id": "7b2dcb30-12bc-4b98-8831-d8443201ddee",
         "documentId": "doc_cgv",
         "documentPath": "CGV_2024.pdf",
         "page": 3,
@@ -46,7 +46,7 @@
         "excerpt": "Note interne : ordre du jour de la réunion d'équipe du mardi."
       },
       {
-        "id": "0e858c1e-9fc2-42ba-8242-850baec9accc",
+        "id": "c7a8a795-4d96-4b12-988a-01128c5e755a",
         "documentId": "doc_grille_v1",
         "documentPath": "Grille_tarifaire_2025-08.pdf",
         "page": 1,
@@ -54,7 +54,7 @@
         "excerpt": "Grille tarifaire"
       },
       {
-        "id": "21504e0d-bc3f-441b-9c46-6288fc5e5d8b",
+        "id": "fec92389-f319-4a68-b250-08d41a6c5eea",
         "documentId": "doc_grille_v1",
         "documentPath": "Grille_tarifaire_2025-08.pdf",
         "page": 2,
@@ -62,7 +62,7 @@
         "excerpt": "Frais de mise en service : 30 jours. Résiliation sous 20 jours."
       },
       {
-        "id": "96cbba02-3fc2-4b21-9840-ff286b17a434",
+        "id": "fbc5e4a0-a380-4892-b498-51c25d2ee683",
         "documentId": "doc_grille_v2",
         "documentPath": "Grille_tarifaire_2026-09.pdf",
         "page": 1,
@@ -70,7 +70,7 @@
         "excerpt": "Grille tarifaire"
       },
       {
-        "id": "87636579-ca4d-44df-9c45-a6cc2e2bf3f2",
+        "id": "b7d8a52e-9acd-4e5f-b886-fcc658bb05bb",
         "documentId": "doc_proc_recl",
         "documentPath": "Procedure_reclamations.pdf",
         "page": 1,
@@ -78,7 +78,7 @@
         "excerpt": "Procédure de traitement des réclamations"
       },
       {
-        "id": "e834b600-e2fa-4509-bedb-1c352ff7a6bd",
+        "id": "f0662ec9-1237-41f9-bef0-f751e2888f6c",
         "documentId": "doc_proc_recl",
         "documentPath": "Procedure_reclamations.pdf",
         "page": 3,
@@ -86,7 +86,7 @@
         "excerpt": "Note interne : ordre du jour de la réunion d'équipe du mardi."
       },
       {
-        "id": "befb9d84-5cb3-4034-981f-23b9afdae31d",
+        "id": "bad452ce-7ab9-4193-a7bf-f8d96d84ac09",
         "documentId": "doc_proc_tel",
         "documentPath": "Procedure_accueil_telephonique.pdf",
         "page": 1,
@@ -94,7 +94,7 @@
         "excerpt": "Accueil téléphonique"
       },
       {
-        "id": "0c37c4af-a754-44f6-a713-6238f1fa582b",
+        "id": "cdc2323c-3fef-4fc9-b2ce-a7c9f9bf067f",
         "documentId": "doc_proc_tel",
         "documentPath": "Procedure_accueil_telephonique.pdf",
         "page": 2,
@@ -102,7 +102,7 @@
         "excerpt": "Réponse à une réclamation sous 15 jours. Rappel du client sous 3 jours."
       },
       {
-        "id": "b17ed484-1ff3-4a37-8b0a-6c19f73f8f51",
+        "id": "b69e623a-c5a8-47fc-8d60-1288ff0713a4",
         "documentId": "doc_formation",
         "documentPath": "Support_formation_conseillers.pdf",
         "page": 1,
@@ -110,7 +110,7 @@
         "excerpt": "Support de formation"
       },
       {
-        "id": "64e06236-3903-4bb4-bc94-339439456fc6",
+        "id": "865df041-d89b-4c72-b68b-21b1885f5d55",
         "documentId": "doc_gamme",
         "documentPath": "Presentation_gamme.pdf",
         "page": 1,
@@ -118,7 +118,7 @@
         "excerpt": "Présentation de la gamme"
       },
       {
-        "id": "1a847ad6-bef3-4c57-b928-f38334e6ea05",
+        "id": "e7dedbd3-1df1-4f28-9bda-659dbd93db91",
         "documentId": "doc_courrier",
         "documentPath": "Courrier_clients_hausse.pdf",
         "page": 1,
@@ -126,7 +126,7 @@
         "excerpt": "Courrier aux clients"
       },
       {
-        "id": "59d56521-54d0-48f6-a4b2-3558700d55b9",
+        "id": "2cf4a4e5-724f-4879-be21-a5dab21bb3de",
         "documentId": "doc_courrier",
         "documentPath": "Courrier_clients_hausse.pdf",
         "page": 2,
@@ -134,7 +134,7 @@
         "excerpt": "Vos prix évoluent au 1er janvier."
       },
       {
-        "id": "cecc3c06-27aa-43d1-833b-127d5123d240",
+        "id": "869727b6-279e-40f9-9d7c-a9c99a08f573",
         "documentId": "doc_faq",
         "documentPath": "Memo_equipe.md",
         "page": null,
@@ -142,7 +142,7 @@
         "excerpt": "# Conditions"
       },
       {
-        "id": "ae0d9231-da0e-4527-b72b-5882fd599096",
+        "id": "12a2ff31-3000-4196-adb8-1367c4447e57",
         "documentId": "doc_base",
         "documentPath": "FAQ_existante.md",
         "page": null,
@@ -153,7 +153,7 @@
   },
   "categories": [
     {
-      "id": "83a47aa8-29c9-4259-abaa-97973b0c8bd0",
+      "id": "174a1188-e50f-4bcb-bb8b-14598c3f1f5d",
       "name": "Votre contrat",
       "position": 0,
       "origin": "knowdesk",
@@ -163,7 +163,7 @@
       "suggestions": null,
       "articles": [
         {
-          "id": "7a816bbf-ccb7-44eb-888a-be128779f695",
+          "id": "70a4aeb4-face-4df2-9651-2610c64429cb",
           "title": "Comment résilier mon contrat ?",
           "audience": null,
           "questions": [
@@ -192,7 +192,7 @@
           "canSplit": false
         },
         {
-          "id": "1483fc0a-4066-4762-9af5-25c3641c80a0",
+          "id": "4a148fd6-f91f-4a3a-b4de-1685a1410a0c",
           "title": "Quels moyens de paiement sont acceptés ?",
           "audience": null,
           "questions": [
@@ -235,7 +235,7 @@
           "canSplit": true
         },
         {
-          "id": "89f03c44-ad47-4d40-ab3d-0f2a200d8a3c",
+          "id": "575f1d07-0b5e-4b15-80d6-61826fa548ae",
           "title": "Comment parrainer un proche ?",
           "audience": null,
           "questions": [
@@ -255,7 +255,7 @@
       ]
     },
     {
-      "id": "248a623a-8b7e-4783-ad81-e00855934659",
+      "id": "5b57eeb3-ca55-43da-a74f-d48b07274421",
       "name": "Contrat et tarifs",
       "position": 1,
       "origin": "knowdesk",
@@ -265,7 +265,7 @@
       "suggestions": null,
       "articles": [
         {
-          "id": "5c33720a-22b5-446a-83c4-0d1c670b36d3",
+          "id": "4c75edd2-aed4-4f78-a1b6-22221a9aed46",
           "title": "Quel est le délai de mise en service ?",
           "audience": null,
           "questions": [
@@ -307,7 +307,7 @@
           "canSplit": true
         },
         {
-          "id": "d67301fc-9188-42c0-aab7-bf57da90cafd",
+          "id": "12720669-ad7c-4b00-bed1-6dcaeeed10e3",
           "title": "De combien de jours le client dispose-t-il pour se rétracter ?",
           "audience": null,
           "questions": [
@@ -336,7 +336,7 @@
           "canSplit": false
         },
         {
-          "id": "7eeab1ba-b677-4fbe-aa7e-f591b3d69369",
+          "id": "57d4d8be-beb1-408b-b56b-68abfbfecc3e",
           "title": "Combien de temps dure l'offre de bienvenue ?",
           "audience": null,
           "questions": [
@@ -369,7 +369,7 @@
           "canSplit": false
         },
         {
-          "id": "43cebd58-2282-42e3-a7d6-ea9ab8adca64",
+          "id": "29f04c6d-1799-4a57-b82b-8ce8e1c937d2",
           "title": "Que comprend l'offre Pro pour les professionnels ?",
           "audience": "Professionnels",
           "questions": [
@@ -398,7 +398,7 @@
           "canSplit": false
         },
         {
-          "id": "f4ec55cd-34c5-421b-a571-dc12c2ea85c8",
+          "id": "d147f3e0-6321-4836-9543-2f834d9f4c00",
           "title": "Comment souscrire en ligne ?",
           "audience": null,
           "questions": [
@@ -443,7 +443,7 @@
       ]
     },
     {
-      "id": "37232f02-bac3-440e-bd79-b476f478c9c0",
+      "id": "274c435a-8cd9-4072-859e-b70f308d2003",
       "name": "Réclamations",
       "position": 2,
       "origin": "knowdesk",
@@ -453,7 +453,7 @@
       "suggestions": null,
       "articles": [
         {
-          "id": "c43ad5ee-b193-4f5b-b14c-ba4bcb446ceb",
+          "id": "13812008-7373-4b4b-9ff1-984723c9449f",
           "title": "Sous quel délai répond-on à une réclamation écrite ?",
           "audience": null,
           "questions": [

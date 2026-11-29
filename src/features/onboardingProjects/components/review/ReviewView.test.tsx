@@ -21,9 +21,7 @@ import { onboardingApi } from '../../api/onboardingApi';
 import { ApiError } from '../../../../shared/lib/apiClient';
 import { ReviewView } from './ReviewView';
 import { REVIEW_POLL_MS, type ReviewState } from '../../lib/review';
-import { advisorsRefusals, refusals, reopen, reviews } from '../../fixtures';
-import KB_STATE from '../knowledgeBase/fixtures/kb-build-state.response.json';
-import KB_PREVIEW from '../knowledgeBase/fixtures/kb-build-preview.response.json';
+import { advisorsRefusals, refusals, reopen, reviewKnowledgeBase, reviews } from '../../fixtures';
 
 /**
  * Étape 5 « Relisez vos articles » (lot 5a) : les scénarios d'acceptance de US 5.1 à 5.5, sur les
@@ -466,43 +464,88 @@ describe('US 5.5 – Ajouter un article après la rédaction', () => {
 });
 
 describe('« Revenir au plan » (réorganisation complète)', () => {
-  it('le back dit ce qui sera effacé : confirmation, puis `resetReview`, puis l\'étape 4', async () => {
+  it('toujours une confirmation d\'abord, sans rouge ; « Annuler » ne rouvre rien', async () => {
+    show();
+    fireEvent.click(await screen.findByRole('button', { name: 'Revenir au plan' }));
+    const dialog = screen.getByRole('dialog', { name: 'Revenir au plan ?' });
+    expect(dialog).toHaveTextContent('Le plan redeviendra modifiable. Quand vous le validerez de nouveau, tous les articles seront rédigés à nouveau.');
+    expect(within(dialog).getByRole('button', { name: 'Revenir au plan' }).className).not.toMatch(/danger/);
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Annuler' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(api.reopenPlan).not.toHaveBeenCalled();
+  });
+
+  it('sans travail de relecture : après la confirmation, l\'étape 4', async () => {
+    api.reopenPlan.mockResolvedValue(reopen.board());
+    show();
+    fireEvent.click(await screen.findByRole('button', { name: 'Revenir au plan' }));
+    fireEvent.click(within(screen.getByRole('dialog', { name: 'Revenir au plan ?' })).getByRole('button', { name: 'Revenir au plan' }));
+    await waitFor(() => expect(onOpenPlan).toHaveBeenCalled());
+    expect(api.reopenPlan).toHaveBeenCalledTimes(1);
+    expect(api.reopenPlan).toHaveBeenCalledWith('p1', PLAN_ID, false);
+  });
+
+  it('du travail serait effacé : le message du back, la confirmation d\'effacement, puis `resetReview`, puis l\'étape 4', async () => {
     api.reopenPlan
       .mockRejectedValueOnce(new ApiError(reopen.refusal.code, reopen.refusal.message, 409))
       .mockResolvedValueOnce(reopen.board());
     show();
     fireEvent.click(await screen.findByRole('button', { name: 'Revenir au plan' }));
-    const dialog = await screen.findByRole('dialog', { name: 'Revenir au plan ?' });
+    fireEvent.click(within(screen.getByRole('dialog', { name: 'Revenir au plan ?' })).getByRole('button', { name: 'Revenir au plan' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Effacer votre travail de relecture ?' });
     expect(dialog).toHaveTextContent(reopen.refusal.message);
     expect(onOpenPlan).not.toHaveBeenCalled();
-    fireEvent.click(within(dialog).getByRole('button', { name: 'Revenir au plan' }));
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Effacer et revenir au plan' }));
     await waitFor(() => expect(onOpenPlan).toHaveBeenCalled());
     expect(api.reopenPlan.mock.calls.map(c => c[2])).toEqual([false, true]);
-  });
-
-  it('sans travail de relecture : l\'étape 4 tout de suite', async () => {
-    api.reopenPlan.mockResolvedValue(reopen.board());
-    show();
-    fireEvent.click(await screen.findByRole('button', { name: 'Revenir au plan' }));
-    await waitFor(() => expect(onOpenPlan).toHaveBeenCalled());
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 });
 
 describe('« Créer la base de connaissance » avec une rédaction 0.4.0', () => {
-  it('le bouton reste et lance l\'aperçu de la dernière rédaction complète de la relecture', async () => {
-    api.getBuildKnowledgeBase.mockResolvedValue((KB_STATE as { body: { data: unknown } }).body.data as never);
-    api.previewBuildKnowledgeBase.mockResolvedValue((KB_PREVIEW as { body: { data: unknown } }).body.data as never);
+  it('réponses réelles d\'une rédaction 0.4.0 relue : état, aperçu (article vide écarté, phrase à vérifier), confirmation, création lancée', async () => {
+    const preview = reviewKnowledgeBase.preview();
+    api.getBuildKnowledgeBase.mockResolvedValue(reviewKnowledgeBase.before());
+    api.previewBuildKnowledgeBase.mockResolvedValue(preview);
+    api.createBuildKnowledgeBase.mockResolvedValue(reviewKnowledgeBase.created());
     show({ knowledgeEnabled: true });
     // La base reprend l'usage de chaque article : plus de « publié en interne » pour tous.
     expect(await screen.findByText(/un article « Réservé aux conseillers » reste interne/)).toBeInTheDocument();
     expect(screen.queryByText(/publié en interne/)).not.toBeInTheDocument();
-    fireEvent.click(await screen.findByRole('button', { name: 'Créer la base de connaissance' }));
     const buildId = reviews.initial().buildId;
+    fireEvent.click(await screen.findByRole('button', { name: 'Créer la base de connaissance' }));
     expect(api.getBuildKnowledgeBase).toHaveBeenCalledWith('p1', buildId);
     await waitFor(() => expect(api.previewBuildKnowledgeBase).toHaveBeenCalledWith('p1', buildId, true));
-    fireEvent.click(await screen.findByRole('button', { name: 'Créer la base' }));
-    expect(await screen.findByRole('dialog', { name: 'Créer la base de connaissance ?' })).toHaveTextContent(/articles seront publiés selon leur usage.*ne le seront jamais/);
+
+    const kb = screen.getByRole('region', { name: 'Base de connaissance' });
+    expect(await within(kb).findByText('Votre contrat')).toBeInTheDocument();
+    expect(within(kb).getByText('Contrat et tarifs').parentElement).toHaveTextContent('Contrat et tarifs · 5 articles');
+    expect(within(kb).getByText('1 phrase à vérifier reste dans les articles')).toBeInTheDocument();
+    expect(kb).toHaveTextContent('Comment parrainer un proche ?');
+    // Pas d'étiquettes de public en 0.4.0.
+    expect(within(kb).queryByRole('checkbox')).not.toBeInTheDocument();
+    expect(kb).not.toHaveTextContent('« Articles rédigés »');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Créer la base' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Créer la base de connaissance ?' });
+    expect(dialog).toHaveTextContent(/8 articles seront publiés selon leur usage, dans 3 catégories.*ne le seront jamais/);
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Créer la base' }));
+    await waitFor(() => expect(api.createBuildKnowledgeBase).toHaveBeenCalledWith('p1', buildId, preview.creationId));
+    expect(await screen.findByText('Création en attente de démarrage')).toBeInTheDocument();
+  });
+
+  it('base créée : le résultat, selon l\'usage, et « Ouvrir la base de connaissance »', async () => {
+    const after = reviewKnowledgeBase.after();
+    // La création relue : la réponse réelle « lancée », avec l'état final que le back a rendu ensuite.
+    const done = { ...reviewKnowledgeBase.created(), ...after.creation!, status: 'succeeded' } as never;
+    api.getBuildKnowledgeBase.mockResolvedValue(after);
+    api.getBuildKnowledgeBaseCreation.mockResolvedValue(done);
+    const onOpenKnowledge = vi.fn();
+    show({ knowledgeEnabled: true, onOpenKnowledge });
+    expect(await screen.findByText(/Base de connaissance créée le .*8 articles publiés, 3 catégories\./)).toBeInTheDocument();
+    expect(api.getBuildKnowledgeBaseCreation).toHaveBeenCalledWith('p1', after.creation!.creationId);
+    expect(screen.getByText(/« Réservé aux conseillers » restent internes/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Ouvrir la base de connaissance' }));
+    expect(onOpenKnowledge).toHaveBeenCalled();
   });
 
   it('sans le module « knowledge » : rien n\'est proposé', async () => {

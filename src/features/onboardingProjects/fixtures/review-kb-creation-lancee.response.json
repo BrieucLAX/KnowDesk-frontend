@@ -1,0 +1,88 @@
+{
+  "status": 202,
+  "body": {
+    "data": {
+      "creationId": "f7d38ac5-638d-4db0-83b8-0f82108d8f5d",
+      "status": "queued",
+      "source": "build",
+      "build": {
+        "id": "b67c572e-f8e0-4fd4-a25c-fe68d412a5cb",
+        "createdAt": "2026-11-29T16:32:44.331Z",
+        "planEditCount": 1
+      },
+      "categories": [
+        {
+          "name": "Votre contrat",
+          "articles": 2
+        },
+        {
+          "name": "Contrat et tarifs",
+          "articles": 5
+        },
+        {
+          "name": "Réclamations",
+          "articles": 1
+        }
+      ],
+      "counts": {
+        "categories": 3,
+        "articles": 8,
+        "faqs": 0,
+        "faqsLinked": 0,
+        "synonyms": 0,
+        "images": 0
+      },
+      "examples": [
+        "Comment résilier mon contrat ?",
+        "Quels moyens de paiement sont acceptés ?",
+        "Quel est le délai de mise en service ?",
+        "De combien de jours le client dispose-t-il pour se rétracter ?",
+        "Combien de temps dure l'offre de bienvenue ?"
+      ],
+      "excluded": [
+        {
+          "title": "Comment parrainer un proche ?",
+          "reason": "empty"
+        }
+      ],
+      "toVerify": [
+        {
+          "title": "Quel est le délai de mise en service ?",
+          "text": "La mise en service prend 45 jours, et la résiliation se fait sous 15 jours."
+        }
+      ],
+      "audience": {
+        "blocks": 0,
+        "applied": false,
+        "articles": {
+          "tous": 0,
+          "particuliers": 0,
+          "professionnels": 0
+        },
+        "detected": false
+      },
+      "tags": {
+        "names": [],
+        "reused": [],
+        "toCreate": [],
+        "nearMiss": [],
+        "allowed": true,
+        "limit": 200
+      },
+      "quota": {
+        "limit": null,
+        "current": 0,
+        "toCreate": 8,
+        "after": 8,
+        "allowed": true
+      },
+      "knowledgeBaseEmpty": true,
+      "refusal": null,
+      "progress": {},
+      "errorCode": null,
+      "startedAt": null,
+      "finishedAt": null
+    },
+    "error": null
+  }
+}

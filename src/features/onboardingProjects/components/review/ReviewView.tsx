@@ -19,7 +19,7 @@ import { ALL_AUDIENCES, ARTICLE_HAS_ANSWERS, TITLE_REQUIRED } from '../../lib/pl
 import { unplacedAnswersTitle } from '../../lib/build';
 import {
   articleTag, categoryOf, EMPTY_TEXT_REQUIRED, firstArticle, isEmptyHtml, LEFT_EMPTY_NOTICE, NO_SOURCE_NOTICE, progressLabel,
-  REVIEW_NOT_FOUND, REVIEW_POLL_MS, REVIEW_UNAVAILABLE, REVIEW_UNAVAILABLE_MESSAGE, REVIEW_WOULD_BE_ERASED, sourcePlace, sourcesLine, statusBadge, USAGE_HELP,
+  REOPEN_NOTICE, REVIEW_NOT_FOUND, REVIEW_POLL_MS, REVIEW_UNAVAILABLE, REVIEW_UNAVAILABLE_MESSAGE, REVIEW_WOULD_BE_ERASED, sourcePlace, sourcesLine, statusBadge, USAGE_HELP,
   USAGE_LABEL, WRITE_PLACEHOLDER, writtenBy,
   type ArticleUsage, type ReviewArticle, type ReviewPhrase, type ReviewState,
 } from '../../lib/review';
@@ -67,7 +67,8 @@ export function ReviewView({ projectId, planId, fallback, knowledgeEnabled = fal
   const [adding, setAdding] = useState(false);
   const [busy, setBusy] = useState(false);
   const [open, setOpen] = useState<Record<string, boolean>>({});
-  const [reopening, setReopening] = useState<string | null>(null);
+  /** « Revenir au plan » : toujours une confirmation ; `erase`, le message du back quand du travail de relecture sera effacé. */
+  const [reopening, setReopening] = useState<{ erase: string | null } | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -108,7 +109,7 @@ export function ReviewView({ projectId, planId, fallback, knowledgeEnabled = fal
       refreshProject?.();
       onOpenPlan();
     } catch (err) {
-      if (err instanceof ApiError && err.code === REVIEW_WOULD_BE_ERASED) setReopening(err.message);
+      if (err instanceof ApiError && err.code === REVIEW_WOULD_BE_ERASED && !reset) setReopening({ erase: err.message });
       else { setReopening(null); toast.error(getErrorMessage(err)); }
     } finally {
       setBusy(false);
@@ -135,7 +136,7 @@ export function ReviewView({ projectId, planId, fallback, knowledgeEnabled = fal
   return (
     <div className="rv">
       <div className="rv-top">
-        <button type="button" className="rv-back" disabled={busy} onClick={() => { void reopen(false); }}>Revenir au plan</button>
+        <button type="button" className="rv-back" disabled={busy} onClick={() => setReopening({ erase: null })}>Revenir au plan</button>
         <div className="rv-progress">
           <div role="progressbar" aria-valuenow={reviewed} aria-valuemin={0} aria-valuemax={total} aria-label="Articles relus" className="rv-progress__bar">
             <div className="rv-progress__fill" style={{ width: `${total === 0 ? 0 : Math.round((reviewed / total) * 100)}%` }} />
@@ -225,18 +226,31 @@ export function ReviewView({ projectId, planId, fallback, knowledgeEnabled = fal
 
       <BuildKnowledgeBase projectId={projectId} buildId={review.buildId} knowledgeEnabled={knowledgeEnabled} onOpenKnowledge={onOpenKnowledge} fromReview />
 
-      {reopening !== null && (
+      {reopening !== null && (reopening.erase === null ? (
+        // Consigne du porteur : toujours confirmer, même sans travail à effacer (pas une suppression : pas de rouge).
         <ConfirmDialog
           title="Revenir au plan ?"
-          description={reopening}
+          description={REOPEN_NOTICE}
           confirmLabel="Revenir au plan"
+          cancelLabel="Annuler"
+          variant="primary"
+          loading={busy}
+          onConfirm={() => { void reopen(false); }}
+          onCancel={() => setReopening(null)}
+        />
+      ) : (
+        // Le back dit ce qui sera effacé : ce travail est perdu, d'où le rouge (sans corbeille : aucun objet supprimé).
+        <ConfirmDialog
+          title="Effacer votre travail de relecture ?"
+          description={reopening.erase}
+          confirmLabel="Effacer et revenir au plan"
           cancelLabel="Annuler"
           variant="danger"
           loading={busy}
           onConfirm={() => { void reopen(true); }}
           onCancel={() => setReopening(null)}
         />
-      )}
+      ))}
     </div>
   );
 }

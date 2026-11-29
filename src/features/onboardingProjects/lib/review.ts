@@ -105,6 +105,7 @@ export const ADVISORS_TITLE = 'Réservé aux conseillers';
 export const EMPTY_TEXT_REQUIRED = 'Rédigez le texte de l\'article avant de l\'enregistrer.';
 export const NO_SOURCE_NOTICE = 'Aucun passage de vos documents ne répond à cette question. Rédigez la réponse vous-même, ou ajoutez un document qui en parle.';
 export const LEFT_EMPTY_NOTICE = 'S\'il reste vide, l\'article sera publié comme « À compléter » et signalé aux relecteurs.';
+export const REOPEN_NOTICE = 'Le plan redeviendra modifiable. Quand vous le validerez de nouveau, tous les articles seront rédigés à nouveau.';
 export const WRITE_PLACEHOLDER = 'Rédigez ici la réponse que les conseillers donneront au client.';
 
 const plural = (n: number, one: string, many: string) => `${n} ${n > 1 ? many : one}`;

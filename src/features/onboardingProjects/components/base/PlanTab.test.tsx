@@ -313,6 +313,7 @@ describe('Lot 5a : une rédaction 0.4.0 se relit article par article (étape 5)'
     expect(screen.queryByText(/phrases? à vérifier ·/)).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Revenir au plan' }));
+    fireEvent.click(within(screen.getByRole('dialog', { name: 'Revenir au plan ?' })).getByRole('button', { name: 'Revenir au plan' }));
     await waitFor(() => expect(screen.getByRole('tab', { name: 'Plan' })).toHaveAttribute('aria-selected', 'true'));
     expect(onboardingApi.reopenPlan).toHaveBeenCalledWith('p1', board.planId, false);
     expect(await screen.findByRole('button', { name: 'Valider le plan et rédiger les articles' })).toBeInTheDocument();
