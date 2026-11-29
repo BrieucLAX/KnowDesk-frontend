@@ -59,6 +59,8 @@ interface PlanTabProps {
   onOpenView: (view: BaseView) => void;
   /** Lot 4 : l'en-tête de l'étape « Plan » (« N articles répartis en N catégories… »). */
   onLead?:    (lead: string | null) => void;
+  /** Lot 5b : l'en-tête de la page à l'écran de fin (base publiée pour relecture). */
+  onHead?:    (head: { title: string; lead: string } | null) => void;
   /** Lot 5a : « Ajouter un document à la place » (un article à rédiger) mène à l'étape 1. */
   onGoToDocuments?: () => void;
 }
@@ -88,7 +90,7 @@ interface PlanTabProps {
  * panneau « Vos modifications », la section « Retirés ou réunis », et un lien vers le plan proposé.
  * Sans la route (back d'avant), le plan se lit comme avant.
  */
-export function PlanTab({ projectId, analysisId, audit, cards, onGoToClarify, knowledgeEnabled, onOpenKnowledge, view, onOpenView, onLead, onGoToDocuments }: PlanTabProps) {
+export function PlanTab({ projectId, analysisId, audit, cards, onGoToClarify, knowledgeEnabled, onOpenKnowledge, view, onOpenView, onLead, onHead, onGoToDocuments }: PlanTabProps) {
   const toast = useToast();
   const [plans,    setPlans]    = useState<OnboardingPlan[] | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
@@ -389,7 +391,7 @@ export function PlanTab({ projectId, analysisId, audit, cards, onGoToClarify, kn
                     <ReviewView
                       projectId={projectId} planId={content.planId} fallback={<>{builtHead}{articlesBody}</>}
                       knowledgeEnabled={knowledgeEnabled} onOpenKnowledge={onOpenKnowledge} onGoToClarify={onGoToClarify}
-                      onGoToDocuments={onGoToDocuments} onOpenPlan={() => onOpenView('plan')}
+                      onGoToDocuments={onGoToDocuments} onOpenPlan={() => onOpenView('plan')} onHead={onHead}
                     />
                   ) : <>{builtHead}{articlesBody}</>}
                 </>

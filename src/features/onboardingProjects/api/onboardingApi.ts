@@ -1,5 +1,6 @@
 import { apiClient } from '../../../shared/lib/apiClient';
 import type { QuestionAnswer, QuestionsState } from '../lib/questions';
+import type { InvitationsResult, PublicationState, ReviewerInvitation } from '../lib/publication';
 import type { ContextSectionKey, ContextSheet, DocumentRule, OfferInput } from '../lib/context';
 import type {
   AnalysisQuota, DocumentPatch, DocumentTypeDef, ImportSummary,
@@ -219,6 +220,19 @@ export const onboardingApi = {
   /** « Revenir au plan » : la planche rouverte ; 409 REVIEW_WOULD_BE_ERASED sans `resetReview` s'il y a du travail. */
   reopenPlan: (projectId: string, planId: string, resetReview = false) =>
     apiClient.post<PlanBoard>(`${BASE}/projects/${projectId}/plans/${planId}/reopen`, resetReview ? { resetReview: true } : {}),
+
+  // ── Publication pour relecture (lot 5b, US 6.1 et 6.2) ──
+  /** Le bandeau, le lancement, la dernière publication et son bilan ; 503 PUBLICATION_UNAVAILABLE avant la migration 71. */
+  getPublication: (projectId: string, planId: string) =>
+    apiClient.get<PublicationState>(`${BASE}/projects/${projectId}/plans/${planId}/publication`),
+  /** « Publier pour relecture » (ou « Reprendre la publication ») : 202. */
+  publish: (projectId: string, planId: string) =>
+    apiClient.post<PublicationState>(`${BASE}/projects/${projectId}/plans/${planId}/publication`, {}),
+  /** « Envoyer les invitations » : adresses séparées par des virgules. */
+  inviteReviewers: (projectId: string, emails: string) =>
+    apiClient.post<InvitationsResult>(`${BASE}/projects/${projectId}/reviewers/invitations`, { emails }),
+  listReviewerInvitations: (projectId: string) =>
+    apiClient.get<ReviewerInvitation[]>(`${BASE}/projects/${projectId}/reviewers/invitations`),
   /** Le commentaire courant du plan et de chaque sujet commenté. */
   listPlanComments: (projectId: string, planId: string) =>
     apiClient.get<PlanComment[]>(`${BASE}/projects/${projectId}/plans/${planId}/comments`),

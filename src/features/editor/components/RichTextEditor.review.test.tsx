@@ -30,10 +30,10 @@ function mount(value: string) {
 }
 
 describe('RichTextEditor toolbar="review"', () => {
-  it('la barre ne propose que gras, italique, liste à puces et lien', async () => {
+  it('la barre ne propose que gras, italique, liste à puces, lien et « Réservé aux conseillers » (lot 5b)', async () => {
     mount(SOUSCRIRE);
     const bar = await screen.findByRole('toolbar', { name: 'Mise en forme' });
-    expect(within(bar).getAllByRole('button').map(b => b.getAttribute('aria-label'))).toEqual(['Gras', 'Italique', 'Liste à puces', 'Lien']);
+    expect(within(bar).getAllByRole('button').map(b => b.getAttribute('aria-label'))).toEqual(['Gras', 'Italique', 'Liste à puces', 'Lien', 'Réservé aux conseillers']);
     expect(screen.queryByText(/caractères/)).not.toBeInTheDocument();
   });
 
@@ -58,5 +58,24 @@ describe('RichTextEditor toolbar="review"', () => {
     expect(last(onChange)).toContain(`<mark data-phrase-id="${id}">La mise en service prend 45 jours, et la résiliation se fait sous 15 jours.</mark>`);
     fireEvent.click(list);
     await waitFor(() => expect(last(onChange)).toBe(DELAI));
+  });
+
+  // Lot 5b (reliquat du 5a) : le refus ADVISORS_PART_MISSING du back reste toujours résoluble.
+  it('« Réservé aux conseillers » met le paragraphe dans l\'encadré ; cliqué de nouveau, l\'en sort à l\'identique', async () => {
+    const onChange = mount('<p>Le délai est de 5 jours.</p><p>Pour les collectivités, un bon de commande signé.</p>');
+    const button = await screen.findByRole('button', { name: 'Réservé aux conseillers' });
+    expect(button).toHaveAttribute('aria-pressed', 'false');
+    fireEvent.click(button);
+    await waitFor(() => expect(last(onChange)).toBe('<div data-type="conseillers"><p>Le délai est de 5 jours.</p></div><p>Pour les collectivités, un bon de commande signé.</p>'));
+    fireEvent.click(button);
+    await waitFor(() => expect(last(onChange)).toBe('<p>Le délai est de 5 jours.</p><p>Pour les collectivités, un bon de commande signé.</p>'));
+  });
+
+  it('dans l\'encadré existant, le bouton est actif et en sort le texte', async () => {
+    const onChange = mount('<div data-type="conseillers"><p>Réservé.</p></div><p>Public.</p>');
+    const button = await screen.findByRole('button', { name: 'Réservé aux conseillers' });
+    await waitFor(() => expect(button).toHaveAttribute('aria-pressed', 'true'));
+    fireEvent.click(button);
+    await waitFor(() => expect(last(onChange)).toBe('<p>Réservé.</p><p>Public.</p>'));
   });
 });

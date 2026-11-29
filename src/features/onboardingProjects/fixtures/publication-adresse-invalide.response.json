@@ -1,0 +1,32 @@
+{
+  "sent": [
+    "troisieme@exemple.fr"
+  ],
+  "invalid": [
+    "pas-une-adresse"
+  ],
+  "alreadyMembers": [
+    "user-1795971890773-sgbas@test.local"
+  ],
+  "failed": [],
+  "invitations": [
+    {
+      "id": "62bb27d3-528f-4342-b1db-f31697dcfd67",
+      "email": "troisieme@exemple.fr",
+      "sentAt": "2026-11-29T17:04:51.002Z",
+      "status": "envoyee"
+    },
+    {
+      "id": "d02bd4a5-1f03-4e65-aefd-c20d889c28de",
+      "email": "relecteur@exemple.fr",
+      "sentAt": "2026-11-29T17:04:50.992Z",
+      "status": "envoyee"
+    },
+    {
+      "id": "449e758e-7c6b-42e8-b30b-cfb0d79730b0",
+      "email": "relectrice@exemple.fr",
+      "sentAt": "2026-11-29T17:04:50.990Z",
+      "status": "envoyee"
+    }
+  ]
+}

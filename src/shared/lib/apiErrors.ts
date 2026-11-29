@@ -46,6 +46,8 @@ const ERROR_MESSAGES: Record<string, string> = {
   // est le message du back, mot pour mot. ARTICLE_WRITING, ARTICLE_EMPTY, PHRASE_TREATED : message du back.
   REVIEW_UNAVAILABLE:     'La relecture n\'est pas encore disponible. Réessayez dans quelques minutes.',
   PLAN_REOPENED:          'Le plan a été rouvert : validez-le pour rédiger à nouveau les articles, puis créez la base.',
+  // Lot 5b : publication pour relecture (back d'avant la migration 71).
+  PUBLICATION_UNAVAILABLE: 'La publication pour relecture n\'est pas encore disponible. Réessayez dans quelques minutes.',
   ADVISORS_PART_MISSING:  'Ce texte contient des informations réservées aux conseillers en dehors de la partie « Réservé aux conseillers ». Placez-les dans cette partie avant de montrer l\'article aux clients.',
   DOCUMENT_FIELDS_UNAVAILABLE: 'Le type, l\'usage et la date des documents ne se modifient pas encore. Réessayez dans quelques minutes.',
 };
