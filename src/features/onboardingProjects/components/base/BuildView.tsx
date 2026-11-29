@@ -52,11 +52,8 @@ export function BuildEntry({ articleCount, builds, meta, launching, onLaunch, on
       </p>
     </>
   );
-  const next = (
-    <p className="obp-plan__next">
-      Vous pouvez encore modifier vos réponses dans « Questions », puis préparer le plan à nouveau.
-    </p>
-  );
+  // Lot 4 (US 4.5) : plus de « préparer le plan à nouveau ».
+  const next = null;
   if (builds === null || meta === null) {
     return <section className="obp-plan-entry" aria-label="Rédaction des articles">{head}<Skeleton className="obp-arb-entry__loading" />{next}</section>;
   }

@@ -15,6 +15,7 @@ import type {
 import type { OnboardingPlan, PlanComment, PlanContent, PlanQuota } from '../lib/plan';
 import type { BuildComment, BuildContent, BuildsMeta, OnboardingBuild } from '../lib/build';
 import type { PlanEditOp, PlanEditsState } from '../lib/planEdits';
+import type { PlanBoard } from '../lib/planBoard';
 import type { KnowledgeBaseCreation, KnowledgeBasePreview, LatestKnowledgeBaseCreation,
   BuildKnowledgeBaseCreation, BuildKnowledgeBasePreview, BuildKnowledgeBaseState } from '../lib/knowledgeBase';
 
@@ -156,6 +157,36 @@ export const onboardingApi = {
   /** Le plan tel que livré (plan 0.1.0) ; 404 avant la réussite. */
   getPlanContent: (projectId: string, planId: string) =>
     apiClient.get<PlanContent>(`${BASE}/projects/${projectId}/plans/${planId}/content`),
+  // ── Plan de la base (lot 4, US 4.1 à 4.5) : chaque écriture rend la planche entière ──
+  getPlanBoard: (projectId: string, planId: string) =>
+    apiClient.get<PlanBoard>(`${BASE}/projects/${projectId}/plans/${planId}/board`),
+  /** Renommer (sur place) ou changer le public (null : tous les publics). */
+  updateBoardArticle: (projectId: string, planId: string, articleId: string, body: { title?: string; audience?: string | null }) =>
+    apiClient.patch<PlanBoard>(`${BASE}/projects/${projectId}/plans/${planId}/board/articles/${articleId}`, body),
+  /** Déplacer vers une catégorie (menu, ou glisser-déposer à une position). */
+  moveBoardArticle: (projectId: string, planId: string, articleId: string, body: { categoryId: string; position?: number }) =>
+    apiClient.post<PlanBoard>(`${BASE}/projects/${projectId}/plans/${planId}/board/articles/${articleId}/move`, body),
+  /** Fusionner avec un article : `intoArticleId` reste. */
+  mergeBoardArticle: (projectId: string, planId: string, articleId: string, intoArticleId: string) =>
+    apiClient.post<PlanBoard>(`${BASE}/projects/${projectId}/plans/${planId}/board/articles/${articleId}/merge`, { intoArticleId }),
+  splitBoardArticle: (projectId: string, planId: string, articleId: string) =>
+    apiClient.post<PlanBoard>(`${BASE}/projects/${projectId}/plans/${planId}/board/articles/${articleId}/split`, {}),
+  /** 409 ARTICLE_HAS_ANSWERS sans `confirm` quand l'article porte une réponse de l'étape 3. */
+  deleteBoardArticle: (projectId: string, planId: string, articleId: string, confirm = false) =>
+    apiClient.delete<PlanBoard>(`${BASE}/projects/${projectId}/plans/${planId}/board/articles/${articleId}${confirm ? '?confirm=1' : ''}`),
+  addBoardArticle: (projectId: string, planId: string, body: { categoryId: string; title: string; covers?: string | null; audience?: string | null }) =>
+    apiClient.post<PlanBoard>(`${BASE}/projects/${projectId}/plans/${planId}/board/articles`, body),
+  addBoardCategory: (projectId: string, planId: string, name: string) =>
+    apiClient.post<PlanBoard>(`${BASE}/projects/${projectId}/plans/${planId}/board/categories`, { name }),
+  renameBoardCategory: (projectId: string, planId: string, categoryId: string, name: string) =>
+    apiClient.patch<PlanBoard>(`${BASE}/projects/${projectId}/plans/${planId}/board/categories/${categoryId}`, { name }),
+  suggestBoardArticles: (projectId: string, planId: string, categoryId: string) =>
+    apiClient.post<PlanBoard>(`${BASE}/projects/${projectId}/plans/${planId}/board/categories/${categoryId}/suggestions`, {}),
+  acceptBoardSuggestion: (projectId: string, planId: string, categoryId: string, suggestionId: string) =>
+    apiClient.post<PlanBoard>(`${BASE}/projects/${projectId}/plans/${planId}/board/categories/${categoryId}/suggestions/${suggestionId}/accept`, {}),
+  /** « Valider le plan et rédiger les articles » (US 4.5) : 202, la rédaction lancée. */
+  validatePlan: (projectId: string, planId: string) =>
+    apiClient.post<{ build: OnboardingBuild }>(`${BASE}/projects/${projectId}/plans/${planId}/validate`, {}),
   /** Le commentaire courant du plan et de chaque sujet commenté. */
   listPlanComments: (projectId: string, planId: string) =>
     apiClient.get<PlanComment[]>(`${BASE}/projects/${projectId}/plans/${planId}/comments`),

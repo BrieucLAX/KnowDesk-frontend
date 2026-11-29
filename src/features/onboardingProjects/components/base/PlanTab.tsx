@@ -19,14 +19,16 @@ import {
   isBuildActive, readConstruction, SUPPORTED_BUILD_SCHEMAS, type BuildComment, type BuildContent, type BuildsMeta, type OnboardingBuild,
 } from '../../lib/build';
 import { AuditSource } from '../audit/AuditSource';
-import { AudienceFilter, AudienceTag } from './Audience';
-import { hasAudiences, matchesAudience, type AudienceFilter as Filter } from '../../lib/audience';
+import { AudienceTag } from './Audience';
+import { matchesAudience, type AudienceFilter as Filter } from '../../lib/audience';
 import { BuildArticles, BuildEntry, BuildProgress } from './BuildView';
 import { editCountLabel, PLAN_EDIT_CONFLICT, type PlanEditOp, type PlanEditsState } from '../../lib/planEdits';
 import { EditsPanel, GoneSection, ModifiedTag, useEditDialogs, type PlanEditor } from './PlanEditing';
 import { KnowDeskMention } from '../../../../shared/components/ui/Origin';
 import { fromDocuments } from '../../lib/format';
 import { useStatusSignal } from '../../lib/steps';
+import { BOARD_PLAN_SCHEMA } from '../../lib/planBoard';
+import { PlanBoardView } from '../plan/PlanBoardView';
 
 /** Intervalle de relecture d'un plan en préparation. */
 export const PLAN_POLL_MS = 5000;
@@ -53,9 +55,15 @@ interface PlanTabProps {
   /** Parcours (lot 1 « Socle ») : la partie montrée, et l'ouverture de l'autre étape. */
   view:       BaseView;
   onOpenView: (view: BaseView) => void;
+  /** Lot 4 : l'en-tête de l'étape « Plan » (« N articles répartis en N catégories… »). */
+  onLead?:    (lead: string | null) => void;
 }
 
 /**
+ * Lot 4 « Plan » (US 4.1 à 4.5) : un plan 0.3.0 s'affiche et se modifie directement
+ * (`PlanBoardView`) ; les plans 0.1.0 et 0.2.0 se lisent comme avant, sans modification ni
+ * filtre par public.
+ *
  * Parcours (lot 1 « Socle ») : l'ancien onglet « Nouvelle base » est partagé entre l'étape 4
  * (`view: 'plan'` : le plan, sa modification et le lancement de la rédaction) et l'étape 5
  * (`view: 'articles'` : la rédaction, les articles rédigés et la création de la base) ; les deux
@@ -73,7 +81,7 @@ interface PlanTabProps {
  * panneau « Vos modifications », la section « Retirés ou réunis », et un lien vers le plan proposé.
  * Sans la route (back d'avant), le plan se lit comme avant.
  */
-export function PlanTab({ projectId, analysisId, audit, cards, onGoToClarify, knowledgeEnabled, onOpenKnowledge, view, onOpenView }: PlanTabProps) {
+export function PlanTab({ projectId, analysisId, audit, cards, onGoToClarify, knowledgeEnabled, onOpenKnowledge, view, onOpenView, onLead }: PlanTabProps) {
   const toast = useToast();
   const [plans,    setPlans]    = useState<OnboardingPlan[] | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
@@ -268,6 +276,24 @@ export function PlanTab({ projectId, analysisId, audit, cards, onGoToClarify, kn
     return body(construction);
   };
 
+  // Le plan pas encore lu : rien d'autre (son format décide de l'écran).
+  if (view === 'plan' && shownId !== null && (content === null || content.planId !== shownId)) {
+    return <>{showProgress && <PlanProgress plan={latest} onGoToClarify={onGoToClarify} />}<Skeleton className="obp-skeleton-block" /></>;
+  }
+  // Lot 4 : le plan de cette étape (0.3.0), modifiable directement, validé depuis la barre d'action.
+  if (view === 'plan' && content !== null && content.planId === shownId && content.schemaVersion === BOARD_PLAN_SCHEMA) {
+    return (
+      <>
+        {showProgress && <PlanProgress plan={latest} onGoToClarify={onGoToClarify} />}
+        <PlanBoardView
+          projectId={projectId} planId={content.planId} onLead={onLead}
+          onValidated={async () => { await refreshBuilds().catch(() => {}); onOpenView('articles'); }}
+          onOpenArticles={() => onOpenView('articles')}
+        />
+      </>
+    );
+  }
+
   return (
     <>
       {view === 'plan' && showProgress && <PlanProgress plan={latest} onGoToClarify={onGoToClarify} />}
@@ -430,11 +456,9 @@ export function PlanView({ projectId, planId, plan, audit, cards, comments, comm
     />
   );
 
-  const [filterChoice, setFilter] = useState<Filter>('all');
   const editing = editor?.editing === true;
-  // En modification, tout le plan se voit : les monter / descendre portent sur l'ordre entier.
-  const filter: Filter = editing ? 'all' : filterChoice;
-  const audiences = !editing && hasAudiences(plan.chapters.flatMap(c => c.subjects.map(s => s.audience)));
+  // Lot 4 : plus de filtre par public (US 4.1) ; tout le plan se voit.
+  const filter: Filter = 'all';
   const { chapterTools, subjectTools, dialogs } = useEditDialogs(plan, editor);
   return (
     <div className="obp-plan">
@@ -526,9 +550,6 @@ export function PlanView({ projectId, planId, plan, audit, cards, comments, comm
         )}
       </section>
 
-      {audiences && (
-        <AudienceFilter values={plan.chapters.flatMap(c => c.subjects.map(s => s.audience))} value={filter} onChange={setFilter} />
-      )}
       {plan.chapters.map((chapter, ci) => ({ chapter, ci, shown: chapter.subjects.filter(s => matchesAudience(s.audience, filter)) }))
         .filter(x => x.shown.length > 0).map(({ chapter, ci, shown }) => (
         <details key={chapter.id} className="obp-plan-chapter" open={ci === 0 || filter !== 'all' || editing}>
@@ -557,11 +578,7 @@ export function PlanView({ projectId, planId, plan, audit, cards, comments, comm
         </section>
       )}
 
-      {footer ?? (
-        <p className="obp-plan__next">
-          Vous pouvez encore modifier vos réponses dans « Questions », puis préparer le plan à nouveau.
-        </p>
-      )}
+      {footer}
     </div>
   );
 }

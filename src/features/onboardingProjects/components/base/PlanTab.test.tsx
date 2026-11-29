@@ -6,7 +6,7 @@ vi.mock('../../api/onboardingApi', () => ({
   onboardingApi: {
     listAnalyses: vi.fn(), getAudit: vi.fn(), listAuditImages: vi.fn(), getAuditImage: vi.fn(), listDecisions: vi.fn(),
     listCorrections: vi.fn(), launchCorrection: vi.fn(), getBase: vi.fn(),
-    listPlans: vi.fn(), getPlanEdits: vi.fn(), editPlan: vi.fn(), undoPlanEdit: vi.fn(), resetPlanEdits: vi.fn(), launchPlan: vi.fn(), getPlanContent: vi.fn(), listPlanComments: vi.fn(),
+    listPlans: vi.fn(), getPlanBoard: vi.fn(), validatePlan: vi.fn(), getPlanEdits: vi.fn(), editPlan: vi.fn(), undoPlanEdit: vi.fn(), resetPlanEdits: vi.fn(), launchPlan: vi.fn(), getPlanContent: vi.fn(), listPlanComments: vi.fn(),
     commentPlan: vi.fn(), cancelPlanComment: vi.fn(),
     listBuilds: vi.fn(), launchBuild: vi.fn(), getBuildContent: vi.fn(), listBuildComments: vi.fn(),
     commentBuild: vi.fn(), cancelBuildComment: vi.fn(),
@@ -24,6 +24,8 @@ import { NO_BASE_TO_PREPARE, type ExistingBase, type ReadingCard } from '../../l
 import type { OnboardingAnalysis, OnboardingProject } from '../../types';
 import ELYRA from '../clarify/fixtures/audit-0.16.0-elyra-v2-lecture-4.response.json';
 import PLAN_ELYRA from './fixtures/plan-0.1.0-elyra.response.json';
+import BOARD from '../../fixtures/plan-board-0.3.0.response.json';
+import type { PlanBoard } from '../../lib/planBoard';
 
 /**
  * Plan d'une base à construire (plan-construire-v1, lot B ; décisions du porteur du 2026-11-14).
@@ -118,11 +120,11 @@ describe('« À clarifier » en mode construire : le bloc « Plan de la nouvelle
     expect(container.textContent).not.toMatch(TECHNICAL);
   });
 
-  it('un plan prêt : « Voir le plan » et « Préparer à nouveau le plan »', async () => {
+  it('un plan prêt : « Voir le plan », jamais « Préparer à nouveau le plan » (lot 4, US 4.5)', async () => {
     vi.mocked(onboardingApi.listPlans).mockResolvedValue({ data: [planRow()], meta: { quota: { used: 1, max: 30 } } });
     entry(answered());
     expect(await screen.findByRole('button', { name: 'Voir le plan' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Préparer à nouveau le plan' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Préparer à nouveau/ })).not.toBeInTheDocument();
   });
 
   it('ailleurs, rien ne change : audit antérieur à 0.16.0 sans base, et mode correction', async () => {
@@ -178,13 +180,8 @@ describe('« Nouvelle base » en mode construire : le plan en lecture seule', ()
     expect(within(subject).getByText('Fiche_Offre_Gaz_Indexe.docx')).toBeInTheDocument();
     expect(within(subject).getByText(/Cartes liées \(1\)/)).toBeInTheDocument();
     expect(within(subject).getByRole('button', { name: 'Remise sur l\'offre Gaz Indexé' })).toBeInTheDocument();
-    // Filtre par public : un article sans public de la liste fermée ne s'affiche que sans filtre.
-    const filters = screen.getByRole('group', { name: 'Filtrer les articles par public' });
-    fireEvent.click(within(filters).getByRole('button', { name: /^Professionnels/ }));
-    expect(screen.queryByRole('heading', { name: 'Offre Gaz Indexé' })).not.toBeInTheDocument();
-    fireEvent.click(within(filters).getByRole('button', { name: /^Particuliers/ }));
-    expect(screen.getByRole('heading', { name: 'Offre Gaz Indexé' })).toBeInTheDocument();
-    fireEvent.click(within(filters).getByRole('button', { name: /^Tous les publics/ }));
+    // Lot 4 (US 4.1) : plus de filtre par public, même sur un plan d'avant.
+    expect(screen.queryByRole('group', { name: 'Filtrer les articles par public' })).not.toBeInTheDocument();
 
     // Lot C : la rédaction se lance sous le plan ; la création dans la base n'existe pas encore.
     expect(await screen.findByRole('button', { name: 'Rédiger les 3 articles' })).toBeEnabled();
@@ -254,5 +251,33 @@ describe('« Nouvelle base » en mode construire : le plan en lecture seule', ()
     mockPlan([]);
     render(<BaseTabSteps initial="plan" project={project} onGoToClarify={() => {}} />);
     expect(await screen.findByText('Aucun plan pour l\'instant')).toBeInTheDocument();
+  });
+});
+
+describe('Lot 4 : un plan 0.3.0 se modifie directement et se valide (US 4.1, 4.5)', () => {
+  const board = BOARD as unknown as PlanBoard;
+  const content: PlanContent = { planId: board.planId, schemaVersion: '0.3.0', plan: {}, createdAt: '2026-11-29T10:00:00Z', commentable: true };
+
+  it('l\'étape 4 montre la planche, sans « Modifier le plan » ni version ; valider mène à l\'étape 5', async () => {
+    vi.mocked(onboardingApi.listAnalyses).mockResolvedValue({ data: [analysis], meta: { quota: { used: 1, max: 5 } } });
+    vi.mocked(onboardingApi.getAudit).mockResolvedValue(AUDIT);
+    vi.mocked(onboardingApi.listAuditImages).mockResolvedValue([]);
+    vi.mocked(onboardingApi.listDecisions).mockResolvedValue({ decisions: [], counts: { decided: 0, later: 0, skipped: 0 }, arbitrable: true });
+    vi.mocked(onboardingApi.listPlans).mockResolvedValue({ data: [planRow({ id: board.planId })], meta: { quota: { used: 1, max: 30 } } });
+    vi.mocked(onboardingApi.getPlanContent).mockResolvedValue(content);
+    vi.mocked(onboardingApi.listPlanComments).mockResolvedValue([]);
+    vi.mocked(onboardingApi.listBuilds).mockResolvedValue({ data: [], meta: { quota: { used: 0, max: 30 }, launch: { allowed: true } } });
+    vi.mocked(onboardingApi.getPlanBoard).mockResolvedValue(board);
+    vi.mocked(onboardingApi.validatePlan).mockResolvedValue({ build: { id: 'b1' } as never });
+
+    render(<BaseTabSteps initial="plan" project={project} onGoToClarify={() => {}} />);
+    expect(await screen.findByText(/articles pour tous les publics/)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Modifier le plan' })).not.toBeInTheDocument();
+    expect(screen.queryByText(/passages couverts/)).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: /^Plan du / })).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Valider le plan et rédiger les articles' }));
+    await waitFor(() => expect(screen.getByRole('tab', { name: 'Articles rédigés' })).toHaveAttribute('aria-selected', 'true'));
+    expect(onboardingApi.validatePlan).toHaveBeenCalledWith('p1', board.planId);
   });
 });

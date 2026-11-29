@@ -8,6 +8,7 @@ import BASE_PILOTE_03 from '../components/base/fixtures/base-0.3.0-pilote.respon
 import BASE_BANC_04 from '../components/base/fixtures/base-0.4.0-banc-v5-g1.response.json';
 import { READING_AUDIT_SCHEMAS } from './reading';
 import VERSIONS from './contract-versions.json';
+import { BOARD_PLAN_SCHEMA } from './planBoard';
 import { SUPPORTED_PLAN_SCHEMAS, UNCOVERED_REASON_LABEL } from './plan';
 import { SUPPORTED_BUILD_SCHEMAS } from './build';
 
@@ -72,6 +73,13 @@ describe('Versions de contrat acceptées par le back', () => {
 
   it('chaque plan accepté s\'affiche dans « Nouvelle base » (lot B)', () => {
     expect([...SUPPORTED_PLAN_SCHEMAS]).toEqual(VERSIONS.plans.accepted);
+    // Lot 4 : le plan 0.3.0 a son écran, la planche modifiable (`PlanBoardView`).
+    expect(VERSIONS.plans.accepted).toContain(BOARD_PLAN_SCHEMA);
+  });
+
+  it('lot 4 : recherche des sources et suggestions sont déclarées (le front ne les lit pas lui-même)', () => {
+    expect(VERSIONS.sources.accepted).toEqual(['0.1.0']);
+    expect(VERSIONS.suggestions.accepted).toEqual(['0.1.0']);
   });
 
   it('chaque rédaction acceptée s\'affiche dans « Nouvelle base » (lot C)', () => {

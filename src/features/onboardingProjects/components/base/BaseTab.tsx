@@ -41,6 +41,8 @@ interface BaseTabProps {
    */
   view:       BaseView;
   onOpenView: (view: BaseView) => void;
+  /** Lot 4 : l'en-tête de l'étape « Plan », que le plan donne. */
+  onLead?:    (lead: string | null) => void;
 }
 
 type Loaded =
@@ -57,7 +59,7 @@ type Loaded =
  * Onglet « Nouvelle base » : la préparation en cours (étapes, avancement), puis la relecture de la
  * dernière base prête. Les bases précédentes de l'analyse se consultent, en lecture seule.
  */
-export function BaseTab({ project, onGoToClarify, onOpenValidation, onOpenKnowledgeBase, knowledgeEnabled, onOpenKnowledge, view, onOpenView }: BaseTabProps) {
+export function BaseTab({ project, onGoToClarify, onOpenValidation, onOpenKnowledgeBase, knowledgeEnabled, onOpenKnowledge, view, onOpenView, onLead }: BaseTabProps) {
   const toast = useToast();
   const [loaded,   setLoaded]   = useState<Loaded>({ state: 'loading' });
   const [selected, setSelected] = useState<string | null>(null);
@@ -163,6 +165,7 @@ export function BaseTab({ project, onGoToClarify, onOpenValidation, onOpenKnowle
       <PlanTab
         projectId={project.id} analysisId={analysisId} audit={planAudit} cards={cards} onGoToClarify={onGoToClarify}
         knowledgeEnabled={knowledgeEnabled} onOpenKnowledge={onOpenKnowledge} view={view} onOpenView={onOpenView}
+        onLead={onLead}
       />
     </AuditImagesContext.Provider>;
   }
