@@ -10,6 +10,8 @@
  */
 
 /** La construction qui a une relecture ; les rédactions plus anciennes gardent l'affichage d'avant. */
+import type { PublicationSignals } from './publication';
+
 export const REVIEW_BUILD_SCHEMA = '0.4.0';
 
 /** Intervalle de relecture tant qu'un article ajouté se rédige (comme la planche du plan). */
@@ -88,6 +90,8 @@ export interface ReviewState {
   articles:   Record<string, ReviewArticle>;
   /** Absent s'il n'y en a pas. */
   unplacedAnswers?: Array<{ cardId: string; title: string | null }>;
+  /** Lot 5b : le bandeau (ce qui sera signalé aux relecteurs) ; `published` : la relecture ne se modifie plus. Absent : back d'avant. */
+  publication?: PublicationSignals & { published: boolean };
 }
 
 /** Codes du back que l'écran traite à part (les autres ont leur message, `apiErrors.ts`). */

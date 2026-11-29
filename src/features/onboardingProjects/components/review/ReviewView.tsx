@@ -24,7 +24,9 @@ import {
   type ArticleUsage, type ReviewArticle, type ReviewPhrase, type ReviewState,
 } from '../../lib/review';
 import { TextArea } from '../TextArea';
-import { BuildKnowledgeBase } from '../knowledgeBase/BuildKnowledgeBase';
+import { ActionBarContent } from '../../../../shared/components/ui/ActionBar';
+import { FIN_TITLE, finLead, PUBLICATION_UNAVAILABLE, PUBLICATION_UNAVAILABLE_MESSAGE, type PublicationState } from '../../lib/publication';
+import { PublicationBar, PublishedScreen } from './Publication';
 import { ArticleText, unplacedPhrases } from './ArticleText';
 import './review.css';
 
@@ -40,6 +42,8 @@ interface ReviewViewProps {
   onGoToDocuments?:  () => void;
   /** « Revenir au plan » réussi : l'étape 4. */
   onOpenPlan:        () => void;
+  /** Lot 5b : l'en-tête de la page une fois la base publiée (écran de fin) ; null : celui de l'étape. */
+  onHead?:           (head: { title: string; lead: string } | null) => void;
 }
 
 type Work = () => Promise<ReviewState>;
@@ -58,7 +62,7 @@ export function reviewErrorMessage(err: unknown): string {
  * ajouter un article, revenir au plan. Le back rend la relecture après chaque écriture ; rien n'est
  * calculé ici. « Créer la base de connaissance » reste dans la barre d'action.
  */
-export function ReviewView({ projectId, planId, fallback, knowledgeEnabled = false, onOpenKnowledge, onGoToClarify, onGoToDocuments, onOpenPlan }: ReviewViewProps) {
+export function ReviewView({ projectId, planId, fallback, knowledgeEnabled = false, onOpenKnowledge, onGoToClarify, onGoToDocuments, onOpenPlan, onHead }: ReviewViewProps) {
   const toast = useToast();
   const refreshProject = useContext(ProjectRefreshContext);
   const [review, setReview] = useState<ReviewState | null>(null);
@@ -69,6 +73,30 @@ export function ReviewView({ projectId, planId, fallback, knowledgeEnabled = fal
   const [open, setOpen] = useState<Record<string, boolean>>({});
   /** « Revenir au plan » : toujours une confirmation ; `erase`, le message du back quand du travail de relecture sera effacé. */
   const [reopening, setReopening] = useState<{ erase: string | null } | null>(null);
+
+  /** Lot 5b : la publication (bandeau, lancement, bilan) ; `unavailable` : back d'avant la migration 71. */
+  const [publication, setPublication] = useState<PublicationState | 'unavailable' | null>(null);
+
+  const loadPublication = useCallback(async () => {
+    try {
+      setPublication(await onboardingApi.getPublication(projectId, planId));
+    } catch (err) {
+      if (err instanceof ApiError && err.code === PUBLICATION_UNAVAILABLE) setPublication('unavailable');
+      else if (err instanceof ApiError && err.code === REVIEW_NOT_FOUND) setPublication(null);
+      else throw err;
+    }
+  }, [projectId, planId]);
+
+  useEffect(() => {
+    loadPublication().catch(err => toast.error(getErrorMessage(err)));
+  }, [loadPublication, toast]);
+
+  const published = publication !== null && publication !== 'unavailable' && publication.creation?.status === 'succeeded' && publication.summary !== null
+    ? publication.summary : null;
+  useEffect(() => {
+    onHead?.(published ? { title: FIN_TITLE, lead: finLead(published.total) } : null);
+  }, [onHead, published]);
+  useEffect(() => () => onHead?.(null), [onHead]);
 
   const load = useCallback(async () => {
     try {
@@ -90,6 +118,7 @@ export function ReviewView({ projectId, planId, fallback, knowledgeEnabled = fal
     setBusy(true);
     try {
       setReview(await work());
+      void loadPublication().catch(() => {});
       return true;
     } catch (err) {
       if (onError) onError(err);
@@ -123,6 +152,9 @@ export function ReviewView({ projectId, planId, fallback, knowledgeEnabled = fal
         {fallback}
       </>
     );
+  }
+  if (published) {
+    return <PublishedScreen projectId={projectId} summary={published} knowledgeEnabled={knowledgeEnabled} onOpenKnowledge={onOpenKnowledge} />;
   }
   if (review === null) return <Skeleton className="obp-skeleton-block" />;
 
@@ -224,7 +256,16 @@ export function ReviewView({ projectId, planId, fallback, knowledgeEnabled = fal
         </div>
       </div>
 
-      <BuildKnowledgeBase projectId={projectId} buildId={review.buildId} knowledgeEnabled={knowledgeEnabled} onOpenKnowledge={onOpenKnowledge} fromReview />
+      {publication === 'unavailable' ? (
+        <ActionBarContent note={<span role="status">{PUBLICATION_UNAVAILABLE_MESSAGE}</span>}>
+          <Button variant="primary" size="md" disabled>Publier pour relecture</Button>
+        </ActionBarContent>
+      ) : publication !== null && (
+        <PublicationBar
+          projectId={projectId} planId={planId} state={publication} onState={setPublication}
+          signals={review.publication ?? publication.signals}
+        />
+      )}
 
       {reopening !== null && (reopening.erase === null ? (
         // Consigne du porteur : toujours confirmer, même sans travail à effacer (pas une suppression : pas de rouge).

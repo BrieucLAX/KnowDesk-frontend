@@ -1,0 +1,216 @@
+[
+  {
+    "id": "a5f68d4c-d0ab-4d4b-a7dd-4e4d9979d0b0",
+    "title": "Sous quel délai répond-on à une réclamation écrite ?",
+    "status": "draft",
+    "visibility": "internal",
+    "version": 1,
+    "updated_at": "2026-11-29T17:04:49.425Z",
+    "category_id": "df14064f-dae4-4d79-ac05-ef7b667e70ce",
+    "category_name": "Réclamations",
+    "author_email": "user-1795971889077-y5xix@test.local",
+    "is_stale": false,
+    "views_30d": 0,
+    "tags": [
+      "Collectivités",
+      "Particuliers",
+      "Professionnels"
+    ],
+    "review": {
+      "inReview": true,
+      "signal": "non_relu",
+      "replaced": false,
+      "comments": 0
+    }
+  },
+  {
+    "id": "0aa530dc-f4bb-411a-8518-136e68104800",
+    "title": "Comment souscrire en ligne ?",
+    "status": "draft",
+    "visibility": "public",
+    "version": 1,
+    "updated_at": "2026-11-29T17:04:49.415Z",
+    "category_id": "739af548-65ee-4a8d-9f3a-5591baa3735c",
+    "category_name": "Contrat et tarifs",
+    "author_email": "user-1795971889077-y5xix@test.local",
+    "is_stale": false,
+    "views_30d": 0,
+    "tags": [
+      "Collectivités",
+      "Particuliers",
+      "Professionnels"
+    ],
+    "review": {
+      "inReview": true,
+      "signal": "non_relu",
+      "replaced": false,
+      "comments": 0
+    }
+  },
+  {
+    "id": "4ccc3e6f-35ea-4fe3-8a6d-7410142f4375",
+    "title": "Que comprend l'offre Pro pour les professionnels ?",
+    "status": "draft",
+    "visibility": "public",
+    "version": 1,
+    "updated_at": "2026-11-29T17:04:49.406Z",
+    "category_id": "739af548-65ee-4a8d-9f3a-5591baa3735c",
+    "category_name": "Contrat et tarifs",
+    "author_email": "user-1795971889077-y5xix@test.local",
+    "is_stale": false,
+    "views_30d": 0,
+    "tags": [
+      "Professionnels"
+    ],
+    "review": {
+      "inReview": true,
+      "signal": "non_relu",
+      "replaced": false,
+      "comments": 0
+    }
+  },
+  {
+    "id": "d96b97a0-c051-4562-b58b-2d0f60f178c2",
+    "title": "Combien de temps dure l'offre de bienvenue ?",
+    "status": "draft",
+    "visibility": "public",
+    "version": 1,
+    "updated_at": "2026-11-29T17:04:49.398Z",
+    "category_id": "739af548-65ee-4a8d-9f3a-5591baa3735c",
+    "category_name": "Contrat et tarifs",
+    "author_email": "user-1795971889077-y5xix@test.local",
+    "is_stale": false,
+    "views_30d": 0,
+    "tags": [
+      "Collectivités",
+      "Particuliers",
+      "Professionnels"
+    ],
+    "review": {
+      "inReview": true,
+      "signal": "non_relu",
+      "replaced": false,
+      "comments": 0
+    }
+  },
+  {
+    "id": "83a3d4c9-782c-4f1d-bce9-a8fa1e59dd83",
+    "title": "De combien de jours le client dispose-t-il pour se rétracter ?",
+    "status": "draft",
+    "visibility": "public",
+    "version": 1,
+    "updated_at": "2026-11-29T17:04:49.391Z",
+    "category_id": "739af548-65ee-4a8d-9f3a-5591baa3735c",
+    "category_name": "Contrat et tarifs",
+    "author_email": "user-1795971889077-y5xix@test.local",
+    "is_stale": false,
+    "views_30d": 0,
+    "tags": [
+      "Collectivités",
+      "Particuliers",
+      "Professionnels"
+    ],
+    "review": {
+      "inReview": true,
+      "signal": "non_relu",
+      "replaced": false,
+      "comments": 0
+    }
+  },
+  {
+    "id": "19d088fa-d16e-468b-b53b-4b1fa2a43142",
+    "title": "Quel est le délai de mise en service ?",
+    "status": "draft",
+    "visibility": "public",
+    "version": 1,
+    "updated_at": "2026-11-29T17:04:49.384Z",
+    "category_id": "739af548-65ee-4a8d-9f3a-5591baa3735c",
+    "category_name": "Contrat et tarifs",
+    "author_email": "user-1795971889077-y5xix@test.local",
+    "is_stale": false,
+    "views_30d": 0,
+    "tags": [
+      "Collectivités",
+      "Particuliers",
+      "Professionnels"
+    ],
+    "review": {
+      "inReview": true,
+      "signal": "non_relu",
+      "replaced": false,
+      "comments": 0
+    }
+  },
+  {
+    "id": "e2718fc6-2686-4590-ab8c-bfa85e0b83da",
+    "title": "Comment parrainer un proche ?",
+    "status": "draft",
+    "visibility": "public",
+    "version": 1,
+    "updated_at": "2026-11-29T17:04:49.375Z",
+    "category_id": "c8ca4baf-ba03-4e91-ae97-11e141c939d3",
+    "category_name": "Votre contrat",
+    "author_email": "user-1795971889077-y5xix@test.local",
+    "is_stale": false,
+    "views_30d": 0,
+    "tags": [
+      "Collectivités",
+      "Particuliers",
+      "Professionnels"
+    ],
+    "review": {
+      "inReview": true,
+      "signal": "a_completer",
+      "replaced": false,
+      "comments": 0
+    }
+  },
+  {
+    "id": "44297b81-9a4b-4dcd-b4d8-dc654785f8a1",
+    "title": "Quels moyens de paiement sont acceptés ?",
+    "status": "draft",
+    "visibility": "public",
+    "version": 1,
+    "updated_at": "2026-11-29T17:04:49.363Z",
+    "category_id": "c8ca4baf-ba03-4e91-ae97-11e141c939d3",
+    "category_name": "Votre contrat",
+    "author_email": "user-1795971889077-y5xix@test.local",
+    "is_stale": false,
+    "views_30d": 0,
+    "tags": [
+      "Collectivités",
+      "Particuliers",
+      "Professionnels"
+    ],
+    "review": {
+      "inReview": true,
+      "signal": "non_relu",
+      "replaced": false,
+      "comments": 0
+    }
+  },
+  {
+    "id": "8cd0db89-311f-42cd-9448-145bcd244647",
+    "title": "Comment résilier mon contrat ?",
+    "status": "draft",
+    "visibility": "public",
+    "version": 1,
+    "updated_at": "2026-11-29T17:04:49.343Z",
+    "category_id": "c8ca4baf-ba03-4e91-ae97-11e141c939d3",
+    "category_name": "Votre contrat",
+    "author_email": "user-1795971889077-y5xix@test.local",
+    "is_stale": false,
+    "views_30d": 0,
+    "tags": [
+      "Collectivités",
+      "Particuliers",
+      "Professionnels"
+    ],
+    "review": {
+      "inReview": true,
+      "signal": "non_relu",
+      "replaced": false,
+      "comments": 0
+    }
+  }
+]

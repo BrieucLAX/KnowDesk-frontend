@@ -16,6 +16,19 @@ import { TableHeader } from '@tiptap/extension-table-header';
  * « corrigées »). `Review.test.ts` échoue si un aller-retour les perd.
  */
 
+declare module '@tiptap/core' {
+  interface Commands<ReturnType> {
+    advisorsPart: {
+      /**
+       * Lot 5b (reliquat du 5a) : bouton « Réservé aux conseillers » de la barre de relecture. Hors de
+       * l'encadré : met les blocs sélectionnés dedans ; dans l'encadré : les en sort. Le refus
+       * ADVISORS_PART_MISSING du back reste ainsi toujours résoluble dans l'éditeur.
+       */
+      toggleAdvisorsPart: () => ReturnType;
+    };
+  }
+}
+
 /** La partie réservée aux conseillers : un bloc qui contient d'autres blocs, sérialisé à l'identique. */
 export const AdvisorsPart = Node.create({
   name: 'advisorsPart',
@@ -30,6 +43,25 @@ export const AdvisorsPart = Node.create({
 
   renderHTML({ HTMLAttributes }) {
     return ['div', mergeAttributes(HTMLAttributes, { 'data-type': 'conseillers' }), 0];
+  },
+
+  addCommands() {
+    return {
+      // Sortir : l'encadré est remplacé par son contenu (`lift` ne traverse pas un nœud `isolating`).
+      toggleAdvisorsPart: () => ({ state, tr, dispatch, commands }) => {
+        const { $from } = state.selection;
+        for (let depth = $from.depth; depth > 0; depth--) {
+          const node = $from.node(depth);
+          if (node.type.name !== this.name) continue;
+          if (dispatch) {
+            const pos = $from.before(depth);
+            tr.replaceWith(pos, pos + node.nodeSize, node.content);
+          }
+          return true;
+        }
+        return commands.wrapIn(this.name);
+      },
+    };
   },
 });
 
@@ -63,7 +95,8 @@ export const ReviewPhrase = Mark.create({
 /**
  * Les extensions de l'éditeur de la relecture : ce que le back garde (paragraphes, gras, italique,
  * listes, liens, intertitres, tableaux simples), l'encadré conseillers et les phrases à vérifier.
- * La barre ne propose que gras, italique, liste et lien (décision du porteur).
+ * La barre propose gras, italique, liste, lien (décision du porteur) et, depuis le lot 5b,
+ * « Réservé aux conseillers » (insère ou retire l'encadré).
  */
 export function reviewEditorExtensions(placeholder?: string): Extensions {
   return [

@@ -6,7 +6,7 @@ vi.mock('../../api/onboardingApi', () => ({
   onboardingApi: {
     getReview: vi.fn(), validatePhrase: vi.fn(), correctPhrase: vi.fn(), markReviewed: vi.fn(), saveReviewText: vi.fn(),
     updateReviewArticle: vi.fn(), moveReviewArticle: vi.fn(), deleteReviewArticle: vi.fn(), addReviewArticle: vi.fn(), reopenPlan: vi.fn(),
-    getBuildKnowledgeBase: vi.fn(), previewBuildKnowledgeBase: vi.fn(), createBuildKnowledgeBase: vi.fn(), getBuildKnowledgeBaseCreation: vi.fn(),
+    getPublication: vi.fn(), publish: vi.fn(), inviteReviewers: vi.fn(),
   },
 }));
 // L'éditeur TipTap ne se saisit pas sous jsdom : un champ simple le remplace ici. L'éditeur réel,
@@ -21,7 +21,7 @@ import { onboardingApi } from '../../api/onboardingApi';
 import { ApiError } from '../../../../shared/lib/apiClient';
 import { ReviewView } from './ReviewView';
 import { REVIEW_POLL_MS, type ReviewState } from '../../lib/review';
-import { advisorsRefusals, refusals, reopen, reviewKnowledgeBase, reviews } from '../../fixtures';
+import { advisorsRefusals, publication, refusals, reopen, reviews } from '../../fixtures';
 
 /**
  * Étape 5 « Relisez vos articles » (lot 5a) : les scénarios d'acceptance de US 5.1 à 5.5, sur les
@@ -79,7 +79,11 @@ const show = (props: Partial<React.ComponentProps<typeof ReviewView>> = {}) => r
     onGoToDocuments={onGoToDocuments} onOpenPlan={onOpenPlan} {...props} />,
 );
 
-beforeEach(() => { api.getReview.mockResolvedValue(reviews.initial()); });
+beforeEach(() => {
+  api.getReview.mockResolvedValue(reviews.initial());
+  // Lot 5b : la publication (le bandeau) ; son écran a ses tests (`Publication.test.tsx`).
+  api.getPublication.mockResolvedValue(publication.initial());
+});
 afterEach(() => { vi.clearAllMocks(); });
 
 describe('US 5.1 – Suivre la relecture article par article', () => {
@@ -498,60 +502,5 @@ describe('« Revenir au plan » (réorganisation complète)', () => {
     fireEvent.click(within(dialog).getByRole('button', { name: 'Effacer et revenir au plan' }));
     await waitFor(() => expect(onOpenPlan).toHaveBeenCalled());
     expect(api.reopenPlan.mock.calls.map(c => c[2])).toEqual([false, true]);
-  });
-});
-
-describe('« Créer la base de connaissance » avec une rédaction 0.4.0', () => {
-  it('réponses réelles d\'une rédaction 0.4.0 relue : état, aperçu (article vide écarté, phrase à vérifier), confirmation, création lancée', async () => {
-    const preview = reviewKnowledgeBase.preview();
-    api.getBuildKnowledgeBase.mockResolvedValue(reviewKnowledgeBase.before());
-    api.previewBuildKnowledgeBase.mockResolvedValue(preview);
-    api.createBuildKnowledgeBase.mockResolvedValue(reviewKnowledgeBase.created());
-    show({ knowledgeEnabled: true });
-    // La base reprend l'usage de chaque article : plus de « publié en interne » pour tous.
-    expect(await screen.findByText(/un article « Réservé aux conseillers » reste interne/)).toBeInTheDocument();
-    expect(screen.queryByText(/publié en interne/)).not.toBeInTheDocument();
-    const buildId = reviews.initial().buildId;
-    fireEvent.click(await screen.findByRole('button', { name: 'Créer la base de connaissance' }));
-    expect(api.getBuildKnowledgeBase).toHaveBeenCalledWith('p1', buildId);
-    await waitFor(() => expect(api.previewBuildKnowledgeBase).toHaveBeenCalledWith('p1', buildId, true));
-
-    const kb = screen.getByRole('region', { name: 'Base de connaissance' });
-    expect(await within(kb).findByText('Votre contrat')).toBeInTheDocument();
-    expect(within(kb).getByText('Contrat et tarifs').parentElement).toHaveTextContent('Contrat et tarifs · 5 articles');
-    expect(within(kb).getByText('1 phrase à vérifier reste dans les articles')).toBeInTheDocument();
-    expect(kb).toHaveTextContent('Comment parrainer un proche ?');
-    // Pas d'étiquettes de public en 0.4.0.
-    expect(within(kb).queryByRole('checkbox')).not.toBeInTheDocument();
-    expect(kb).not.toHaveTextContent('« Articles rédigés »');
-
-    fireEvent.click(screen.getByRole('button', { name: 'Créer la base' }));
-    const dialog = await screen.findByRole('dialog', { name: 'Créer la base de connaissance ?' });
-    expect(dialog).toHaveTextContent(/8 articles seront publiés selon leur usage, dans 3 catégories.*ne le seront jamais/);
-    fireEvent.click(within(dialog).getByRole('button', { name: 'Créer la base' }));
-    await waitFor(() => expect(api.createBuildKnowledgeBase).toHaveBeenCalledWith('p1', buildId, preview.creationId));
-    expect(await screen.findByText('Création en attente de démarrage')).toBeInTheDocument();
-  });
-
-  it('base créée : le résultat, selon l\'usage, et « Ouvrir la base de connaissance »', async () => {
-    const after = reviewKnowledgeBase.after();
-    // La création relue : la réponse réelle « lancée », avec l'état final que le back a rendu ensuite.
-    const done = { ...reviewKnowledgeBase.created(), ...after.creation!, status: 'succeeded' } as never;
-    api.getBuildKnowledgeBase.mockResolvedValue(after);
-    api.getBuildKnowledgeBaseCreation.mockResolvedValue(done);
-    const onOpenKnowledge = vi.fn();
-    show({ knowledgeEnabled: true, onOpenKnowledge });
-    expect(await screen.findByText(/Base de connaissance créée le .*8 articles publiés, 3 catégories\./)).toBeInTheDocument();
-    expect(api.getBuildKnowledgeBaseCreation).toHaveBeenCalledWith('p1', after.creation!.creationId);
-    expect(screen.getByText(/« Réservé aux conseillers » restent internes/)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Ouvrir la base de connaissance' }));
-    expect(onOpenKnowledge).toHaveBeenCalled();
-  });
-
-  it('sans le module « knowledge » : rien n\'est proposé', async () => {
-    show({ knowledgeEnabled: false });
-    await screen.findByText('0 article relu sur 9');
-    expect(screen.queryByRole('button', { name: 'Créer la base de connaissance' })).not.toBeInTheDocument();
-    expect(api.getBuildKnowledgeBase).not.toHaveBeenCalled();
   });
 });

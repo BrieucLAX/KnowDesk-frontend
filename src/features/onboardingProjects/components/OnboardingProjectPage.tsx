@@ -64,6 +64,8 @@ export function OnboardingProjectPage({
   const [questionsLead, setQuestionsLead] = useState<string | null>(null);
   /** Lot 4 : l'en-tête de l'étape « Plan » (« N articles répartis en N catégories… »). */
   const [planLead, setPlanLead] = useState<string | null>(null);
+  /** Lot 5b : l'en-tête de l'écran de fin (base publiée pour relecture), remonté par la relecture. */
+  const [finHead, setFinHead] = useState<{ title: string; lead: string } | null>(null);
   /** Lot 3 (US 3.4) : « Modifier quand même » déjà confirmé ; l'étape 2 ne le redemande pas. */
   const [rulesConfirmed, setRulesConfirmed] = useState(false);
   const currentUserId = useAuthStore(s => s.session?.user.id ?? null);
@@ -190,9 +192,9 @@ export function OnboardingProjectPage({
   return (
     <div className="obp-page">
       <div className="obp-parcours-top">
-        <ParcoursHeader back={back} eyebrow={eyebrow} title={step.title}
+        <ParcoursHeader back={back} eyebrow={eyebrow} title={tab === 'relecture' && finHead ? finHead.title : step.title}
           lead={tab === 'cadrage' ? contextLead(project.documentsCount) : tab === 'audit' && questionsLead ? questionsLead
-            : tab === 'plan' && planLead ? planLead : step.lead} overlap />
+            : tab === 'plan' && planLead ? planLead : tab === 'relecture' && finHead ? finHead.lead : step.lead} overlap />
         <Stepper
           items={STEPS.map(s => ({ id: s.id, label: s.label, icon: s.icon, state: states[s.id] }))}
           value={tab}
@@ -231,7 +233,7 @@ export function OnboardingProjectPage({
           />
         ))}
         {tab === 'plan' && <BaseTab {...baseProps} view="plan" onLead={setPlanLead} />}
-        {tab === 'relecture' && <BaseTab {...baseProps} view="articles" />}
+        {tab === 'relecture' && <BaseTab {...baseProps} view="articles" onHead={setFinHead} />}
       </div>
       </ActionBarHost>
       </ProjectRefreshContext.Provider>

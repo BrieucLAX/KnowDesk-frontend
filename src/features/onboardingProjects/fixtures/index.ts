@@ -153,3 +153,31 @@ export const reviewKnowledgeBase = {
   created: kbData<BuildKnowledgeBaseCreation>(KB_CREATED),
   after:   kbData<BuildKnowledgeBaseState>(KB_AFTER),
 };
+
+/*
+ * Publication pour relecture (lot 5b, back 55e372d, `tests/integration/onboarding-publication.test.ts`,
+ * KD_PUBLICATION_FIXTURES_DIR) : la relecture qui porte le bandeau (`publication`), l'état de la
+ * publication avant, lancée, réussie (bilan), en échec, et les invitations, tels que les routes les
+ * rendent (`data`). Identifiants ramenés à ceux de la relecture initiale (plan, articles, catégories).
+ */
+import PUB_REVIEW_INITIAL from './publication-relecture-initiale.response.json';
+import PUB_REVIEW_ALL from './publication-relecture-tout-relu.response.json';
+import PUB_INITIAL from './publication-etat-initial.response.json';
+import PUB_LAUNCHED from './publication-lancee.response.json';
+import PUB_DONE from './publication-reussie.response.json';
+import PUB_FAILED from './publication-en-echec.response.json';
+import PUB_SENT from './publication-invitations-envoyees.response.json';
+import PUB_INVALID from './publication-adresse-invalide.response.json';
+import type { InvitationsResult, PublicationState } from '../lib/publication';
+
+const withPlan = <T,>(raw: unknown) => (): T => ({ ...(JSON.parse(JSON.stringify(raw)) as object), planId: INITIAL.planId, buildId: INITIAL.buildId }) as T;
+export const publication = {
+  review:      () => ({ ...aligned<ReviewState>(PUB_REVIEW_INITIAL), planId: INITIAL.planId, buildId: INITIAL.buildId }),
+  allReviewed: () => ({ ...aligned<ReviewState>(PUB_REVIEW_ALL), planId: INITIAL.planId, buildId: INITIAL.buildId }),
+  initial:     withPlan<PublicationState>(PUB_INITIAL),
+  launched:    withPlan<PublicationState>(PUB_LAUNCHED),
+  done:        withPlan<PublicationState>(PUB_DONE),
+  failed:      withPlan<PublicationState>(PUB_FAILED),
+  sent:        () => JSON.parse(JSON.stringify(PUB_SENT)) as InvitationsResult,
+  invalid:     () => JSON.parse(JSON.stringify(PUB_INVALID)) as InvitationsResult,
+};

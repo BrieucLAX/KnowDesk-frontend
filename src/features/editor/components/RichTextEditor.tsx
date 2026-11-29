@@ -31,7 +31,7 @@ import { AdvisorsPart, reviewEditorExtensions } from '../extensions/Review';
 import { LinkModal }         from './LinkModal';
 import './RichTextEditor.css';
 import {
-  Highlighter, Image as ImageIcon, Link as LinkIcon, List, ListTodo, Megaphone, Minus, Quote,
+  Highlighter, Image as ImageIcon, Link as LinkIcon, List, ListTodo, Lock, Megaphone, Minus, Quote,
   Table as TableIcon,
 } from 'lucide-react';
 import { StatusIcon } from '../../../shared/components/ui/StatusIcon';
@@ -67,7 +67,7 @@ interface RichTextEditorProps {
    */
   imageUploadPath?: string;
   /**
-   * `review` : l'éditeur de la relecture (lot 5a), barre réduite à gras, italique, liste et lien ;
+   * `review` : l'éditeur de la relecture (lot 5a), barre réduite à gras, italique, liste, lien et, depuis le lot 5b, « Réservé aux conseillers » ;
    * il garde l'encadré « Réservé aux conseillers » et les phrases à vérifier (`extensions/Review.ts`).
    */
   toolbar?: 'full' | 'review';
@@ -409,6 +409,7 @@ function ReviewToolbar({ editor, onLinkClick }: { editor: Editor; onLinkClick: (
         <ToolBtn label="Italique"      active={editor.isActive('italic')}     onClick={() => editor.chain().focus().toggleItalic().run()}><em>I</em></ToolBtn>
         <ToolBtn label="Liste à puces" active={editor.isActive('bulletList')} onClick={() => editor.chain().focus().toggleBulletList().run()}><List size={16} /></ToolBtn>
         <ToolBtn label="Lien"          active={editor.isActive('link')}       onClick={onLinkClick}><LinkIcon size={16} /></ToolBtn>
+        <ToolBtn label="Réservé aux conseillers" active={editor.isActive('advisorsPart')} onClick={() => editor.chain().focus().toggleAdvisorsPart().run()}><Lock size={16} /></ToolBtn>
       </ToolGroup>
     </div>
   );
