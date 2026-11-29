@@ -28,6 +28,11 @@ interface BuildKnowledgeBaseProps {
   /** Module « knowledge » de l'organisation : sans lui, rien n'est proposé (le back refuserait). */
   knowledgeEnabled: boolean;
   onOpenKnowledge?: () => void;
+  /**
+   * Rédaction 0.4.0 (lot 5a) : la base reprend le texte de la relecture, et chaque article est publié
+   * selon son usage (« Clients et conseillers » visible des clients, « Réservé aux conseillers » en interne).
+   */
+  fromReview?: boolean;
 }
 
 type Creation = BuildKnowledgeBasePreview | BuildKnowledgeBaseCreation;
@@ -41,7 +46,7 @@ const progressOf = (c: Creation) => ('progress' in c ? c.progress : {});
  * sans marque) ; une confirmation ; l'avancement, relu jusqu'au résultat ; la reprise après un
  * échec. Un article du plan devient un article de la base (D5) ; aucun appel à l'IA.
  */
-export function BuildKnowledgeBase({ projectId, buildId, knowledgeEnabled, onOpenKnowledge }: BuildKnowledgeBaseProps) {
+export function BuildKnowledgeBase({ projectId, buildId, knowledgeEnabled, onOpenKnowledge, fromReview = false }: BuildKnowledgeBaseProps) {
   const [state, setState]         = useState<BuildKnowledgeBaseState | null>(null);
   const [creation, setCreation]   = useState<Creation | null>(null);
   const [applyTags, setApplyTags] = useState(true);
@@ -172,8 +177,11 @@ export function BuildKnowledgeBase({ projectId, buildId, knowledgeEnabled, onOpe
     return frame(
       <>
         <p className="obp-muted">
-          Chaque article rédigé devient un article de votre base, dans sa catégorie, publié en interne. Les sources, les
-          phrases retirées et vos commentaires n'y entrent pas.
+          {fromReview
+            ? 'Chaque article devient un article de votre base, dans sa catégorie : un article « Clients et conseillers » '
+              + 'peut être montré aux clients, sans sa partie réservée aux conseillers ; un article « Réservé aux conseillers » reste interne.'
+            : 'Chaque article rédigé devient un article de votre base, dans sa catégorie, publié en interne. Les sources, les '
+              + 'phrases retirées et vos commentaires n\'y entrent pas.'}
         </p>
         {error && <p className="obp-analysis__error" role="alert">{error}</p>}
         <ActionBarContent
@@ -283,9 +291,12 @@ export function BuildKnowledgeBase({ projectId, buildId, knowledgeEnabled, onOpe
       {confirming && (
         <ConfirmDialog
           title="Créer la base de connaissance ?"
-          description={`${plural(p.counts.articles, 'article sera publié', 'articles seront publiés')} en interne, dans `
-            + `${plural(p.counts.categories, 'catégorie', 'catégories')} : votre équipe les verra dans la base de connaissance, `
-            + 'le chatbot public ne les verra pas.'}
+          description={`${plural(p.counts.articles, 'article sera publié', 'articles seront publiés')}${fromReview ? ' selon leur usage' : ' en interne'}, dans `
+            + `${plural(p.counts.categories, 'catégorie', 'catégories')} : `
+            + (fromReview
+              ? 'les articles « Clients et conseillers » pourront être montrés aux clients, sans leur partie réservée aux conseillers ; '
+                + 'les articles « Réservé aux conseillers » ne le seront jamais.'
+              : 'votre équipe les verra dans la base de connaissance, le chatbot public ne les verra pas.')}
           confirmLabel="Créer la base"
           variant="primary"
           onConfirm={create}

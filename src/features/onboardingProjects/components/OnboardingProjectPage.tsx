@@ -184,6 +184,7 @@ export function OnboardingProjectPage({
     onGoToClarify: (cardId?: string) => { setClarifyCard(cardId); onTabChange('audit'); },
     onOpenValidation, onOpenKnowledgeBase, knowledgeEnabled, onOpenKnowledge,
     onOpenView: (view: 'plan' | 'articles') => onTabChange(view === 'plan' ? 'plan' : 'relecture'),
+    onGoToDocuments: () => onTabChange('documents'),
   };
 
   return (

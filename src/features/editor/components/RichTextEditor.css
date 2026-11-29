@@ -262,3 +262,17 @@
 }
 /* Outil à picto seul : bouton carré. */
 .rte__tool:has(> svg) { padding: 0; width: 30px; }
+
+/* ── Relecture (lot 5a) : partie réservée aux conseillers et phrases à vérifier ── */
+.rte__content div[data-type="conseillers"] {
+  margin: 12px 0; padding: var(--space-4); border-radius: var(--radius-lg);
+  background: var(--surface); border: 1px dashed var(--line-strong);
+}
+.rte__content div[data-type="conseillers"]::before {
+  content: 'Réservé aux conseillers';
+  display: block; margin-bottom: var(--space-2);
+  font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink-muted);
+}
+.rte__content mark[data-phrase-id] {
+  background: var(--warning-soft); color: inherit; border-bottom: 2px solid var(--warning); padding: 0 1px;
+}

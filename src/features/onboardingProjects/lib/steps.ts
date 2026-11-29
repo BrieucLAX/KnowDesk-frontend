@@ -46,7 +46,9 @@ export const STEPS: readonly StepDef[] = [
       + 'nous rédigeons ensuite les articles.',
     towards: 'le plan' },
   { id: 'relecture', label: 'Relecture et publication', icon: PenLine, title: 'Relisez vos articles',
-    lead: 'Vérifiez les phrases surlignées, puis créez votre base de connaissance.', towards: 'la relecture' },
+    lead: 'Vérifiez les phrases surlignées et complétez les articles sans source. Vous pouvez publier à tout moment : '
+      + 'ce qui reste à faire sera signalé aux relecteurs.',
+    towards: 'la relecture' },
 ];
 
 export const stepOf = (id: ProjectStep): StepDef => STEPS.find(s => s.id === id)!;

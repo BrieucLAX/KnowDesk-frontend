@@ -29,6 +29,8 @@ import { fromDocuments } from '../../lib/format';
 import { useStatusSignal } from '../../lib/steps';
 import { BOARD_PLAN_SCHEMA } from '../../lib/planBoard';
 import { PlanBoardView } from '../plan/PlanBoardView';
+import { REVIEW_BUILD_SCHEMA } from '../../lib/review';
+import { ReviewView } from '../review/ReviewView';
 
 /** Intervalle de relecture d'un plan en préparation. */
 export const PLAN_POLL_MS = 5000;
@@ -57,9 +59,14 @@ interface PlanTabProps {
   onOpenView: (view: BaseView) => void;
   /** Lot 4 : l'en-tête de l'étape « Plan » (« N articles répartis en N catégories… »). */
   onLead?:    (lead: string | null) => void;
+  /** Lot 5a : « Ajouter un document à la place » (un article à rédiger) mène à l'étape 1. */
+  onGoToDocuments?: () => void;
 }
 
 /**
+ * Lot 5a « Relecture » (US 5.1 à 5.5) : une rédaction 0.4.0 se relit article par article
+ * (`ReviewView`) ; les rédactions plus anciennes gardent l'affichage d'avant (`BuildArticles`).
+ *
  * Lot 4 « Plan » (US 4.1 à 4.5) : un plan 0.3.0 s'affiche et se modifie directement
  * (`PlanBoardView`) ; les plans 0.1.0 et 0.2.0 se lisent comme avant, sans modification ni
  * filtre par public.
@@ -81,7 +88,7 @@ interface PlanTabProps {
  * panneau « Vos modifications », la section « Retirés ou réunis », et un lien vers le plan proposé.
  * Sans la route (back d'avant), le plan se lit comme avant.
  */
-export function PlanTab({ projectId, analysisId, audit, cards, onGoToClarify, knowledgeEnabled, onOpenKnowledge, view, onOpenView, onLead }: PlanTabProps) {
+export function PlanTab({ projectId, analysisId, audit, cards, onGoToClarify, knowledgeEnabled, onOpenKnowledge, view, onOpenView, onLead, onGoToDocuments }: PlanTabProps) {
   const toast = useToast();
   const [plans,    setPlans]    = useState<OnboardingPlan[] | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
@@ -276,6 +283,18 @@ export function PlanTab({ projectId, analysisId, audit, cards, onGoToClarify, kn
     return body(construction);
   };
 
+  const articlesBody = constructionBody(c => (
+    <BuildArticles
+      projectId={projectId} buildId={shownBuildId!} construction={c} comments={buildComments}
+      commentable={buildContent!.commentable}
+      onSaved={onBuildSaved} onCancelled={onBuildCancelled} {...ctx}
+      knowledgeEnabled={knowledgeEnabled} onOpenKnowledge={onOpenKnowledge}
+    />
+  ));
+  // Rédaction 0.4.0 (lot 5a) : elle a une relecture.
+  const reviewed = shownBuildId !== null && buildContent !== null && buildContent.buildId === shownBuildId
+    && buildContent.schemaVersion === REVIEW_BUILD_SCHEMA;
+
   // Le plan pas encore lu : rien d'autre (son format décide de l'écran).
   if (view === 'plan' && shownId !== null && (content === null || content.planId !== shownId)) {
     return <>{showProgress && <PlanProgress plan={latest} onGoToClarify={onGoToClarify} />}<Skeleton className="obp-skeleton-block" /></>;
@@ -365,15 +384,14 @@ export function PlanTab({ projectId, analysisId, audit, cards, onGoToClarify, kn
               {view === 'articles' && (
                 <>
                   {buildProgress}
-                  {builtHead}
-                  {constructionBody(c => (
-                    <BuildArticles
-                      projectId={projectId} buildId={shownBuildId!} construction={c} comments={buildComments}
-                      commentable={buildContent!.commentable}
-                      onSaved={onBuildSaved} onCancelled={onBuildCancelled} {...ctx}
-                      knowledgeEnabled={knowledgeEnabled} onOpenKnowledge={onOpenKnowledge}
+                  {reviewed ? (
+                    // Lot 5a : la relecture ; sans elle (plan rouvert, back d'avant), l'affichage d'avant.
+                    <ReviewView
+                      projectId={projectId} planId={content.planId} fallback={<>{builtHead}{articlesBody}</>}
+                      knowledgeEnabled={knowledgeEnabled} onOpenKnowledge={onOpenKnowledge} onGoToClarify={onGoToClarify}
+                      onGoToDocuments={onGoToDocuments} onOpenPlan={() => onOpenView('plan')}
                     />
-                  ))}
+                  ) : <>{builtHead}{articlesBody}</>}
                 </>
               )}
             </div>
