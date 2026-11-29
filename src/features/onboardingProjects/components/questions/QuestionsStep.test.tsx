@@ -237,7 +237,7 @@ describe('US 3.3 : revoir et changer une réponse réglée par KnowDesk', () => 
     expect(within(sheet).getByText('Retenue dans la base')).toBeTruthy();
     expect(within(sheet).getByText(/Règle appliquée/).parentElement!.textContent)
       .toBe('Règle appliquée : les Descriptions d\'offres sont prioritaires sur les Communications aux clients.');
-    expect(within(sheet).getByText('Memo_equipe.md, qui reprenait la même valeur, est traité de la même façon.')).toBeTruthy();
+    expect(within(sheet).getByText('« Validité de l\'offre de bienvenue », qui reprenait la même valeur, est traité de la même façon.')).toBeTruthy();
     expect(within(sheet).getAllByRole('button', { name: 'Voir l\'extrait' })).toHaveLength(2);
     expect(within(sheet).getByRole('button', { name: 'Changer la réponse' })).toBeTruthy();
     expect(within(sheet).getByRole('button', { name: 'Modifier mes règles' })).toBeTruthy();
@@ -252,7 +252,7 @@ describe('US 3.3 : revoir et changer une réponse réglée par KnowDesk', () => 
     expect(within(change).getByText('KnowDesk a retenu Fiche_offre_Confort.docx, prioritaire sur Memo_equipe.md. Choisissez une autre réponse si cette règle ne s\'applique pas ici.')).toBeTruthy();
     const knowdesk = within(change).getByRole('button', { name: /90 jours.*Choix de KnowDesk/ });
     expect(knowdesk.getAttribute('aria-pressed')).toBe('true');
-    expect(within(change).getByRole('checkbox', { name: 'Appliquer aussi ma réponse à Memo_equipe.md' })).toBeTruthy();
+    expect(within(change).getByRole('checkbox', { name: 'Appliquer aussi ma réponse à « Validité de l\'offre de bienvenue »' })).toBeTruthy();
     fireEvent.click(within(change).getByRole('button', { name: /60 jours/ }));
     fireEvent.click(within(change).getByRole('button', { name: 'Enregistrer ma réponse' }));
     await waitFor(() => expect(onboardingApi.answerQuestion).toHaveBeenCalledWith('p1', STATE.analysisId, q.id, { answer: { kind: 'value', valueId: 'g1' }, applyToSameRule: false }));

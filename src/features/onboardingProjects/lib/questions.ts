@@ -232,11 +232,15 @@ export function answerText(q: Question): string | null {
   return q.values.find(v => v.id === id)?.label ?? null;
 }
 
-/** Les questions sœurs (« traitées de la même façon »), par leur document écarté. */
+/**
+ * Ce qui est « traité de la même façon » (US 3.3) : les documents écartés des questions sœurs qui ne
+ * sont pas déjà ceux de cette question ; à défaut (même document), les questions sœurs par leur titre.
+ */
 export function sameRuleDocuments(q: Question, all: Question[]): string[] {
-  const names = all.filter(o => q.sameRuleQuestionIds.includes(o.id))
-    .flatMap(o => discardedValues(o).map(v => v.documentName));
-  return [...new Set(names)];
+  const siblings = all.filter(o => q.sameRuleQuestionIds.includes(o.id));
+  const mine = new Set(discardedValues(q).map(v => v.documentName));
+  const names = [...new Set(siblings.flatMap(o => discardedValues(o).map(v => v.documentName)))].filter(n => !mine.has(n));
+  return names.length > 0 ? names : siblings.map(o => `« ${o.title} »`);
 }
 
 export const requiredLeftLabel = (n: number): string =>

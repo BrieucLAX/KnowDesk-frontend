@@ -127,3 +127,6 @@
 .obp-qs-link { padding: 0; background: none; border: none; font: inherit; color: var(--link); text-decoration: underline; cursor: pointer; }
 .obp-qs-check { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-weight: 600; cursor: pointer; }
 .obp-qs-check input { width: 18px; height: 18px; accent-color: var(--primary); }
+
+/* Le passage au plan, à l'étape « Questions » : seulement la barre d'action (et un échec dit). */
+.obp-plan-entry.obp-plan-entry--bar { display: contents; }

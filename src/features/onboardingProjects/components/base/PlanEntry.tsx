@@ -89,7 +89,8 @@ export function PlanEntry({ projectId, analysisId, cards, current, onOpenBase, r
     }
   };
 
-  const head = (
+  // Étape « Questions » (lot 3) : le passage au plan tient dans la barre d'action, sans encart.
+  const head = requiredLeft !== undefined ? null : (
     <>
       <h3 className="obp-plan-entry__title">Plan de la nouvelle base</h3>
       <p className="obp-muted">
@@ -99,7 +100,7 @@ export function PlanEntry({ projectId, analysisId, cards, current, onOpenBase, r
     </>
   );
 
-  if (plans === null) return <section className="obp-plan-entry" aria-label="Plan de la nouvelle base">{head}<Skeleton className="obp-arb-entry__loading" /></section>;
+  if (plans === null) return <section className={requiredLeft !== undefined ? "obp-plan-entry obp-plan-entry--bar" : "obp-plan-entry"} aria-label="Plan de la nouvelle base">{head}<Skeleton className="obp-arb-entry__loading" /></section>;
 
   const questions = requiredLeft !== undefined;
   const left = questions ? { left: requiredLeft, later: 0 } : blockingCardsLeft(cards, current);
@@ -110,7 +111,7 @@ export function PlanEntry({ projectId, analysisId, cards, current, onOpenBase, r
 
   if (latest && isPlanActive(latest)) {
     return (
-      <section className="obp-plan-entry" aria-label="Plan de la nouvelle base">
+      <section className={requiredLeft !== undefined ? "obp-plan-entry obp-plan-entry--bar" : "obp-plan-entry"} aria-label="Plan de la nouvelle base">
         {head}
         <div className="obp-arb-entry">
           <span>Le plan est en préparation.</span>
@@ -121,7 +122,7 @@ export function PlanEntry({ projectId, analysisId, cards, current, onOpenBase, r
   }
 
   return (
-    <section className="obp-plan-entry" aria-label="Plan de la nouvelle base">
+    <section className={requiredLeft !== undefined ? "obp-plan-entry obp-plan-entry--bar" : "obp-plan-entry"} aria-label="Plan de la nouvelle base">
       {head}
       {latest?.status === 'failed' && (
         <p className="obp-analysis__error" role="status">{planFailureMessage(latest.errorCode)}</p>
