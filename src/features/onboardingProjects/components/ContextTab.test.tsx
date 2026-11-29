@@ -8,7 +8,7 @@ vi.mock('../api/onboardingApi', () => ({
     addOffer: vi.fn(), updateOffer: vi.fn(), removeOffer: vi.fn(),
     addAudience: vi.fn(), updateAudience: vi.fn(), removeAudience: vi.fn(),
     moveDocumentType: vi.fn(), setDocumentTypeRule: vi.fn(),
-    listAnalyses: vi.fn(), listDecisions: vi.fn(), launchAnalysis: vi.fn(),
+    listAnalyses: vi.fn(), listDecisions: vi.fn(), launchAnalysis: vi.fn(), answersCount: vi.fn(),
   },
 }));
 
@@ -192,7 +192,7 @@ describe('US 2.1 : fiche de cadrage pré-remplie', () => {
     await waitFor(() => expect(launch).toBeEnabled());
     fireEvent.click(launch);
     fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Lancer l\'analyse' }));
-    await waitFor(() => expect(onboardingApi.launchAnalysis).toHaveBeenCalledWith('p1'));
+    await waitFor(() => expect(onboardingApi.launchAnalysis).toHaveBeenCalledWith('p1', { resetAnswers: false }));
     await waitFor(() => expect(onAnalysisLaunched).toHaveBeenCalled());
   });
 
@@ -300,3 +300,48 @@ describe('US 2.2 : classer les types de document par priorité', () => {
     await waitFor(() => expect(onboardingApi.validateContextSection).toHaveBeenCalledWith('p1', 'documents'));
   });
 });
+
+// ── US 3.4 : revenir à l'étape 2 après avoir répondu ─────────────────────
+describe('US 3.4 : modifier ses règles en cours de route (étape 2)', () => {
+  const answeredProject: OnboardingProject = { ...project, status: 'questions', currentStep: 3, completedSteps: 2 };
+  const renderAfter = (props: Partial<React.ComponentProps<typeof ContextTab>> = {}) => {
+    const onBackToQuestions = vi.fn();
+    const onRulesConfirmed = vi.fn();
+    render(
+      <ActionBarHost>
+        <ContextTab project={answeredProject} onLater={() => {}} onAnalysisLaunched={() => {}}
+          onBackToQuestions={onBackToQuestions} onRulesConfirmed={onRulesConfirmed} {...props} />
+      </ActionBarHost>,
+    );
+    return { onBackToQuestions, onRulesConfirmed };
+  };
+
+  it('avec des réponses : la confirmation s\'affiche ; « Annuler » ramène à l\'étape 3', async () => {
+    vi.mocked(onboardingApi.answersCount).mockResolvedValue({ analysisId: 'a1', answers: 3 });
+    const { onBackToQuestions } = renderAfter();
+    const dialog = await screen.findByRole('dialog', { name: 'Modifier vos règles ?' });
+    expect(within(dialog).getByText('Vous avez déjà répondu à 3 questions. Si vous modifiez votre contexte métier, l\'analyse sera relancée et ces réponses seront effacées.')).toBeTruthy();
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Annuler' }));
+    expect(onBackToQuestions).toHaveBeenCalledTimes(1);
+  });
+
+  it('« Modifier quand même » : l\'étape 2 reste ouverte, sans redemander', async () => {
+    vi.mocked(onboardingApi.answersCount).mockResolvedValue({ analysisId: 'a1', answers: 1 });
+    const { onRulesConfirmed } = renderAfter();
+    const dialog = await screen.findByRole('dialog', { name: 'Modifier vos règles ?' });
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Modifier quand même' }));
+    expect(onRulesConfirmed).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('étape 3 pas commencée, ou déjà confirmée : aucune fenêtre', async () => {
+    vi.mocked(onboardingApi.answersCount).mockResolvedValue({ analysisId: 'a1', answers: 0 });
+    renderAfter();
+    await screen.findByRole('region', { name: 'Votre entreprise' });
+    expect(screen.queryByRole('dialog')).toBeNull();
+    vi.mocked(onboardingApi.answersCount).mockClear();
+    renderAfter({ rulesConfirmed: true });
+    expect(onboardingApi.answersCount).not.toHaveBeenCalled();
+  });
+});
+

@@ -211,7 +211,7 @@ describe('Page projet : une seule action principale, qui mène à l\'étape suiv
     expect(dialog).toHaveTextContent('seront figés');
     expect(dialog).not.toHaveTextContent(/version|restera/i);   // ni « version N », ni quota
     fireEvent.click(within(dialog).getByRole('button', { name: 'Lancer l\'analyse' }));
-    await waitFor(() => expect(onboardingApi.launchAnalysis).toHaveBeenCalledWith('p1'));
+    await waitFor(() => expect(onboardingApi.launchAnalysis).toHaveBeenCalledWith('p1', { resetAnswers: false }));
     await waitFor(() => expect(onTabChange).toHaveBeenCalledWith('audit'));
   });
 

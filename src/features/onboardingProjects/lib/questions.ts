@@ -1,0 +1,243 @@
+/**
+ * Étape 3 « Questions » (lot 3, US 3.1 à 3.4, maquettes Carte et Changer ; audit 0.17.0). L'écran
+ * lit les questions telles que le back les rend (`GET …/questions`) et ne décide rien : ni statut,
+ * ni règle, ni progression (le back compte, `summary`). Ici : les types, les libellés de
+ * l'interface (génériques, règle transverse 3) et les phrases imposées par les US.
+ */
+
+/** Audits à questions : une analyse plus ancienne se consulte avec l'affichage d'avant, en lecture seule. */
+export const QUESTIONS_AUDIT_SCHEMAS: readonly string[] = ['0.17.0'];
+export const isQuestionsAudit = (version: string): boolean => QUESTIONS_AUDIT_SCHEMAS.includes(version);
+
+export type QuestionType = 'contradiction' | 'sans_date' | 'erreur_probable' | 'incomplet';
+export type SettledCategory = 'remplace_plus_recent' | 'remplace_prioritaire';
+export type QuestionCategory = QuestionType | SettledCategory;
+export type QuestionStatus = 'a_repondre' | 'reglee_auto' | 'repondue';
+export type RuleKind = 'priorite_type' | 'plus_recent' | 'demander' | 'date_manquante' | 'meme_date';
+
+export interface QuestionQuote {
+  documentId:   string;
+  documentName: string;
+  location:     string | null;
+  excerpt:      string;
+  imageId:      string | null;
+}
+
+export interface QuestionValue {
+  id:           string;
+  label:        string;
+  documentId:   string;
+  documentName: string;
+  documentType: string | null;
+  /** « AAAA-MM-JJ » : la date du document, celle de l'utilisateur sinon celle trouvée. */
+  date:         string | null;
+  quotes:       QuestionQuote[];
+}
+
+export interface QuestionRule {
+  kind:                  RuleKind;
+  documentType:          string;
+  documentTypeName:      string;
+  otherDocumentType:     string | null;
+  otherDocumentTypeName: string | null;
+}
+
+export type QuestionAnswer = { kind: 'value'; valueId: string } | { kind: 'text'; text: string };
+
+export interface Question {
+  id:            string;
+  key:           string;
+  cardId:        string;
+  type:          QuestionType;
+  category:      QuestionCategory;
+  status:        QuestionStatus;
+  initialStatus: 'a_repondre' | 'reglee_auto';
+  required:      boolean;
+  title:         string;
+  question:      string;
+  example:       string | null;
+  values:        QuestionValue[];
+  contextQuotes: QuestionQuote[];
+  freeTextAction: 'other_answer' | 'complete';
+  rule:          QuestionRule | null;
+  resolution:    { retainedValueId: string; discardedValueIds: string[] } | null;
+  sameRuleQuestionIds: string[];
+  answer:        QuestionAnswer | null;
+  answerOrigin:  'knowdesk' | 'utilisateur' | null;
+  answeredAt:    string | null;
+  documentIds:   string[];
+}
+
+export interface QuestionsSummary {
+  settled:      number;
+  waiting:      number;
+  answered:     number;
+  requiredLeft: number;
+  userAnswers:  number;
+}
+
+export interface QuestionsState {
+  analysisId:    string;
+  schemaVersion: string;
+  arbitrable:    boolean;
+  summary:       QuestionsSummary;
+  questions:     Question[];
+}
+
+// ── Catégories (US 3.1) ──────────────────────────────────────
+
+export const WAITING_CATEGORIES: ReadonlyArray<{ id: QuestionType; label: string; tag: string }> = [
+  { id: 'contradiction',   label: 'Contradictions',            tag: 'Contradiction' },
+  { id: 'sans_date',       label: 'Documents sans date',       tag: 'Document sans date' },
+  { id: 'erreur_probable', label: 'Erreurs probables',         tag: 'Erreur probable' },
+  { id: 'incomplet',       label: 'Informations incomplètes',  tag: 'Information incomplète' },
+];
+export const SETTLED_CATEGORIES: ReadonlyArray<{ id: SettledCategory; label: string }> = [
+  { id: 'remplace_plus_recent', label: 'Remplacé par une information plus récente' },
+  { id: 'remplace_prioritaire', label: 'Remplacé par une information prioritaire' },
+];
+export const SETTLED_LABEL: Record<SettledCategory, string> =
+  Object.fromEntries(SETTLED_CATEGORIES.map(c => [c.id, c.label])) as Record<SettledCategory, string>;
+export const TYPE_TAG: Record<QuestionType, string> =
+  Object.fromEntries(WAITING_CATEGORIES.map(c => [c.id, c.tag])) as Record<QuestionType, string>;
+
+/** Une question qui attendait une réponse (statut d'origine) ; les autres sont réglées par KnowDesk. */
+export const isWaiting = (q: Question) => q.initialStatus === 'a_repondre';
+export const isAnswered = (q: Question) => q.status === 'repondue';
+
+export interface CategoryGroup {
+  id:        QuestionCategory;
+  label:     string;
+  questions: Question[];
+  /** « 1 / 7 » pour une catégorie à répondre ; le nombre seul pour une catégorie réglée. */
+  meta:      string;
+}
+
+export function waitingGroups(questions: Question[]): CategoryGroup[] {
+  return WAITING_CATEGORIES
+    .map(c => {
+      const list = questions.filter(q => isWaiting(q) && q.category === c.id);
+      return { id: c.id, label: c.label, questions: list, meta: `${list.filter(isAnswered).length} / ${list.length}` };
+    })
+    .filter(g => g.questions.length > 0);
+}
+
+export function settledGroups(questions: Question[]): CategoryGroup[] {
+  return SETTLED_CATEGORIES
+    .map(c => {
+      const list = questions.filter(q => !isWaiting(q) && q.category === c.id);
+      return { id: c.id, label: c.label, questions: list, meta: String(list.length) };
+    })
+    .filter(g => g.questions.length > 0);
+}
+
+/** L'ordre de lecture : les questions à répondre par catégorie, puis les réglées. */
+export function orderedQuestions(questions: Question[]): Question[] {
+  return [...waitingGroups(questions), ...settledGroups(questions)].flatMap(g => g.questions);
+}
+
+/** La question à ouvrir d'abord : la première sans réponse, sinon la première. */
+export function firstQuestion(questions: Question[]): Question | null {
+  const ordered = orderedQuestions(questions);
+  return ordered.find(q => isWaiting(q) && !isAnswered(q)) ?? ordered[0] ?? null;
+}
+
+// ── Phrases (US 3.1 à 3.4) ───────────────────────────────────
+
+const plural = (n: number, one: string, many: string) => `${n} ${n > 1 ? many : one}`;
+
+/** En-tête de l'étape (US 3.1). */
+export function questionsLead(s: Pick<QuestionsSummary, 'settled' | 'waiting'>): string {
+  const settled = `Vos règles ont réglé ${plural(s.settled, 'question', 'questions')} automatiquement.`;
+  const waiting = s.waiting === 0
+    ? 'Aucune n\'attend votre réponse.'
+    : `${s.waiting} ${s.waiting > 1 ? 'attendent' : 'attend'} votre réponse.`;
+  return `${settled} ${waiting}`;
+}
+
+/** « N réponses sur M » (US 3.1) : seulement les questions qui attendaient une réponse. */
+export function progressLabel(s: Pick<QuestionsSummary, 'answered' | 'waiting'>): string {
+  return `${s.answered} ${s.answered > 1 ? 'réponses' : 'réponse'} sur ${s.waiting}`;
+}
+
+const MONTHS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+
+/** « mars 2026 » : la date d'un document, comme la maquette la montre. */
+export function documentDate(iso: string | null): string | null {
+  if (!iso) return null;
+  const [y, m] = iso.split('-').map(Number);
+  return `${MONTHS[m - 1]} ${y}`;
+}
+
+/** « Procédure réclamations · mars 2026 » sous une valeur. */
+export function valueSource(v: Pick<QuestionValue, 'documentName' | 'date'>): string {
+  const when = documentDate(v.date);
+  return when ? `${v.documentName} · ${when}` : `${v.documentName} · sans date`;
+}
+
+/** La ligne qui rappelle la règle de l'étape 2 qui a conduit à la question (US 3.2). */
+export function ruleLine(q: Pick<Question, 'rule' | 'status'>): string | null {
+  const r = q.rule;
+  if (!r) return null;
+  switch (r.kind) {
+    case 'demander':
+      return `${r.documentTypeName} · pour ce type de document, vous avez choisi « Me demander à chaque fois »`;
+    case 'date_manquante':
+      return `${r.documentTypeName} · pour ce type de document, vous avez choisi « Le plus récent fait foi », mais un des documents n'a pas de date`;
+    case 'meme_date':
+      return `${r.documentTypeName} · pour ce type de document, vous avez choisi « Le plus récent fait foi », mais les documents portent la même date`;
+    default:
+      return null;
+  }
+}
+
+/** « Règle appliquée : … » d'une question réglée (US 3.3). */
+export function ruleApplied(q: Question): string | null {
+  const r = q.rule;
+  if (!r) return null;
+  if (r.kind === 'priorite_type') return `les ${r.documentTypeName} sont prioritaires sur les ${r.otherDocumentTypeName}.`;
+  if (r.kind === 'plus_recent') return `pour les ${r.documentTypeName}, vous avez choisi « Le plus récent fait foi ».`;
+  return null;
+}
+
+export const retainedValue = (q: Question): QuestionValue | null =>
+  q.values.find(v => v.id === q.resolution?.retainedValueId) ?? null;
+export const discardedValues = (q: Question): QuestionValue[] =>
+  q.values.filter(v => q.resolution?.discardedValueIds.includes(v.id));
+
+/** Le rappel de la décision, sur « Changer la réponse » (US 3.3). */
+export function decisionReminder(q: Question): string {
+  const kept = retainedValue(q);
+  const set = discardedValues(q);
+  const others = set.map(v => v.documentName).join(', ');
+  const why = q.rule?.kind === 'plus_recent' ? 'plus récent que' : 'prioritaire sur';
+  return `KnowDesk a retenu ${kept?.documentName ?? 'un document'}, ${why} ${others || 'les autres documents'}. `
+    + 'Choisissez une autre réponse si cette règle ne s\'applique pas ici.';
+}
+
+export const OTHER_ANSWER_LABEL = 'Autre réponse, ou réponses différentes selon les cas';
+export const OTHER_ANSWER_HELP = 'Indiquez la réponse à retenir. Si elle dépend de la situation, précisez chaque cas et la réponse qui s\'y applique.';
+
+/** La confirmation de US 3.4, mot pour mot. */
+export function rulesConfirmText(n: number): string {
+  return `Vous avez déjà répondu à ${plural(n, 'question', 'questions')}. Si vous modifiez votre contexte métier, `
+    + 'l\'analyse sera relancée et ces réponses seront effacées.';
+}
+
+/** Le texte d'une réponse, tel que la fiche le rappelle. */
+export function answerText(q: Question): string | null {
+  if (!q.answer) return null;
+  if (q.answer.kind === 'text') return q.answer.text;
+  const id = q.answer.valueId;
+  return q.values.find(v => v.id === id)?.label ?? null;
+}
+
+/** Les questions sœurs (« traitées de la même façon »), par leur document écarté. */
+export function sameRuleDocuments(q: Question, all: Question[]): string[] {
+  const names = all.filter(o => q.sameRuleQuestionIds.includes(o.id))
+    .flatMap(o => discardedValues(o).map(v => v.documentName));
+  return [...new Set(names)];
+}
+
+export const requiredLeftLabel = (n: number): string =>
+  n === 1 ? '1 question obligatoire attend votre réponse.' : `${n} questions obligatoires attendent votre réponse.`;

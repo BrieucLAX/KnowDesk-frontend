@@ -62,7 +62,7 @@ export interface PlanComment {
 export const SUPPORTED_PLAN_SCHEMAS: readonly string[] = VERSIONS.plans.accepted;
 
 /** Seul un audit 0.16.0 a un plan (le back : 422 AUDIT_NOT_PLANNABLE sinon). */
-export const PLANNABLE_AUDIT_SCHEMAS: readonly string[] = ['0.16.0'];
+export const PLANNABLE_AUDIT_SCHEMAS: readonly string[] = ['0.16.0', '0.17.0'];
 
 /**
  * Le plan remplace la préparation en mode construire seulement, sur un audit 0.16.0 (B-Q4 : sans

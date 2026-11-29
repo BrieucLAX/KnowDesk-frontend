@@ -25,6 +25,8 @@ import {
   type ContextSource, type DocumentRule,
 } from '../lib/context';
 import { AnalysisLaunch } from './AnalysisLaunch';
+import { ConfirmDialog } from '../../../shared/components/ui/ConfirmDialog';
+import { rulesConfirmText } from '../lib/questions';
 import { TextArea } from './TextArea';
 import type { OnboardingProject } from '../types';
 
@@ -40,7 +42,15 @@ interface ContextTabProps {
   onAnalysisLaunched: () => void;
   /** La fiche a changé : la page relit le statut du projet. */
   onChanged?: () => void;
+  /** Lot 3 (US 3.4) : « Modifier quand même » déjà confirmé à l'étape 3 ; rien à redemander. */
+  rulesConfirmed?: boolean;
+  onRulesConfirmed?: () => void;
+  /** « Annuler » de la confirmation : l'utilisateur reste à l'étape 3, ses réponses gardées. */
+  onBackToQuestions?: () => void;
 }
+
+/** Les statuts où l'étape 3 a pu commencer : revenir à l'étape 2 peut alors effacer des réponses. */
+const AFTER_ANALYSIS: ReadonlyArray<string> = ['questions', 'plan', 'redaction_en_cours', 'relecture', 'publie'];
 
 const sectionId = (key: ContextSectionKey) => `obp-context-${key}`;
 
@@ -55,9 +65,22 @@ function currentSection(sheet: ContextSheet): ContextSectionKey | null {
  * brouillon que le back enregistre à chaque écriture (« Finir plus tard » ne perd rien) ; pendant
  * son pré-remplissage, l'écran attend et relit la fiche toutes les 3 s.
  */
-export function ContextTab({ project, onLater, onAnalysisLaunched, onChanged }: ContextTabProps) {
+export function ContextTab({
+  project, onLater, onAnalysisLaunched, onChanged, rulesConfirmed = false, onRulesConfirmed, onBackToQuestions,
+}: ContextTabProps) {
   const toast = useToast();
   const [sheet, setSheet] = useState<ContextSheet | null>(null);
+  /** US 3.4 : les réponses déjà données, à confirmer avant de modifier les règles ; null : rien à demander. */
+  const [answersToConfirm, setAnswersToConfirm] = useState<number | null>(null);
+  const afterAnalysis = AFTER_ANALYSIS.includes(project.status ?? '');
+  useEffect(() => {
+    if (rulesConfirmed || !afterAnalysis) return;
+    let alive = true;
+    onboardingApi.answersCount(project.id)
+      .then(({ answers }) => { if (alive && answers > 0) setAnswersToConfirm(answers); })
+      .catch(() => { /* sans le compte, la confirmation du lancement le dira encore */ });
+    return () => { alive = false; };
+  }, [project.id, rulesConfirmed, afterAnalysis]);
   const [failed, setFailed] = useState<string | null>(null);
   /** Rubriques validées rouvertes par « Modifier ». */
   const [open, setOpen] = useState<ReadonlySet<ContextSectionKey>>(new Set());
@@ -145,6 +168,17 @@ export function ContextTab({ project, onLater, onAnalysisLaunched, onChanged }: 
 
   return (
     <>
+      {answersToConfirm !== null && (
+        <ConfirmDialog
+          title="Modifier vos règles ?"
+          description={rulesConfirmText(answersToConfirm)}
+          confirmLabel="Modifier quand même"
+          cancelLabel="Annuler"
+          variant="danger"
+          onConfirm={() => { setAnswersToConfirm(null); onRulesConfirmed?.(); }}
+          onCancel={() => { setAnswersToConfirm(null); onBackToQuestions?.(); }}
+        />
+      )}
       {sheet.prefill.status === 'echec' && (
         <Alert tone="info" role="note">
           Nous n'avons pas pu préparer la fiche à partir de vos documents. Complétez-la vous-même, rubrique par rubrique.

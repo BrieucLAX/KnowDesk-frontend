@@ -27,7 +27,7 @@ import type { Decision } from './decisions';
  * code quand une valeur est identifiée, et ajoute les cartes de versions. Même liste que
  * `READING_AUDIT_SCHEMAS` du back.
  */
-export const READING_AUDIT_SCHEMAS: readonly string[] = ['0.8.0', '0.9.0', '0.10.0', '0.11.0', '0.12.0', '0.13.0', '0.14.0', '0.15.0', '0.16.0'];
+export const READING_AUDIT_SCHEMAS: readonly string[] = ['0.8.0', '0.9.0', '0.10.0', '0.11.0', '0.12.0', '0.13.0', '0.14.0', '0.15.0', '0.16.0', '0.17.0'];
 export const isReadingAudit = (version: string): boolean => READING_AUDIT_SCHEMAS.includes(version);
 
 // ── Contrat (GET …/audit, champ `reading`) ────────────────────
@@ -371,7 +371,7 @@ export const ANSWERS: Readonly<Record<PlainAnswerCode, { label: string; field?: 
  * base pour le sujet de la carte (décision du porteur du 2026-11-09, audit 0.16.0 et plus). Les
  * analyses plus anciennes gardent leur fonctionnement.
  */
-export const ARBITRAGE_AUDIT_SCHEMAS: readonly string[] = ['0.16.0'];
+export const ARBITRAGE_AUDIT_SCHEMAS: readonly string[] = ['0.16.0', '0.17.0'];
 
 /** Une carte de versions (audit 0.16.0) : une affirmation à confirmer, sans côtés ni analyse de l'IA. */
 export const isVersionCard = (card: Pick<ReadingCard, 'nature'>): boolean =>

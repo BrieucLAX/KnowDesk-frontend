@@ -1,4 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { isQuestionsAudit } from '../../lib/questions';
+import { QuestionsStep } from '../questions/QuestionsStep';
 import { Button }     from '../../../../shared/components/ui/Button';
 import { Select } from '../../../../shared/components/ui/Select';
 import { Skeleton }   from '../../../../shared/components/ui/Skeleton';
@@ -31,6 +33,10 @@ interface AuditTabProps {
   onOpenReview?:  () => void;
   /** Ouvre « À clarifier » directement sur cette carte de la dernière analyse (depuis « Nouvelle base »). */
   openCardId?:    string;
+  /** Lot 3 : l'en-tête de l'étape, dit par les questions (null : celui de l'étape). */
+  onLead?:        (lead: string | null) => void;
+  /** Lot 3 : « Modifier mes règles », confirmé s'il y avait des réponses (US 3.4). */
+  onModifyRules?: () => void;
 }
 
 type Loaded =
@@ -48,7 +54,7 @@ type Loaded =
  * 0.8.0 (lecture globale) montre ses cartes ; un audit 0.6.0 ou 0.7.0, ses
  * questions, comme avant.
  */
-export function AuditTab({ project, onGoToAnalysis, onOpenBase, onOpenReview, openCardId }: AuditTabProps) {
+export function AuditTab({ project, onGoToAnalysis, onOpenBase, onOpenReview, openCardId, onLead, onModifyRules }: AuditTabProps) {
   const toast = useToast();
   const [analyses, setAnalyses] = useState<OnboardingAnalysis[] | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
@@ -134,6 +140,46 @@ export function AuditTab({ project, onGoToAnalysis, onOpenBase, onOpenReview, op
   const current = analyses.find(a => a.id === selected) ?? analyses[0];
   const loadedAudit = loaded.state === 'ready' || loaded.state === 'reading' ? loaded.audit : null;
   const isLatest = current.id === analyses[0].id;
+
+  // Lot 3 (audit 0.17.0) : l'étape « Questions » ; ni version de fiche ni inventaire (règle transverse 4).
+  if (loaded.state === 'reading' && isQuestionsAudit(loaded.schemaVersion)) {
+    const reading = loaded.reading;
+    return (
+      <>
+        {analyses.length > 1 && (
+          <label className="obp-audit-picker">
+            <span className="obp-muted">Analyse</span>
+            <Select value={current.id} onChange={e => setSelected(e.target.value)}>
+              {analyses.map((a, i) => (
+                <option key={a.id} value={a.id}>
+                  {formatFull(a.finishedAt ?? a.createdAt)}{i === 0 ? ' (la plus récente)' : ''}
+                </option>
+              ))}
+            </Select>
+          </label>
+        )}
+        <QuestionsStep
+          projectId={project.id}
+          analysisId={current.id}
+          onLead={onLead}
+          onModifyRules={onModifyRules ?? onGoToAnalysis}
+          planAction={requiredLeft => (isLatest && onOpenBase && arbitration.state.status === 'ready' ? (
+            <CorrectionEntry
+              projectId={project.id}
+              analysisId={current.id}
+              schemaVersion={loaded.schemaVersion}
+              cards={reading.cards}
+              current={arbitration.state.current}
+              onOpenBase={onOpenBase}
+              onOpenReview={onOpenReview}
+              base={reading.base ?? null}
+              requiredLeft={requiredLeft}
+            />
+          ) : <ActionBarContent hidden />)}
+        />
+      </>
+    );
+  }
 
   return (
     <>
