@@ -60,6 +60,10 @@ export function OnboardingProjectPage({
   const [renaming, setRenaming] = useState(false);
   /** La carte à ouvrir dans « Questions », demandée depuis le plan ou la relecture ; oubliée hors de l'étape. */
   const [clarifyCard, setClarifyCard] = useState<string | undefined>(undefined);
+  /** Lot 3 : l'en-tête de l'étape « Questions » (« Vos règles ont réglé N questions… »). */
+  const [questionsLead, setQuestionsLead] = useState<string | null>(null);
+  /** Lot 3 (US 3.4) : « Modifier quand même » déjà confirmé ; l'étape 2 ne le redemande pas. */
+  const [rulesConfirmed, setRulesConfirmed] = useState(false);
   const currentUserId = useAuthStore(s => s.session?.user.id ?? null);
   const isAdmin = useAuthStore(selectUserRole) === 'admin';
   const organization = useAuthStore(selectOrganization);
@@ -184,7 +188,7 @@ export function OnboardingProjectPage({
     <div className="obp-page">
       <div className="obp-parcours-top">
         <ParcoursHeader back={back} eyebrow={eyebrow} title={step.title}
-          lead={tab === 'cadrage' ? contextLead(project.documentsCount) : step.lead} overlap />
+          lead={tab === 'cadrage' ? contextLead(project.documentsCount) : tab === 'audit' && questionsLead ? questionsLead : step.lead} overlap />
         <Stepper
           items={STEPS.map(s => ({ id: s.id, label: s.label, icon: s.icon, state: states[s.id] }))}
           value={tab}
@@ -205,7 +209,10 @@ export function OnboardingProjectPage({
         {tab === 'cadrage' && (
           <ContextTab
             project={project} onLater={onBack} onChanged={reload}
-            onAnalysisLaunched={() => { void reload(); onTabChange('audit'); }}
+            onAnalysisLaunched={() => { setRulesConfirmed(false); void reload(); onTabChange('audit'); }}
+            rulesConfirmed={rulesConfirmed}
+            onRulesConfirmed={() => setRulesConfirmed(true)}
+            onBackToQuestions={() => onTabChange('audit')}
           />
         )}
         {tab === 'audit' && (project.status === 'analyse_en_cours' ? <AnalysisWaiting /> : (
@@ -215,6 +222,8 @@ export function OnboardingProjectPage({
             onOpenBase={() => onTabChange('plan')}
             onOpenReview={() => onTabChange('relecture')}
             openCardId={clarifyCard}
+            onLead={setQuestionsLead}
+            onModifyRules={() => { setRulesConfirmed(true); onTabChange('cadrage'); }}
           />
         ))}
         {tab === 'plan' && <BaseTab {...baseProps} view="plan" />}

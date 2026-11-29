@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { requiredLeftLabel } from '../../lib/questions';
 import { Button } from '../../../../shared/components/ui/Button';
 import { ConfirmDialog } from '../../../../shared/components/ui/ConfirmDialog';
 import { Skeleton } from '../../../../shared/components/ui/Skeleton';
@@ -19,6 +20,11 @@ interface PlanEntryProps {
   current:    ReadonlyMap<string, Decision>;
   /** Ouvre « Nouvelle base », où le plan se suit et se lit. */
   onOpenBase: () => void;
+  /**
+   * Lot 3, audit 0.17.0 : les questions obligatoires sans réponse, comptées par le back ; à la
+   * place du compte des cartes bloquantes (une question réglée par KnowDesk a sa réponse).
+   */
+  requiredLeft?: number;
 }
 
 /** Le nombre de cartes bloquantes qui restent, dit pour le plan. */
@@ -37,7 +43,7 @@ export function planBlockingLeftLabel({ left, later }: { left: number; later: nu
  * bloquantes ont une vraie réponse ; sinon le bouton reste grisé, avec le message de la
  * préparation qui nomme la carte de version en attente. Un plan en cours, ou prêt, y renvoie.
  */
-export function PlanEntry({ projectId, analysisId, cards, current, onOpenBase }: PlanEntryProps) {
+export function PlanEntry({ projectId, analysisId, cards, current, onOpenBase, requiredLeft }: PlanEntryProps) {
   const toast = useToast();
   const [plans,     setPlans]     = useState<OnboardingPlan[] | null>(null);
   const [quota,     setQuota]     = useState<PlanQuota | null>(null);
@@ -83,7 +89,8 @@ export function PlanEntry({ projectId, analysisId, cards, current, onOpenBase }:
     }
   };
 
-  const head = (
+  // Étape « Questions » (lot 3) : le passage au plan tient dans la barre d'action, sans encart.
+  const head = requiredLeft !== undefined ? null : (
     <>
       <h3 className="obp-plan-entry__title">Plan de la nouvelle base</h3>
       <p className="obp-muted">
@@ -93,17 +100,18 @@ export function PlanEntry({ projectId, analysisId, cards, current, onOpenBase }:
     </>
   );
 
-  if (plans === null) return <section className="obp-plan-entry" aria-label="Plan de la nouvelle base">{head}<Skeleton className="obp-arb-entry__loading" /></section>;
+  if (plans === null) return <section className={requiredLeft !== undefined ? "obp-plan-entry obp-plan-entry--bar" : "obp-plan-entry"} aria-label="Plan de la nouvelle base">{head}<Skeleton className="obp-arb-entry__loading" /></section>;
 
-  const left = blockingCardsLeft(cards, current);
-  const waiting = versionCardsWaiting(cards, current);
+  const questions = requiredLeft !== undefined;
+  const left = questions ? { left: requiredLeft, later: 0 } : blockingCardsLeft(cards, current);
+  const waiting = questions ? [] : versionCardsWaiting(cards, current);
   const latest = plans[0] ?? null;
   const ready = plans.some(p => p.status === 'succeeded');
   const quotaReached = quota !== null && quota.used >= quota.max;
 
   if (latest && isPlanActive(latest)) {
     return (
-      <section className="obp-plan-entry" aria-label="Plan de la nouvelle base">
+      <section className={requiredLeft !== undefined ? "obp-plan-entry obp-plan-entry--bar" : "obp-plan-entry"} aria-label="Plan de la nouvelle base">
         {head}
         <div className="obp-arb-entry">
           <span>Le plan est en préparation.</span>
@@ -114,7 +122,7 @@ export function PlanEntry({ projectId, analysisId, cards, current, onOpenBase }:
   }
 
   return (
-    <section className="obp-plan-entry" aria-label="Plan de la nouvelle base">
+    <section className={requiredLeft !== undefined ? "obp-plan-entry obp-plan-entry--bar" : "obp-plan-entry"} aria-label="Plan de la nouvelle base">
       {head}
       {latest?.status === 'failed' && (
         <p className="obp-analysis__error" role="status">{planFailureMessage(latest.errorCode)}</p>
@@ -124,7 +132,7 @@ export function PlanEntry({ projectId, analysisId, cards, current, onOpenBase }:
           note={(
             <div role="status">
               {waiting.map(c => <p key={c.id} className="obp-correction-entry__left">{versionCardWaitingMessage(c)}</p>)}
-              {left.left > waiting.length && <p className="obp-correction-entry__left">{planBlockingLeftLabel(left)}</p>}
+              {left.left > waiting.length && <p className="obp-correction-entry__left">{questions ? requiredLeftLabel(left.left) : planBlockingLeftLabel(left)}</p>}
             </div>
           )}
         >

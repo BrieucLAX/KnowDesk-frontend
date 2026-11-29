@@ -13,12 +13,11 @@ import type { OnboardingAnalysis, OnboardingProject } from '../types';
 
 const plural = (n: number, one: string, many: string) => `${n} ${n > 1 ? many : one}`;
 
-/** Les réponses données sur l'analyse précédente ne suivent pas sur la nouvelle (Q2, inchangé). */
+/** US 3.4 : relancer l'analyse efface l'étape 3, et les réponses déjà données. */
 function answersNotice(count: number | null): string {
   if (count === 0) return '';
-  if (count === null) return 'Vos réponses aux questions actuelles restent consultables, mais ne seront pas reprises par la nouvelle analyse. ';
-  return `${count > 1 ? `Vos ${count} réponses restent consultables` : 'Votre réponse reste consultable'} avec les questions actuelles, `
-    + `mais ${count > 1 ? 'ne seront pas reprises' : 'ne sera pas reprise'} par la nouvelle analyse. `;
+  if (count === null) return 'Vos réponses aux questions actuelles seront effacées. ';
+  return `${count > 1 ? `Vos ${count} réponses aux questions seront effacées` : 'Votre réponse aux questions sera effacée'}. `;
 }
 
 /** Suite du message d'échec, sans quota (règle transverse 4). */
@@ -78,7 +77,7 @@ export function AnalysisLaunch({ project, sheet, onBlocked, onLater, onRefused, 
     if (!audited) { setAnswersCount(0); setConfirming(true); return; }
     setChecking(true);
     try {
-      setAnswersCount((await onboardingApi.listDecisions(project.id, audited.id)).decisions.length);
+      setAnswersCount((await onboardingApi.answersCount(project.id)).answers);
     } catch {
       setAnswersCount(null);
     } finally {
@@ -91,7 +90,8 @@ export function AnalysisLaunch({ project, sheet, onBlocked, onLater, onRefused, 
     setLaunching(true);
     setLaunchError('');
     try {
-      await onboardingApi.launchAnalysis(project.id);
+      // La confirmation vient de dire ce qui sera effacé : c'est l'accord explicite de US 3.4.
+      await onboardingApi.launchAnalysis(project.id, { resetAnswers: answersCount !== 0 });
       setConfirming(false);
       onLaunched();
     } catch (err) {

@@ -1,4 +1,5 @@
 import { apiClient } from '../../../shared/lib/apiClient';
+import type { QuestionAnswer, QuestionsState } from '../lib/questions';
 import type { ContextSectionKey, ContextSheet, DocumentRule, OfferInput } from '../lib/context';
 import type {
   AnalysisQuota, DocumentPatch, DocumentTypeDef, ImportSummary,
@@ -80,8 +81,21 @@ export const onboardingApi = {
   setDocumentTypeRule: (projectId: string, key: string, rule: DocumentRule) =>
     apiClient.patch<ContextSheet>(`${BASE}/projects/${projectId}/context/document-types/${key}`, { rule }),
 
-  launchAnalysis: (projectId: string) =>
-    apiClient.post<OnboardingAnalysis>(`${BASE}/projects/${projectId}/analyses`, {}),
+  /** Lot 3 (US 3.4) : `resetAnswers` confirme l'effacement des réponses de l'étape 3 (409 ANSWERS_WOULD_BE_ERASED sinon). */
+  launchAnalysis: (projectId: string, options: { resetAnswers?: boolean } = {}) =>
+    apiClient.post<OnboardingAnalysis>(`${BASE}/projects/${projectId}/analyses`, options.resetAnswers ? { resetAnswers: true } : {}),
+
+  // ── Étape 3 « Questions » (lot 3, audit 0.17.0) ──
+  getQuestions: (projectId: string, analysisId: string) =>
+    apiClient.get<QuestionsState>(`${BASE}/projects/${projectId}/analyses/${analysisId}/questions`),
+  /** Répondre, ou changer une réponse réglée par KnowDesk ; rend toutes les questions à jour. */
+  answerQuestion: (projectId: string, analysisId: string, questionId: string, body: { answer: QuestionAnswer; applyToSameRule?: boolean }) =>
+    apiClient.post<QuestionsState>(`${BASE}/projects/${projectId}/analyses/${analysisId}/questions/${questionId}/answer`, body),
+  cancelQuestionAnswer: (projectId: string, analysisId: string, questionId: string) =>
+    apiClient.post<QuestionsState>(`${BASE}/projects/${projectId}/analyses/${analysisId}/questions/${questionId}/answer/cancel`, {}),
+  /** US 3.4 : les réponses déjà données sur la dernière analyse, que la relance effacerait. */
+  answersCount: (projectId: string) =>
+    apiClient.get<{ analysisId: string | null; answers: number }>(`${BASE}/projects/${projectId}/questions/answers-count`),
   /** La plus récente d'abord ; le quota de l'organisation en meta. */
   listAnalyses:   (projectId: string) =>
     apiClient.getWithMeta<OnboardingAnalysis[], { quota: AnalysisQuota }>(`${BASE}/projects/${projectId}/analyses`),

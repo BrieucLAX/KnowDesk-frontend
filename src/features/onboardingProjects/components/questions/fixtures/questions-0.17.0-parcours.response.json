@@ -1,0 +1,1231 @@
+{
+  "analysisId": "f0a84380-75c6-44a4-817f-60c91470f2dc",
+  "schemaVersion": "0.17.0",
+  "arbitrable": true,
+  "summary": {
+    "settled": 7,
+    "waiting": 12,
+    "answered": 0,
+    "requiredLeft": 10,
+    "userAnswers": 0
+  },
+  "questions": [
+    {
+      "id": "75573d4a-3c09-47be-8513-5a6dc022f01e",
+      "key": "q_c6a65833e9187042",
+      "cardId": "card_c6a65833e9187042",
+      "type": "contradiction",
+      "category": "remplace_plus_recent",
+      "status": "reglee_auto",
+      "initialStatus": "reglee_auto",
+      "required": true,
+      "title": "Délai des frais de mise en service",
+      "question": "Quel est le délai des frais de mise en service ?",
+      "example": "Dans tel cas : 30 jours. Dans tel autre cas : 45 jours.",
+      "values": [
+        {
+          "id": "g1",
+          "label": "30 jours",
+          "documentId": "doc_grille_v1",
+          "documentName": "Grille_tarifaire_2025-08.pdf",
+          "documentType": "tarifs",
+          "date": "2025-08-01",
+          "quotes": [
+            {
+              "documentId": "doc_grille_v1",
+              "documentName": "Grille_tarifaire_2025-08.pdf",
+              "location": "page 2",
+              "excerpt": "Frais de mise en service : 30 jours.",
+              "imageId": null
+            }
+          ]
+        },
+        {
+          "id": "g2",
+          "label": "45 jours",
+          "documentId": "doc_grille_v2",
+          "documentName": "Grille_tarifaire_2026-09.pdf",
+          "documentType": "tarifs",
+          "date": "2026-09-01",
+          "quotes": [
+            {
+              "documentId": "doc_grille_v2",
+              "documentName": "Grille_tarifaire_2026-09.pdf",
+              "location": "page 2",
+              "excerpt": "Frais de mise en service : 45 jours.",
+              "imageId": null
+            }
+          ]
+        }
+      ],
+      "contextQuotes": [],
+      "freeTextAction": "other_answer",
+      "rule": {
+        "kind": "plus_recent",
+        "documentType": "tarifs",
+        "documentTypeName": "Tarifs",
+        "otherDocumentType": null,
+        "otherDocumentTypeName": null
+      },
+      "resolution": {
+        "retainedValueId": "g2",
+        "discardedValueIds": [
+          "g1"
+        ]
+      },
+      "sameRuleQuestionIds": [],
+      "answer": {
+        "kind": "value",
+        "valueId": "g2"
+      },
+      "answerOrigin": "knowdesk",
+      "answeredAt": null,
+      "documentIds": [
+        "doc_grille_v1",
+        "doc_grille_v2"
+      ]
+    },
+    {
+      "id": "7b6fda00-628f-4c7f-b71d-85fb429bbfe8",
+      "key": "q_9ddad872cf81a3cd",
+      "cardId": "card_9ddad872cf81a3cd",
+      "type": "contradiction",
+      "category": "remplace_plus_recent",
+      "status": "reglee_auto",
+      "initialStatus": "reglee_auto",
+      "required": true,
+      "title": "Délai de résiliation",
+      "question": "Quel est le délai de résiliation ?",
+      "example": "Dans tel cas : 20 jours. Dans tel autre cas : 15 jours.",
+      "values": [
+        {
+          "id": "g1",
+          "label": "20 jours",
+          "documentId": "doc_grille_v1",
+          "documentName": "Grille_tarifaire_2025-08.pdf",
+          "documentType": "tarifs",
+          "date": "2025-08-01",
+          "quotes": [
+            {
+              "documentId": "doc_grille_v1",
+              "documentName": "Grille_tarifaire_2025-08.pdf",
+              "location": "page 2",
+              "excerpt": "Résiliation sous 20 jours.",
+              "imageId": null
+            }
+          ]
+        },
+        {
+          "id": "g2",
+          "label": "15 jours",
+          "documentId": "doc_grille_v2",
+          "documentName": "Grille_tarifaire_2026-09.pdf",
+          "documentType": "tarifs",
+          "date": "2026-09-01",
+          "quotes": [
+            {
+              "documentId": "doc_grille_v2",
+              "documentName": "Grille_tarifaire_2026-09.pdf",
+              "location": "page 2",
+              "excerpt": "Résiliation sous 15 jours.",
+              "imageId": null
+            }
+          ]
+        }
+      ],
+      "contextQuotes": [],
+      "freeTextAction": "other_answer",
+      "rule": {
+        "kind": "plus_recent",
+        "documentType": "tarifs",
+        "documentTypeName": "Tarifs",
+        "otherDocumentType": null,
+        "otherDocumentTypeName": null
+      },
+      "resolution": {
+        "retainedValueId": "g2",
+        "discardedValueIds": [
+          "g1"
+        ]
+      },
+      "sameRuleQuestionIds": [],
+      "answer": {
+        "kind": "value",
+        "valueId": "g2"
+      },
+      "answerOrigin": "knowdesk",
+      "answeredAt": null,
+      "documentIds": [
+        "doc_grille_v1",
+        "doc_grille_v2"
+      ]
+    },
+    {
+      "id": "b96d4ec6-51b8-4c84-843a-6468cac4f4c0",
+      "key": "q_9db2500c6ea6c12c",
+      "cardId": "card_9db2500c6ea6c12c",
+      "type": "contradiction",
+      "category": "remplace_plus_recent",
+      "status": "reglee_auto",
+      "initialStatus": "reglee_auto",
+      "required": true,
+      "title": "Délai de remboursement d'un trop-perçu",
+      "question": "Quel est le délai de remboursement d'un trop-perçu ?",
+      "example": "Dans tel cas : 30 jours. Dans tel autre cas : 21 jours.",
+      "values": [
+        {
+          "id": "g1",
+          "label": "30 jours",
+          "documentId": "doc_grille_v1",
+          "documentName": "Grille_tarifaire_2025-08.pdf",
+          "documentType": "tarifs",
+          "date": "2025-08-01",
+          "quotes": [
+            {
+              "documentId": "doc_grille_v1",
+              "documentName": "Grille_tarifaire_2025-08.pdf",
+              "location": "page 2",
+              "excerpt": "Remboursement sous 30 jours.",
+              "imageId": null
+            }
+          ]
+        },
+        {
+          "id": "g2",
+          "label": "21 jours",
+          "documentId": "doc_grille_v2",
+          "documentName": "Grille_tarifaire_2026-09.pdf",
+          "documentType": "tarifs",
+          "date": "2026-09-01",
+          "quotes": [
+            {
+              "documentId": "doc_grille_v2",
+              "documentName": "Grille_tarifaire_2026-09.pdf",
+              "location": "page 2",
+              "excerpt": "Remboursement sous 21 jours.",
+              "imageId": null
+            }
+          ]
+        }
+      ],
+      "contextQuotes": [],
+      "freeTextAction": "other_answer",
+      "rule": {
+        "kind": "plus_recent",
+        "documentType": "tarifs",
+        "documentTypeName": "Tarifs",
+        "otherDocumentType": null,
+        "otherDocumentTypeName": null
+      },
+      "resolution": {
+        "retainedValueId": "g2",
+        "discardedValueIds": [
+          "g1"
+        ]
+      },
+      "sameRuleQuestionIds": [],
+      "answer": {
+        "kind": "value",
+        "valueId": "g2"
+      },
+      "answerOrigin": "knowdesk",
+      "answeredAt": null,
+      "documentIds": [
+        "doc_grille_v1",
+        "doc_grille_v2"
+      ]
+    },
+    {
+      "id": "5ea70a0f-4f01-45c3-9722-a5a89adc1943",
+      "key": "q_7f3977fef8fa6a18",
+      "cardId": "card_7f3977fef8fa6a18",
+      "type": "contradiction",
+      "category": "remplace_plus_recent",
+      "status": "reglee_auto",
+      "initialStatus": "reglee_auto",
+      "required": true,
+      "title": "Préavis avant une hausse de prix",
+      "question": "Quel préavis avant une hausse de prix ?",
+      "example": "Dans tel cas : 30 jours. Dans tel autre cas : 60 jours.",
+      "values": [
+        {
+          "id": "g1",
+          "label": "30 jours",
+          "documentId": "doc_grille_v1",
+          "documentName": "Grille_tarifaire_2025-08.pdf",
+          "documentType": "tarifs",
+          "date": "2025-08-01",
+          "quotes": [
+            {
+              "documentId": "doc_grille_v1",
+              "documentName": "Grille_tarifaire_2025-08.pdf",
+              "location": "page 2",
+              "excerpt": "Préavis de 30 jours avant une hausse.",
+              "imageId": null
+            }
+          ]
+        },
+        {
+          "id": "g2",
+          "label": "60 jours",
+          "documentId": "doc_grille_v2",
+          "documentName": "Grille_tarifaire_2026-09.pdf",
+          "documentType": "tarifs",
+          "date": "2026-09-01",
+          "quotes": [
+            {
+              "documentId": "doc_grille_v2",
+              "documentName": "Grille_tarifaire_2026-09.pdf",
+              "location": "page 2",
+              "excerpt": "Préavis de 60 jours avant une hausse.",
+              "imageId": null
+            }
+          ]
+        }
+      ],
+      "contextQuotes": [],
+      "freeTextAction": "other_answer",
+      "rule": {
+        "kind": "plus_recent",
+        "documentType": "tarifs",
+        "documentTypeName": "Tarifs",
+        "otherDocumentType": null,
+        "otherDocumentTypeName": null
+      },
+      "resolution": {
+        "retainedValueId": "g2",
+        "discardedValueIds": [
+          "g1"
+        ]
+      },
+      "sameRuleQuestionIds": [],
+      "answer": {
+        "kind": "value",
+        "valueId": "g2"
+      },
+      "answerOrigin": "knowdesk",
+      "answeredAt": null,
+      "documentIds": [
+        "doc_grille_v1",
+        "doc_grille_v2"
+      ]
+    },
+    {
+      "id": "8c5d93b7-201a-4b0b-b3a1-1512a1fdc1ca",
+      "key": "q_76acd2947d0dd7e7",
+      "cardId": "card_76acd2947d0dd7e7",
+      "type": "contradiction",
+      "category": "remplace_prioritaire",
+      "status": "reglee_auto",
+      "initialStatus": "reglee_auto",
+      "required": true,
+      "title": "Délai de rétractation",
+      "question": "De combien de jours le client dispose-t-il pour se rétracter ?",
+      "example": "Dans tel cas : 7 jours. Dans tel autre cas : 14 jours.",
+      "values": [
+        {
+          "id": "g1",
+          "label": "7 jours",
+          "documentId": "doc_formation",
+          "documentName": "Support_formation_conseillers.pdf",
+          "documentType": "supports_formation",
+          "date": "2026-05-01",
+          "quotes": [
+            {
+              "documentId": "doc_formation",
+              "documentName": "Support_formation_conseillers.pdf",
+              "location": "page 2",
+              "excerpt": "Le client dispose de 7 jours pour se rétracter.",
+              "imageId": null
+            }
+          ]
+        },
+        {
+          "id": "g2",
+          "label": "14 jours",
+          "documentId": "doc_cgv",
+          "documentName": "CGV_2024.pdf",
+          "documentType": "conditions_contrats",
+          "date": "2024-01-15",
+          "quotes": [
+            {
+              "documentId": "doc_cgv",
+              "documentName": "CGV_2024.pdf",
+              "location": "page 2",
+              "excerpt": "Le client dispose de 14 jours pour se rétracter.",
+              "imageId": null
+            }
+          ]
+        }
+      ],
+      "contextQuotes": [],
+      "freeTextAction": "other_answer",
+      "rule": {
+        "kind": "priorite_type",
+        "documentType": "conditions_contrats",
+        "documentTypeName": "Conditions générales et contrats",
+        "otherDocumentType": "supports_formation",
+        "otherDocumentTypeName": "Supports de formation"
+      },
+      "resolution": {
+        "retainedValueId": "g2",
+        "discardedValueIds": [
+          "g1"
+        ]
+      },
+      "sameRuleQuestionIds": [],
+      "answer": {
+        "kind": "value",
+        "valueId": "g2"
+      },
+      "answerOrigin": "knowdesk",
+      "answeredAt": null,
+      "documentIds": [
+        "doc_formation",
+        "doc_cgv"
+      ]
+    },
+    {
+      "id": "88791a78-9b7a-4ad3-8c82-630b7a4187a4",
+      "key": "q_74b13bd01088c1de",
+      "cardId": "card_74b13bd01088c1de",
+      "type": "contradiction",
+      "category": "remplace_prioritaire",
+      "status": "reglee_auto",
+      "initialStatus": "reglee_auto",
+      "required": true,
+      "title": "Durée de l'offre de bienvenue",
+      "question": "Combien de temps dure l'offre de bienvenue ?",
+      "example": "Dans tel cas : 60 jours. Dans tel autre cas : 90 jours.",
+      "values": [
+        {
+          "id": "g1",
+          "label": "60 jours",
+          "documentId": "doc_faq",
+          "documentName": "Memo_equipe.md",
+          "documentType": "communications_clients",
+          "date": "2025-11-01",
+          "quotes": [
+            {
+              "documentId": "doc_faq",
+              "documentName": "Memo_equipe.md",
+              "location": "Conditions",
+              "excerpt": "L'offre de bienvenue dure 60 jours.",
+              "imageId": null
+            }
+          ]
+        },
+        {
+          "id": "g2",
+          "label": "90 jours",
+          "documentId": "doc_offre",
+          "documentName": "Fiche_offre_Confort.docx",
+          "documentType": "descriptions_offres",
+          "date": "2026-02-01",
+          "quotes": [
+            {
+              "documentId": "doc_offre",
+              "documentName": "Fiche_offre_Confort.docx",
+              "location": "Conditions",
+              "excerpt": "L'offre de bienvenue dure 90 jours.",
+              "imageId": null
+            }
+          ]
+        }
+      ],
+      "contextQuotes": [],
+      "freeTextAction": "other_answer",
+      "rule": {
+        "kind": "priorite_type",
+        "documentType": "descriptions_offres",
+        "documentTypeName": "Descriptions d'offres",
+        "otherDocumentType": "communications_clients",
+        "otherDocumentTypeName": "Communications aux clients"
+      },
+      "resolution": {
+        "retainedValueId": "g2",
+        "discardedValueIds": [
+          "g1"
+        ]
+      },
+      "sameRuleQuestionIds": [
+        "88c46d8d-1aeb-4455-b96f-a7cb5c37c083"
+      ],
+      "answer": {
+        "kind": "value",
+        "valueId": "g2"
+      },
+      "answerOrigin": "knowdesk",
+      "answeredAt": null,
+      "documentIds": [
+        "doc_faq",
+        "doc_offre"
+      ]
+    },
+    {
+      "id": "88c46d8d-1aeb-4455-b96f-a7cb5c37c083",
+      "key": "q_c6e1354dd3fceb68",
+      "cardId": "card_c6e1354dd3fceb68",
+      "type": "contradiction",
+      "category": "remplace_prioritaire",
+      "status": "reglee_auto",
+      "initialStatus": "reglee_auto",
+      "required": true,
+      "title": "Validité de l'offre de bienvenue",
+      "question": "Combien de jours l'offre de bienvenue est-elle valable ?",
+      "example": "Dans tel cas : 60 jours. Dans tel autre cas : 90 jours.",
+      "values": [
+        {
+          "id": "g1",
+          "label": "60 jours",
+          "documentId": "doc_faq",
+          "documentName": "Memo_equipe.md",
+          "documentType": "communications_clients",
+          "date": "2025-11-01",
+          "quotes": [
+            {
+              "documentId": "doc_faq",
+              "documentName": "Memo_equipe.md",
+              "location": "Conditions",
+              "excerpt": "Offre de bienvenue : 60 jours.",
+              "imageId": null
+            }
+          ]
+        },
+        {
+          "id": "g2",
+          "label": "90 jours",
+          "documentId": "doc_offre",
+          "documentName": "Fiche_offre_Confort.docx",
+          "documentType": "descriptions_offres",
+          "date": "2026-02-01",
+          "quotes": [
+            {
+              "documentId": "doc_offre",
+              "documentName": "Fiche_offre_Confort.docx",
+              "location": "Conditions",
+              "excerpt": "Offre de bienvenue valable 90 jours.",
+              "imageId": null
+            }
+          ]
+        }
+      ],
+      "contextQuotes": [],
+      "freeTextAction": "other_answer",
+      "rule": {
+        "kind": "priorite_type",
+        "documentType": "descriptions_offres",
+        "documentTypeName": "Descriptions d'offres",
+        "otherDocumentType": "communications_clients",
+        "otherDocumentTypeName": "Communications aux clients"
+      },
+      "resolution": {
+        "retainedValueId": "g2",
+        "discardedValueIds": [
+          "g1"
+        ]
+      },
+      "sameRuleQuestionIds": [
+        "88791a78-9b7a-4ad3-8c82-630b7a4187a4"
+      ],
+      "answer": {
+        "kind": "value",
+        "valueId": "g2"
+      },
+      "answerOrigin": "knowdesk",
+      "answeredAt": null,
+      "documentIds": [
+        "doc_faq",
+        "doc_offre"
+      ]
+    },
+    {
+      "id": "49b10461-5a1e-42cc-bac9-302f353ffc5b",
+      "key": "q_bfce43921b890252",
+      "cardId": "card_bfce43921b890252",
+      "type": "contradiction",
+      "category": "contradiction",
+      "status": "a_repondre",
+      "initialStatus": "a_repondre",
+      "required": true,
+      "title": "Délai de réponse à une réclamation",
+      "question": "Quel est le délai de réponse à une réclamation ?",
+      "example": "Réclamation écrite : 10 jours ouvrés. Réclamation par téléphone : 15 jours.",
+      "values": [
+        {
+          "id": "g1",
+          "label": "10 jours",
+          "documentId": "doc_proc_recl",
+          "documentName": "Procedure_reclamations.pdf",
+          "documentType": "procedures_internes",
+          "date": "2026-03-01",
+          "quotes": [
+            {
+              "documentId": "doc_proc_recl",
+              "documentName": "Procedure_reclamations.pdf",
+              "location": "page 2",
+              "excerpt": "Réponse à une réclamation écrite sous 10 jours ouvrés.",
+              "imageId": null
+            }
+          ]
+        },
+        {
+          "id": "g2",
+          "label": "15 jours",
+          "documentId": "doc_proc_tel",
+          "documentName": "Procedure_accueil_telephonique.pdf",
+          "documentType": "procedures_internes",
+          "date": "2025-06-01",
+          "quotes": [
+            {
+              "documentId": "doc_proc_tel",
+              "documentName": "Procedure_accueil_telephonique.pdf",
+              "location": "page 2",
+              "excerpt": "Réponse à une réclamation sous 15 jours.",
+              "imageId": null
+            }
+          ]
+        }
+      ],
+      "contextQuotes": [],
+      "freeTextAction": "other_answer",
+      "rule": {
+        "kind": "demander",
+        "documentType": "procedures_internes",
+        "documentTypeName": "Procédures internes",
+        "otherDocumentType": null,
+        "otherDocumentTypeName": null
+      },
+      "resolution": null,
+      "sameRuleQuestionIds": [],
+      "answer": null,
+      "answerOrigin": null,
+      "answeredAt": null,
+      "documentIds": [
+        "doc_proc_recl",
+        "doc_proc_tel"
+      ]
+    },
+    {
+      "id": "98020ac4-ce8e-414d-9176-325277d284d1",
+      "key": "q_db6d6cdcdefe70aa",
+      "cardId": "card_db6d6cdcdefe70aa",
+      "type": "contradiction",
+      "category": "contradiction",
+      "status": "a_repondre",
+      "initialStatus": "a_repondre",
+      "required": true,
+      "title": "Délai de rappel d'un client",
+      "question": "Sous combien de jours faut-il rappeler un client ?",
+      "example": "Dans tel cas : 2 jours. Dans tel autre cas : 3 jours.",
+      "values": [
+        {
+          "id": "g1",
+          "label": "2 jours",
+          "documentId": "doc_proc_recl",
+          "documentName": "Procedure_reclamations.pdf",
+          "documentType": "procedures_internes",
+          "date": "2026-03-01",
+          "quotes": [
+            {
+              "documentId": "doc_proc_recl",
+              "documentName": "Procedure_reclamations.pdf",
+              "location": "page 2",
+              "excerpt": "Rappel du client sous 2 jours.",
+              "imageId": null
+            }
+          ]
+        },
+        {
+          "id": "g2",
+          "label": "3 jours",
+          "documentId": "doc_proc_tel",
+          "documentName": "Procedure_accueil_telephonique.pdf",
+          "documentType": "procedures_internes",
+          "date": "2025-06-01",
+          "quotes": [
+            {
+              "documentId": "doc_proc_tel",
+              "documentName": "Procedure_accueil_telephonique.pdf",
+              "location": "page 2",
+              "excerpt": "Rappel du client sous 3 jours.",
+              "imageId": null
+            }
+          ]
+        }
+      ],
+      "contextQuotes": [],
+      "freeTextAction": "other_answer",
+      "rule": {
+        "kind": "demander",
+        "documentType": "procedures_internes",
+        "documentTypeName": "Procédures internes",
+        "otherDocumentType": null,
+        "otherDocumentTypeName": null
+      },
+      "resolution": null,
+      "sameRuleQuestionIds": [],
+      "answer": null,
+      "answerOrigin": null,
+      "answeredAt": null,
+      "documentIds": [
+        "doc_proc_recl",
+        "doc_proc_tel"
+      ]
+    },
+    {
+      "id": "714c4e22-9789-4e8d-b85e-a2a9c3cdff16",
+      "key": "q_c6aca74f02f13900",
+      "cardId": "card_c6aca74f02f13900",
+      "type": "contradiction",
+      "category": "contradiction",
+      "status": "a_repondre",
+      "initialStatus": "a_repondre",
+      "required": true,
+      "title": "Passage d'une réclamation au niveau 2",
+      "question": "Après combien de jours une réclamation passe-t-elle au niveau 2 ?",
+      "example": "Dans tel cas : 5 jours. Dans tel autre cas : 8 jours.",
+      "values": [
+        {
+          "id": "g1",
+          "label": "5 jours",
+          "documentId": "doc_proc_recl",
+          "documentName": "Procedure_reclamations.pdf",
+          "documentType": "procedures_internes",
+          "date": "2026-03-01",
+          "quotes": [
+            {
+              "documentId": "doc_proc_recl",
+              "documentName": "Procedure_reclamations.pdf",
+              "location": "page 2",
+              "excerpt": "Escalade au niveau 2 après 5 jours.",
+              "imageId": null
+            }
+          ]
+        },
+        {
+          "id": "g2",
+          "label": "8 jours",
+          "documentId": "doc_proc_tel",
+          "documentName": "Procedure_accueil_telephonique.pdf",
+          "documentType": "procedures_internes",
+          "date": "2025-06-01",
+          "quotes": [
+            {
+              "documentId": "doc_proc_tel",
+              "documentName": "Procedure_accueil_telephonique.pdf",
+              "location": "page 2",
+              "excerpt": "Escalade au niveau 2 après 8 jours.",
+              "imageId": null
+            }
+          ]
+        }
+      ],
+      "contextQuotes": [],
+      "freeTextAction": "other_answer",
+      "rule": {
+        "kind": "demander",
+        "documentType": "procedures_internes",
+        "documentTypeName": "Procédures internes",
+        "otherDocumentType": null,
+        "otherDocumentTypeName": null
+      },
+      "resolution": null,
+      "sameRuleQuestionIds": [],
+      "answer": null,
+      "answerOrigin": null,
+      "answeredAt": null,
+      "documentIds": [
+        "doc_proc_recl",
+        "doc_proc_tel"
+      ]
+    },
+    {
+      "id": "1aa97139-386b-4429-94f0-263fbeb8c877",
+      "key": "q_2f01588855bab0f2",
+      "cardId": "card_2f01588855bab0f2",
+      "type": "contradiction",
+      "category": "contradiction",
+      "status": "a_repondre",
+      "initialStatus": "a_repondre",
+      "required": true,
+      "title": "Accusé de réception d'une réclamation",
+      "question": "Sous quel délai envoyer l'accusé de réception ?",
+      "example": "Dans tel cas : 1 jour. Dans tel autre cas : 2 jours.",
+      "values": [
+        {
+          "id": "g1",
+          "label": "1 jour",
+          "documentId": "doc_proc_recl",
+          "documentName": "Procedure_reclamations.pdf",
+          "documentType": "procedures_internes",
+          "date": "2026-03-01",
+          "quotes": [
+            {
+              "documentId": "doc_proc_recl",
+              "documentName": "Procedure_reclamations.pdf",
+              "location": "page 2",
+              "excerpt": "Accusé de réception sous 1 jour.",
+              "imageId": null
+            }
+          ]
+        },
+        {
+          "id": "g2",
+          "label": "2 jours",
+          "documentId": "doc_proc_tel",
+          "documentName": "Procedure_accueil_telephonique.pdf",
+          "documentType": "procedures_internes",
+          "date": "2025-06-01",
+          "quotes": [
+            {
+              "documentId": "doc_proc_tel",
+              "documentName": "Procedure_accueil_telephonique.pdf",
+              "location": "page 2",
+              "excerpt": "Accusé de réception sous 2 jours.",
+              "imageId": null
+            }
+          ]
+        }
+      ],
+      "contextQuotes": [],
+      "freeTextAction": "other_answer",
+      "rule": {
+        "kind": "demander",
+        "documentType": "procedures_internes",
+        "documentTypeName": "Procédures internes",
+        "otherDocumentType": null,
+        "otherDocumentTypeName": null
+      },
+      "resolution": null,
+      "sameRuleQuestionIds": [],
+      "answer": null,
+      "answerOrigin": null,
+      "answeredAt": null,
+      "documentIds": [
+        "doc_proc_recl",
+        "doc_proc_tel"
+      ]
+    },
+    {
+      "id": "6e41f474-c06d-48c7-a3e1-077148574b9f",
+      "key": "q_4ad10d39b2aada88",
+      "cardId": "card_4ad10d39b2aada88",
+      "type": "contradiction",
+      "category": "contradiction",
+      "status": "a_repondre",
+      "initialStatus": "a_repondre",
+      "required": true,
+      "title": "Clôture d'un dossier de réclamation",
+      "question": "Après combien de jours un dossier est-il clos ?",
+      "example": "Dans tel cas : 30 jours. Dans tel autre cas : 45 jours.",
+      "values": [
+        {
+          "id": "g1",
+          "label": "30 jours",
+          "documentId": "doc_proc_recl",
+          "documentName": "Procedure_reclamations.pdf",
+          "documentType": "procedures_internes",
+          "date": "2026-03-01",
+          "quotes": [
+            {
+              "documentId": "doc_proc_recl",
+              "documentName": "Procedure_reclamations.pdf",
+              "location": "page 2",
+              "excerpt": "Clôture du dossier après 30 jours.",
+              "imageId": null
+            }
+          ]
+        },
+        {
+          "id": "g2",
+          "label": "45 jours",
+          "documentId": "doc_proc_tel",
+          "documentName": "Procedure_accueil_telephonique.pdf",
+          "documentType": "procedures_internes",
+          "date": "2025-06-01",
+          "quotes": [
+            {
+              "documentId": "doc_proc_tel",
+              "documentName": "Procedure_accueil_telephonique.pdf",
+              "location": "page 2",
+              "excerpt": "Clôture du dossier après 45 jours.",
+              "imageId": null
+            }
+          ]
+        }
+      ],
+      "contextQuotes": [],
+      "freeTextAction": "other_answer",
+      "rule": {
+        "kind": "demander",
+        "documentType": "procedures_internes",
+        "documentTypeName": "Procédures internes",
+        "otherDocumentType": null,
+        "otherDocumentTypeName": null
+      },
+      "resolution": null,
+      "sameRuleQuestionIds": [],
+      "answer": null,
+      "answerOrigin": null,
+      "answeredAt": null,
+      "documentIds": [
+        "doc_proc_recl",
+        "doc_proc_tel"
+      ]
+    },
+    {
+      "id": "4fdf3239-28eb-424b-92b1-48c29bff45ac",
+      "key": "q_d4738fa15fdb38e4",
+      "cardId": "card_d4738fa15fdb38e4",
+      "type": "contradiction",
+      "category": "contradiction",
+      "status": "a_repondre",
+      "initialStatus": "a_repondre",
+      "required": true,
+      "title": "Conservation des enregistrements d'appel",
+      "question": "Combien de temps garder les enregistrements d'appel ?",
+      "example": "Dans tel cas : 90 jours. Dans tel autre cas : 180 jours.",
+      "values": [
+        {
+          "id": "g1",
+          "label": "90 jours",
+          "documentId": "doc_proc_recl",
+          "documentName": "Procedure_reclamations.pdf",
+          "documentType": "procedures_internes",
+          "date": "2026-03-01",
+          "quotes": [
+            {
+              "documentId": "doc_proc_recl",
+              "documentName": "Procedure_reclamations.pdf",
+              "location": "page 2",
+              "excerpt": "Les enregistrements sont gardés 90 jours.",
+              "imageId": null
+            }
+          ]
+        },
+        {
+          "id": "g2",
+          "label": "180 jours",
+          "documentId": "doc_proc_tel",
+          "documentName": "Procedure_accueil_telephonique.pdf",
+          "documentType": "procedures_internes",
+          "date": "2025-06-01",
+          "quotes": [
+            {
+              "documentId": "doc_proc_tel",
+              "documentName": "Procedure_accueil_telephonique.pdf",
+              "location": "page 2",
+              "excerpt": "Les enregistrements sont gardés 180 jours.",
+              "imageId": null
+            }
+          ]
+        }
+      ],
+      "contextQuotes": [],
+      "freeTextAction": "other_answer",
+      "rule": {
+        "kind": "demander",
+        "documentType": "procedures_internes",
+        "documentTypeName": "Procédures internes",
+        "otherDocumentType": null,
+        "otherDocumentTypeName": null
+      },
+      "resolution": null,
+      "sameRuleQuestionIds": [],
+      "answer": null,
+      "answerOrigin": null,
+      "answeredAt": null,
+      "documentIds": [
+        "doc_proc_recl",
+        "doc_proc_tel"
+      ]
+    },
+    {
+      "id": "dbd62451-5401-4bfc-82e6-05a5e075b520",
+      "key": "q_829db076cd3daeaf",
+      "cardId": "card_829db076cd3daeaf",
+      "type": "contradiction",
+      "category": "contradiction",
+      "status": "a_repondre",
+      "initialStatus": "a_repondre",
+      "required": true,
+      "title": "Validation d'un geste commercial",
+      "question": "Sous combien de jours un geste commercial est-il validé ?",
+      "example": "Dans tel cas : 4 jours. Dans tel autre cas : 6 jours.",
+      "values": [
+        {
+          "id": "g1",
+          "label": "4 jours",
+          "documentId": "doc_proc_recl",
+          "documentName": "Procedure_reclamations.pdf",
+          "documentType": "procedures_internes",
+          "date": "2026-03-01",
+          "quotes": [
+            {
+              "documentId": "doc_proc_recl",
+              "documentName": "Procedure_reclamations.pdf",
+              "location": "page 2",
+              "excerpt": "Geste commercial validé sous 4 jours.",
+              "imageId": null
+            }
+          ]
+        },
+        {
+          "id": "g2",
+          "label": "6 jours",
+          "documentId": "doc_proc_tel",
+          "documentName": "Procedure_accueil_telephonique.pdf",
+          "documentType": "procedures_internes",
+          "date": "2025-06-01",
+          "quotes": [
+            {
+              "documentId": "doc_proc_tel",
+              "documentName": "Procedure_accueil_telephonique.pdf",
+              "location": "page 2",
+              "excerpt": "Geste commercial validé sous 6 jours.",
+              "imageId": null
+            }
+          ]
+        }
+      ],
+      "contextQuotes": [],
+      "freeTextAction": "other_answer",
+      "rule": {
+        "kind": "demander",
+        "documentType": "procedures_internes",
+        "documentTypeName": "Procédures internes",
+        "otherDocumentType": null,
+        "otherDocumentTypeName": null
+      },
+      "resolution": null,
+      "sameRuleQuestionIds": [],
+      "answer": null,
+      "answerOrigin": null,
+      "answeredAt": null,
+      "documentIds": [
+        "doc_proc_recl",
+        "doc_proc_tel"
+      ]
+    },
+    {
+      "id": "00438ef4-baa4-41ba-b575-020804e001eb",
+      "key": "q_fb1289948f979237",
+      "cardId": "card_fb1289948f979237",
+      "type": "sans_date",
+      "category": "sans_date",
+      "status": "a_repondre",
+      "initialStatus": "a_repondre",
+      "required": true,
+      "title": "Délai de souscription en ligne",
+      "question": "Combien de jours prend une souscription en ligne ?",
+      "example": "Dans tel cas : 3 jours. Dans tel autre cas : 5 jours.",
+      "values": [
+        {
+          "id": "g1",
+          "label": "3 jours",
+          "documentId": "doc_formation",
+          "documentName": "Support_formation_conseillers.pdf",
+          "documentType": "supports_formation",
+          "date": "2026-05-01",
+          "quotes": [
+            {
+              "documentId": "doc_formation",
+              "documentName": "Support_formation_conseillers.pdf",
+              "location": "page 2",
+              "excerpt": "La souscription en ligne prend 3 jours.",
+              "imageId": null
+            }
+          ]
+        },
+        {
+          "id": "g2",
+          "label": "5 jours",
+          "documentId": "doc_gamme",
+          "documentName": "Presentation_gamme.pdf",
+          "documentType": "supports_formation",
+          "date": null,
+          "quotes": [
+            {
+              "documentId": "doc_gamme",
+              "documentName": "Presentation_gamme.pdf",
+              "location": "page 2",
+              "excerpt": "La souscription en ligne prend 5 jours.",
+              "imageId": null
+            }
+          ]
+        }
+      ],
+      "contextQuotes": [],
+      "freeTextAction": "other_answer",
+      "rule": {
+        "kind": "date_manquante",
+        "documentType": "supports_formation",
+        "documentTypeName": "Supports de formation",
+        "otherDocumentType": null,
+        "otherDocumentTypeName": null
+      },
+      "resolution": null,
+      "sameRuleQuestionIds": [],
+      "answer": null,
+      "answerOrigin": null,
+      "answeredAt": null,
+      "documentIds": [
+        "doc_formation",
+        "doc_gamme"
+      ]
+    },
+    {
+      "id": "e9e71050-c929-4ff5-9d7b-f141283f2cdc",
+      "key": "q_112387b8525bba25",
+      "cardId": "card_112387b8525bba25",
+      "type": "erreur_probable",
+      "category": "erreur_probable",
+      "status": "a_repondre",
+      "initialStatus": "a_repondre",
+      "required": true,
+      "title": "Numéro du service client",
+      "question": "Quel est le numéro complet du service client ?",
+      "example": "Le numéro complet figure sur la fiche officielle du service client.",
+      "values": [
+        {
+          "id": "A",
+          "label": "09 70 00 00 0",
+          "documentId": "doc_faq",
+          "documentName": "Memo_equipe.md",
+          "documentType": "communications_clients",
+          "date": "2025-11-01",
+          "quotes": [
+            {
+              "documentId": "doc_faq",
+              "documentName": "Memo_equipe.md",
+              "location": "Conditions",
+              "excerpt": "Appelez le 09 70 00 00 0.",
+              "imageId": null
+            }
+          ]
+        }
+      ],
+      "contextQuotes": [],
+      "freeTextAction": "other_answer",
+      "rule": null,
+      "resolution": null,
+      "sameRuleQuestionIds": [],
+      "answer": null,
+      "answerOrigin": null,
+      "answeredAt": null,
+      "documentIds": [
+        "doc_faq"
+      ]
+    },
+    {
+      "id": "17bf22ff-b358-4a5c-ae74-82ee0938d140",
+      "key": "q_74625ed16904eb55",
+      "cardId": "card_74625ed16904eb55",
+      "type": "erreur_probable",
+      "category": "erreur_probable",
+      "status": "a_repondre",
+      "initialStatus": "a_repondre",
+      "required": true,
+      "title": "Horaires d'ouverture du service client",
+      "question": "Quels sont les horaires d'ouverture du service client ?",
+      "example": "Du lundi au vendredi, en journée ; le samedi matin pour les urgences.",
+      "values": [
+        {
+          "id": "A",
+          "label": "De 9 h à 8 h",
+          "documentId": "doc_formation",
+          "documentName": "Support_formation_conseillers.pdf",
+          "documentType": "supports_formation",
+          "date": "2026-05-01",
+          "quotes": [
+            {
+              "documentId": "doc_formation",
+              "documentName": "Support_formation_conseillers.pdf",
+              "location": "page 2",
+              "excerpt": "Ouvert du lundi au vendredi, de 9 h à 8 h.",
+              "imageId": null
+            }
+          ]
+        }
+      ],
+      "contextQuotes": [],
+      "freeTextAction": "other_answer",
+      "rule": null,
+      "resolution": null,
+      "sameRuleQuestionIds": [],
+      "answer": null,
+      "answerOrigin": null,
+      "answeredAt": null,
+      "documentIds": [
+        "doc_formation"
+      ]
+    },
+    {
+      "id": "943c661a-d8ef-4cb5-8bb1-c365e54d60b3",
+      "key": "q_2671d7cce429a95b",
+      "cardId": "card_2671d7cce429a95b",
+      "type": "incomplet",
+      "category": "incomplet",
+      "status": "a_repondre",
+      "initialStatus": "a_repondre",
+      "required": false,
+      "title": "Pièces à fournir pour une souscription",
+      "question": "Quelles pièces le client doit-il fournir ?",
+      "example": null,
+      "values": [],
+      "contextQuotes": [
+        {
+          "documentId": "doc_offre",
+          "documentName": "Fiche_offre_Confort.docx",
+          "location": "Conditions",
+          "excerpt": "Le client fournit les pièces habituelles.",
+          "imageId": null
+        }
+      ],
+      "freeTextAction": "complete",
+      "rule": null,
+      "resolution": null,
+      "sameRuleQuestionIds": [],
+      "answer": null,
+      "answerOrigin": null,
+      "answeredAt": null,
+      "documentIds": [
+        "doc_offre"
+      ]
+    },
+    {
+      "id": "5042241d-2173-4014-afca-deee903e6aef",
+      "key": "q_9724eca5c380db29",
+      "cardId": "card_9724eca5c380db29",
+      "type": "incomplet",
+      "category": "incomplet",
+      "status": "a_repondre",
+      "initialStatus": "a_repondre",
+      "required": false,
+      "title": "Moyens de paiement acceptés",
+      "question": "Quels moyens de paiement sont acceptés ?",
+      "example": null,
+      "values": [],
+      "contextQuotes": [
+        {
+          "documentId": "doc_cgv",
+          "documentName": "CGV_2024.pdf",
+          "location": "page 2",
+          "excerpt": "Plusieurs moyens de paiement sont acceptés.",
+          "imageId": null
+        }
+      ],
+      "freeTextAction": "complete",
+      "rule": null,
+      "resolution": null,
+      "sameRuleQuestionIds": [],
+      "answer": null,
+      "answerOrigin": null,
+      "answeredAt": null,
+      "documentIds": [
+        "doc_cgv"
+      ]
+    }
+  ]
+}

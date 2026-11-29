@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { requiredLeftLabel } from '../../lib/questions';
 import { Button } from '../../../../shared/components/ui/Button';
 import { ConfirmDialog } from '../../../../shared/components/ui/ConfirmDialog';
 import { Skeleton } from '../../../../shared/components/ui/Skeleton';
@@ -27,6 +28,8 @@ interface CorrectionEntryProps {
   onOpenReview?: () => void;
   /** Audit 0.12.0 : la base existante repérée ; sans base (`build`), la préparation est refusée. */
   base?:         ExistingBase | null;
+  /** Lot 3, audit 0.17.0 : les questions obligatoires sans réponse, comptées par le back. */
+  requiredLeft?: number;
 }
 
 /**
@@ -35,7 +38,7 @@ interface CorrectionEntryProps {
  * sinon le nombre de cartes qui restent. Une carte de versions sans vraie réponse (audit 0.16.0)
  * laisse le bouton grisé, avec un message qui la nomme. Une préparation en cours, ou une base prête, y renvoie.
  */
-export function CorrectionEntry({ projectId, analysisId, schemaVersion, cards, current, onOpenBase, onOpenReview = onOpenBase, base = null }: CorrectionEntryProps) {
+export function CorrectionEntry({ projectId, analysisId, schemaVersion, cards, current, onOpenBase, onOpenReview = onOpenBase, base = null, requiredLeft }: CorrectionEntryProps) {
   const toast = useToast();
   const [corrections, setCorrections] = useState<OnboardingCorrection[] | null>(null);
   const [quota,     setQuota]     = useState<CorrectionQuota | null>(null);
@@ -57,7 +60,7 @@ export function CorrectionEntry({ projectId, analysisId, schemaVersion, cards, c
 
   // Mode construire sur un audit 0.16.0 : le plan (lot B) prend la place du message d'avant.
   if (hasPlan(schemaVersion, base)) {
-    return <PlanEntry projectId={projectId} analysisId={analysisId} cards={cards} current={current} onOpenBase={onOpenBase} />;
+    return <PlanEntry projectId={projectId} analysisId={analysisId} cards={cards} current={current} onOpenBase={onOpenBase} requiredLeft={requiredLeft} />;
   }
   if (noBase) {
     return <p className="obp-muted obp-correction-entry" role="status">{NO_BASE_TO_PREPARE}</p>;
@@ -71,8 +74,9 @@ export function CorrectionEntry({ projectId, analysisId, schemaVersion, cards, c
   }
   if (corrections === null) return <Skeleton className="obp-arb-entry__loading" />;
 
-  const left = blockingCardsLeft(cards, current);
-  const waiting = versionCardsWaiting(cards, current);
+  const questions = requiredLeft !== undefined;
+  const left = questions ? { left: requiredLeft, later: 0 } : blockingCardsLeft(cards, current);
+  const waiting = questions ? [] : versionCardsWaiting(cards, current);
   const latest = corrections[0] ?? null;
   const ready = corrections.some(c => c.status === 'succeeded');
   const quotaReached = quota !== null && quota.used >= quota.max;
@@ -110,14 +114,14 @@ export function CorrectionEntry({ projectId, analysisId, schemaVersion, cards, c
           note={(
             <div role="status">
               {waiting.map(c => <p key={c.id} className="obp-correction-entry__left">{versionCardWaitingMessage(c)}</p>)}
-              {left.left > waiting.length && <p className="obp-correction-entry__left">{blockingLeftLabel(left)}</p>}
+              {left.left > waiting.length && <p className="obp-correction-entry__left">{questions ? requiredLeftLabel(left.left) : blockingLeftLabel(left)}</p>}
             </div>
           )}
         >
           <Button variant="primary" size="md" disabled>Préparer la nouvelle base</Button>
         </ActionBarContent>
       ) : left.left > 0 ? (
-        <p className="obp-correction-entry__left" role="status">{blockingLeftLabel(left)}</p>
+        <p className="obp-correction-entry__left" role="status">{questions ? requiredLeftLabel(left.left) : blockingLeftLabel(left)}</p>
       ) : quotaReached ? (
         <p className="obp-muted" role="status">
           Votre organisation a atteint son nombre de préparations ({quota!.max}). Contactez-nous pour en obtenir d'autres.
