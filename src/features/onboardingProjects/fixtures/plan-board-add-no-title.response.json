@@ -1,0 +1,7 @@
+{
+  "data": null,
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Ajoutez un titre pour créer l'article."
+  }
+}

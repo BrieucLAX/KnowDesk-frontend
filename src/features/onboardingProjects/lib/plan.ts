@@ -65,11 +65,12 @@ export const SUPPORTED_PLAN_SCHEMAS: readonly string[] = VERSIONS.plans.accepted
 export const PLANNABLE_AUDIT_SCHEMAS: readonly string[] = ['0.16.0', '0.17.0'];
 
 /**
- * Le plan remplace la préparation en mode construire seulement, sur un audit 0.16.0 (B-Q4 : sans
- * interrupteur). Ailleurs, rien ne change : correction, ou message d'avant pour un audit plus ancien.
+ * Lot 4 (un seul parcours) : un audit 0.17.0 a toujours un plan, avec ou sans base existante (une
+ * base fournie par le client est un document « Base ou FAQ existante »). Un audit 0.16.0 garde la
+ * règle d'avant : en mode construire seulement (B-Q4). Ailleurs, rien ne change.
  */
 export const hasPlan = (schemaVersion: string, base: ExistingBase | null | undefined): boolean =>
-  base?.mode === 'build' && PLANNABLE_AUDIT_SCHEMAS.includes(schemaVersion);
+  schemaVersion === '0.17.0' || (base?.mode === 'build' && PLANNABLE_AUDIT_SCHEMAS.includes(schemaVersion));
 
 export const isPlanActive = (p: Pick<OnboardingPlan, 'status'>) => p.status === 'queued' || p.status === 'running';
 
@@ -148,7 +149,12 @@ const REASONS = new Set<string>(Object.keys(UNCOVERED_REASON_LABEL));
 
 /** Le plan stocké (plan 0.1.0, validé par le back), lu pour l'écran ; null s'il est illisible. */
 export function readPlan(raw: unknown): Plan | null {
-  if (!isObj(raw) || !isObj(raw.coverage) || !isObj(raw.attention)) return null;
+  if (!isObj(raw) || !isObj(raw.coverage)) return null;
+  // Plan 0.3.0 (lot 4) : ni points d'attention ni détection des documents remplacés ; ses passages
+  // écartés (`discarded`) se lisent comme les unités sans article. L'étape 4 le montre par sa planche.
+  const attention = isObj(raw.attention) ? raw.attention
+    : raw.schema_version === '0.3.0' ? { retired_documents_detection: 'unavailable', uncovered_units: raw.discarded } : null;
+  if (attention === null) return null;
   const subjects = new Map(objs(raw.subjects).map(s => [str(s.id), s]));
   const chapters: PlanChapter[] = objs(raw.chapters).map(c => ({
     id:       str(c.id),
@@ -156,14 +162,14 @@ export function readPlan(raw: unknown): Plan | null {
     subjects: strs(c.subject_ids).map(id => subjects.get(id)).filter(isObj).map(s => ({
       id:             str(s.id),
       title:          str(s.title),
-      question:       str(s.question),
+      question:       typeof s.question === 'string' ? s.question : strs(s.questions).join(' · '),
       audience:       typeof s.audience === 'string' && s.audience.trim() !== '' ? s.audience : null,
       sources:        (Array.isArray(s.sources) ? s.sources : []).map(sourceRef).filter((r): r is SourceRef => r !== null),
       cardIds:        strs(s.card_ids),
       fromComplement: s.origin === 'plan_complement',
     })),
   }));
-  const a = raw.attention;
+  const a = attention;
   return {
     chapters,
     coverage:  { total: num(raw.coverage.units_total), covered: num(raw.coverage.units_covered) },

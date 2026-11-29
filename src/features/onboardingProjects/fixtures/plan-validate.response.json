@@ -1,0 +1,21 @@
+{
+  "data": {
+    "build": {
+      "id": "ec30bcaa-14a0-4f6b-af25-849be8802469",
+      "planId": "d5a02796-461d-4946-b8f6-85f33adea26a",
+      "analysisId": "37486cee-bcec-40cc-ab38-8267817bcd9e",
+      "generation": 1,
+      "status": "queued",
+      "stage": null,
+      "done": 0,
+      "total": 0,
+      "errorCode": null,
+      "decisionCount": 0,
+      "createdAt": "2026-11-29T11:36:46.901Z",
+      "submittedAt": null,
+      "finishedAt": null,
+      "planEditCount": 6
+    }
+  },
+  "error": null
+}

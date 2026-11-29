@@ -62,6 +62,8 @@ export function OnboardingProjectPage({
   const [clarifyCard, setClarifyCard] = useState<string | undefined>(undefined);
   /** Lot 3 : l'en-tête de l'étape « Questions » (« Vos règles ont réglé N questions… »). */
   const [questionsLead, setQuestionsLead] = useState<string | null>(null);
+  /** Lot 4 : l'en-tête de l'étape « Plan » (« N articles répartis en N catégories… »). */
+  const [planLead, setPlanLead] = useState<string | null>(null);
   /** Lot 3 (US 3.4) : « Modifier quand même » déjà confirmé ; l'étape 2 ne le redemande pas. */
   const [rulesConfirmed, setRulesConfirmed] = useState(false);
   const currentUserId = useAuthStore(s => s.session?.user.id ?? null);
@@ -188,7 +190,8 @@ export function OnboardingProjectPage({
     <div className="obp-page">
       <div className="obp-parcours-top">
         <ParcoursHeader back={back} eyebrow={eyebrow} title={step.title}
-          lead={tab === 'cadrage' ? contextLead(project.documentsCount) : tab === 'audit' && questionsLead ? questionsLead : step.lead} overlap />
+          lead={tab === 'cadrage' ? contextLead(project.documentsCount) : tab === 'audit' && questionsLead ? questionsLead
+            : tab === 'plan' && planLead ? planLead : step.lead} overlap />
         <Stepper
           items={STEPS.map(s => ({ id: s.id, label: s.label, icon: s.icon, state: states[s.id] }))}
           value={tab}
@@ -226,7 +229,7 @@ export function OnboardingProjectPage({
             onModifyRules={() => { setRulesConfirmed(true); onTabChange('cadrage'); }}
           />
         ))}
-        {tab === 'plan' && <BaseTab {...baseProps} view="plan" />}
+        {tab === 'plan' && <BaseTab {...baseProps} view="plan" onLead={setPlanLead} />}
         {tab === 'relecture' && <BaseTab {...baseProps} view="articles" />}
       </div>
       </ActionBarHost>

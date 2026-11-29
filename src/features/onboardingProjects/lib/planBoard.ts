@@ -1,0 +1,150 @@
+/**
+ * Plan de la base (lot 4 « Plan », US 4.1 à 4.5 ; contrat commun du lot 4, plan 0.3.0), côté front.
+ *
+ * Le back rend la planche entière (`GET …/plans/:planId/board`) et la rend de nouveau après chaque
+ * écriture ; l'écran ne calcule rien de ce que le back décide (compteurs, synthèse par public,
+ * origine, état de la recherche des sources, refus de la validation). Ici : le contrat lu et les
+ * libellés en clair. Aucun public prédéfini : les publics sont ceux de la fiche (« Vos publics »).
+ */
+
+/** Le plan au format de cette étape (les plans 0.1.0 et 0.2.0 se lisent seulement, comme avant). */
+export const BOARD_PLAN_SCHEMA = '0.3.0';
+
+/** Intervalle de relecture tant que KnowDesk cherche des sources ou prépare des suggestions. */
+export const BOARD_POLL_MS = 2000;
+
+export type SourcesStatus = 'en_cours' | 'trouvees' | 'aucune' | 'echec';
+
+export interface BoardPassage { excerpt: string; location: string }
+export interface BoardDocument { documentId: string; documentPath: string; passages: BoardPassage[] }
+
+export interface BoardArticle {
+  id:             string;
+  title:          string;
+  /** Un public de la fiche ; null : tous les publics. */
+  audience:       string | null;
+  /** « Cet article répondra à ». */
+  questions:      string[];
+  covers:         string | null;
+  origin:         'knowdesk' | 'utilisateur';
+  originDetail:   string;
+  modifiedByUser: boolean;
+  /** Recherche des sources d'un article ajouté ; null pour un article de KnowDesk. */
+  sourcesStatus:  SourcesStatus | null;
+  passagesCount:  number;
+  documentsCount: number;
+  documents:      BoardDocument[];
+  /** Réponses de l'étape 3 que porte cet article seul : la suppression prévient. */
+  answersCount:   number;
+  canSplit:       boolean;
+}
+
+export interface BoardSuggestion {
+  id:             string;
+  title:          string;
+  questions:      string[];
+  audience:       string | null;
+  passagesCount:  number;
+  documentsCount: number;
+  fromDiscarded:  boolean;
+}
+
+export interface BoardCategory {
+  id:             string;
+  name:           string;
+  position:       number;
+  origin:         'knowdesk' | 'utilisateur';
+  /** Créée par l'utilisateur : badge « Nouvelle ». */
+  isNew:          boolean;
+  modifiedByUser: boolean;
+  articleCount:   number;
+  suggestions:    null | { status: 'en_cours' | 'pret' | 'echec'; items: BoardSuggestion[] };
+  articles:       BoardArticle[];
+}
+
+export interface DiscardedPassage {
+  id:           string;
+  documentId:   string;
+  documentPath: string;
+  page:         number | null;
+  location:     string;
+  excerpt:      string;
+}
+
+export interface PlanBoard {
+  planId:       string;
+  generation:   number;
+  reviewStatus: 'propose' | 'valide';
+  editable:     boolean;
+  audiences:    string[];
+  summary:      { total: number; allAudiences: number; byAudience: Array<{ audience: string; count: number }> };
+  discarded:    { count: number; passages: DiscardedPassage[] };
+  categories:   BoardCategory[];
+  launch:       { allowed: boolean; message: string | null };
+}
+
+/** 409 du back : l'article porte des réponses de l'étape 3, la suppression demande confirmation. */
+export const ARTICLE_HAS_ANSWERS = 'ARTICLE_HAS_ANSWERS';
+export const TITLE_REQUIRED = 'Ajoutez un titre pour créer l\'article.';
+export const ALL_AUDIENCES = 'Tous les publics';
+
+const plural = (n: number, one: string, many: string) => `${n} ${n > 1 ? many : one}`;
+
+export const articleCountLabel = (n: number) => plural(n, 'article', 'articles');
+
+/** « 17 articles pour tous les publics · 11 pour Particuliers · 5 pour Professionnels » : un segment par public. */
+export function summaryLabel(board: Pick<PlanBoard, 'summary'>): string {
+  const head = `${articleCountLabel(board.summary.allAudiences)} pour tous les publics`;
+  return [head, ...board.summary.byAudience.map(s => `${s.count} pour ${s.audience}`)].join(' · ');
+}
+
+/** La seule ligne sur ce que KnowDesk a écarté (US 4.1). null : rien d'écarté. */
+export function discardedLabel(count: number): string | null {
+  if (count === 0) return null;
+  return count > 1
+    ? `${count} passages de vos documents ne sont repris dans aucun article`
+    : '1 passage de vos documents n\'est repris dans aucun article';
+}
+
+/** L'en-tête de l'étape : « 33 articles répartis en 8 catégories. Renommez… ». */
+export function boardLead(board: Pick<PlanBoard, 'summary' | 'categories'>): string {
+  const n = board.categories.length;
+  return `${articleCountLabel(board.summary.total)} répartis en ${plural(n, 'catégorie', 'catégories')}. `
+    + 'Renommez, déplacez, fusionnez ou ajoutez des articles jusqu\'à ce que le plan vous convienne, puis validez-le : '
+    + 'nous rédigeons ensuite les articles.';
+}
+
+/** Le public affiché : le nom de la fiche, ou « Tous les publics ». */
+export const audienceLabel = (audience: string | null) => audience ?? ALL_AUDIENCES;
+
+export type SourcesTone = 'muted' | 'warning' | 'danger';
+
+/**
+ * La ligne des sources d'un article : nombre de documents pour un article de KnowDesk ; pour un
+ * article ajouté, le résultat de la recherche (US 4.3).
+ */
+export function sourcesLine(a: Pick<BoardArticle, 'sourcesStatus' | 'passagesCount' | 'documentsCount' | 'origin'>): { text: string; tone: SourcesTone } {
+  if (a.sourcesStatus === 'en_cours') return { text: 'Recherche des sources…', tone: 'muted' };
+  if (a.sourcesStatus === 'aucune') {
+    return { text: 'Aucune source trouvée · à rédiger par vous', tone: 'warning' };
+  }
+  if (a.sourcesStatus === 'echec') {
+    return { text: 'La recherche des sources n\'a pas abouti · à rédiger par vous', tone: 'danger' };
+  }
+  if (a.sourcesStatus === 'trouvees') {
+    return {
+      text: `${plural(a.passagesCount, 'passage trouvé', 'passages trouvés')} dans ${plural(a.documentsCount, 'document', 'documents')}`,
+      tone: 'muted',
+    };
+  }
+  return { text: plural(a.documentsCount, 'document source', 'documents sources'), tone: 'muted' };
+}
+
+/** « 4 passages dans 2 documents » (une suggestion). */
+export const suggestionMeta = (s: Pick<BoardSuggestion, 'passagesCount' | 'documentsCount'>) =>
+  `${plural(s.passagesCount, 'passage', 'passages')} dans ${plural(s.documentsCount, 'document', 'documents')}`;
+
+/** Vrai tant que KnowDesk cherche des sources ou prépare des suggestions : l'écran relit la planche. */
+export const boardBusy = (board: PlanBoard | null) =>
+  board !== null && board.categories.some(c =>
+    c.suggestions?.status === 'en_cours' || c.articles.some(a => a.sourcesStatus === 'en_cours'));

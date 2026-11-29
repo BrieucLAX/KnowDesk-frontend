@@ -42,7 +42,8 @@ export const STEPS: readonly StepDef[] = [
   { id: 'audit', label: 'Questions', icon: Scale, title: 'Questions',
     lead: 'Répondez aux questions que l\'analyse a relevées dans vos documents.', towards: 'les questions' },
   { id: 'plan', label: 'Plan', icon: List, title: 'Le plan de votre base',
-    lead: 'Renommez, déplacez ou réunissez des articles jusqu\'à ce que le plan vous convienne : nous rédigeons ensuite les articles.',
+    lead: 'Renommez, déplacez, fusionnez ou ajoutez des articles jusqu\'à ce que le plan vous convienne, puis validez-le : '
+      + 'nous rédigeons ensuite les articles.',
     towards: 'le plan' },
   { id: 'relecture', label: 'Relecture et publication', icon: PenLine, title: 'Relisez vos articles',
     lead: 'Vérifiez les phrases surlignées, puis créez votre base de connaissance.', towards: 'la relecture' },

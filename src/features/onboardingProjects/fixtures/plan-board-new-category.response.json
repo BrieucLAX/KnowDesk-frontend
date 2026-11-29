@@ -1,0 +1,543 @@
+{
+  "data": {
+    "planId": "d5a02796-461d-4946-b8f6-85f33adea26a",
+    "generation": 1,
+    "reviewStatus": "propose",
+    "editable": true,
+    "audiences": [
+      "Particuliers",
+      "Professionnels",
+      "Collectivités"
+    ],
+    "summary": {
+      "total": 10,
+      "allAudiences": 8,
+      "byAudience": [
+        {
+          "audience": "Particuliers",
+          "count": 0
+        },
+        {
+          "audience": "Professionnels",
+          "count": 1
+        },
+        {
+          "audience": "Collectivités",
+          "count": 1
+        }
+      ]
+    },
+    "discarded": {
+      "count": 15,
+      "passages": [
+        {
+          "id": "c93b63c9-63d1-4d27-864d-689401d7fb05",
+          "documentId": "doc_cgv",
+          "documentPath": "CGV_2024.pdf",
+          "page": 1,
+          "location": "page 1",
+          "excerpt": "Conditions générales de vente"
+        },
+        {
+          "id": "27a475dc-3f90-4991-98c5-e5983b106c6b",
+          "documentId": "doc_cgv",
+          "documentPath": "CGV_2024.pdf",
+          "page": 3,
+          "location": "page 3",
+          "excerpt": "Note interne : ordre du jour de la réunion d'équipe du mardi."
+        },
+        {
+          "id": "bda33e4b-1434-4041-9585-82943082a5e5",
+          "documentId": "doc_grille_v1",
+          "documentPath": "Grille_tarifaire_2025-08.pdf",
+          "page": 1,
+          "location": "page 1",
+          "excerpt": "Grille tarifaire"
+        },
+        {
+          "id": "5f95d281-6690-429d-a00d-77749e79de77",
+          "documentId": "doc_grille_v1",
+          "documentPath": "Grille_tarifaire_2025-08.pdf",
+          "page": 2,
+          "location": "page 2",
+          "excerpt": "Frais de mise en service : 30 jours. Résiliation sous 20 jours."
+        },
+        {
+          "id": "0e95e799-6331-4c69-92fb-2164dca64a7f",
+          "documentId": "doc_grille_v2",
+          "documentPath": "Grille_tarifaire_2026-09.pdf",
+          "page": 1,
+          "location": "page 1",
+          "excerpt": "Grille tarifaire"
+        },
+        {
+          "id": "2e79570d-2b7d-4a99-916e-08d69d47706b",
+          "documentId": "doc_proc_recl",
+          "documentPath": "Procedure_reclamations.pdf",
+          "page": 1,
+          "location": "page 1",
+          "excerpt": "Procédure de traitement des réclamations"
+        },
+        {
+          "id": "d7ba9313-db76-4e36-b453-ecd023389e2d",
+          "documentId": "doc_proc_recl",
+          "documentPath": "Procedure_reclamations.pdf",
+          "page": 3,
+          "location": "page 3",
+          "excerpt": "Note interne : ordre du jour de la réunion d'équipe du mardi."
+        },
+        {
+          "id": "121d8479-5866-43d3-a9c6-b3e2b7732215",
+          "documentId": "doc_proc_tel",
+          "documentPath": "Procedure_accueil_telephonique.pdf",
+          "page": 1,
+          "location": "page 1",
+          "excerpt": "Accueil téléphonique"
+        },
+        {
+          "id": "8c3ffcdd-fa38-453d-80d8-43604960699c",
+          "documentId": "doc_proc_tel",
+          "documentPath": "Procedure_accueil_telephonique.pdf",
+          "page": 2,
+          "location": "page 2",
+          "excerpt": "Réponse à une réclamation sous 15 jours. Rappel du client sous 3 jours."
+        },
+        {
+          "id": "f3c4f122-8d86-4ed2-ad30-810bf42ef7e0",
+          "documentId": "doc_formation",
+          "documentPath": "Support_formation_conseillers.pdf",
+          "page": 1,
+          "location": "page 1",
+          "excerpt": "Support de formation"
+        },
+        {
+          "id": "747159f0-ba9a-41bd-904a-a9753f9b405b",
+          "documentId": "doc_gamme",
+          "documentPath": "Presentation_gamme.pdf",
+          "page": 1,
+          "location": "page 1",
+          "excerpt": "Présentation de la gamme"
+        },
+        {
+          "id": "bd622b5a-1066-454c-83bf-92020fe7879b",
+          "documentId": "doc_courrier",
+          "documentPath": "Courrier_clients_hausse.pdf",
+          "page": 1,
+          "location": "page 1",
+          "excerpt": "Courrier aux clients"
+        },
+        {
+          "id": "843018b3-53fb-4bd4-8b22-0cebcc016888",
+          "documentId": "doc_courrier",
+          "documentPath": "Courrier_clients_hausse.pdf",
+          "page": 2,
+          "location": "page 2",
+          "excerpt": "Vos prix évoluent au 1er janvier."
+        },
+        {
+          "id": "ce571537-40de-425b-856b-5d43c226a290",
+          "documentId": "doc_faq",
+          "documentPath": "Memo_equipe.md",
+          "page": null,
+          "location": "Conditions",
+          "excerpt": "# Conditions"
+        },
+        {
+          "id": "d759f875-a1ab-4fac-87e1-116c79ea33fc",
+          "documentId": "doc_base",
+          "documentPath": "FAQ_existante.md",
+          "page": null,
+          "location": "Votre contrat",
+          "excerpt": "# Votre contrat"
+        }
+      ]
+    },
+    "categories": [
+      {
+        "id": "c7879f01-981b-4b7f-bf47-50a30925768a",
+        "name": "Votre contrat",
+        "position": 0,
+        "origin": "knowdesk",
+        "isNew": false,
+        "modifiedByUser": false,
+        "articleCount": 3,
+        "suggestions": null,
+        "articles": [
+          {
+            "id": "deb15408-a665-4b0f-878b-a5b8c1f2e17c",
+            "title": "Comment résilier mon contrat ?",
+            "audience": null,
+            "questions": [
+              "Comment résilier mon contrat ?"
+            ],
+            "covers": null,
+            "origin": "knowdesk",
+            "originDetail": "base_existante",
+            "modifiedByUser": false,
+            "sourcesStatus": null,
+            "passagesCount": 1,
+            "documentsCount": 1,
+            "documents": [
+              {
+                "documentId": "doc_base",
+                "documentPath": "FAQ_existante.md",
+                "passages": [
+                  {
+                    "excerpt": "## Comment résilier mon contrat ?",
+                    "location": "Votre contrat › Comment résilier mon contrat ?"
+                  }
+                ]
+              }
+            ],
+            "answersCount": 0,
+            "canSplit": false
+          },
+          {
+            "id": "c760a046-e717-45be-9de4-84b62277aa6d",
+            "title": "Quels moyens de paiement sont acceptés ?",
+            "audience": null,
+            "questions": [
+              "Quels moyens de paiement sont acceptés ?"
+            ],
+            "covers": null,
+            "origin": "knowdesk",
+            "originDetail": "base_existante",
+            "modifiedByUser": false,
+            "sourcesStatus": null,
+            "passagesCount": 3,
+            "documentsCount": 2,
+            "documents": [
+              {
+                "documentId": "doc_base",
+                "documentPath": "FAQ_existante.md",
+                "passages": [
+                  {
+                    "excerpt": "## Quels moyens de paiement sont acceptés ?",
+                    "location": "Votre contrat › Quels moyens de paiement sont acceptés ?"
+                  },
+                  {
+                    "excerpt": "Le prélèvement, la carte bancaire et le chèque sont acceptés.",
+                    "location": "Votre contrat › Quels moyens de paiement sont acceptés ?"
+                  }
+                ]
+              },
+              {
+                "documentId": "doc_cgv",
+                "documentPath": "CGV_2024.pdf",
+                "passages": [
+                  {
+                    "excerpt": "Plusieurs moyens de paiement sont acceptés.",
+                    "location": "page 2"
+                  }
+                ]
+              }
+            ],
+            "answersCount": 0,
+            "canSplit": true
+          },
+          {
+            "id": "62091ef6-48e1-4140-9d2c-0c7308fc6c98",
+            "title": "Peut-on payer en espèces ?",
+            "audience": null,
+            "questions": [
+              "Peut-on payer en espèces ?"
+            ],
+            "covers": null,
+            "origin": "utilisateur",
+            "originDetail": "user",
+            "modifiedByUser": false,
+            "sourcesStatus": "aucune",
+            "passagesCount": 0,
+            "documentsCount": 0,
+            "documents": [],
+            "answersCount": 0,
+            "canSplit": false
+          }
+        ]
+      },
+      {
+        "id": "65c3b702-5f91-41eb-af5e-382270420368",
+        "name": "Contrat et tarifs",
+        "position": 1,
+        "origin": "knowdesk",
+        "isNew": false,
+        "modifiedByUser": false,
+        "articleCount": 5,
+        "suggestions": null,
+        "articles": [
+          {
+            "id": "4330878b-8e60-42b5-a288-fd6c5c285dfc",
+            "title": "Quel est le délai de mise en service ?",
+            "audience": null,
+            "questions": [
+              "Quel est le délai de mise en service ?",
+              "Quels sont les délais de résiliation et de remboursement ?"
+            ],
+            "covers": null,
+            "origin": "knowdesk",
+            "originDetail": "plan_sujets",
+            "modifiedByUser": false,
+            "sourcesStatus": null,
+            "passagesCount": 4,
+            "documentsCount": 1,
+            "documents": [
+              {
+                "documentId": "doc_grille_v2",
+                "documentPath": "Grille_tarifaire_2026-09.pdf",
+                "passages": [
+                  {
+                    "excerpt": "Frais de mise en service : 45 jours.",
+                    "location": "page 2"
+                  },
+                  {
+                    "excerpt": "Remboursement sous 21 jours.",
+                    "location": "page 2"
+                  },
+                  {
+                    "excerpt": "Résiliation sous 15 jours.",
+                    "location": "page 2"
+                  },
+                  {
+                    "excerpt": "Préavis de 60 jours avant une hausse.",
+                    "location": "page 2"
+                  }
+                ]
+              }
+            ],
+            "answersCount": 4,
+            "canSplit": true
+          },
+          {
+            "id": "8f4d32ee-43ec-4d50-b8ea-860ac409dc4b",
+            "title": "De combien de jours le client dispose-t-il pour se rétracter ?",
+            "audience": null,
+            "questions": [
+              "De combien de jours le client dispose-t-il pour se rétracter ?"
+            ],
+            "covers": null,
+            "origin": "knowdesk",
+            "originDetail": "plan_sujets",
+            "modifiedByUser": false,
+            "sourcesStatus": null,
+            "passagesCount": 1,
+            "documentsCount": 1,
+            "documents": [
+              {
+                "documentId": "doc_cgv",
+                "documentPath": "CGV_2024.pdf",
+                "passages": [
+                  {
+                    "excerpt": "Le client dispose de 14 jours pour se rétracter.",
+                    "location": "page 2"
+                  }
+                ]
+              }
+            ],
+            "answersCount": 1,
+            "canSplit": false
+          },
+          {
+            "id": "a5768c75-f8e8-4009-a5e0-e4bfd42f68b8",
+            "title": "Combien de temps dure l'offre de bienvenue ?",
+            "audience": null,
+            "questions": [
+              "Combien de temps dure l'offre de bienvenue ?"
+            ],
+            "covers": null,
+            "origin": "knowdesk",
+            "originDetail": "plan_sujets",
+            "modifiedByUser": false,
+            "sourcesStatus": null,
+            "passagesCount": 2,
+            "documentsCount": 1,
+            "documents": [
+              {
+                "documentId": "doc_offre",
+                "documentPath": "Fiche_offre_Confort.docx",
+                "passages": [
+                  {
+                    "excerpt": "L'offre de bienvenue dure 90 jours.",
+                    "location": "Conditions"
+                  },
+                  {
+                    "excerpt": "Offre de bienvenue valable 90 jours.",
+                    "location": "Conditions"
+                  }
+                ]
+              }
+            ],
+            "answersCount": 2,
+            "canSplit": false
+          },
+          {
+            "id": "bbe79813-2133-424f-ba14-364f4843aef7",
+            "title": "Que comprend l'offre Pro pour les professionnels ?",
+            "audience": "Professionnels",
+            "questions": [
+              "Que comprend l'offre Pro pour les professionnels ?"
+            ],
+            "covers": null,
+            "origin": "knowdesk",
+            "originDetail": "plan_sujets",
+            "modifiedByUser": false,
+            "sourcesStatus": null,
+            "passagesCount": 2,
+            "documentsCount": 1,
+            "documents": [
+              {
+                "documentId": "doc_gamme",
+                "documentPath": "Presentation_gamme.pdf",
+                "passages": [
+                  {
+                    "excerpt": "Offre Pro : un interlocuteur dédié pour les professionnels.",
+                    "location": "page 3"
+                  },
+                  {
+                    "excerpt": "La souscription en ligne prend 5 jours.",
+                    "location": "page 2"
+                  }
+                ]
+              }
+            ],
+            "answersCount": 0,
+            "canSplit": false
+          },
+          {
+            "id": "d174dad3-da93-48f4-adbb-a4364b8f6c1e",
+            "title": "Comment une collectivité souscrit-elle ?",
+            "audience": "Collectivités",
+            "questions": [
+              "Comment une collectivité souscrit-elle ?"
+            ],
+            "covers": null,
+            "origin": "knowdesk",
+            "originDetail": "plan_complement",
+            "modifiedByUser": false,
+            "sourcesStatus": null,
+            "passagesCount": 2,
+            "documentsCount": 1,
+            "documents": [
+              {
+                "documentId": "doc_formation",
+                "documentPath": "Support_formation_conseillers.pdf",
+                "passages": [
+                  {
+                    "excerpt": "Pour les collectivités, la souscription passe par un bon de commande signé.",
+                    "location": "page 3"
+                  },
+                  {
+                    "excerpt": "Le client dispose de 7 jours pour se rétracter. La souscription en ligne prend 3 jours.",
+                    "location": "page 2"
+                  }
+                ]
+              }
+            ],
+            "answersCount": 0,
+            "canSplit": false
+          }
+        ]
+      },
+      {
+        "id": "296db8e6-b896-4415-92eb-1d064c87337e",
+        "name": "Réclamations",
+        "position": 2,
+        "origin": "knowdesk",
+        "isNew": false,
+        "modifiedByUser": false,
+        "articleCount": 2,
+        "suggestions": null,
+        "articles": [
+          {
+            "id": "a9503f8c-980c-4290-8faa-470806777857",
+            "title": "Sous quel délai répond-on à une réclamation écrite ?",
+            "audience": null,
+            "questions": [
+              "Sous quel délai répond-on à une réclamation écrite ?",
+              "Comment une réclamation est-elle traitée ?"
+            ],
+            "covers": null,
+            "origin": "knowdesk",
+            "originDetail": "plan_sujets",
+            "modifiedByUser": false,
+            "sourcesStatus": null,
+            "passagesCount": 2,
+            "documentsCount": 1,
+            "documents": [
+              {
+                "documentId": "doc_proc_recl",
+                "documentPath": "Procedure_reclamations.pdf",
+                "passages": [
+                  {
+                    "excerpt": "Réponse à une réclamation écrite sous 10 jours ouvrés.",
+                    "location": "page 2"
+                  },
+                  {
+                    "excerpt": "Escalade au niveau 2 après 5 jours.",
+                    "location": "page 2"
+                  }
+                ]
+              }
+            ],
+            "answersCount": 0,
+            "canSplit": true
+          },
+          {
+            "id": "ac4b39f7-2538-45d8-964e-6d06a44ac85e",
+            "title": "Sous quel délai rappelle-t-on un client ?",
+            "audience": null,
+            "questions": [
+              "Sous quel délai rappelle-t-on un client ?"
+            ],
+            "covers": "Le délai de rappel",
+            "origin": "utilisateur",
+            "originDetail": "user",
+            "modifiedByUser": false,
+            "sourcesStatus": "trouvees",
+            "passagesCount": 2,
+            "documentsCount": 2,
+            "documents": [
+              {
+                "documentId": "doc_proc_recl",
+                "documentPath": "Procedure_reclamations.pdf",
+                "passages": [
+                  {
+                    "excerpt": "Réponse à une réclamation écrite sous 10 jours ouvrés. Rappel du client sous 2 jours.",
+                    "location": "page 2"
+                  }
+                ]
+              },
+              {
+                "documentId": "doc_proc_tel",
+                "documentPath": "Procedure_accueil_telephonique.pdf",
+                "passages": [
+                  {
+                    "excerpt": "Réponse à une réclamation sous 15 jours. Rappel du client sous 3 jours.",
+                    "location": "page 2"
+                  }
+                ]
+              }
+            ],
+            "answersCount": 0,
+            "canSplit": false
+          }
+        ]
+      },
+      {
+        "id": "177a51d9-f8e2-4f12-a362-5cdcedba7f9b",
+        "name": "Démarches en ligne",
+        "position": 3,
+        "origin": "utilisateur",
+        "isNew": true,
+        "modifiedByUser": false,
+        "articleCount": 0,
+        "suggestions": null,
+        "articles": []
+      }
+    ],
+    "launch": {
+      "allowed": true,
+      "message": null
+    }
+  },
+  "error": null
+}

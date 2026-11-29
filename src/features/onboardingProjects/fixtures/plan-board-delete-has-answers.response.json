@@ -1,0 +1,7 @@
+{
+  "data": null,
+  "error": {
+    "code": "ARTICLE_HAS_ANSWERS",
+    "message": "Cet article porte 4 réponses de l'étape Questions. Si vous le supprimez, elles ne seront reprises dans aucun article."
+  }
+}

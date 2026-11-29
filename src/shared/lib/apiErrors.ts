@@ -34,6 +34,13 @@ const ERROR_MESSAGES: Record<string, string> = {
   CONTEXT_UNAVAILABLE:   'La fiche de cadrage n\'est pas encore disponible. Réessayez dans quelques minutes.',
   CONTEXT_PREFILLING:    'KnowDesk prépare encore votre fiche : elle sera modifiable dans un instant.',
   TYPE_MOVE_IMPOSSIBLE:  'Ce type est déjà à cette extrémité de la liste.',
+  // Plan de la base (lot 4). ARTICLE_HAS_ANSWERS garde le message du back, qui donne le nombre de
+  // réponses ; le titre manquant d'un article est refusé à l'écran, avant tout envoi.
+  PLAN_EXISTS:            'Le plan de cette analyse est déjà prêt. Un nouveau plan se prépare après une nouvelle analyse.',
+  PLAN_BOARD_UNAVAILABLE: 'La modification du plan n\'est pas encore disponible. Réessayez dans quelques minutes.',
+  PLAN_VALIDATED:         'Ce plan est validé : la rédaction des articles est lancée.',
+  SOURCES_PENDING:        'KnowDesk cherche encore les sources d\'un article : attendez la fin de la recherche.',
+  SUGGESTIONS_PENDING:    'KnowDesk prépare déjà des suggestions pour cette catégorie.',
   DOCUMENT_FIELDS_UNAVAILABLE: 'Le type, l\'usage et la date des documents ne se modifient pas encore. Réessayez dans quelques minutes.',
 };
 

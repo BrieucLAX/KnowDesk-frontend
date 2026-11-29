@@ -1,0 +1,67 @@
+/* Étape 4 « Le plan de votre base » (lot 4, maquette Plan.dc.html). Tokens de tokens.css seulement ;
+   la prune passe par Origin.tsx (KnowDeskMention, KnowDeskBlock), jamais ici. */
+.pb { display: flex; flex-direction: column; gap: var(--space-4); }
+.pb-muted, .pb-meta, .pb-count, .pb-summary, .pb-note { color: var(--ink-muted); font-size: 13px; line-height: 20px; }
+.pb-summary { margin: 0; }
+.pb-note { margin: 0; padding: 0 var(--space-6) var(--space-2); }
+.pb-note--danger, .pb-danger { color: var(--danger); font-weight: 600; }
+
+.pb-discarded { background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 12px var(--space-4); }
+.pb-discarded__line { margin: 0; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: 14px; }
+.pb-discarded__line > span { flex: 1 1 320px; }
+.pb-discarded__icon { flex: none; color: var(--info); }
+.pb-discarded__list { margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--space-2); }
+
+.pb-doc { font-size: 13px; font-weight: 600; color: var(--ink); }
+.pb-excerpt { margin: 4px 0 0; padding: 6px 12px; border-left: 3px solid var(--line-strong); font-size: 14px; line-height: 22px; color: var(--ink); white-space: pre-wrap; }
+
+.pb-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+.pb-form { background: var(--surface-raised); border: 2px solid var(--primary); border-radius: var(--radius-lg); padding: 20px var(--space-6); display: flex; flex-direction: column; gap: 12px; }
+.pb-form--article { margin: var(--space-4); border-radius: var(--radius-md); }
+.pb-form__title { font-size: 18px; line-height: 26px; font-weight: 600; }
+.pb-form__actions { display: flex; gap: var(--space-2); justify-content: flex-end; flex-wrap: wrap; }
+
+.pb-cat { background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.pb-cat--over { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-soft); }
+.pb-cat__head { padding: 12px var(--space-6) 12px var(--space-4); display: flex; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 1px solid var(--line); }
+.pb-cat__title { margin: 0; font-size: 18px; line-height: 26px; font-weight: 600; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pb-cat__toggle { font: inherit; color: var(--ink); background: none; border: none; padding: 0; min-height: 44px; display: flex; align-items: center; gap: var(--space-2); cursor: pointer; text-align: left; }
+.pb-cat__tools { display: flex; align-items: center; gap: 12px; flex: none; }
+.pb-cat__empty { margin: 0; padding: var(--space-4) var(--space-6); font-size: 14px; color: var(--ink-muted); border-bottom: 1px solid var(--line); }
+.pb-cat__foot { padding: var(--space-2) var(--space-4); display: flex; gap: var(--space-2); flex-wrap: wrap; }
+
+.pb-icon-btn { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-raised); color: var(--ink); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.pb-icon-btn:focus-visible, .pb-link-btn:focus-visible, .pb-cat__toggle:focus-visible, .pb-article__toggle:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.pb-link-btn { font: inherit; font-size: 13px; font-weight: 600; color: var(--link); background: none; border: none; min-height: 44px; padding: 0 var(--space-2); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.pb-link-btn:disabled { color: var(--ink-muted); cursor: default; }
+
+.pb-articles { margin: 0; padding: 0; list-style: none; }
+.pb-article { border-bottom: 1px solid var(--line); }
+.pb-article__row { padding: 12px var(--space-4) 12px 12px; display: flex; align-items: center; gap: var(--space-2); }
+.pb-grip { flex: none; width: 28px; display: flex; justify-content: center; color: var(--line-strong); cursor: grab; }
+.pb-article__toggle { font: inherit; color: var(--ink); flex: 1 1 auto; min-width: 0; min-height: 44px; background: none; border: none; padding: 0; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 10px; }
+.pb-chev { flex: none; transition: transform var(--t-fast); }
+.pb-chev--open { transform: rotate(90deg); }
+.pb-article__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pb-article__title { font-weight: 600; }
+.pb-meta { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+.pb-article__detail { padding: 0 var(--space-6) 20px 48px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
+@media (max-width: 720px) { .pb-article__detail { grid-template-columns: 1fr; padding-left: var(--space-6); } }
+.pb-col { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.pb-col__title { font-size: 13px; font-weight: 600; color: var(--ink-muted); }
+.pb-list { margin: 0; padding-left: 18px; font-size: 14px; line-height: 22px; }
+.pb-list--plain { list-style: none; padding-left: 0; display: flex; flex-direction: column; gap: 6px; }
+.pb-covers { margin: 6px 0 0; font-size: 14px; color: var(--ink-muted); }
+.pb-source summary { cursor: pointer; font-size: 14px; }
+
+.pb-panel { padding: 0 var(--space-6) var(--space-4) 48px; }
+.pb-inline { display: flex; gap: var(--space-2); flex-wrap: wrap; align-items: center; }
+.pb-inline__field { flex: 1 1 280px; }
+.pb-inline__label { font-size: 13px; font-weight: 600; flex-basis: 100%; }
+.pb-inline__help { flex-basis: 100%; margin: 0; }
+
+.pb-suggestions { margin: 0 var(--space-4) var(--space-2); }
+.pb-suggestions__list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--space-2); }
+.pb-suggestion { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 10px 14px; }
+.pb-suggestion__text { display: flex; flex-direction: column; }

@@ -1,0 +1,7 @@
+{
+  "data": null,
+  "error": {
+    "code": "SOURCES_PENDING",
+    "message": "KnowDesk cherche encore les sources d'un article : attendez la fin de la recherche."
+  }
+}

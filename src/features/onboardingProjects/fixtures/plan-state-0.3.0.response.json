@@ -1,0 +1,17 @@
+{
+  "data": {
+    "id": "d5a02796-461d-4946-b8f6-85f33adea26a",
+    "analysisId": "37486cee-bcec-40cc-ab38-8267817bcd9e",
+    "generation": 1,
+    "status": "succeeded",
+    "stage": "storing",
+    "done": 0,
+    "total": 0,
+    "errorCode": null,
+    "decisionCount": 0,
+    "createdAt": "2026-11-29T11:36:46.657Z",
+    "submittedAt": "2026-11-29T11:36:46.657Z",
+    "finishedAt": "2026-11-29T11:36:46.672Z"
+  },
+  "error": null
+}

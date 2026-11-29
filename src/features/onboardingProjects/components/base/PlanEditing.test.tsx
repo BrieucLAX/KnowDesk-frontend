@@ -279,29 +279,20 @@ describe('Le plan modifié : ce qui a changé, et revenir en arrière', () => {
   });
 });
 
-describe('« Préparer à nouveau le plan » : les modifications ne sont pas reprises', () => {
+describe('Lot 4 (US 4.5) : plus de « Préparer à nouveau le plan »', () => {
   const decision = (cardId: string): Decision => ({
     id: `d-${cardId}`, questionId: cardId, cardId, groupId: null, conflictIds: null, action: { type: 'other_answer' } as Decision['action'],
     supersedesId: null, decidedBy: { id: 'u1', name: 'Experte Elyra' }, decidedAt: '2026-11-13T10:00:00Z', cancelledAt: null, cancelledBy: null,
   });
   const BLOCKING = ['dated_change', 'contradiction', 'probable_error', 'remplacement_version', 'reprise_version_remplacee'];
   const answered = new Map(CARDS.filter(c => BLOCKING.includes(c.nature)).map(c => [c.id, decision(c.id)]));
-  const entry = () => render(
-    <CorrectionEntry projectId="p1" analysisId="a1" schemaVersion="0.16.0" cards={CARDS} current={answered} onOpenBase={() => {}} base={AUDIT.reading.base} />,
-  );
 
-  it('avec des modifications : l\'avertissement le dit avant le lancement', async () => {
+  it('un plan prêt, modifié ou non : « Voir le plan » seulement', async () => {
     mock(MODIFIED);
-    entry();
-    fireEvent.click(await screen.findByRole('button', { name: 'Préparer à nouveau le plan' }));
-    const dialog = await screen.findByRole('dialog', { name: 'Préparer à nouveau le plan ?' });
-    await waitFor(() => expect(within(dialog).getByText(/Vos 10 modifications du plan actuel ne seront pas reprises : le nouveau plan repart de la proposition de Knowdesk/)).toBeInTheDocument());
-  });
-
-  it('sans modification : l\'avertissement d\'avant', async () => {
-    mock(FRESH);
-    entry();
-    fireEvent.click(await screen.findByRole('button', { name: 'Préparer à nouveau le plan' }));
-    expect(await screen.findByText(/Un nouveau plan sera préparé avec vos réponses actuelles\./)).toBeInTheDocument();
+    render(
+      <CorrectionEntry projectId="p1" analysisId="a1" schemaVersion="0.16.0" cards={CARDS} current={answered} onOpenBase={() => {}} base={AUDIT.reading.base} />,
+    );
+    expect(await screen.findByRole('button', { name: 'Voir le plan' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Préparer à nouveau/ })).not.toBeInTheDocument();
   });
 });

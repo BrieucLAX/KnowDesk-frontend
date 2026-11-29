@@ -1,0 +1,938 @@
+{
+  "data": {
+    "planId": "d5a02796-461d-4946-b8f6-85f33adea26a",
+    "schemaVersion": "0.3.0",
+    "plan": {
+      "run": {
+        "calls": 2,
+        "model": "mistral-large-2512",
+        "prompts": [
+          {
+            "prompt_id": "plan_sujets",
+            "prompt_version": 1
+          },
+          {
+            "prompt_id": "plan_complement",
+            "prompt_version": 1
+          }
+        ],
+        "cost_usd": 0.0147,
+        "pipeline_commit": null,
+        "duration_seconds": 1
+      },
+      "chapters": [
+        {
+          "id": "ch_1",
+          "title": "Votre contrat",
+          "origin": "knowdesk",
+          "subject_ids": [
+            "sub_1",
+            "sub_2"
+          ]
+        },
+        {
+          "id": "ch_2",
+          "title": "Contrat et tarifs",
+          "origin": "knowdesk",
+          "subject_ids": [
+            "sub_3",
+            "sub_4",
+            "sub_5",
+            "sub_6",
+            "sub_7"
+          ]
+        },
+        {
+          "id": "ch_3",
+          "title": "Réclamations",
+          "origin": "knowdesk",
+          "subject_ids": [
+            "sub_8"
+          ]
+        }
+      ],
+      "coverage": {
+        "units_total": 25,
+        "units_covered": 10
+      },
+      "subjects": [
+        {
+          "id": "sub_1",
+          "parts": [],
+          "title": "Comment résilier mon contrat ?",
+          "units": [
+            {
+              "kind": "section",
+              "number": null,
+              "document_id": "doc_base",
+              "heading_path": [
+                "Votre contrat",
+                "Comment résilier mon contrat ?"
+              ]
+            }
+          ],
+          "covers": null,
+          "origin": "base_existante",
+          "sources": [
+            {
+              "zone": "text",
+              "format": "md",
+              "excerpt": "## Comment résilier mon contrat ?",
+              "image_id": null,
+              "block_kind": "paragraph",
+              "table_cell": null,
+              "block_index": 0,
+              "document_id": "doc_base",
+              "heading_path": [
+                "Votre contrat",
+                "Comment résilier mon contrat ?"
+              ],
+              "excerpt_origin": "source_text"
+            }
+          ],
+          "audience": null,
+          "card_ids": [],
+          "questions": [
+            "Comment résilier mon contrat ?"
+          ],
+          "chapter_id": "ch_1",
+          "answer_card_ids": []
+        },
+        {
+          "id": "sub_2",
+          "parts": [
+            {
+              "title": "Quels moyens de paiement sont acceptés ?",
+              "units": [
+                {
+                  "kind": "section",
+                  "number": null,
+                  "document_id": "doc_base",
+                  "heading_path": [
+                    "Votre contrat",
+                    "Quels moyens de paiement sont acceptés ?"
+                  ]
+                }
+              ],
+              "sources": [
+                {
+                  "zone": "text",
+                  "format": "md",
+                  "excerpt": "## Quels moyens de paiement sont acceptés ?",
+                  "image_id": null,
+                  "block_kind": "paragraph",
+                  "table_cell": null,
+                  "block_index": 0,
+                  "document_id": "doc_base",
+                  "heading_path": [
+                    "Votre contrat",
+                    "Quels moyens de paiement sont acceptés ?"
+                  ],
+                  "excerpt_origin": "source_text"
+                }
+              ],
+              "audience": null,
+              "card_ids": [],
+              "questions": [
+                "Quels moyens de paiement sont acceptés ?"
+              ],
+              "answer_card_ids": []
+            },
+            {
+              "title": "Quels moyens de paiement sont acceptés ?",
+              "units": [
+                {
+                  "kind": "section",
+                  "number": null,
+                  "document_id": "doc_base",
+                  "heading_path": [
+                    "Votre contrat",
+                    "Quels moyens de paiement sont acceptés ?"
+                  ]
+                },
+                {
+                  "kind": "page",
+                  "number": 2,
+                  "document_id": "doc_cgv",
+                  "heading_path": null
+                }
+              ],
+              "sources": [
+                {
+                  "zone": "text",
+                  "format": "md",
+                  "excerpt": "Le prélèvement, la carte bancaire et le chèque sont acceptés.",
+                  "image_id": null,
+                  "block_kind": "paragraph",
+                  "table_cell": null,
+                  "block_index": 0,
+                  "document_id": "doc_base",
+                  "heading_path": [
+                    "Votre contrat",
+                    "Quels moyens de paiement sont acceptés ?"
+                  ],
+                  "excerpt_origin": "source_text"
+                },
+                {
+                  "page": 2,
+                  "zone": "text",
+                  "format": "pdf",
+                  "excerpt": "Plusieurs moyens de paiement sont acceptés.",
+                  "image_id": null,
+                  "table_cell": null,
+                  "document_id": "doc_cgv",
+                  "excerpt_origin": "source_text"
+                }
+              ],
+              "audience": null,
+              "card_ids": [
+                "card_9724eca5c380db29"
+              ],
+              "questions": [
+                "Quels moyens de paiement sont acceptés ?"
+              ],
+              "answer_card_ids": []
+            }
+          ],
+          "title": "Quels moyens de paiement sont acceptés ?",
+          "units": [
+            {
+              "kind": "section",
+              "number": null,
+              "document_id": "doc_base",
+              "heading_path": [
+                "Votre contrat",
+                "Quels moyens de paiement sont acceptés ?"
+              ]
+            },
+            {
+              "kind": "page",
+              "number": 2,
+              "document_id": "doc_cgv",
+              "heading_path": null
+            }
+          ],
+          "covers": null,
+          "origin": "base_existante",
+          "sources": [
+            {
+              "zone": "text",
+              "format": "md",
+              "excerpt": "## Quels moyens de paiement sont acceptés ?",
+              "image_id": null,
+              "block_kind": "paragraph",
+              "table_cell": null,
+              "block_index": 0,
+              "document_id": "doc_base",
+              "heading_path": [
+                "Votre contrat",
+                "Quels moyens de paiement sont acceptés ?"
+              ],
+              "excerpt_origin": "source_text"
+            },
+            {
+              "zone": "text",
+              "format": "md",
+              "excerpt": "Le prélèvement, la carte bancaire et le chèque sont acceptés.",
+              "image_id": null,
+              "block_kind": "paragraph",
+              "table_cell": null,
+              "block_index": 0,
+              "document_id": "doc_base",
+              "heading_path": [
+                "Votre contrat",
+                "Quels moyens de paiement sont acceptés ?"
+              ],
+              "excerpt_origin": "source_text"
+            },
+            {
+              "page": 2,
+              "zone": "text",
+              "format": "pdf",
+              "excerpt": "Plusieurs moyens de paiement sont acceptés.",
+              "image_id": null,
+              "table_cell": null,
+              "document_id": "doc_cgv",
+              "excerpt_origin": "source_text"
+            }
+          ],
+          "audience": null,
+          "card_ids": [
+            "card_9724eca5c380db29"
+          ],
+          "questions": [
+            "Quels moyens de paiement sont acceptés ?"
+          ],
+          "chapter_id": "ch_1",
+          "answer_card_ids": []
+        },
+        {
+          "id": "sub_3",
+          "parts": [
+            {
+              "title": "Quel est le délai de mise en service ?",
+              "units": [
+                {
+                  "kind": "page",
+                  "number": 2,
+                  "document_id": "doc_grille_v2",
+                  "heading_path": null
+                }
+              ],
+              "sources": [
+                {
+                  "page": 2,
+                  "zone": "text",
+                  "format": "pdf",
+                  "excerpt": "Frais de mise en service : 45 jours.",
+                  "image_id": null,
+                  "table_cell": null,
+                  "document_id": "doc_grille_v2",
+                  "excerpt_origin": "source_text"
+                },
+                {
+                  "page": 2,
+                  "zone": "text",
+                  "format": "pdf",
+                  "excerpt": "Résiliation sous 15 jours.",
+                  "image_id": null,
+                  "table_cell": null,
+                  "document_id": "doc_grille_v2",
+                  "excerpt_origin": "source_text"
+                },
+                {
+                  "page": 2,
+                  "zone": "text",
+                  "format": "pdf",
+                  "excerpt": "Préavis de 60 jours avant une hausse.",
+                  "image_id": null,
+                  "table_cell": null,
+                  "document_id": "doc_grille_v2",
+                  "excerpt_origin": "source_text"
+                }
+              ],
+              "audience": null,
+              "card_ids": [
+                "card_c6a65833e9187042",
+                "card_9ddad872cf81a3cd",
+                "card_7f3977fef8fa6a18"
+              ],
+              "questions": [
+                "Quel est le délai de mise en service ?"
+              ],
+              "answer_card_ids": [
+                "card_c6a65833e9187042",
+                "card_9ddad872cf81a3cd",
+                "card_7f3977fef8fa6a18"
+              ]
+            },
+            {
+              "title": "Quels sont les délais de résiliation et de remboursement ?",
+              "units": [
+                {
+                  "kind": "page",
+                  "number": 2,
+                  "document_id": "doc_grille_v2",
+                  "heading_path": null
+                }
+              ],
+              "sources": [
+                {
+                  "page": 2,
+                  "zone": "text",
+                  "format": "pdf",
+                  "excerpt": "Remboursement sous 21 jours.",
+                  "image_id": null,
+                  "table_cell": null,
+                  "document_id": "doc_grille_v2",
+                  "excerpt_origin": "source_text"
+                }
+              ],
+              "audience": null,
+              "card_ids": [
+                "card_9db2500c6ea6c12c"
+              ],
+              "questions": [
+                "Quels sont les délais de résiliation et de remboursement ?"
+              ],
+              "answer_card_ids": [
+                "card_9db2500c6ea6c12c"
+              ]
+            }
+          ],
+          "title": "Quel est le délai de mise en service ?",
+          "units": [
+            {
+              "kind": "page",
+              "number": 2,
+              "document_id": "doc_grille_v2",
+              "heading_path": null
+            }
+          ],
+          "covers": null,
+          "origin": "plan_sujets",
+          "sources": [
+            {
+              "page": 2,
+              "zone": "text",
+              "format": "pdf",
+              "excerpt": "Frais de mise en service : 45 jours.",
+              "image_id": null,
+              "table_cell": null,
+              "document_id": "doc_grille_v2",
+              "excerpt_origin": "source_text"
+            },
+            {
+              "page": 2,
+              "zone": "text",
+              "format": "pdf",
+              "excerpt": "Remboursement sous 21 jours.",
+              "image_id": null,
+              "table_cell": null,
+              "document_id": "doc_grille_v2",
+              "excerpt_origin": "source_text"
+            },
+            {
+              "page": 2,
+              "zone": "text",
+              "format": "pdf",
+              "excerpt": "Résiliation sous 15 jours.",
+              "image_id": null,
+              "table_cell": null,
+              "document_id": "doc_grille_v2",
+              "excerpt_origin": "source_text"
+            },
+            {
+              "page": 2,
+              "zone": "text",
+              "format": "pdf",
+              "excerpt": "Préavis de 60 jours avant une hausse.",
+              "image_id": null,
+              "table_cell": null,
+              "document_id": "doc_grille_v2",
+              "excerpt_origin": "source_text"
+            }
+          ],
+          "audience": null,
+          "card_ids": [
+            "card_c6a65833e9187042",
+            "card_9ddad872cf81a3cd",
+            "card_9db2500c6ea6c12c",
+            "card_7f3977fef8fa6a18"
+          ],
+          "questions": [
+            "Quel est le délai de mise en service ?",
+            "Quels sont les délais de résiliation et de remboursement ?"
+          ],
+          "chapter_id": "ch_2",
+          "answer_card_ids": [
+            "card_c6a65833e9187042",
+            "card_9ddad872cf81a3cd",
+            "card_9db2500c6ea6c12c",
+            "card_7f3977fef8fa6a18"
+          ]
+        },
+        {
+          "id": "sub_4",
+          "parts": [],
+          "title": "De combien de jours le client dispose-t-il pour se rétracter ?",
+          "units": [
+            {
+              "kind": "page",
+              "number": 2,
+              "document_id": "doc_cgv",
+              "heading_path": null
+            }
+          ],
+          "covers": null,
+          "origin": "plan_sujets",
+          "sources": [
+            {
+              "page": 2,
+              "zone": "text",
+              "format": "pdf",
+              "excerpt": "Le client dispose de 14 jours pour se rétracter.",
+              "image_id": null,
+              "table_cell": null,
+              "document_id": "doc_cgv",
+              "excerpt_origin": "source_text"
+            }
+          ],
+          "audience": null,
+          "card_ids": [
+            "card_76acd2947d0dd7e7"
+          ],
+          "questions": [
+            "De combien de jours le client dispose-t-il pour se rétracter ?"
+          ],
+          "chapter_id": "ch_2",
+          "answer_card_ids": [
+            "card_76acd2947d0dd7e7"
+          ]
+        },
+        {
+          "id": "sub_5",
+          "parts": [],
+          "title": "Combien de temps dure l'offre de bienvenue ?",
+          "units": [
+            {
+              "kind": "section",
+              "number": null,
+              "document_id": "doc_offre",
+              "heading_path": [
+                "Conditions"
+              ]
+            }
+          ],
+          "covers": null,
+          "origin": "plan_sujets",
+          "sources": [
+            {
+              "zone": "text",
+              "format": "docx",
+              "excerpt": "L'offre de bienvenue dure 90 jours.",
+              "image_id": null,
+              "block_kind": "paragraph",
+              "table_cell": null,
+              "block_index": 0,
+              "document_id": "doc_offre",
+              "heading_path": [
+                "Conditions"
+              ],
+              "excerpt_origin": "source_text"
+            },
+            {
+              "zone": "text",
+              "format": "docx",
+              "excerpt": "Offre de bienvenue valable 90 jours.",
+              "image_id": null,
+              "block_kind": "paragraph",
+              "table_cell": null,
+              "block_index": 1,
+              "document_id": "doc_offre",
+              "heading_path": [
+                "Conditions"
+              ],
+              "excerpt_origin": "source_text"
+            }
+          ],
+          "audience": null,
+          "card_ids": [
+            "card_74b13bd01088c1de",
+            "card_c6e1354dd3fceb68"
+          ],
+          "questions": [
+            "Combien de temps dure l'offre de bienvenue ?"
+          ],
+          "chapter_id": "ch_2",
+          "answer_card_ids": [
+            "card_74b13bd01088c1de",
+            "card_c6e1354dd3fceb68"
+          ]
+        },
+        {
+          "id": "sub_6",
+          "parts": [],
+          "title": "Que comprend l'offre Pro pour les professionnels ?",
+          "units": [
+            {
+              "kind": "page",
+              "number": 3,
+              "document_id": "doc_gamme",
+              "heading_path": null
+            },
+            {
+              "kind": "page",
+              "number": 2,
+              "document_id": "doc_gamme",
+              "heading_path": null
+            }
+          ],
+          "covers": null,
+          "origin": "plan_sujets",
+          "sources": [
+            {
+              "page": 3,
+              "zone": "text",
+              "format": "pdf",
+              "excerpt": "Offre Pro : un interlocuteur dédié pour les professionnels.",
+              "image_id": null,
+              "table_cell": null,
+              "document_id": "doc_gamme",
+              "excerpt_origin": "source_text"
+            },
+            {
+              "page": 2,
+              "zone": "text",
+              "format": "pdf",
+              "excerpt": "La souscription en ligne prend 5 jours.",
+              "image_id": null,
+              "table_cell": null,
+              "document_id": "doc_gamme",
+              "excerpt_origin": "source_text"
+            }
+          ],
+          "audience": "Professionnels",
+          "card_ids": [
+            "card_fb1289948f979237"
+          ],
+          "questions": [
+            "Que comprend l'offre Pro pour les professionnels ?"
+          ],
+          "chapter_id": "ch_2",
+          "answer_card_ids": []
+        },
+        {
+          "id": "sub_7",
+          "parts": [],
+          "title": "Comment une collectivité souscrit-elle ?",
+          "units": [
+            {
+              "kind": "page",
+              "number": 3,
+              "document_id": "doc_formation",
+              "heading_path": null
+            },
+            {
+              "kind": "page",
+              "number": 2,
+              "document_id": "doc_formation",
+              "heading_path": null
+            }
+          ],
+          "covers": null,
+          "origin": "plan_complement",
+          "sources": [
+            {
+              "page": 3,
+              "zone": "text",
+              "format": "pdf",
+              "excerpt": "Pour les collectivités, la souscription passe par un bon de commande signé.",
+              "image_id": null,
+              "table_cell": null,
+              "document_id": "doc_formation",
+              "excerpt_origin": "source_text"
+            },
+            {
+              "page": 2,
+              "zone": "text",
+              "format": "pdf",
+              "excerpt": "Le client dispose de 7 jours pour se rétracter. La souscription en ligne prend 3 jours.",
+              "image_id": null,
+              "table_cell": null,
+              "document_id": "doc_formation",
+              "excerpt_origin": "source_text"
+            }
+          ],
+          "audience": "Collectivités",
+          "card_ids": [
+            "card_76acd2947d0dd7e7",
+            "card_fb1289948f979237"
+          ],
+          "questions": [
+            "Comment une collectivité souscrit-elle ?"
+          ],
+          "chapter_id": "ch_2",
+          "answer_card_ids": []
+        },
+        {
+          "id": "sub_8",
+          "parts": [
+            {
+              "title": "Sous quel délai répond-on à une réclamation écrite ?",
+              "units": [
+                {
+                  "kind": "page",
+                  "number": 2,
+                  "document_id": "doc_proc_recl",
+                  "heading_path": null
+                }
+              ],
+              "sources": [
+                {
+                  "page": 2,
+                  "zone": "text",
+                  "format": "pdf",
+                  "excerpt": "Réponse à une réclamation écrite sous 10 jours ouvrés.",
+                  "image_id": null,
+                  "table_cell": null,
+                  "document_id": "doc_proc_recl",
+                  "excerpt_origin": "source_text"
+                }
+              ],
+              "audience": null,
+              "card_ids": [
+                "card_bfce43921b890252"
+              ],
+              "questions": [
+                "Sous quel délai répond-on à une réclamation écrite ?"
+              ],
+              "answer_card_ids": []
+            },
+            {
+              "title": "Comment une réclamation est-elle traitée ?",
+              "units": [
+                {
+                  "kind": "page",
+                  "number": 2,
+                  "document_id": "doc_proc_recl",
+                  "heading_path": null
+                }
+              ],
+              "sources": [
+                {
+                  "page": 2,
+                  "zone": "text",
+                  "format": "pdf",
+                  "excerpt": "Escalade au niveau 2 après 5 jours.",
+                  "image_id": null,
+                  "table_cell": null,
+                  "document_id": "doc_proc_recl",
+                  "excerpt_origin": "source_text"
+                }
+              ],
+              "audience": null,
+              "card_ids": [
+                "card_c6aca74f02f13900"
+              ],
+              "questions": [
+                "Comment une réclamation est-elle traitée ?"
+              ],
+              "answer_card_ids": []
+            }
+          ],
+          "title": "Sous quel délai répond-on à une réclamation écrite ?",
+          "units": [
+            {
+              "kind": "page",
+              "number": 2,
+              "document_id": "doc_proc_recl",
+              "heading_path": null
+            }
+          ],
+          "covers": null,
+          "origin": "plan_sujets",
+          "sources": [
+            {
+              "page": 2,
+              "zone": "text",
+              "format": "pdf",
+              "excerpt": "Réponse à une réclamation écrite sous 10 jours ouvrés.",
+              "image_id": null,
+              "table_cell": null,
+              "document_id": "doc_proc_recl",
+              "excerpt_origin": "source_text"
+            },
+            {
+              "page": 2,
+              "zone": "text",
+              "format": "pdf",
+              "excerpt": "Escalade au niveau 2 après 5 jours.",
+              "image_id": null,
+              "table_cell": null,
+              "document_id": "doc_proc_recl",
+              "excerpt_origin": "source_text"
+            }
+          ],
+          "audience": null,
+          "card_ids": [
+            "card_bfce43921b890252",
+            "card_c6aca74f02f13900"
+          ],
+          "questions": [
+            "Sous quel délai répond-on à une réclamation écrite ?",
+            "Comment une réclamation est-elle traitée ?"
+          ],
+          "chapter_id": "ch_3",
+          "answer_card_ids": []
+        }
+      ],
+      "audiences": [
+        "Particuliers",
+        "Professionnels",
+        "Collectivités"
+      ],
+      "discarded": [
+        {
+          "unit": {
+            "kind": "page",
+            "number": 1,
+            "document_id": "doc_cgv",
+            "heading_path": null
+          },
+          "reason": "no_content",
+          "excerpt": "Conditions générales de vente",
+          "document_path": "CGV_2024.pdf"
+        },
+        {
+          "unit": {
+            "kind": "page",
+            "number": 3,
+            "document_id": "doc_cgv",
+            "heading_path": null
+          },
+          "reason": "internal",
+          "excerpt": "Note interne : ordre du jour de la réunion d'équipe du mardi.",
+          "document_path": "CGV_2024.pdf"
+        },
+        {
+          "unit": {
+            "kind": "page",
+            "number": 1,
+            "document_id": "doc_grille_v1",
+            "heading_path": null
+          },
+          "reason": "no_content",
+          "excerpt": "Grille tarifaire",
+          "document_path": "Grille_tarifaire_2025-08.pdf"
+        },
+        {
+          "unit": {
+            "kind": "page",
+            "number": 2,
+            "document_id": "doc_grille_v1",
+            "heading_path": null
+          },
+          "reason": "other",
+          "excerpt": "Frais de mise en service : 30 jours. Résiliation sous 20 jours.",
+          "document_path": "Grille_tarifaire_2025-08.pdf"
+        },
+        {
+          "unit": {
+            "kind": "page",
+            "number": 1,
+            "document_id": "doc_grille_v2",
+            "heading_path": null
+          },
+          "reason": "no_content",
+          "excerpt": "Grille tarifaire",
+          "document_path": "Grille_tarifaire_2026-09.pdf"
+        },
+        {
+          "unit": {
+            "kind": "page",
+            "number": 1,
+            "document_id": "doc_proc_recl",
+            "heading_path": null
+          },
+          "reason": "no_content",
+          "excerpt": "Procédure de traitement des réclamations",
+          "document_path": "Procedure_reclamations.pdf"
+        },
+        {
+          "unit": {
+            "kind": "page",
+            "number": 3,
+            "document_id": "doc_proc_recl",
+            "heading_path": null
+          },
+          "reason": "internal",
+          "excerpt": "Note interne : ordre du jour de la réunion d'équipe du mardi.",
+          "document_path": "Procedure_reclamations.pdf"
+        },
+        {
+          "unit": {
+            "kind": "page",
+            "number": 1,
+            "document_id": "doc_proc_tel",
+            "heading_path": null
+          },
+          "reason": "no_content",
+          "excerpt": "Accueil téléphonique",
+          "document_path": "Procedure_accueil_telephonique.pdf"
+        },
+        {
+          "unit": {
+            "kind": "page",
+            "number": 2,
+            "document_id": "doc_proc_tel",
+            "heading_path": null
+          },
+          "reason": "other",
+          "excerpt": "Réponse à une réclamation sous 15 jours. Rappel du client sous 3 jours.",
+          "document_path": "Procedure_accueil_telephonique.pdf"
+        },
+        {
+          "unit": {
+            "kind": "page",
+            "number": 1,
+            "document_id": "doc_formation",
+            "heading_path": null
+          },
+          "reason": "no_content",
+          "excerpt": "Support de formation",
+          "document_path": "Support_formation_conseillers.pdf"
+        },
+        {
+          "unit": {
+            "kind": "page",
+            "number": 1,
+            "document_id": "doc_gamme",
+            "heading_path": null
+          },
+          "reason": "no_content",
+          "excerpt": "Présentation de la gamme",
+          "document_path": "Presentation_gamme.pdf"
+        },
+        {
+          "unit": {
+            "kind": "page",
+            "number": 1,
+            "document_id": "doc_courrier",
+            "heading_path": null
+          },
+          "reason": "no_content",
+          "excerpt": "Courrier aux clients",
+          "document_path": "Courrier_clients_hausse.pdf"
+        },
+        {
+          "unit": {
+            "kind": "page",
+            "number": 2,
+            "document_id": "doc_courrier",
+            "heading_path": null
+          },
+          "reason": "other",
+          "excerpt": "Vos prix évoluent au 1er janvier.",
+          "document_path": "Courrier_clients_hausse.pdf"
+        },
+        {
+          "unit": {
+            "kind": "section",
+            "number": null,
+            "document_id": "doc_faq",
+            "heading_path": [
+              "Conditions"
+            ]
+          },
+          "reason": "other",
+          "excerpt": "# Conditions",
+          "document_path": "Memo_equipe.md"
+        },
+        {
+          "unit": {
+            "kind": "section",
+            "number": null,
+            "document_id": "doc_base",
+            "heading_path": [
+              "Votre contrat"
+            ]
+          },
+          "reason": "other",
+          "excerpt": "# Votre contrat",
+          "document_path": "FAQ_existante.md"
+        }
+      ],
+      "decision_ids": [],
+      "generated_at": "2026-11-29T10:00:00Z",
+      "schema_version": "0.3.0",
+      "base_document_ids": [
+        "doc_base"
+      ],
+      "audit_schema_version": "0.17.0"
+    },
+    "createdAt": "2026-11-29T11:36:46.668Z",
+    "commentable": true
+  },
+  "error": null
+}
