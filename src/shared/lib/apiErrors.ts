@@ -30,6 +30,10 @@ const ERROR_MESSAGES: Record<string, string> = {
   AUDIT_NOT_CORRECTABLE:  'Cet audit vient d\'une version précédente de l\'analyse : relancez une analyse pour préparer la nouvelle base.',
   // Documents (lot 2a) : back déployé, migration 66 pas encore appliquée. DOCUMENT_UNREADABLE,
   // INVALID_ARCHIVE et UNSUPPORTED_FORMAT gardent le message du back, qui nomme le fichier.
+  // Contexte métier (lot 2b). CONTEXT_NOT_VALIDATED garde le message du back, qui nomme la rubrique.
+  CONTEXT_UNAVAILABLE:   'La fiche de cadrage n\'est pas encore disponible. Réessayez dans quelques minutes.',
+  CONTEXT_PREFILLING:    'KnowDesk prépare encore votre fiche : elle sera modifiable dans un instant.',
+  TYPE_MOVE_IMPOSSIBLE:  'Ce type est déjà à cette extrémité de la liste.',
   DOCUMENT_FIELDS_UNAVAILABLE: 'Le type, l\'usage et la date des documents ne se modifient pas encore. Réessayez dans quelques minutes.',
 };
 

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { CalendarDays, Trash2 } from 'lucide-react';
+import { CalendarDays, RotateCcw, Trash2 } from 'lucide-react';
 import { Button } from '../../../shared/components/ui/Button';
 import { Select } from '../../../shared/components/ui/Select';
 import { Badge } from '../../../shared/components/ui/StatusBadge';
@@ -12,6 +12,8 @@ interface DocumentItemProps {
   /** Envoie la correction ; rejette en cas d'échec (le message est déjà affiché). */
   onUpdate: (patch: DocumentPatch) => Promise<void>;
   onRemove: () => void;
+  /** Relance le classement d'un document en échec ; rejette en cas d'échec (le message est déjà affiché). */
+  onReclassify?: () => Promise<void>;
 }
 
 const removeTitle = (d: OnboardingDocument) => d.locked ? 'Utilisé par une analyse : il ne peut plus être retiré.' : undefined;
@@ -33,7 +35,7 @@ export function RemoveButton({ document: d, onRemove }: Pick<DocumentItemProps, 
  * « Confirmer le type », ligne de date et sélecteur sur place, menus Usage et Type de document.
  * Pendant son classement, seuls le nom et « Classement en cours… » s'affichent.
  */
-export function DocumentItem({ document: d, types, onUpdate, onRemove }: DocumentItemProps) {
+export function DocumentItem({ document: d, types, onUpdate, onRemove, onReclassify }: DocumentItemProps) {
   const [editingDate, setEditingDate] = useState(false);
   const [draftDate,   setDraftDate]   = useState('');
   const [busy,        setBusy]        = useState(false);
@@ -138,6 +140,15 @@ export function DocumentItem({ document: d, types, onUpdate, onRemove }: Documen
               </Select>
             </label>
           </>
+        )}
+        {d.classificationStatus === 'echec' && onReclassify && (
+          <Button
+            variant="secondary" size="sm" loading={busy}
+            aria-label={`Relancer le classement de ${name}`}
+            onClick={() => { setBusy(true); onReclassify().catch(() => {}).finally(() => setBusy(false)); }}
+          >
+            <RotateCcw size={16} aria-hidden="true" />Relancer le classement
+          </Button>
         )}
         <RemoveButton document={d} onRemove={onRemove} />
       </div>

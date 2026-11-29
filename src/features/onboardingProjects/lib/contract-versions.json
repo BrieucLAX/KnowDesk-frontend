@@ -15,5 +15,8 @@
   },
   "classifications": {
     "accepted": ["0.1.0"]
+  },
+  "prefills": {
+    "accepted": ["0.1.0"]
   }
 }

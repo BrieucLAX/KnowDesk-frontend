@@ -4,13 +4,13 @@ import { Button }     from '../../../shared/components/ui/Button';
 import { Stepper }    from '../../../shared/components/ui/Stepper';
 import { ActionBarHost } from '../../../shared/components/ui/ActionBar';
 import { Skeleton }   from '../../../shared/components/ui/Skeleton';
-import { ConfirmDialog } from '../../../shared/components/ui/ConfirmDialog';
 import { useToast }   from '../../../shared/lib/useToast';
 import { usePolling } from '../../../shared/lib/usePolling';
 import { onboardingApi } from '../api/onboardingApi';
 import { ProjectNameModal } from './ProjectNameModal';
 import { DocumentsTab } from './DocumentsTab';
-import { CadrageTab }   from './CadrageTab';
+import { ContextTab }   from './ContextTab';
+import { contextLead } from '../lib/context';
 import { AnalysisWaiting } from './AnalysisWaiting';
 import { AuditTab }     from './audit/AuditTab';
 import { BaseTab }      from './base/BaseTab';
@@ -58,9 +58,6 @@ export function OnboardingProjectPage({
   const [project,  setProject]  = useState<OnboardingProject | null>(null);
   const [missing,  setMissing]  = useState(false);
   const [renaming, setRenaming] = useState(false);
-  // Fiche de cadrage modifiée et non enregistrée : on confirme avant de quitter l'étape.
-  const [cadrageDirty, setCadrageDirty] = useState(false);
-  const [pendingLeave, setPendingLeave] = useState<(() => void) | null>(null);
   /** La carte à ouvrir dans « Questions », demandée depuis le plan ou la relecture ; oubliée hors de l'étape. */
   const [clarifyCard, setClarifyCard] = useState<string | undefined>(undefined);
   const currentUserId = useAuthStore(s => s.session?.user.id ?? null);
@@ -69,10 +66,8 @@ export function OnboardingProjectPage({
   const knowledgeEnabled = hasModule(organization, 'knowledge');
   useEffect(() => { if (requested !== 'audit') setClarifyCard(undefined); }, [requested]);
 
-  const leave = (action: () => void) => {
-    if (cadrageDirty) setPendingLeave(() => action);
-    else action();
-  };
+  // La fiche s'enregistre au fil de l'eau (lot 2b) : rien à confirmer avant de quitter une étape.
+  const leave = (action: () => void) => action();
 
   /** Relit le projet (compteurs, plafonds, fiche, statut du parcours) après un changement. */
   const reload = useCallback(async () => {
@@ -188,7 +183,8 @@ export function OnboardingProjectPage({
   return (
     <div className="obp-page">
       <div className="obp-parcours-top">
-        <ParcoursHeader back={back} eyebrow={eyebrow} title={step.title} lead={step.lead} overlap />
+        <ParcoursHeader back={back} eyebrow={eyebrow} title={step.title}
+          lead={tab === 'cadrage' ? contextLead(project.documentsCount) : step.lead} overlap />
         <Stepper
           items={STEPS.map(s => ({ id: s.id, label: s.label, icon: s.icon, state: states[s.id] }))}
           value={tab}
@@ -207,8 +203,8 @@ export function OnboardingProjectPage({
       <div className="obp-tab" id="obp-step-panel" aria-label={step.label} role="region">
         {tab === 'documents' && <DocumentsTab project={project} onChanged={reload} onContinue={() => goTo('cadrage')} />}
         {tab === 'cadrage' && (
-          <CadrageTab
-            project={project} onSaved={reload} onDirtyChange={setCadrageDirty}
+          <ContextTab
+            project={project} onLater={onBack} onChanged={reload}
             onAnalysisLaunched={() => { void reload(); onTabChange('audit'); }}
           />
         )}
@@ -227,18 +223,6 @@ export function OnboardingProjectPage({
       </ActionBarHost>
       </ProjectRefreshContext.Provider>
       </CurrentUserContext.Provider>
-
-      {pendingLeave && (
-        <ConfirmDialog
-          title="Quitter sans enregistrer ?"
-          description="Les modifications de la fiche de cadrage seront perdues."
-          confirmLabel="Quitter sans enregistrer"
-          cancelLabel="Rester"
-          variant="danger"
-          onConfirm={() => { const go = pendingLeave; setPendingLeave(null); setCadrageDirty(false); go(); }}
-          onCancel={() => setPendingLeave(null)}
-        />
-      )}
 
       {renaming && (
         <ProjectNameModal
