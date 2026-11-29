@@ -28,6 +28,7 @@ const schemaOf = (version: string) => {
 const SCHEMA = schemaOf('0.1.0');
 const SCHEMA_02 = schemaOf('0.2.0');
 const SCHEMA_03 = schemaOf('0.3.0');
+const SCHEMA_04 = schemaOf('0.4.0');
 
 type Schema = {
   $ref?: string; type?: string | string[]; properties?: Record<string, Schema>; required?: string[];
@@ -103,8 +104,8 @@ describe('Construction 0.1.0 : la fixture d\'Elyra suit le contrat', () => {
     const values = (n: Schema | undefined): unknown[] => [
       ...(n?.enum ?? []), ...(n?.anyOf ?? []).flatMap(values),
     ];
-    // La 0.3.0 élargie (2026-11-25) ajoute la ligne reprise des sources : voir plus bas.
-    expect(values(defs.ToVerify.properties!.reason).sort()).toEqual(Object.keys(TO_VERIFY_LABEL).filter(r => r !== 'restored_from_sources').sort());
+    // La 0.3.0 élargie (2026-11-25) ajoute la ligne reprise des sources : voir plus bas ; la 0.4.0, la phrase mise à jour par une réponse.
+    expect(values(defs.ToVerify.properties!.reason).sort()).toEqual(Object.keys(TO_VERIFY_LABEL).filter(r => r !== 'restored_from_sources' && r !== 'updated_by_answer').sort());
     // La 0.3.0 ajoute la redite (`duplicate`), lue à part : voir plus bas.
     expect(values(defs.RemovedBlock.properties!.reason).sort()).toEqual(Object.keys(REMOVED_LABEL).filter(r => r !== 'duplicate').sort());
     expect(values(defs.BuiltArticle.properties!.empty_reason).filter(v => v !== null).sort()).toEqual(Object.keys(EMPTY_LABEL).sort());
@@ -244,7 +245,16 @@ describe('Construction 0.3.0 : les redites retirées', () => {
   it.skipIf(SCHEMA_03 === undefined)('0.3.0 élargie : chaque raison « À vérifier » a son libellé, ligne reprise comprise', () => {
     const defs = (SCHEMA_03 as Schema).$defs!;
     const values = (n: Schema | undefined): unknown[] => [...(n?.enum ?? []), ...(n?.anyOf ?? []).flatMap(values)];
-    expect(values(defs.ToVerify03.properties!.reason).sort()).toEqual(Object.keys(TO_VERIFY_LABEL).sort());
+    // `updated_by_answer` vient avec la 0.4.0 (test suivant).
+    expect(values(defs.ToVerify03.properties!.reason).sort()).toEqual(Object.keys(TO_VERIFY_LABEL).filter(r => r !== 'updated_by_answer').sort());
+  });
+
+  it.skipIf(SCHEMA_04 === undefined)('0.4.0 (lot 5a) : chaque raison « À vérifier » a son libellé, phrase mise à jour par une réponse comprise', () => {
+    const defs = (SCHEMA_04 as Schema).$defs!;
+    const values = (n: Schema | undefined): unknown[] => [...(n?.enum ?? []), ...(n?.anyOf ?? []).flatMap(values)];
+    const reasons = values(defs.ToVerify04.properties!.reason) as string[];
+    expect(reasons).toContain('updated_by_answer');
+    for (const r of reasons) expect(Object.keys(TO_VERIFY_LABEL)).toContain(r);
   });
 
   it.skipIf(SCHEMA_03 === undefined)('valide contre le schéma publié ; la raison de la redite est connue de l\'écran', () => {

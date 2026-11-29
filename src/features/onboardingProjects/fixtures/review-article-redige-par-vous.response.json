@@ -1,0 +1,28 @@
+{
+  "article": {
+    "id": "6f252478-496d-455f-ba36-a2c40d624ac0",
+    "title": "Comment parrainer un proche ?",
+    "categoryId": "0fe49873-57b9-42d3-857c-d4e632ae4a5f",
+    "status": "relu",
+    "origin": "utilisateur",
+    "usage": "clients_conseillers",
+    "usageOrigin": "knowdesk",
+    "audience": null,
+    "html": "<p>Le parrainage se fait depuis l'espace client.</p>",
+    "textOrigin": "utilisateur",
+    "covers": "Les conditions du parrainage et ce que reçoit le parrain.",
+    "questions": [
+      "Comment parrainer un proche ?"
+    ],
+    "emptyReason": null,
+    "sourceDocuments": [],
+    "phrases": [],
+    "phrasesLeft": 0,
+    "modifiedByUser": true,
+    "reviewedAt": "2026-11-29T16:09:41.636Z"
+  },
+  "summary": {
+    "reviewed": 1,
+    "total": 9
+  }
+}
