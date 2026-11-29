@@ -1,5 +1,21 @@
 export type ArticleStatus  = 'draft' | 'published' | 'archived';
 
+/** Ce qui est signalé aux relecteurs (lot 5b) ; null : relu par le chargé qualité. */
+export type ArticleReviewSignal = 'non_relu' | 'a_completer';
+
+/**
+ * La relecture d'un article publié pour relecture (lot 5b, US 6.1 et 6.2), telle que le back la
+ * rend ; null : jamais publié pour relecture (un conseiller ne voit pas ces articles).
+ */
+export interface ArticleReview {
+  /** Vrai tant que la base n'est pas ouverte : invisible des conseillers et des clients. */
+  inReview: boolean;
+  signal:   ArticleReviewSignal | null;
+  /** Article déjà dans la base, mis à jour par la publication. */
+  replaced: boolean;
+  comments: number;
+}
+
 export interface ArticleVersion {
   version:   number;
   updatedAt: string;
@@ -23,6 +39,7 @@ export interface Article {
   tags?:       string[];     // display_names ; absent si l'API n'a pas hydraté
   /** 'internal' : réservé à l'équipe (carte « Interne · réservé aux agents ») ; absent d'une réponse ancienne. */
   visibility?: 'internal' | 'public';
+  review?:     ArticleReview | null;
 }
 
 export interface ArticleFaq {
@@ -51,4 +68,5 @@ export interface ArticleListItem {
   viewsCount:   number;
   /** 'internal' (défaut) ou 'public' — gouvernance visibilité chatbot. */
   visibility:   'internal' | 'public';
+  review?:      ArticleReview | null;
 }

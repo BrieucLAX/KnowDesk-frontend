@@ -1,6 +1,7 @@
 // Global shared types. Feature-specific types live in features/[name]/types.ts
 
-export type UserRole = 'admin' | 'manager' | 'advisor';
+/** `reviewer` (lot 5b, US 6.2) : relecteur, qui lit, commente et modifie les articles en relecture. */
+export type UserRole = 'admin' | 'manager' | 'advisor' | 'reviewer';
 export type OrgPlan  = 'free'  | 'pro'     | 'enterprise';
 
 export interface User {

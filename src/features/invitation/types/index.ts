@@ -12,7 +12,7 @@ export interface AcceptInvitationErrors {
 /** GET /members/invitations/:token */
 export interface InvitationInfo {
   email:         string;
-  role:          'admin' | 'manager' | 'advisor';
+  role:          'admin' | 'manager' | 'advisor' | 'reviewer';
   orgName:       string;
   expiresAt:     string;
   /** Un compte existe déjà pour cette adresse : il rejoint l'espace avec son mot de passe actuel. */

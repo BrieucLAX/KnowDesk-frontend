@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { ArticleVersionHistory } from './ArticleVersionHistory';
 import '../articles.css';
 import { ArticleFaqSection }    from './ArticleFaqSection';
@@ -15,6 +15,13 @@ import { formatRelative }       from '../../../shared/lib/formatDate';
 import { ArrowLeft, Copy } from 'lucide-react';
 import { Alert } from '../../../shared/components/ui/Alert';
 import { InternalCard } from '../../../shared/components/ui/Origin';
+import { Button } from '../../../shared/components/ui/Button';
+import { Input } from '../../../shared/components/ui/Input';
+import { getErrorMessage } from '../../../shared/lib/apiErrors';
+import { RichTextEditor } from '../../editor/components/RichTextEditor';
+import { reviewApi } from '../api/reviewApi';
+import { ReviewState } from './ReviewMarks';
+import { ArticleComments } from './ArticleComments';
 
 interface ArticlePageProps {
   articleId: string;
@@ -27,6 +34,9 @@ export function ArticlePage({ articleId, onBack, onEdit }: ArticlePageProps) {
   const isAdmin = role === 'admin' || role === 'manager';
   const { state, reload } = useArticle(articleId);
   const toast = useToast();
+  /** Lot 5b : un relecteur modifie sur place le titre et le texte d'un article en relecture. */
+  const [draft, setDraft] = useState<{ title: string; html: string } | null>(null);
+  const [saving, setSaving] = useState(false);
 
   // Tracking analytics : on consigne une vue dès qu'un article est ouvert.
   useEffect(() => {
@@ -78,6 +88,23 @@ if (state.status === 'error') {
 
 
   const article = state.data;
+  const canReviewEdit = role === 'reviewer' && article.review?.inReview === true;
+
+  const saveDraft = async () => {
+    if (!draft) return;
+    if (!draft.title.trim()) { toast.error('Le titre est requis.'); return; }
+    setSaving(true);
+    try {
+      await reviewApi.saveText(article.id, draft.title.trim(), draft.html);
+      setDraft(null);
+      toast.success('Article enregistré.');
+      reload();
+    } catch (err) {
+      toast.error(getErrorMessage(err));
+    } finally {
+      setSaving(false);
+    }
+  };
 
   return (
     <article className="article-page" aria-labelledby="article-title">
@@ -107,6 +134,16 @@ if (state.status === 'error') {
             <button
               type="button"
               onClick={() => onEdit?.(article.id)}
+              className="article-page__edit-btn"
+              aria-label="Modifier cet article"
+            >
+              Modifier
+            </button>
+          )}
+          {canReviewEdit && draft === null && (
+            <button
+              type="button"
+              onClick={() => setDraft({ title: article.title, html: article.content })}
               className="article-page__edit-btn"
               aria-label="Modifier cet article"
             >
@@ -144,7 +181,8 @@ if (state.status === 'error') {
             <p className="article-page__internal-text">Cet article n'est visible que par votre équipe.</p>
           </InternalCard>
         )}
-        {isOlderThan(article.updatedAt, 90) && (
+        <ReviewState review={article.review} />
+        {isOlderThan(article.updatedAt, 90) && !article.review?.inReview && (
           <Alert tone="warning" role="note" className="article-page__stale-warning">
             Cet article n'a pas été mis à jour depuis plus de 90 jours. Vérifiez les informations avant de les communiquer.
           </Alert>
@@ -152,6 +190,19 @@ if (state.status === 'error') {
       </header>
 
       {/* Article body */}
+      {draft !== null ? (
+        <div className="article-review-edit">
+          <Input
+            id="article-review-title" label="Titre" value={draft.title}
+            onChange={e => setDraft(d => d && { ...d, title: e.target.value })}
+          />
+          <RichTextEditor value={draft.html} onChange={html => setDraft(d => d && { ...d, html })} toolbar="review" />
+          <div className="article-review-edit__actions">
+            <Button variant="secondary" size="md" onClick={() => setDraft(null)} disabled={saving}>Annuler</Button>
+            <Button variant="primary" size="md" onClick={() => { void saveDraft(); }} loading={saving}>Enregistrer</Button>
+          </div>
+        </div>
+      ) : (
 <div
   className="article-page__body article-content"
   dangerouslySetInnerHTML={{ __html: sanitizeArticleHtml(article.content) }}
@@ -166,6 +217,10 @@ if (state.status === 'error') {
     }
   }}
 />
+      )}
+
+      {/* Lot 5b : commentaires d'un article publié pour relecture */}
+      {article.review && <ArticleComments articleId={article.id} />}
 
       {/* FAQ section */}
       <ArticleFaqSection faqs={article.faqs ?? []} />

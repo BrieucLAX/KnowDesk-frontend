@@ -1,6 +1,7 @@
 import { useReducer, useEffect, useCallback } from 'react';
 import { apiClient }   from '../../../shared/lib/apiClient';
 import type { Article } from '../types';
+import { readReview } from '../api/reviewApi';
 import type { AsyncState } from '../../../shared/types';
 
 type State  = AsyncState<Article>;
@@ -29,6 +30,7 @@ function adaptArticle(raw: any): Article {
     categoryName: raw.category_name ?? raw.categoryName ?? '',
     faqs:         raw.faqs     ?? [],
     versions:     raw.versions ?? [],
+    review:       readReview(raw.review),
   };
 }
 

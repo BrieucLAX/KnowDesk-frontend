@@ -27,6 +27,7 @@ const ROLE_LABELS: Record<UserRole, string> = {
   admin:   'Administrateur',
   manager: 'Manager',
   advisor: 'Conseiller',
+  reviewer: 'Relecteur',
 };
 
 export function MemberRow({
@@ -76,6 +77,7 @@ export function MemberRow({
             aria-label={`Rôle de ${member.firstName}`}
           >
             <option value="advisor">Conseiller</option>
+            <option value="reviewer">Relecteur</option>
             <option value="manager">Manager</option>
             <option value="admin">Administrateur</option>
           </select>
