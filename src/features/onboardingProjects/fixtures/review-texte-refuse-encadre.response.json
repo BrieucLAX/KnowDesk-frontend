@@ -1,0 +1,10 @@
+{
+  "status": 409,
+  "body": {
+    "data": null,
+    "error": {
+      "code": "ADVISORS_PART_MISSING",
+      "message": "Ce texte contient des informations réservées aux conseillers en dehors de la partie « Réservé aux conseillers ». Placez-les dans cette partie avant de montrer l'article aux clients."
+    }
+  }
+}

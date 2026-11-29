@@ -1,0 +1,24 @@
+{
+  "article": {
+    "id": "909e103c-cf83-455a-a7f8-47ba0ba416b0",
+    "title": "Comment parrainer un proche ?",
+    "categoryId": "127d4940-278c-4c4c-8c24-3fe526ef3d5b",
+    "status": "a_rediger",
+    "origin": "utilisateur",
+    "usage": "clients_conseillers",
+    "usageOrigin": "knowdesk",
+    "audience": null,
+    "html": "",
+    "textOrigin": "knowdesk",
+    "covers": "Les conditions du parrainage et ce que reçoit le parrain.",
+    "questions": [
+      "Comment parrainer un proche ?"
+    ],
+    "emptyReason": "no_source",
+    "sourceDocuments": [],
+    "phrases": [],
+    "phrasesLeft": 0,
+    "modifiedByUser": false,
+    "reviewedAt": null
+  }
+}

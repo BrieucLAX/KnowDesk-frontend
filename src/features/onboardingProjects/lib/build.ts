@@ -69,7 +69,7 @@ export const isBuildActive = (b: Pick<OnboardingBuild, 'status'>) => b.status ==
 // ── Construction 0.1.0 : listes fermées du contrat, en clair ──
 
 export type ToVerifyReason =
-  | 'sentence_below_quotes' | 'joined_passages' | 'dated_change_without_date' | 'restored_from_sources';
+  | 'sentence_below_quotes' | 'joined_passages' | 'dated_change_without_date' | 'restored_from_sources' | 'updated_by_answer';
 
 /**
  * Pourquoi une phrase gardée est « À vérifier ». `restored_from_sources` (construction 0.3.0 élargie,
@@ -81,6 +81,8 @@ export const TO_VERIFY_LABEL: Readonly<Record<ToVerifyReason, string>> = {
   joined_passages:           'cette phrase relie deux passages différents de vos documents.',
   dated_change_without_date: 'elle donne une nouvelle valeur sans sa date d\'effet.',
   restored_from_sources:     'reprise mot pour mot de vos documents, car aucun article ne donnait cette valeur : vérifiez qu\'elle a sa place ici.',
+  // Construction 0.4.0 (lot 5a) : une ligne d'une base existante changée par une réponse de l'étape 3.
+  updated_by_answer:         'cette phrase a été mise à jour d\'après votre réponse.',
 };
 
 export type RemovedReason =
@@ -238,7 +240,8 @@ function blockOf(b: Obj): BuiltBlock | null {
     expert:     b.origin === 'expert' ? expertOf(b.expert) : null,
     toVerify:   objs(b.to_verify).flatMap(m => {
       const reason = oneOf(TO_VERIFY, m.reason);
-      return reason ? [{ reason, passages: strs(m.passages) }] : [];
+      // 0.4.0 : une phrase par entrée (`passage`) ; avant, une liste (`passages`).
+      return reason ? [{ reason, passages: typeof m.passage === 'string' ? [m.passage] : strs(m.passages) }] : [];
     }),
     audience:   b.origin === 'expert' ? null : oneOf(BLOCK_AUDIENCES, b.audience),
   };

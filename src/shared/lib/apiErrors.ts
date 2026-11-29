@@ -41,6 +41,12 @@ const ERROR_MESSAGES: Record<string, string> = {
   PLAN_VALIDATED:         'Ce plan est validé : la rédaction des articles est lancée.',
   SOURCES_PENDING:        'KnowDesk cherche encore les sources d\'un article : attendez la fin de la recherche.',
   SUGGESTIONS_PENDING:    'KnowDesk prépare déjà des suggestions pour cette catégorie.',
+  // Relecture (lot 5a). REVIEW_WOULD_BE_ERASED (« Revenir au plan ») et ARTICLE_HAS_ANSWERS gardent le
+  // message du back, qui dit ce qui sera effacé ; ADVISORS_PART_MISSING (409 sur l'usage et sur le texte)
+  // est le message du back, mot pour mot. ARTICLE_WRITING, ARTICLE_EMPTY, PHRASE_TREATED : message du back.
+  REVIEW_UNAVAILABLE:     'La relecture n\'est pas encore disponible. Réessayez dans quelques minutes.',
+  PLAN_REOPENED:          'Le plan a été rouvert : validez-le pour rédiger à nouveau les articles, puis créez la base.',
+  ADVISORS_PART_MISSING:  'Ce texte contient des informations réservées aux conseillers en dehors de la partie « Réservé aux conseillers ». Placez-les dans cette partie avant de montrer l\'article aux clients.',
   DOCUMENT_FIELDS_UNAVAILABLE: 'Le type, l\'usage et la date des documents ne se modifient pas encore. Réessayez dans quelques minutes.',
 };
 

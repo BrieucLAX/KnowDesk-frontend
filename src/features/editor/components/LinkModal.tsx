@@ -10,6 +10,8 @@ interface LinkModalProps {
   onInsert: (url: string, text: string, isInternal: boolean, articleId?: string) => void;
   onClose:  () => void;
   selectedText?: string;
+  /** Relecture (lot 5a) : liens externes seulement, le seul type que le back garde. */
+  externalOnly?: boolean;
 }
 
 interface ArticleResult {
@@ -17,7 +19,7 @@ interface ArticleResult {
   title: string;
 }
 
-export function LinkModal({ onInsert, onClose, selectedText }: LinkModalProps) {
+export function LinkModal({ onInsert, onClose, selectedText, externalOnly = false }: LinkModalProps) {
   const [tab,         setTab]         = useState<'external' | 'internal'>('external');
   const [url,         setUrl]         = useState('https://');
   const [text,        setText]        = useState(selectedText ?? '');
@@ -79,7 +81,7 @@ export function LinkModal({ onInsert, onClose, selectedText }: LinkModalProps) {
       }
     >
       {/* Tabs */}
-      <div className="link-modal__tabs">
+      {!externalOnly && <div className="link-modal__tabs">
         <button
           type="button"
           className={`link-modal__tab ${tab === 'external' ? 'link-modal__tab--active' : ''}`}
@@ -94,7 +96,7 @@ export function LinkModal({ onInsert, onClose, selectedText }: LinkModalProps) {
         >
           <FileText size={16} />Article KnowDesk
         </button>
-      </div>
+      </div>}
 
       {tab === 'external' ? (
         <>

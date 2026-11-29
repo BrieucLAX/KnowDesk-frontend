@@ -16,6 +16,7 @@ import type { OnboardingPlan, PlanComment, PlanContent, PlanQuota } from '../lib
 import type { BuildComment, BuildContent, BuildsMeta, OnboardingBuild } from '../lib/build';
 import type { PlanEditOp, PlanEditsState } from '../lib/planEdits';
 import type { PlanBoard } from '../lib/planBoard';
+import type { ReviewArticle, ReviewState } from '../lib/review';
 import type { KnowledgeBaseCreation, KnowledgeBasePreview, LatestKnowledgeBaseCreation,
   BuildKnowledgeBaseCreation, BuildKnowledgeBasePreview, BuildKnowledgeBaseState } from '../lib/knowledgeBase';
 
@@ -187,6 +188,37 @@ export const onboardingApi = {
   /** « Valider le plan et rédiger les articles » (US 4.5) : 202, la rédaction lancée. */
   validatePlan: (projectId: string, planId: string) =>
     apiClient.post<{ build: OnboardingBuild }>(`${BASE}/projects/${projectId}/plans/${planId}/validate`, {}),
+
+  // ── Relecture (lot 5a, US 5.1 à 5.5) : chaque écriture rend la relecture entière ──
+  /** 404 REVIEW_NOT_FOUND sans relecture (rédaction 0.3.0 ou avant, plan rouvert) ; 503 REVIEW_UNAVAILABLE avant la migration 70. */
+  getReview: (projectId: string, planId: string) =>
+    apiClient.get<ReviewState>(`${BASE}/projects/${projectId}/plans/${planId}/review`),
+  /** « C'est juste ». */
+  validatePhrase: (projectId: string, planId: string, phraseId: string) =>
+    apiClient.post<ReviewState>(`${BASE}/projects/${projectId}/plans/${planId}/review/phrases/${phraseId}/validate`, {}),
+  /** « Modifier » une phrase : la phrase corrigée remplace l'ancienne. */
+  correctPhrase: (projectId: string, planId: string, phraseId: string, text: string) =>
+    apiClient.post<ReviewState>(`${BASE}/projects/${projectId}/plans/${planId}/review/phrases/${phraseId}/correct`, { text }),
+  /** « Marquer comme relu ». */
+  markReviewed: (projectId: string, planId: string, articleId: string) =>
+    apiClient.post<ReviewState>(`${BASE}/projects/${projectId}/plans/${planId}/review/articles/${articleId}/reviewed`, {}),
+  /** « Modifier l'article » et « Enregistrer l'article » : le HTML, nettoyé par le back. */
+  saveReviewText: (projectId: string, planId: string, articleId: string, html: string) =>
+    apiClient.put<ReviewState>(`${BASE}/projects/${projectId}/plans/${planId}/review/articles/${articleId}/text`, { html }),
+  /** Panneau Public / Usage. */
+  updateReviewArticle: (projectId: string, planId: string, articleId: string, body: { audience?: string | null; usage?: ReviewArticle['usage'] }) =>
+    apiClient.patch<ReviewState>(`${BASE}/projects/${projectId}/plans/${planId}/review/articles/${articleId}`, body),
+  moveReviewArticle: (projectId: string, planId: string, articleId: string, body: { categoryId: string; position?: number }) =>
+    apiClient.post<ReviewState>(`${BASE}/projects/${projectId}/plans/${planId}/review/articles/${articleId}/move`, body),
+  /** 409 ARTICLE_HAS_ANSWERS si l'article porte seul une réponse, puis `confirm`. */
+  deleteReviewArticle: (projectId: string, planId: string, articleId: string, confirm = false) =>
+    apiClient.delete<ReviewState>(`${BASE}/projects/${projectId}/plans/${planId}/review/articles/${articleId}${confirm ? '?confirm=1' : ''}`),
+  /** « Ajouter et rédiger » (US 5.5) : 201, l'article « En rédaction ». */
+  addReviewArticle: (projectId: string, planId: string, body: { title: string; categoryId: string; covers?: string | null; audience?: string | null }) =>
+    apiClient.post<ReviewState>(`${BASE}/projects/${projectId}/plans/${planId}/review/articles`, body),
+  /** « Revenir au plan » : la planche rouverte ; 409 REVIEW_WOULD_BE_ERASED sans `resetReview` s'il y a du travail. */
+  reopenPlan: (projectId: string, planId: string, resetReview = false) =>
+    apiClient.post<PlanBoard>(`${BASE}/projects/${projectId}/plans/${planId}/reopen`, resetReview ? { resetReview: true } : {}),
   /** Le commentaire courant du plan et de chaque sujet commenté. */
   listPlanComments: (projectId: string, planId: string) =>
     apiClient.get<PlanComment[]>(`${BASE}/projects/${projectId}/plans/${planId}/comments`),

@@ -1,0 +1,10 @@
+{
+  "status": 409,
+  "body": {
+    "data": null,
+    "error": {
+      "code": "REVIEW_WOULD_BE_ERASED",
+      "message": "Votre relecture compte déjà 1 article relu et 1 phrase vérifiée. Si vous revenez au plan, ce travail de relecture sera effacé, et tous les articles seront rédigés à nouveau quand vous validerez le plan."
+    }
+  }
+}

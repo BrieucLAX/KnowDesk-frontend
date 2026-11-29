@@ -1,0 +1,405 @@
+{
+  "planId": "6442e332-d0bd-434e-97d2-65b11e5cc0d5",
+  "buildId": "08b077e7-1ce3-43ef-a4f6-2166c9ec0e44",
+  "summary": {
+    "reviewed": 1,
+    "total": 9
+  },
+  "writing": false,
+  "audiences": [
+    "Particuliers",
+    "Professionnels",
+    "Collectivités"
+  ],
+  "categories": [
+    {
+      "id": "b2279176-b90f-488f-a325-65bbbd1a47c0",
+      "name": "Votre contrat",
+      "position": 0,
+      "reviewed": 1,
+      "total": 3,
+      "articles": [
+        {
+          "id": "3c7b0cff-b29c-41c5-bede-8fece789975e",
+          "title": "Comment résilier mon contrat ?",
+          "status": "a_relire",
+          "phrasesLeft": 0
+        },
+        {
+          "id": "01da1742-28c4-45e8-9e1f-21bf9efef725",
+          "title": "Quels moyens de paiement sont acceptés ?",
+          "status": "relu",
+          "phrasesLeft": 0
+        },
+        {
+          "id": "b61aee04-730e-4c10-9dcc-0d76153af144",
+          "title": "Comment parrainer un proche ?",
+          "status": "a_rediger",
+          "phrasesLeft": 0
+        }
+      ]
+    },
+    {
+      "id": "a92acff4-0970-45f0-a106-2614fa621494",
+      "name": "Contrat et tarifs",
+      "position": 1,
+      "reviewed": 0,
+      "total": 5,
+      "articles": [
+        {
+          "id": "7b6e9ed1-f8a0-44f1-808d-48d3a09d95a3",
+          "title": "Quel est le délai de mise en service ?",
+          "status": "a_verifier",
+          "phrasesLeft": 1
+        },
+        {
+          "id": "e7ff801a-4809-4c44-b2c8-3e453007e065",
+          "title": "De combien de jours le client dispose-t-il pour se rétracter ?",
+          "status": "a_relire",
+          "phrasesLeft": 0
+        },
+        {
+          "id": "939a7310-b484-493c-9918-ff6388ef2376",
+          "title": "Combien de temps dure l'offre de bienvenue ?",
+          "status": "a_relire",
+          "phrasesLeft": 0
+        },
+        {
+          "id": "cfd8c66b-6701-47f5-ace7-552027433879",
+          "title": "Que comprend l'offre Pro pour les professionnels ?",
+          "status": "a_relire",
+          "phrasesLeft": 0
+        },
+        {
+          "id": "5cd666b2-458e-40d2-ac7d-02f8b667c4aa",
+          "title": "Comment souscrire en ligne ?",
+          "status": "a_relire",
+          "phrasesLeft": 0
+        }
+      ]
+    },
+    {
+      "id": "a6e096e0-404c-4787-ab2a-4a3b3483ac02",
+      "name": "Réclamations",
+      "position": 2,
+      "reviewed": 0,
+      "total": 1,
+      "articles": [
+        {
+          "id": "124fd70a-3d25-471e-9ca9-09addce8885a",
+          "title": "Sous quel délai répond-on à une réclamation écrite ?",
+          "status": "a_relire",
+          "phrasesLeft": 0
+        }
+      ]
+    }
+  ],
+  "articles": {
+    "3c7b0cff-b29c-41c5-bede-8fece789975e": {
+      "id": "3c7b0cff-b29c-41c5-bede-8fece789975e",
+      "title": "Comment résilier mon contrat ?",
+      "categoryId": "b2279176-b90f-488f-a325-65bbbd1a47c0",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>La résiliation se demande par courrier ou depuis l'espace client.</p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Comment résilier mon contrat ?"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [
+        {
+          "id": "doc_base",
+          "filename": "doc_base",
+          "title": null
+        }
+      ],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null
+    },
+    "7b6e9ed1-f8a0-44f1-808d-48d3a09d95a3": {
+      "id": "7b6e9ed1-f8a0-44f1-808d-48d3a09d95a3",
+      "title": "Quel est le délai de mise en service ?",
+      "categoryId": "a92acff4-0970-45f0-a106-2614fa621494",
+      "status": "a_verifier",
+      "origin": "redaction",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p><mark data-phrase-id=\"c749732e-c28f-4fad-94fa-033613869909\">La mise en service prend 45 jours, et la résiliation se fait sous 15 jours.</mark></p><p>Remboursement sous 21 jours. Préavis de 60 jours avant une hausse.</p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Quel est le délai de mise en service ?",
+        "Quels sont les délais de résiliation et de remboursement ?"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [
+        {
+          "id": "doc_grille_v2",
+          "filename": "Grille_tarifaire_2026-09.pdf",
+          "title": null
+        }
+      ],
+      "phrases": [
+        {
+          "id": "c749732e-c28f-4fad-94fa-033613869909",
+          "text": "La mise en service prend 45 jours, et la résiliation se fait sous 15 jours.",
+          "correctedText": null,
+          "motive": "Cette phrase réunit deux passages de vos documents.",
+          "reason": "joined_passages",
+          "status": "a_verifier",
+          "cardId": null,
+          "sources": [
+            {
+              "documentId": "doc_grille_v2",
+              "filename": "Grille_tarifaire_2026-09.pdf",
+              "title": null,
+              "location": "page 2",
+              "page": 2,
+              "quote": "Frais de mise en service : 45 jours."
+            },
+            {
+              "documentId": "doc_grille_v2",
+              "filename": "Grille_tarifaire_2026-09.pdf",
+              "title": null,
+              "location": "page 2",
+              "page": 2,
+              "quote": "Résiliation sous 15 jours."
+            }
+          ]
+        }
+      ],
+      "phrasesLeft": 1,
+      "modifiedByUser": false,
+      "reviewedAt": null
+    },
+    "124fd70a-3d25-471e-9ca9-09addce8885a": {
+      "id": "124fd70a-3d25-471e-9ca9-09addce8885a",
+      "title": "Sous quel délai répond-on à une réclamation écrite ?",
+      "categoryId": "a6e096e0-404c-4787-ab2a-4a3b3483ac02",
+      "status": "a_relire",
+      "origin": "redaction",
+      "usage": "conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>Réponse à une réclamation écrite sous 10 jours ouvrés.</p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Sous quel délai répond-on à une réclamation écrite ?",
+        "Comment une réclamation est-elle traitée ?"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [
+        {
+          "id": "doc_proc_recl",
+          "filename": "Procedure_reclamations.pdf",
+          "title": null
+        }
+      ],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null
+    },
+    "e7ff801a-4809-4c44-b2c8-3e453007e065": {
+      "id": "e7ff801a-4809-4c44-b2c8-3e453007e065",
+      "title": "De combien de jours le client dispose-t-il pour se rétracter ?",
+      "categoryId": "a92acff4-0970-45f0-a106-2614fa621494",
+      "status": "a_relire",
+      "origin": "redaction",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>Le client dispose de 14 jours pour se rétracter. Plusieurs moyens de paiement sont acceptés.</p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "De combien de jours le client dispose-t-il pour se rétracter ?"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [
+        {
+          "id": "doc_cgv",
+          "filename": "CGV_2024.pdf",
+          "title": null
+        }
+      ],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null
+    },
+    "01da1742-28c4-45e8-9e1f-21bf9efef725": {
+      "id": "01da1742-28c4-45e8-9e1f-21bf9efef725",
+      "title": "Quels moyens de paiement sont acceptés ?",
+      "categoryId": "b2279176-b90f-488f-a325-65bbbd1a47c0",
+      "status": "relu",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>Le prélèvement, la carte et le virement sont acceptés.</p><p>Le client dispose de 14 jours pour se rétracter. Plusieurs moyens de paiement sont acceptés.</p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Quels moyens de paiement sont acceptés ?"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [
+        {
+          "id": "doc_base",
+          "filename": "doc_base",
+          "title": null
+        },
+        {
+          "id": "doc_cgv",
+          "filename": "CGV_2024.pdf",
+          "title": null
+        }
+      ],
+      "phrases": [
+        {
+          "id": "84b6d3d1-a6d0-4625-ae23-d3b7979020b4",
+          "text": "Le prélèvement, la carte bancaire, le chèque et le virement sont acceptés.",
+          "correctedText": "Le prélèvement, la carte et le virement sont acceptés.",
+          "motive": "Cette phrase a été mise à jour d'après votre réponse.",
+          "reason": "updated_by_answer",
+          "status": "corrigee",
+          "cardId": "card_9724eca5c380db29",
+          "sources": [
+            {
+              "documentId": "doc_base",
+              "filename": "doc_base",
+              "title": null,
+              "location": "Votre contrat › Quels moyens de paiement sont acceptés ?",
+              "page": null,
+              "quote": "Le prélèvement, la carte bancaire et le chèque sont acceptés."
+            }
+          ]
+        }
+      ],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null
+    },
+    "939a7310-b484-493c-9918-ff6388ef2376": {
+      "id": "939a7310-b484-493c-9918-ff6388ef2376",
+      "title": "Combien de temps dure l'offre de bienvenue ?",
+      "categoryId": "a92acff4-0970-45f0-a106-2614fa621494",
+      "status": "a_relire",
+      "origin": "redaction",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>L'offre de bienvenue dure 90 jours. Offre de bienvenue valable 90 jours.</p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Combien de temps dure l'offre de bienvenue ?"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [
+        {
+          "id": "doc_offre",
+          "filename": "Fiche_offre_Confort.docx",
+          "title": null
+        }
+      ],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null
+    },
+    "b61aee04-730e-4c10-9dcc-0d76153af144": {
+      "id": "b61aee04-730e-4c10-9dcc-0d76153af144",
+      "title": "Comment parrainer un proche ?",
+      "categoryId": "b2279176-b90f-488f-a325-65bbbd1a47c0",
+      "status": "a_rediger",
+      "origin": "utilisateur",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "",
+      "textOrigin": "knowdesk",
+      "covers": "Les conditions du parrainage et ce que reçoit le parrain.",
+      "questions": [
+        "Comment parrainer un proche ?"
+      ],
+      "emptyReason": "no_source",
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null
+    },
+    "cfd8c66b-6701-47f5-ace7-552027433879": {
+      "id": "cfd8c66b-6701-47f5-ace7-552027433879",
+      "title": "Que comprend l'offre Pro pour les professionnels ?",
+      "categoryId": "a92acff4-0970-45f0-a106-2614fa621494",
+      "status": "a_relire",
+      "origin": "redaction",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": "Professionnels",
+      "html": "<p>Offre Pro : un interlocuteur dédié pour les professionnels.</p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Que comprend l'offre Pro pour les professionnels ?"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [
+        {
+          "id": "doc_gamme",
+          "filename": "Presentation_gamme.pdf",
+          "title": null
+        }
+      ],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null
+    },
+    "5cd666b2-458e-40d2-ac7d-02f8b667c4aa": {
+      "id": "5cd666b2-458e-40d2-ac7d-02f8b667c4aa",
+      "title": "Comment souscrire en ligne ?",
+      "categoryId": "a92acff4-0970-45f0-a106-2614fa621494",
+      "status": "a_relire",
+      "origin": "redaction",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>La souscription en ligne prend 5 jours.</p><div data-type=\"conseillers\"><p>Pour les collectivités, la souscription passe par un bon de commande signé.</p></div>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Comment souscrire en ligne ?"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [
+        {
+          "id": "doc_gamme",
+          "filename": "Presentation_gamme.pdf",
+          "title": null
+        },
+        {
+          "id": "doc_formation",
+          "filename": "Support_formation_conseillers.pdf",
+          "title": "Support de formation des conseillers"
+        }
+      ],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null
+    }
+  }
+}
