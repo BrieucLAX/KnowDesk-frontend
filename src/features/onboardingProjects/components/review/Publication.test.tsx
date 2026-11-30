@@ -15,7 +15,7 @@ vi.mock('../../../editor/components/RichTextEditor', () => ({
 }));
 import { onboardingApi } from '../../api/onboardingApi';
 import { ReviewView } from './ReviewView';
-import { bannerText, FIN_TITLE } from '../../lib/publication';
+import { bannerText, FIN_TITLE, summaryChips } from '../../lib/publication';
 import type { ReviewState } from '../../lib/review';
 import { publication } from '../../fixtures';
 
@@ -133,6 +133,17 @@ describe('US 6.2 – Inviter les relecteurs (écran de fin)', () => {
     expect(onOpenKnowledge).toHaveBeenCalled();
     // La relecture n'est plus montrée.
     expect(screen.queryByRole('complementary', { name: 'Articles' })).not.toBeInTheDocument();
+  });
+
+  it('bilan : une pastille qui vaut 0 n\'est pas montrée (« 0 à compléter · signalé », « 0 relu par vous »)', async () => {
+    const done = publication.done();
+    api.getPublication.mockResolvedValue({ ...done, summary: { ...done.summary!, reviewed: 0, notReviewed: 9, toComplete: 0 } });
+    show();
+    const bilan = await screen.findByRole('region', { name: 'Bilan de la relecture' });
+    expect(bilan).toHaveTextContent('9 non relus · signalés');
+    expect(bilan).not.toHaveTextContent(/à compléter/);
+    expect(bilan).not.toHaveTextContent(/relu par vous|relus par vous/);
+    expect(summaryChips({ reviewed: 0, notReviewed: 0, toComplete: 0 })).toEqual([]);
   });
 
   it('scénario « inviter par e-mail » : deux adresses séparées par une virgule, « Invitations envoyées »', async () => {

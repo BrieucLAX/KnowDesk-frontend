@@ -69,13 +69,14 @@ export function bannerText(s: Pick<PublicationSignals, 'notReviewed' | 'toComple
 export const BANNER_TITLE = 'Prêt à partager avec vos équipes ?';
 export const allReviewed = (s: Pick<PublicationSignals, 'notReviewed' | 'toComplete'>) => s.notReviewed === 0 && s.toComplete === 0;
 
-/** Les trois pastilles du bilan (US 6.2). */
+/** Les pastilles du bilan (US 6.2) ; une pastille qui vaut 0 n'est pas montrée (retours du test du 29/11). */
 export function summaryChips(s: Pick<PublicationSummary, 'reviewed' | 'notReviewed' | 'toComplete'>) {
+  const counts = { reviewed: s.reviewed, notReviewed: s.notReviewed, toComplete: s.toComplete };
   return [
     { key: 'reviewed', tone: 'success' as const, label: `${s.reviewed} relu${s.reviewed > 1 ? 's' : ''} par vous` },
     { key: 'notReviewed', tone: 'warning' as const, label: `${s.notReviewed} non relu${s.notReviewed > 1 ? 's' : ''} · signalé${s.notReviewed > 1 ? 's' : ''}` },
     { key: 'toComplete', tone: 'warning' as const, label: `${s.toComplete} à compléter · signalé${s.toComplete > 1 ? 's' : ''}` },
-  ];
+  ].filter(c => counts[c.key as keyof typeof counts] > 0);
 }
 
 export const FIN_TITLE = 'Votre base est publiée pour relecture';
