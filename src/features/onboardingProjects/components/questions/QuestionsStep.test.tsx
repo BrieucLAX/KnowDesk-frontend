@@ -280,7 +280,8 @@ describe('US 3.2 : répondre à une question', () => {
     const value = within(card).getByRole('button', { name: /Pièce d'identité et justificatif de domicile de moins de 3 mois.*CGV_2024\.pdf · janv\. 2024/ });
     expect(value.closest('.obp-qs-value')).toBeTruthy();
     expect(within(card).getByRole('textbox', { name: q.question })).toBeTruthy();
-    expect(within(card).queryByText('Ce que disent vos documents')).toBeNull();
+    // Audit 0.18.0 : les passages du point restent montrés sous la valeur proposée.
+    expect(within(card).getByText('Ce que disent vos documents')).toBeTruthy();
     fireEvent.click(value);
     await waitFor(() => expect(onboardingApi.answerQuestion).toHaveBeenCalledWith('p1', STATE.analysisId, q.id, { answer: { kind: 'value', valueId: 'g1' }, applyToSameRule: false }));
     await waitFor(() => expect(value.getAttribute('aria-pressed')).toBe('true'));

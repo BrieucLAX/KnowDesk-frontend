@@ -1,0 +1,2373 @@
+{
+  "analysisId": "c02a3656-28be-4254-81cc-063cd5b2020c",
+  "schemaVersion": "0.18.0",
+  "audit": {
+    "run": {
+      "model": "mistral-large-2512",
+      "cost_usd": 0.00416,
+      "prompt_id": "lecture_globale",
+      "prompt_tokens": 2151,
+      "prompt_version": 1,
+      "pipeline_commit": null,
+      "duration_seconds": 0.013,
+      "estimated_tokens": 2041,
+      "completion_tokens": 2056
+    },
+    "base": {
+      "mode": "build",
+      "reason": "none",
+      "document_ids": [],
+      "briefing_excerpt": null
+    },
+    "cards": [
+      {
+        "id": "card_c21aeba71d8578cd",
+        "rank": 1,
+        "check": null,
+        "sides": [
+          {
+            "label": "A",
+            "quotes": [
+              {
+                "kind": "document",
+                "source": {
+                  "zone": "text",
+                  "format": "md",
+                  "excerpt": "Le service client est joignable du lundi au vendredi, de 9 h à 18 h, au 09 00 00 00 00 (appel non surtaxé).",
+                  "image_id": null,
+                  "block_kind": "paragraph",
+                  "table_cell": null,
+                  "block_index": 0,
+                  "document_id": "doc_conditions_generales_vente_lumen_2026_md_4b4de8b2",
+                  "heading_path": [
+                    "Lumen Énergie — Conditions générales de vente (particuliers)",
+                    "6. Service client"
+                  ],
+                  "excerpt_origin": "source_text"
+                },
+                "excerpt_realigned": false
+              }
+            ]
+          },
+          {
+            "label": "B",
+            "quotes": [
+              {
+                "kind": "document",
+                "source": {
+                  "zone": "text",
+                  "format": "md",
+                  "excerpt": "À partir de maintenant, le service client répond au téléphone du lundi au vendredi, de 8 h à 20 h, et le samedi de 9 h à 12 h.",
+                  "image_id": null,
+                  "block_kind": "paragraph",
+                  "table_cell": null,
+                  "block_index": 1,
+                  "document_id": "doc_note_de_service_horaires_md_f3f4dc88",
+                  "heading_path": [
+                    "Note de service — Horaires du service client"
+                  ],
+                  "excerpt_origin": "source_text"
+                },
+                "excerpt_realigned": false
+              },
+              {
+                "kind": "document",
+                "source": {
+                  "zone": "text",
+                  "format": "md",
+                  "excerpt": "Les conseillers répondent au téléphone du lundi au vendredi, de 8 h 30 à 19 h.",
+                  "image_id": null,
+                  "block_kind": "paragraph",
+                  "table_cell": null,
+                  "block_index": 0,
+                  "document_id": "doc_procedure_reclamations_conseillers_mars_2026_md_8fc1bb5c",
+                  "heading_path": [
+                    "Procédure interne — Traitement des réclamations",
+                    "Horaires du service client"
+                  ],
+                  "excerpt_origin": "source_text"
+                },
+                "excerpt_realigned": false
+              }
+            ]
+          }
+        ],
+        "nature": "contradiction",
+        "answers": [
+          "follow_recommendation",
+          "accept_side",
+          "distinct_cases",
+          "same_meaning",
+          "different_subjects",
+          "example_only",
+          "other_answer",
+          "later",
+          "out_of_scope"
+        ],
+        "analysis": {
+          "origin": "model",
+          "reason": "Les horaires du service client téléphonique sont incohérents entre les documents. Les CGV (valables au 1er janvier 2026) indiquent 9 h-18 h du lundi au vendredi, tandis que la note de service (sans date précise mais récente) étend les horaires à 8 h-20 h du lundi au vendredi et ajoute le samedi matin. La procédure interne (mars 2026) mentionne 8 h 30-19 h, ce qui est également différent.",
+          "subject": "Horaires du service client téléphonique",
+          "proposal": "Retirer les horaires des CGV et les remplacer par une référence à la note de service la plus récente (8 h-20 h du lundi au vendredi et 9 h-12 h le samedi). Mettre à jour la procédure interne pour aligner les horaires sur ceux de la note de service. Ajouter une date d'application claire dans la note de service."
+        },
+        "replacement": null,
+        "document_ids": [
+          "doc_conditions_generales_vente_lumen_2026_md_4b4de8b2",
+          "doc_note_de_service_horaires_md_f3f4dc88",
+          "doc_procedure_reclamations_conseillers_mars_2026_md_8fc1bb5c"
+        ],
+        "merged_ranks": [],
+        "value_groups": [],
+        "proposed_side": null,
+        "version_reuse": null,
+        "recommendation": "Retirer les horaires des CGV et les remplacer par une référence à la note de service la plus récente (8 h-20 h du lundi au vendredi et 9 h-12 h le samedi). Mettre à jour la procédure interne pour aligner les horaires sur ceux de la note de service. Ajouter une date d'application claire dans la note de service.",
+        "absent_references": [],
+        "recommended_group": null,
+        "unverified_quotes": [],
+        "recommended_effect": {
+          "basis": "aucune décision structurée pour la nature contradiction",
+          "action": null
+        },
+        "recommendation_origin": "model"
+      },
+      {
+        "id": "card_a21ffa1b910f61b3",
+        "rank": 2,
+        "check": null,
+        "sides": [
+          {
+            "label": "A",
+            "quotes": [
+              {
+                "kind": "document",
+                "source": {
+                  "zone": "text",
+                  "format": "md",
+                  "excerpt": "Lumen Énergie s'engage à répondre à toute réclamation écrite dans un délai de 10 jours ouvrés.",
+                  "image_id": null,
+                  "block_kind": "paragraph",
+                  "table_cell": null,
+                  "block_index": 0,
+                  "document_id": "doc_conditions_generales_vente_lumen_2026_md_4b4de8b2",
+                  "heading_path": [
+                    "Lumen Énergie — Conditions générales de vente (particuliers)",
+                    "5. Réclamations"
+                  ],
+                  "excerpt_origin": "source_text"
+                },
+                "excerpt_realigned": false
+              }
+            ]
+          },
+          {
+            "label": "B",
+            "quotes": [
+              {
+                "kind": "document",
+                "source": {
+                  "zone": "text",
+                  "format": "md",
+                  "excerpt": "La réponse écrite au client doit partir dans un délai de 15 jours ouvrés après la réception de la réclamation.",
+                  "image_id": null,
+                  "block_kind": "paragraph",
+                  "table_cell": null,
+                  "block_index": 0,
+                  "document_id": "doc_procedure_reclamations_conseillers_mars_2026_md_8fc1bb5c",
+                  "heading_path": [
+                    "Procédure interne — Traitement des réclamations",
+                    "Délai de réponse"
+                  ],
+                  "excerpt_origin": "source_text"
+                },
+                "excerpt_realigned": false
+              }
+            ]
+          }
+        ],
+        "nature": "dated_change",
+        "answers": [
+          "follow_recommendation",
+          "retain_value",
+          "adjust",
+          "same_meaning",
+          "different_subjects",
+          "other_answer",
+          "later",
+          "out_of_scope"
+        ],
+        "analysis": {
+          "origin": "model",
+          "reason": "Les CGV (valables au 1er janvier 2026) annoncent un délai de réponse de 10 jours ouvrés, tandis que la procédure interne (mars 2026) impose un délai de 15 jours ouvrés aux conseillers. Cela crée une incohérence entre l'engagement public et la réalité opérationnelle.",
+          "subject": "Délai de réponse aux réclamations",
+          "proposal": "Aligner les CGV sur la procédure interne en modifiant le délai de réponse à 15 jours ouvrés pour refléter la réalité opérationnelle. Notifier les clients de ce changement si nécessaire."
+        },
+        "replacement": null,
+        "document_ids": [
+          "doc_conditions_generales_vente_lumen_2026_md_4b4de8b2",
+          "doc_procedure_reclamations_conseillers_mars_2026_md_8fc1bb5c"
+        ],
+        "merged_ranks": [],
+        "value_groups": [
+          {
+            "id": "g1",
+            "label": "10 jours",
+            "value": "10",
+            "quotes": [
+              {
+                "kind": "document",
+                "source": {
+                  "zone": "text",
+                  "format": "md",
+                  "excerpt": "Lumen Énergie s'engage à répondre à toute réclamation écrite dans un délai de 10 jours ouvrés.",
+                  "image_id": null,
+                  "block_kind": "paragraph",
+                  "table_cell": null,
+                  "block_index": 0,
+                  "document_id": "doc_conditions_generales_vente_lumen_2026_md_4b4de8b2",
+                  "heading_path": [
+                    "Lumen Énergie — Conditions générales de vente (particuliers)",
+                    "5. Réclamations"
+                  ],
+                  "excerpt_origin": "source_text"
+                },
+                "excerpt_realigned": false
+              }
+            ],
+            "dimension": "days"
+          },
+          {
+            "id": "g2",
+            "label": "15 jours",
+            "value": "15",
+            "quotes": [
+              {
+                "kind": "document",
+                "source": {
+                  "zone": "text",
+                  "format": "md",
+                  "excerpt": "La réponse écrite au client doit partir dans un délai de 15 jours ouvrés après la réception de la réclamation.",
+                  "image_id": null,
+                  "block_kind": "paragraph",
+                  "table_cell": null,
+                  "block_index": 0,
+                  "document_id": "doc_procedure_reclamations_conseillers_mars_2026_md_8fc1bb5c",
+                  "heading_path": [
+                    "Procédure interne — Traitement des réclamations",
+                    "Délai de réponse"
+                  ],
+                  "excerpt_origin": "source_text"
+                },
+                "excerpt_realigned": false
+              }
+            ],
+            "dimension": "days"
+          }
+        ],
+        "proposed_side": null,
+        "version_reuse": null,
+        "recommendation": "Recommandation : retenir 15 jours (Procedure reclamations conseillers mars 2026)",
+        "absent_references": [],
+        "recommended_group": "g2",
+        "unverified_quotes": [],
+        "recommended_effect": {
+          "basis": "la recommandation écrit la valeur de ce groupe : 15 jours",
+          "action": {
+            "type": "retain_value",
+            "group": "g2"
+          }
+        },
+        "recommendation_origin": "code"
+      },
+      {
+        "id": "card_6a4e02257ae0c325",
+        "rank": 3,
+        "check": null,
+        "sides": [
+          {
+            "label": "A",
+            "quotes": [
+              {
+                "kind": "document",
+                "source": {
+                  "zone": "table",
+                  "format": "xlsx",
+                  "excerpt": "| Offre | Option | Puissance | Abonnement mensuel TTC (€) | Prix du kWh TTC (€) |\n|---|---|---|---|---|\n| Lumen Fixe | Base | 6 kVA | 13,10 € | 0,1980 € |\n| Lumen Fixe | Base | 9 kVA | 16,40 € | 0,1980 € |\n| Lumen Vert | Base | 6 kVA | 13,80 € | 0,2190 € |\n| Lumen Vert | Base | 9 kVA | 17,20 € | 0,2190 € |",
+                  "image_id": null,
+                  "block_kind": "table",
+                  "table_cell": null,
+                  "block_index": 1,
+                  "document_id": "doc_grille_tarifaire_particuliers_2026_09_01_xlsx_6de6c0a8",
+                  "heading_path": [
+                    "Particuliers"
+                  ],
+                  "excerpt_origin": "source_text"
+                },
+                "excerpt_realigned": false
+              }
+            ]
+          },
+          {
+            "label": "B",
+            "quotes": [
+              {
+                "kind": "document",
+                "source": {
+                  "zone": "text",
+                  "format": "md",
+                  "excerpt": "Abonnement mensuel : 12,50 € (option Base, 6 kVA).\n\n- Prix du kWh : 0,2100 €.",
+                  "image_id": null,
+                  "block_kind": "paragraph",
+                  "table_cell": null,
+                  "block_index": 1,
+                  "document_id": "doc_support_formation_nouveaux_conseillers_2025_03_15_md_966a2bea",
+                  "heading_path": [
+                    "Formation des nouveaux conseillers — Les offres Lumen",
+                    "Les deux offres pour les particuliers",
+                    "Lumen Fixe"
+                  ],
+                  "excerpt_origin": "source_text"
+                },
+                "excerpt_realigned": true
+              },
+              {
+                "kind": "document",
+                "source": {
+                  "zone": "text",
+                  "format": "md",
+                  "excerpt": "Abonnement mensuel : 13,20 € (option Base, 6 kVA).\n\n- Prix du kWh : 0,2250 €.",
+                  "image_id": null,
+                  "block_kind": "paragraph",
+                  "table_cell": null,
+                  "block_index": 1,
+                  "document_id": "doc_support_formation_nouveaux_conseillers_2025_03_15_md_966a2bea",
+                  "heading_path": [
+                    "Formation des nouveaux conseillers — Les offres Lumen",
+                    "Les deux offres pour les particuliers",
+                    "Lumen Vert"
+                  ],
+                  "excerpt_origin": "source_text"
+                },
+                "excerpt_realigned": true
+              }
+            ]
+          }
+        ],
+        "nature": "incomplete_or_outdated",
+        "answers": [
+          "follow_recommendation",
+          "accept_side",
+          "complete",
+          "remove",
+          "up_to_date",
+          "not_a_problem",
+          "other_answer",
+          "later",
+          "out_of_scope"
+        ],
+        "analysis": {
+          "origin": "model",
+          "reason": "Le support de formation (mars 2025) présente des tarifs obsolètes pour les offres Lumen Fixe et Lumen Vert, qui ne correspondent plus à ceux de la grille tarifaire en vigueur (septembre 2026). Cela peut induire en erreur les nouveaux conseillers et les clients.",
+          "subject": "Tarifs des offres Lumen Fixe et Lumen Vert",
+          "proposal": "Retirer ou mettre à jour le support de formation pour refléter les tarifs actuels (grille tarifaire du 1er septembre 2026). Ajouter une mention indiquant que les tarifs sont susceptibles d'évoluer et que la grille tarifaire la plus récente fait foi."
+        },
+        "replacement": null,
+        "document_ids": [
+          "doc_grille_tarifaire_particuliers_2026_09_01_xlsx_6de6c0a8",
+          "doc_support_formation_nouveaux_conseillers_2025_03_15_md_966a2bea"
+        ],
+        "merged_ranks": [],
+        "value_groups": [],
+        "proposed_side": "A",
+        "version_reuse": null,
+        "recommendation": "Retirer ou mettre à jour le support de formation pour refléter les tarifs actuels (grille tarifaire du 1er septembre 2026). Ajouter une mention indiquant que les tarifs sont susceptibles d'évoluer et que la grille tarifaire la plus récente fait foi.",
+        "absent_references": [],
+        "recommended_group": null,
+        "unverified_quotes": [],
+        "recommended_effect": {
+          "basis": "à compléter, la recommandation pour consigne",
+          "action": {
+            "type": "complete"
+          }
+        },
+        "recommendation_origin": "model"
+      },
+      {
+        "id": "card_d23ab09ad2e7b7d3",
+        "rank": 5,
+        "check": null,
+        "sides": [
+          {
+            "label": "A",
+            "quotes": [
+              {
+                "kind": "document",
+                "source": {
+                  "zone": "text",
+                  "format": "md",
+                  "excerpt": "« Y a-t-il des frais de résiliation ? » Non, aucun.",
+                  "image_id": null,
+                  "block_kind": "paragraph",
+                  "table_cell": null,
+                  "block_index": 1,
+                  "document_id": "doc_support_formation_nouveaux_conseillers_2025_03_15_md_966a2bea",
+                  "heading_path": [
+                    "Formation des nouveaux conseillers — Les offres Lumen",
+                    "Questions fréquentes des clients"
+                  ],
+                  "excerpt_origin": "source_text"
+                },
+                "excerpt_realigned": false
+              }
+            ]
+          }
+        ],
+        "nature": "incomplete_or_outdated",
+        "answers": [
+          "follow_recommendation",
+          "complete",
+          "remove",
+          "up_to_date",
+          "not_a_problem",
+          "other_answer",
+          "later",
+          "out_of_scope"
+        ],
+        "analysis": {
+          "origin": "model",
+          "reason": "Bien que cette information soit correcte, elle est incomplète car elle ne précise pas si cette absence de frais s'applique à tous les cas (par exemple, en cas de résiliation anticipée pour un contrat avec engagement). Cela pourrait prêter à confusion pour les conseillers.",
+          "subject": "Mention des frais de résiliation dans les questions fréquentes",
+          "proposal": "Compléter la réponse par : « Non, aucun frais de résiliation ne s'applique, y compris en cas de résiliation anticipée d'un contrat avec engagement. »"
+        },
+        "replacement": null,
+        "document_ids": [
+          "doc_support_formation_nouveaux_conseillers_2025_03_15_md_966a2bea"
+        ],
+        "merged_ranks": [],
+        "value_groups": [],
+        "proposed_side": null,
+        "version_reuse": null,
+        "recommendation": "Compléter la réponse par : « Non, aucun frais de résiliation ne s'applique, y compris en cas de résiliation anticipée d'un contrat avec engagement. »",
+        "absent_references": [],
+        "recommended_group": null,
+        "unverified_quotes": [],
+        "recommended_effect": {
+          "basis": "à compléter, la recommandation pour consigne",
+          "action": {
+            "type": "complete"
+          }
+        },
+        "recommendation_origin": "model"
+      }
+    ],
+    "inventory": [
+      {
+        "path": "Conditions_generales_vente_Lumen_2026.md",
+        "error": null,
+        "scope": null,
+        "title": null,
+        "format": "md",
+        "sha256": "6a9dd42a77ec03705d1674cf3d548d0ba9a5efa233cff9629f88e61e3ded79ad",
+        "status": "parsed",
+        "size_bytes": 1510,
+        "unit_count": 7,
+        "document_id": "doc_conditions_generales_vente_lumen_2026_md_4b4de8b2",
+        "source_type": null,
+        "version_rank": null,
+        "version_group": null
+      },
+      {
+        "path": "Grille_tarifaire_particuliers_2026-09-01.xlsx",
+        "error": null,
+        "scope": null,
+        "title": null,
+        "format": "xlsx",
+        "sha256": "e1d144bd8ca89e01fccdd8b5619a34cc6363f9fbee2572058ca3bbf9037d8c40",
+        "status": "parsed",
+        "size_bytes": 5362,
+        "unit_count": 1,
+        "document_id": "doc_grille_tarifaire_particuliers_2026_09_01_xlsx_6de6c0a8",
+        "source_type": null,
+        "version_rank": null,
+        "version_group": null
+      },
+      {
+        "path": "Note_de_service_horaires.md",
+        "error": null,
+        "scope": null,
+        "title": null,
+        "format": "md",
+        "sha256": "b2375a70d6aefe4a0d9166d2df9c0e96df9149cb04139d6af1132c26677c161f",
+        "status": "parsed",
+        "size_bytes": 386,
+        "unit_count": 1,
+        "document_id": "doc_note_de_service_horaires_md_f3f4dc88",
+        "source_type": null,
+        "version_rank": null,
+        "version_group": null
+      },
+      {
+        "path": "Procedure_reclamations_conseillers_mars_2026.md",
+        "error": null,
+        "scope": null,
+        "title": null,
+        "format": "md",
+        "sha256": "0fdb0992ad89aff9b738080685158115e80ee598596fb120e8b177f0ab37679b",
+        "status": "parsed",
+        "size_bytes": 985,
+        "unit_count": 5,
+        "document_id": "doc_procedure_reclamations_conseillers_mars_2026_md_8fc1bb5c",
+        "source_type": null,
+        "version_rank": null,
+        "version_group": null
+      },
+      {
+        "path": "Support_formation_nouveaux_conseillers_2025-03-15.md",
+        "error": null,
+        "scope": null,
+        "title": null,
+        "format": "md",
+        "sha256": "2cb812014222c7d724e925c0be568a5a064f3c531b37852d62046772e9996fba",
+        "status": "parsed",
+        "size_bytes": 936,
+        "unit_count": 6,
+        "document_id": "doc_support_formation_nouveaux_conseillers_2025_03_15_md_966a2bea",
+        "source_type": null,
+        "version_rank": null,
+        "version_group": null
+      }
+    ],
+    "questions": [
+      {
+        "id": "q_c21aeba71d8578cd",
+        "rule": null,
+        "type": "contradiction",
+        "title": "Horaires d'ouverture du service client téléphonique",
+        "status": "a_repondre",
+        "values": [
+          {
+            "id": "A",
+            "date": "2026-01-01",
+            "label": "Du lundi au vendredi, de 9 h à 18 h",
+            "action": {
+              "side": "A",
+              "type": "accept_side"
+            },
+            "quotes": [
+              {
+                "kind": "document",
+                "source": {
+                  "zone": "text",
+                  "format": "md",
+                  "excerpt": "Le service client est joignable du lundi au vendredi, de 9 h à 18 h, au 09 00 00 00 00 (appel non surtaxé).",
+                  "image_id": null,
+                  "block_kind": "paragraph",
+                  "table_cell": null,
+                  "block_index": 0,
+                  "document_id": "doc_conditions_generales_vente_lumen_2026_md_4b4de8b2",
+                  "heading_path": [
+                    "Lumen Énergie — Conditions générales de vente (particuliers)",
+                    "6. Service client"
+                  ],
+                  "excerpt_origin": "source_text"
+                },
+                "excerpt_realigned": false
+              }
+            ],
+            "document_id": "doc_conditions_generales_vente_lumen_2026_md_4b4de8b2",
+            "document_ids": [
+              "doc_conditions_generales_vente_lumen_2026_md_4b4de8b2"
+            ],
+            "label_origin": "model",
+            "document_type": "conditions_contrats"
+          },
+          {
+            "id": "B",
+            "date": null,
+            "label": "Du lundi au vendredi, de 8 h à 20 h, et le samedi de 9 h à 12 h",
+            "action": {
+              "side": "B",
+              "type": "accept_side"
+            },
+            "quotes": [
+              {
+                "kind": "document",
+                "source": {
+                  "zone": "text",
+                  "format": "md",
+                  "excerpt": "À partir de maintenant, le service client répond au téléphone du lundi au vendredi, de 8 h à 20 h, et le samedi de 9 h à 12 h.",
+                  "image_id": null,
+                  "block_kind": "paragraph",
+                  "table_cell": null,
+                  "block_index": 1,
+                  "document_id": "doc_note_de_service_horaires_md_f3f4dc88",
+                  "heading_path": [
+                    "Note de service — Horaires du service client"
+                  ],
+                  "excerpt_origin": "source_text"
+                },
+                "excerpt_realigned": false
+              },
+              {
+                "kind": "document",
+                "source": {
+                  "zone": "text",
+                  "format": "md",
+                  "excerpt": "Les conseillers répondent au téléphone du lundi au vendredi, de 8 h 30 à 19 h.",
+                  "image_id": null,
+                  "block_kind": "paragraph",
+                  "table_cell": null,
+                  "block_index": 0,
+                  "document_id": "doc_procedure_reclamations_conseillers_mars_2026_md_8fc1bb5c",
+                  "heading_path": [
+                    "Procédure interne — Traitement des réclamations",
+                    "Horaires du service client"
+                  ],
+                  "excerpt_origin": "source_text"
+                },
+                "excerpt_realigned": false
+              }
+            ],
+            "document_id": "doc_note_de_service_horaires_md_f3f4dc88",
+            "document_ids": [
+              "doc_note_de_service_horaires_md_f3f4dc88",
+              "doc_procedure_reclamations_conseillers_mars_2026_md_8fc1bb5c"
+            ],
+            "label_origin": "model",
+            "document_type": null
+          }
+        ],
+        "card_id": "card_c21aeba71d8578cd",
+        "example": "Du lundi au vendredi : de 8 h à 20 h. Le samedi : de 9 h à 12 h.",
+        "category": "contradiction",
+        "question": "Quels sont les horaires d'ouverture du service client par téléphone ?",
+        "required": true,
+        "resolution": null,
+        "text_origin": "model",
+        "document_ids": [
+          "doc_conditions_generales_vente_lumen_2026_md_4b4de8b2",
+          "doc_note_de_service_horaires_md_f3f4dc88",
+          "doc_procedure_reclamations_conseillers_mars_2026_md_8fc1bb5c"
+        ],
+        "context_quotes": [],
+        "free_text_action": "other_answer",
+        "same_rule_question_ids": []
+      },
+      {
+        "id": "q_a21ffa1b910f61b3",
+        "rule": {
+          "kind": "priorite_type",
+          "document_type": "conditions_contrats",
+          "document_type_name": "Conditions générales et contrats",
+          "other_document_type": "procedures_internes",
+          "other_document_type_name": "Procédures internes"
+        },
+        "type": "contradiction",
+        "title": "Délai de réponse aux réclamations écrites",
+        "status": "reglee_auto",
+        "values": [
+          {
+            "id": "g1",
+            "date": "2026-01-01",
+            "label": "10 jours",
+            "action": {
+              "type": "retain_value",
+              "group": "g1"
+            },
+            "quotes": [
+              {
+                "kind": "document",
+                "source": {
+                  "zone": "text",
+                  "format": "md",
+                  "excerpt": "Lumen Énergie s'engage à répondre à toute réclamation écrite dans un délai de 10 jours ouvrés.",
+                  "image_id": null,
+                  "block_kind": "paragraph",
+                  "table_cell": null,
+                  "block_index": 0,
+                  "document_id": "doc_conditions_generales_vente_lumen_2026_md_4b4de8b2",
+                  "heading_path": [
+                    "Lumen Énergie — Conditions générales de vente (particuliers)",
+                    "5. Réclamations"
+                  ],
+                  "excerpt_origin": "source_text"
+                },
+                "excerpt_realigned": false
+              }
+            ],
+            "document_id": "doc_conditions_generales_vente_lumen_2026_md_4b4de8b2",
+            "document_ids": [
+              "doc_conditions_generales_vente_lumen_2026_md_4b4de8b2"
+            ],
+            "label_origin": "code",
+            "document_type": "conditions_contrats"
+          },
+          {
+            "id": "g2",
+            "date": "2026-03-01",
+            "label": "15 jours",
+            "action": {
+              "type": "retain_value",
+              "group": "g2"
+            },
+            "quotes": [
+              {
+                "kind": "document",
+                "source": {
+                  "zone": "text",
+                  "format": "md",
+                  "excerpt": "La réponse écrite au client doit partir dans un délai de 15 jours ouvrés après la réception de la réclamation.",
+                  "image_id": null,
+                  "block_kind": "paragraph",
+                  "table_cell": null,
+                  "block_index": 0,
+                  "document_id": "doc_procedure_reclamations_conseillers_mars_2026_md_8fc1bb5c",
+                  "heading_path": [
+                    "Procédure interne — Traitement des réclamations",
+                    "Délai de réponse"
+                  ],
+                  "excerpt_origin": "source_text"
+                },
+                "excerpt_realigned": false
+              }
+            ],
+            "document_id": "doc_procedure_reclamations_conseillers_mars_2026_md_8fc1bb5c",
+            "document_ids": [
+              "doc_procedure_reclamations_conseillers_mars_2026_md_8fc1bb5c"
+            ],
+            "label_origin": "code",
+            "document_type": "procedures_internes"
+          }
+        ],
+        "card_id": "card_a21ffa1b910f61b3",
+        "example": "Réclamation écrite : 10 jours ouvrés ou 15 jours ouvrés selon la procédure applicable.",
+        "category": "remplace_prioritaire",
+        "question": "Quel est le délai de réponse à une réclamation écrite ?",
+        "required": true,
+        "resolution": {
+          "retained_value_id": "g1",
+          "discarded_value_ids": [
+            "g2"
+          ]
+        },
+        "text_origin": "model",
+        "document_ids": [
+          "doc_conditions_generales_vente_lumen_2026_md_4b4de8b2",
+          "doc_procedure_reclamations_conseillers_mars_2026_md_8fc1bb5c"
+        ],
+        "context_quotes": [],
+        "free_text_action": "other_answer",
+        "same_rule_question_ids": []
+      },
+      {
+        "id": "q_6a4e02257ae0c325",
+        "rule": null,
+        "type": "incomplet",
+        "title": "Tarifs des offres Lumen Fixe et Lumen Vert",
+        "status": "a_repondre",
+        "values": [
+          {
+            "id": "A",
+            "date": "2026-09-01",
+            "label": "Lumen Fixe · Base · 6 kVA · 13,10 € · 0,1980 € …",
+            "action": {
+              "side": "A",
+              "type": "accept_side"
+            },
+            "quotes": [
+              {
+                "kind": "document",
+                "source": {
+                  "zone": "table",
+                  "format": "xlsx",
+                  "excerpt": "| Offre | Option | Puissance | Abonnement mensuel TTC (€) | Prix du kWh TTC (€) |\n|---|---|---|---|---|\n| Lumen Fixe | Base | 6 kVA | 13,10 € | 0,1980 € |\n| Lumen Fixe | Base | 9 kVA | 16,40 € | 0,1980 € |\n| Lumen Vert | Base | 6 kVA | 13,80 € | 0,2190 € |\n| Lumen Vert | Base | 9 kVA | 17,20 € | 0,2190 € |",
+                  "image_id": null,
+                  "block_kind": "table",
+                  "table_cell": null,
+                  "block_index": 1,
+                  "document_id": "doc_grille_tarifaire_particuliers_2026_09_01_xlsx_6de6c0a8",
+                  "heading_path": [
+                    "Particuliers"
+                  ],
+                  "excerpt_origin": "source_text"
+                },
+                "excerpt_realigned": false
+              }
+            ],
+            "document_id": "doc_grille_tarifaire_particuliers_2026_09_01_xlsx_6de6c0a8",
+            "document_ids": [
+              "doc_grille_tarifaire_particuliers_2026_09_01_xlsx_6de6c0a8"
+            ],
+            "label_origin": "code",
+            "document_type": "tarifs"
+          }
+        ],
+        "card_id": "card_6a4e02257ae0c325",
+        "example": "« Lumen Fixe · Base · 6 kVA · 13,10 € · 0,1980 € … » est juste, sauf dans tel cas, où il faut retenir …",
+        "category": "incomplet",
+        "question": "Quels sont les tarifs actuels des offres Lumen Fixe et Lumen Vert pour les particuliers ?",
+        "required": false,
+        "resolution": null,
+        "text_origin": "code",
+        "document_ids": [
+          "doc_grille_tarifaire_particuliers_2026_09_01_xlsx_6de6c0a8",
+          "doc_support_formation_nouveaux_conseillers_2025_03_15_md_966a2bea"
+        ],
+        "context_quotes": [
+          {
+            "kind": "document",
+            "source": {
+              "zone": "table",
+              "format": "xlsx",
+              "excerpt": "| Offre | Option | Puissance | Abonnement mensuel TTC (€) | Prix du kWh TTC (€) |\n|---|---|---|---|---|\n| Lumen Fixe | Base | 6 kVA | 13,10 € | 0,1980 € |\n| Lumen Fixe | Base | 9 kVA | 16,40 € | 0,1980 € |\n| Lumen Vert | Base | 6 kVA | 13,80 € | 0,2190 € |\n| Lumen Vert | Base | 9 kVA | 17,20 € | 0,2190 € |",
+              "image_id": null,
+              "block_kind": "table",
+              "table_cell": null,
+              "block_index": 1,
+              "document_id": "doc_grille_tarifaire_particuliers_2026_09_01_xlsx_6de6c0a8",
+              "heading_path": [
+                "Particuliers"
+              ],
+              "excerpt_origin": "source_text"
+            },
+            "excerpt_realigned": false
+          },
+          {
+            "kind": "document",
+            "source": {
+              "zone": "text",
+              "format": "md",
+              "excerpt": "Abonnement mensuel : 12,50 € (option Base, 6 kVA).\n\n- Prix du kWh : 0,2100 €.",
+              "image_id": null,
+              "block_kind": "paragraph",
+              "table_cell": null,
+              "block_index": 1,
+              "document_id": "doc_support_formation_nouveaux_conseillers_2025_03_15_md_966a2bea",
+              "heading_path": [
+                "Formation des nouveaux conseillers — Les offres Lumen",
+                "Les deux offres pour les particuliers",
+                "Lumen Fixe"
+              ],
+              "excerpt_origin": "source_text"
+            },
+            "excerpt_realigned": true
+          },
+          {
+            "kind": "document",
+            "source": {
+              "zone": "text",
+              "format": "md",
+              "excerpt": "Abonnement mensuel : 13,20 € (option Base, 6 kVA).\n\n- Prix du kWh : 0,2250 €.",
+              "image_id": null,
+              "block_kind": "paragraph",
+              "table_cell": null,
+              "block_index": 1,
+              "document_id": "doc_support_formation_nouveaux_conseillers_2025_03_15_md_966a2bea",
+              "heading_path": [
+                "Formation des nouveaux conseillers — Les offres Lumen",
+                "Les deux offres pour les particuliers",
+                "Lumen Vert"
+              ],
+              "excerpt_origin": "source_text"
+            },
+            "excerpt_realigned": true
+          }
+        ],
+        "free_text_action": "complete",
+        "same_rule_question_ids": []
+      },
+      {
+        "id": "q_d23ab09ad2e7b7d3",
+        "rule": null,
+        "type": "incomplet",
+        "title": "Frais de résiliation des contrats",
+        "status": "a_repondre",
+        "values": [],
+        "card_id": "card_d23ab09ad2e7b7d3",
+        "example": null,
+        "category": "incomplet",
+        "question": "Y a-t-il des frais de résiliation pour les contrats d'énergie ?",
+        "required": false,
+        "resolution": null,
+        "text_origin": "model",
+        "document_ids": [
+          "doc_support_formation_nouveaux_conseillers_2025_03_15_md_966a2bea"
+        ],
+        "context_quotes": [
+          {
+            "kind": "document",
+            "source": {
+              "zone": "text",
+              "format": "md",
+              "excerpt": "« Y a-t-il des frais de résiliation ? » Non, aucun.",
+              "image_id": null,
+              "block_kind": "paragraph",
+              "table_cell": null,
+              "block_index": 1,
+              "document_id": "doc_support_formation_nouveaux_conseillers_2025_03_15_md_966a2bea",
+              "heading_path": [
+                "Formation des nouveaux conseillers — Les offres Lumen",
+                "Questions fréquentes des clients"
+              ],
+              "excerpt_origin": "source_text"
+            },
+            "excerpt_realigned": false
+          }
+        ],
+        "free_text_action": "complete",
+        "same_rule_question_ids": []
+      }
+    ],
+    "generated_at": "2026-11-30T10:23:13.920563Z",
+    "reading_date": "2026-11-29",
+    "questions_run": {
+      "model": "mistral-large-2512",
+      "status": "done",
+      "cost_usd": 0.001514,
+      "prompt_id": "questions_cartes",
+      "prompt_tokens": 1993,
+      "prompt_version": 1,
+      "duration_seconds": 0.002,
+      "completion_tokens": 345
+    },
+    "unread_images": null,
+    "briefing_given": false,
+    "extraction_run": {
+      "calls": 5,
+      "model": "mistral-large-2512",
+      "cost_usd": 0.008948,
+      "documents": [
+        {
+          "status": "extracted",
+          "document_id": "doc_conditions_generales_vente_lumen_2026_md_4b4de8b2"
+        },
+        {
+          "status": "extracted",
+          "document_id": "doc_grille_tarifaire_particuliers_2026_09_01_xlsx_6de6c0a8"
+        },
+        {
+          "status": "extracted",
+          "document_id": "doc_note_de_service_horaires_md_f3f4dc88"
+        },
+        {
+          "status": "extracted",
+          "document_id": "doc_procedure_reclamations_conseillers_mars_2026_md_8fc1bb5c"
+        },
+        {
+          "status": "extracted",
+          "document_id": "doc_support_formation_nouveaux_conseillers_2025_03_15_md_966a2bea"
+        }
+      ],
+      "prompt_id": "extraction_valeurs",
+      "prompt_tokens": 10164,
+      "prompt_version": 4,
+      "duration_seconds": 0.024,
+      "completion_tokens": 2577
+    },
+    "schema_version": "0.18.0",
+    "rejected_points": [
+      {
+        "rank": 4,
+        "nature": "erreur_probable",
+        "reason": "no_verified_quote",
+        "analysis": {
+          "origin": "model",
+          "reason": "La formulation « au plus tôt le lendemain de la demande » est ambiguë et pourrait être interprétée comme une restriction inutile. En pratique, les résiliations peuvent souvent prendre effet le jour même si la demande est faite en début de journée ou si les processus le permettent. Cette formulation pourrait créer des attentes erronées chez les clients.",
+          "subject": "Date de prise d'effet de la résiliation",
+          "proposal": "Remplacer la phrase par : « La résiliation prend effet à la date souhaitée par le client, sous réserve des délais techniques nécessaires à son traitement. » Cela permet une plus grande flexibilité tout en restant précis."
+        },
+        "ended_on": null,
+        "documents": [
+          "Conditions_generales_vente_Lumen_2026.md"
+        ],
+        "briefing_quotes": [],
+        "verified_quotes": [],
+        "version_card_id": null,
+        "unverified_quotes": []
+      },
+      {
+        "rank": 6,
+        "nature": "incomplete_or_outdated",
+        "reason": "single_source",
+        "analysis": {
+          "origin": "model",
+          "reason": "Le délai de rétractation de 14 jours n'est mentionné que dans les conditions générales de vente ; aucun autre document ne le reprend.",
+          "subject": "Délai de rétractation",
+          "proposal": "Reprendre le délai de rétractation de 14 jours dans la base."
+        },
+        "ended_on": null,
+        "documents": [
+          "Conditions_generales_vente_Lumen_2026.md"
+        ],
+        "briefing_quotes": [],
+        "verified_quotes": [
+          {
+            "kind": "document",
+            "source": {
+              "zone": "text",
+              "format": "md",
+              "excerpt": "Il dispose d'un délai de rétractation de 14 jours à compter de la souscription, sans avoir à se justifier ni à payer de frais.",
+              "image_id": null,
+              "block_kind": "paragraph",
+              "table_cell": null,
+              "block_index": 0,
+              "document_id": "doc_conditions_generales_vente_lumen_2026_md_4b4de8b2",
+              "heading_path": [
+                "Lumen Énergie — Conditions générales de vente (particuliers)",
+                "2. Souscription et droit de rétractation"
+              ],
+              "excerpt_origin": "source_text"
+            },
+            "excerpt_realigned": false
+          }
+        ],
+        "version_card_id": null,
+        "unverified_quotes": []
+      }
+    ],
+    "temporary_notes": [],
+    "extracted_values": [
+      {
+        "unit": {
+          "per": null,
+          "tax": null,
+          "measure": "days",
+          "currency": null
+        },
+        "value": "14",
+        "period": null,
+        "subject": {
+          "kind": "duration",
+          "zone": null,
+          "formula": null,
+          "age_band": null,
+          "item_key": "0737fce8eb91"
+        },
+        "document_id": "doc_conditions_generales_vente_lumen_2026_md_4b4de8b2"
+      },
+      {
+        "unit": {
+          "per": null,
+          "tax": null,
+          "measure": "days",
+          "currency": null
+        },
+        "value": "10",
+        "period": null,
+        "subject": {
+          "kind": "duration",
+          "zone": null,
+          "formula": null,
+          "age_band": null,
+          "item_key": "a5a946b33673"
+        },
+        "document_id": "doc_conditions_generales_vente_lumen_2026_md_4b4de8b2"
+      },
+      {
+        "unit": {
+          "per": null,
+          "tax": null,
+          "measure": "months",
+          "currency": null
+        },
+        "value": "2",
+        "period": null,
+        "subject": {
+          "kind": "duration",
+          "zone": null,
+          "formula": null,
+          "age_band": null,
+          "item_key": "561ff48e7d7f"
+        },
+        "document_id": "doc_conditions_generales_vente_lumen_2026_md_4b4de8b2"
+      },
+      {
+        "unit": {
+          "per": "month",
+          "tax": "ttc",
+          "measure": "amount",
+          "currency": "EUR"
+        },
+        "value": "13.10",
+        "period": {
+          "end": null,
+          "start": "2026-09-01",
+          "status": "current"
+        },
+        "subject": {
+          "kind": "price",
+          "zone": null,
+          "formula": "LUMEN FIXE",
+          "age_band": null,
+          "item_key": "3868c4da1730"
+        },
+        "document_id": "doc_grille_tarifaire_particuliers_2026_09_01_xlsx_6de6c0a8"
+      },
+      {
+        "unit": {
+          "per": null,
+          "tax": "ttc",
+          "measure": "amount",
+          "currency": "EUR"
+        },
+        "value": "0.1980",
+        "period": {
+          "end": null,
+          "start": "2026-09-01",
+          "status": "current"
+        },
+        "subject": {
+          "kind": "price",
+          "zone": null,
+          "formula": "LUMEN FIXE",
+          "age_band": null,
+          "item_key": "e5e47fd5fe0b"
+        },
+        "document_id": "doc_grille_tarifaire_particuliers_2026_09_01_xlsx_6de6c0a8"
+      },
+      {
+        "unit": {
+          "per": "month",
+          "tax": "ttc",
+          "measure": "amount",
+          "currency": "EUR"
+        },
+        "value": "16.40",
+        "period": {
+          "end": null,
+          "start": "2026-09-01",
+          "status": "current"
+        },
+        "subject": {
+          "kind": "price",
+          "zone": null,
+          "formula": "LUMEN FIXE",
+          "age_band": null,
+          "item_key": "3868c4da1730"
+        },
+        "document_id": "doc_grille_tarifaire_particuliers_2026_09_01_xlsx_6de6c0a8"
+      },
+      {
+        "unit": {
+          "per": null,
+          "tax": "ttc",
+          "measure": "amount",
+          "currency": "EUR"
+        },
+        "value": "0.1980",
+        "period": {
+          "end": null,
+          "start": "2026-09-01",
+          "status": "current"
+        },
+        "subject": {
+          "kind": "price",
+          "zone": null,
+          "formula": "LUMEN FIXE",
+          "age_band": null,
+          "item_key": "e5e47fd5fe0b"
+        },
+        "document_id": "doc_grille_tarifaire_particuliers_2026_09_01_xlsx_6de6c0a8"
+      },
+      {
+        "unit": {
+          "per": "month",
+          "tax": "ttc",
+          "measure": "amount",
+          "currency": "EUR"
+        },
+        "value": "13.80",
+        "period": {
+          "end": null,
+          "start": "2026-09-01",
+          "status": "current"
+        },
+        "subject": {
+          "kind": "price",
+          "zone": null,
+          "formula": "LUMEN VERT",
+          "age_band": null,
+          "item_key": "3868c4da1730"
+        },
+        "document_id": "doc_grille_tarifaire_particuliers_2026_09_01_xlsx_6de6c0a8"
+      },
+      {
+        "unit": {
+          "per": null,
+          "tax": "ttc",
+          "measure": "amount",
+          "currency": "EUR"
+        },
+        "value": "0.2190",
+        "period": {
+          "end": null,
+          "start": "2026-09-01",
+          "status": "current"
+        },
+        "subject": {
+          "kind": "price",
+          "zone": null,
+          "formula": "LUMEN VERT",
+          "age_band": null,
+          "item_key": "e5e47fd5fe0b"
+        },
+        "document_id": "doc_grille_tarifaire_particuliers_2026_09_01_xlsx_6de6c0a8"
+      },
+      {
+        "unit": {
+          "per": "month",
+          "tax": "ttc",
+          "measure": "amount",
+          "currency": "EUR"
+        },
+        "value": "17.20",
+        "period": {
+          "end": null,
+          "start": "2026-09-01",
+          "status": "current"
+        },
+        "subject": {
+          "kind": "price",
+          "zone": null,
+          "formula": "LUMEN VERT",
+          "age_band": null,
+          "item_key": "3868c4da1730"
+        },
+        "document_id": "doc_grille_tarifaire_particuliers_2026_09_01_xlsx_6de6c0a8"
+      },
+      {
+        "unit": {
+          "per": null,
+          "tax": "ttc",
+          "measure": "amount",
+          "currency": "EUR"
+        },
+        "value": "0.2190",
+        "period": {
+          "end": null,
+          "start": "2026-09-01",
+          "status": "current"
+        },
+        "subject": {
+          "kind": "price",
+          "zone": null,
+          "formula": "LUMEN VERT",
+          "age_band": null,
+          "item_key": "e5e47fd5fe0b"
+        },
+        "document_id": "doc_grille_tarifaire_particuliers_2026_09_01_xlsx_6de6c0a8"
+      },
+      {
+        "unit": {
+          "per": null,
+          "tax": null,
+          "measure": "months",
+          "currency": null
+        },
+        "value": "24",
+        "period": {
+          "end": null,
+          "start": "2026-09-01",
+          "status": "current"
+        },
+        "subject": {
+          "kind": "duration",
+          "zone": null,
+          "formula": "LUMEN FIXE",
+          "age_band": null,
+          "item_key": "8eec38e951ab"
+        },
+        "document_id": "doc_grille_tarifaire_particuliers_2026_09_01_xlsx_6de6c0a8"
+      },
+      {
+        "unit": {
+          "per": null,
+          "tax": null,
+          "measure": "amount",
+          "currency": "EUR"
+        },
+        "value": "20.00",
+        "period": null,
+        "subject": {
+          "kind": "fee",
+          "zone": null,
+          "formula": null,
+          "age_band": null,
+          "item_key": "191e912f8256"
+        },
+        "document_id": "doc_procedure_reclamations_conseillers_mars_2026_md_8fc1bb5c"
+      },
+      {
+        "unit": {
+          "per": null,
+          "tax": null,
+          "measure": "amount",
+          "currency": "EUR"
+        },
+        "value": "300.00",
+        "period": null,
+        "subject": {
+          "kind": "ceiling",
+          "zone": null,
+          "formula": null,
+          "age_band": null,
+          "item_key": "39a76e829b5b"
+        },
+        "document_id": "doc_procedure_reclamations_conseillers_mars_2026_md_8fc1bb5c"
+      },
+      {
+        "unit": {
+          "per": null,
+          "tax": null,
+          "measure": "days",
+          "currency": null
+        },
+        "value": "15",
+        "period": null,
+        "subject": {
+          "kind": "duration",
+          "zone": null,
+          "formula": null,
+          "age_band": null,
+          "item_key": "30f9f597135e"
+        },
+        "document_id": "doc_procedure_reclamations_conseillers_mars_2026_md_8fc1bb5c"
+      },
+      {
+        "unit": {
+          "per": "month",
+          "tax": null,
+          "measure": "amount",
+          "currency": "EUR"
+        },
+        "value": "12.50",
+        "period": null,
+        "subject": {
+          "kind": "price",
+          "zone": null,
+          "formula": "LUMEN FIXE",
+          "age_band": null,
+          "item_key": "3868c4da1730"
+        },
+        "document_id": "doc_support_formation_nouveaux_conseillers_2025_03_15_md_966a2bea"
+      },
+      {
+        "unit": {
+          "per": null,
+          "tax": null,
+          "measure": "amount",
+          "currency": "EUR"
+        },
+        "value": "0.2100",
+        "period": null,
+        "subject": {
+          "kind": "price",
+          "zone": null,
+          "formula": "LUMEN FIXE",
+          "age_band": null,
+          "item_key": "e5e47fd5fe0b"
+        },
+        "document_id": "doc_support_formation_nouveaux_conseillers_2025_03_15_md_966a2bea"
+      },
+      {
+        "unit": {
+          "per": "month",
+          "tax": null,
+          "measure": "amount",
+          "currency": "EUR"
+        },
+        "value": "13.20",
+        "period": null,
+        "subject": {
+          "kind": "price",
+          "zone": null,
+          "formula": "LUMEN VERT",
+          "age_band": null,
+          "item_key": "3868c4da1730"
+        },
+        "document_id": "doc_support_formation_nouveaux_conseillers_2025_03_15_md_966a2bea"
+      },
+      {
+        "unit": {
+          "per": null,
+          "tax": null,
+          "measure": "amount",
+          "currency": "EUR"
+        },
+        "value": "0.2250",
+        "period": null,
+        "subject": {
+          "kind": "price",
+          "zone": null,
+          "formula": "LUMEN VERT",
+          "age_band": null,
+          "item_key": "e5e47fd5fe0b"
+        },
+        "document_id": "doc_support_formation_nouveaux_conseillers_2025_03_15_md_966a2bea"
+      },
+      {
+        "unit": {
+          "per": null,
+          "tax": null,
+          "measure": "months",
+          "currency": null
+        },
+        "value": "24",
+        "period": null,
+        "subject": {
+          "kind": "duration",
+          "zone": null,
+          "formula": "LUMEN FIXE",
+          "age_band": null,
+          "item_key": "8eec38e951ab"
+        },
+        "document_id": "doc_support_formation_nouveaux_conseillers_2025_03_15_md_966a2bea"
+      }
+    ],
+    "unverified_quotes": {},
+    "unavailable_detections": [
+      "temporary_notes"
+    ]
+  },
+  "imageIds": [],
+  "cards": null,
+  "conflictsAwaitingReading": null,
+  "extractionNotes": null,
+  "reading": {
+    "readingDate": "2026-11-29",
+    "briefingGiven": false,
+    "cards": [
+      {
+        "id": "card_c21aeba71d8578cd",
+        "nature": "contradiction",
+        "rank": 1,
+        "mergedRanks": [],
+        "documentIds": [
+          "doc_conditions_generales_vente_lumen_2026_md_4b4de8b2",
+          "doc_note_de_service_horaires_md_f3f4dc88",
+          "doc_procedure_reclamations_conseillers_mars_2026_md_8fc1bb5c"
+        ],
+        "sides": [
+          {
+            "label": "A",
+            "quotes": [
+              {
+                "kind": "document",
+                "excerptRealigned": false,
+                "source": {
+                  "zone": "text",
+                  "format": "md",
+                  "excerpt": "Le service client est joignable du lundi au vendredi, de 9 h à 18 h, au 09 00 00 00 00 (appel non surtaxé).",
+                  "image_id": null,
+                  "block_kind": "paragraph",
+                  "table_cell": null,
+                  "block_index": 0,
+                  "document_id": "doc_conditions_generales_vente_lumen_2026_md_4b4de8b2",
+                  "heading_path": [
+                    "Lumen Énergie — Conditions générales de vente (particuliers)",
+                    "6. Service client"
+                  ],
+                  "excerpt_origin": "source_text"
+                }
+              }
+            ]
+          },
+          {
+            "label": "B",
+            "quotes": [
+              {
+                "kind": "document",
+                "excerptRealigned": false,
+                "source": {
+                  "zone": "text",
+                  "format": "md",
+                  "excerpt": "À partir de maintenant, le service client répond au téléphone du lundi au vendredi, de 8 h à 20 h, et le samedi de 9 h à 12 h.",
+                  "image_id": null,
+                  "block_kind": "paragraph",
+                  "table_cell": null,
+                  "block_index": 1,
+                  "document_id": "doc_note_de_service_horaires_md_f3f4dc88",
+                  "heading_path": [
+                    "Note de service — Horaires du service client"
+                  ],
+                  "excerpt_origin": "source_text"
+                }
+              },
+              {
+                "kind": "document",
+                "excerptRealigned": false,
+                "source": {
+                  "zone": "text",
+                  "format": "md",
+                  "excerpt": "Les conseillers répondent au téléphone du lundi au vendredi, de 8 h 30 à 19 h.",
+                  "image_id": null,
+                  "block_kind": "paragraph",
+                  "table_cell": null,
+                  "block_index": 0,
+                  "document_id": "doc_procedure_reclamations_conseillers_mars_2026_md_8fc1bb5c",
+                  "heading_path": [
+                    "Procédure interne — Traitement des réclamations",
+                    "Horaires du service client"
+                  ],
+                  "excerpt_origin": "source_text"
+                }
+              }
+            ]
+          }
+        ],
+        "analysis": {
+          "subject": "Horaires du service client téléphonique",
+          "reason": "Les horaires du service client téléphonique sont incohérents entre les documents. Les CGV (valables au 1er janvier 2026) indiquent 9 h-18 h du lundi au vendredi, tandis que la note de service (sans date précise mais récente) étend les horaires à 8 h-20 h du lundi au vendredi et ajoute le samedi matin. La procédure interne (mars 2026) mentionne 8 h 30-19 h, ce qui est également différent.",
+          "proposal": "Retirer les horaires des CGV et les remplacer par une référence à la note de service la plus récente (8 h-20 h du lundi au vendredi et 9 h-12 h le samedi). Mettre à jour la procédure interne pour aligner les horaires sur ceux de la note de service. Ajouter une date d'application claire dans la note de service."
+        },
+        "answers": [
+          "accept_side",
+          "distinct_cases",
+          "same_meaning",
+          "different_subjects",
+          "example_only",
+          "other_answer",
+          "later",
+          "out_of_scope"
+        ],
+        "unverifiedQuotes": [],
+        "recommendation": {
+          "text": "Retirer les horaires des CGV et les remplacer par une référence à la note de service la plus récente (8 h-20 h du lundi au vendredi et 9 h-12 h le samedi). Mettre à jour la procédure interne pour aligner les horaires sur ceux de la note de service. Ajouter une date d'application claire dans la note de service.",
+          "effect": null,
+          "basis": "aucune décision structurée pour la nature contradiction"
+        },
+        "absentReferences": [],
+        "origin": "model",
+        "check": null,
+        "valueGroups": [],
+        "recommendedGroup": null,
+        "recommendationOrigin": "model",
+        "replacement": null,
+        "versionReuse": null
+      },
+      {
+        "id": "card_a21ffa1b910f61b3",
+        "nature": "dated_change",
+        "rank": 2,
+        "mergedRanks": [],
+        "documentIds": [
+          "doc_conditions_generales_vente_lumen_2026_md_4b4de8b2",
+          "doc_procedure_reclamations_conseillers_mars_2026_md_8fc1bb5c"
+        ],
+        "sides": [
+          {
+            "label": "A",
+            "quotes": [
+              {
+                "kind": "document",
+                "excerptRealigned": false,
+                "source": {
+                  "zone": "text",
+                  "format": "md",
+                  "excerpt": "Lumen Énergie s'engage à répondre à toute réclamation écrite dans un délai de 10 jours ouvrés.",
+                  "image_id": null,
+                  "block_kind": "paragraph",
+                  "table_cell": null,
+                  "block_index": 0,
+                  "document_id": "doc_conditions_generales_vente_lumen_2026_md_4b4de8b2",
+                  "heading_path": [
+                    "Lumen Énergie — Conditions générales de vente (particuliers)",
+                    "5. Réclamations"
+                  ],
+                  "excerpt_origin": "source_text"
+                }
+              }
+            ]
+          },
+          {
+            "label": "B",
+            "quotes": [
+              {
+                "kind": "document",
+                "excerptRealigned": false,
+                "source": {
+                  "zone": "text",
+                  "format": "md",
+                  "excerpt": "La réponse écrite au client doit partir dans un délai de 15 jours ouvrés après la réception de la réclamation.",
+                  "image_id": null,
+                  "block_kind": "paragraph",
+                  "table_cell": null,
+                  "block_index": 0,
+                  "document_id": "doc_procedure_reclamations_conseillers_mars_2026_md_8fc1bb5c",
+                  "heading_path": [
+                    "Procédure interne — Traitement des réclamations",
+                    "Délai de réponse"
+                  ],
+                  "excerpt_origin": "source_text"
+                }
+              }
+            ]
+          }
+        ],
+        "analysis": {
+          "subject": "Délai de réponse aux réclamations",
+          "reason": "Les CGV (valables au 1er janvier 2026) annoncent un délai de réponse de 10 jours ouvrés, tandis que la procédure interne (mars 2026) impose un délai de 15 jours ouvrés aux conseillers. Cela crée une incohérence entre l'engagement public et la réalité opérationnelle.",
+          "proposal": "Aligner les CGV sur la procédure interne en modifiant le délai de réponse à 15 jours ouvrés pour refléter la réalité opérationnelle. Notifier les clients de ce changement si nécessaire."
+        },
+        "answers": [
+          "retain_value",
+          "adjust",
+          "same_meaning",
+          "different_subjects",
+          "other_answer",
+          "later",
+          "out_of_scope"
+        ],
+        "unverifiedQuotes": [],
+        "recommendation": {
+          "text": "Recommandation : retenir 15 jours (Procedure reclamations conseillers mars 2026)",
+          "effect": {
+            "type": "retain_value",
+            "group": "g2"
+          },
+          "basis": "la recommandation écrit la valeur de ce groupe : 15 jours"
+        },
+        "absentReferences": [],
+        "origin": "model",
+        "check": null,
+        "valueGroups": [
+          {
+            "id": "g1",
+            "value": "10",
+            "dimension": "days",
+            "label": "10 jours",
+            "quotes": [
+              {
+                "kind": "document",
+                "excerptRealigned": false,
+                "source": {
+                  "zone": "text",
+                  "format": "md",
+                  "excerpt": "Lumen Énergie s'engage à répondre à toute réclamation écrite dans un délai de 10 jours ouvrés.",
+                  "image_id": null,
+                  "block_kind": "paragraph",
+                  "table_cell": null,
+                  "block_index": 0,
+                  "document_id": "doc_conditions_generales_vente_lumen_2026_md_4b4de8b2",
+                  "heading_path": [
+                    "Lumen Énergie — Conditions générales de vente (particuliers)",
+                    "5. Réclamations"
+                  ],
+                  "excerpt_origin": "source_text"
+                }
+              }
+            ]
+          },
+          {
+            "id": "g2",
+            "value": "15",
+            "dimension": "days",
+            "label": "15 jours",
+            "quotes": [
+              {
+                "kind": "document",
+                "excerptRealigned": false,
+                "source": {
+                  "zone": "text",
+                  "format": "md",
+                  "excerpt": "La réponse écrite au client doit partir dans un délai de 15 jours ouvrés après la réception de la réclamation.",
+                  "image_id": null,
+                  "block_kind": "paragraph",
+                  "table_cell": null,
+                  "block_index": 0,
+                  "document_id": "doc_procedure_reclamations_conseillers_mars_2026_md_8fc1bb5c",
+                  "heading_path": [
+                    "Procédure interne — Traitement des réclamations",
+                    "Délai de réponse"
+                  ],
+                  "excerpt_origin": "source_text"
+                }
+              }
+            ]
+          }
+        ],
+        "recommendedGroup": "g2",
+        "recommendationOrigin": "code",
+        "replacement": null,
+        "versionReuse": null
+      },
+      {
+        "id": "card_6a4e02257ae0c325",
+        "nature": "incomplete_or_outdated",
+        "rank": 3,
+        "mergedRanks": [],
+        "documentIds": [
+          "doc_grille_tarifaire_particuliers_2026_09_01_xlsx_6de6c0a8",
+          "doc_support_formation_nouveaux_conseillers_2025_03_15_md_966a2bea"
+        ],
+        "sides": [
+          {
+            "label": "A",
+            "quotes": [
+              {
+                "kind": "document",
+                "excerptRealigned": false,
+                "source": {
+                  "zone": "table",
+                  "format": "xlsx",
+                  "excerpt": "| Offre | Option | Puissance | Abonnement mensuel TTC (€) | Prix du kWh TTC (€) |\n|---|---|---|---|---|\n| Lumen Fixe | Base | 6 kVA | 13,10 € | 0,1980 € |\n| Lumen Fixe | Base | 9 kVA | 16,40 € | 0,1980 € |\n| Lumen Vert | Base | 6 kVA | 13,80 € | 0,2190 € |\n| Lumen Vert | Base | 9 kVA | 17,20 € | 0,2190 € |",
+                  "image_id": null,
+                  "block_kind": "table",
+                  "table_cell": null,
+                  "block_index": 1,
+                  "document_id": "doc_grille_tarifaire_particuliers_2026_09_01_xlsx_6de6c0a8",
+                  "heading_path": [
+                    "Particuliers"
+                  ],
+                  "excerpt_origin": "source_text"
+                }
+              }
+            ]
+          },
+          {
+            "label": "B",
+            "quotes": [
+              {
+                "kind": "document",
+                "excerptRealigned": true,
+                "source": {
+                  "zone": "text",
+                  "format": "md",
+                  "excerpt": "Abonnement mensuel : 12,50 € (option Base, 6 kVA).\n\n- Prix du kWh : 0,2100 €.",
+                  "image_id": null,
+                  "block_kind": "paragraph",
+                  "table_cell": null,
+                  "block_index": 1,
+                  "document_id": "doc_support_formation_nouveaux_conseillers_2025_03_15_md_966a2bea",
+                  "heading_path": [
+                    "Formation des nouveaux conseillers — Les offres Lumen",
+                    "Les deux offres pour les particuliers",
+                    "Lumen Fixe"
+                  ],
+                  "excerpt_origin": "source_text"
+                }
+              },
+              {
+                "kind": "document",
+                "excerptRealigned": true,
+                "source": {
+                  "zone": "text",
+                  "format": "md",
+                  "excerpt": "Abonnement mensuel : 13,20 € (option Base, 6 kVA).\n\n- Prix du kWh : 0,2250 €.",
+                  "image_id": null,
+                  "block_kind": "paragraph",
+                  "table_cell": null,
+                  "block_index": 1,
+                  "document_id": "doc_support_formation_nouveaux_conseillers_2025_03_15_md_966a2bea",
+                  "heading_path": [
+                    "Formation des nouveaux conseillers — Les offres Lumen",
+                    "Les deux offres pour les particuliers",
+                    "Lumen Vert"
+                  ],
+                  "excerpt_origin": "source_text"
+                }
+              }
+            ]
+          }
+        ],
+        "analysis": {
+          "subject": "Tarifs des offres Lumen Fixe et Lumen Vert",
+          "reason": "Le support de formation (mars 2025) présente des tarifs obsolètes pour les offres Lumen Fixe et Lumen Vert, qui ne correspondent plus à ceux de la grille tarifaire en vigueur (septembre 2026). Cela peut induire en erreur les nouveaux conseillers et les clients.",
+          "proposal": "Retirer ou mettre à jour le support de formation pour refléter les tarifs actuels (grille tarifaire du 1er septembre 2026). Ajouter une mention indiquant que les tarifs sont susceptibles d'évoluer et que la grille tarifaire la plus récente fait foi."
+        },
+        "answers": [
+          "accept_side",
+          "complete",
+          "remove",
+          "up_to_date",
+          "not_a_problem",
+          "other_answer",
+          "later",
+          "out_of_scope"
+        ],
+        "unverifiedQuotes": [],
+        "recommendation": {
+          "text": "Retirer ou mettre à jour le support de formation pour refléter les tarifs actuels (grille tarifaire du 1er septembre 2026). Ajouter une mention indiquant que les tarifs sont susceptibles d'évoluer et que la grille tarifaire la plus récente fait foi.",
+          "effect": {
+            "type": "complete"
+          },
+          "basis": "à compléter, la recommandation pour consigne"
+        },
+        "absentReferences": [],
+        "origin": "model",
+        "check": null,
+        "valueGroups": [],
+        "recommendedGroup": null,
+        "recommendationOrigin": "model",
+        "replacement": null,
+        "versionReuse": null
+      },
+      {
+        "id": "card_d23ab09ad2e7b7d3",
+        "nature": "incomplete_or_outdated",
+        "rank": 5,
+        "mergedRanks": [],
+        "documentIds": [
+          "doc_support_formation_nouveaux_conseillers_2025_03_15_md_966a2bea"
+        ],
+        "sides": [
+          {
+            "label": "A",
+            "quotes": [
+              {
+                "kind": "document",
+                "excerptRealigned": false,
+                "source": {
+                  "zone": "text",
+                  "format": "md",
+                  "excerpt": "« Y a-t-il des frais de résiliation ? » Non, aucun.",
+                  "image_id": null,
+                  "block_kind": "paragraph",
+                  "table_cell": null,
+                  "block_index": 1,
+                  "document_id": "doc_support_formation_nouveaux_conseillers_2025_03_15_md_966a2bea",
+                  "heading_path": [
+                    "Formation des nouveaux conseillers — Les offres Lumen",
+                    "Questions fréquentes des clients"
+                  ],
+                  "excerpt_origin": "source_text"
+                }
+              }
+            ]
+          }
+        ],
+        "analysis": {
+          "subject": "Mention des frais de résiliation dans les questions fréquentes",
+          "reason": "Bien que cette information soit correcte, elle est incomplète car elle ne précise pas si cette absence de frais s'applique à tous les cas (par exemple, en cas de résiliation anticipée pour un contrat avec engagement). Cela pourrait prêter à confusion pour les conseillers.",
+          "proposal": "Compléter la réponse par : « Non, aucun frais de résiliation ne s'applique, y compris en cas de résiliation anticipée d'un contrat avec engagement. »"
+        },
+        "answers": [
+          "complete",
+          "remove",
+          "up_to_date",
+          "not_a_problem",
+          "other_answer",
+          "later",
+          "out_of_scope"
+        ],
+        "unverifiedQuotes": [],
+        "recommendation": {
+          "text": "Compléter la réponse par : « Non, aucun frais de résiliation ne s'applique, y compris en cas de résiliation anticipée d'un contrat avec engagement. »",
+          "effect": {
+            "type": "complete"
+          },
+          "basis": "à compléter, la recommandation pour consigne"
+        },
+        "absentReferences": [],
+        "origin": "model",
+        "check": null,
+        "valueGroups": [],
+        "recommendedGroup": null,
+        "recommendationOrigin": "model",
+        "replacement": null,
+        "versionReuse": null
+      }
+    ],
+    "temporaryNotes": [],
+    "rejectedPoints": [
+      {
+        "rank": 4,
+        "nature": "erreur_probable",
+        "documents": [
+          "Conditions_generales_vente_Lumen_2026.md"
+        ],
+        "reason": "no_verified_quote",
+        "briefingQuotes": [],
+        "unverifiedQuotes": [],
+        "analysis": {
+          "subject": "Date de prise d'effet de la résiliation",
+          "reason": "La formulation « au plus tôt le lendemain de la demande » est ambiguë et pourrait être interprétée comme une restriction inutile. En pratique, les résiliations peuvent souvent prendre effet le jour même si la demande est faite en début de journée ou si les processus le permettent. Cette formulation pourrait créer des attentes erronées chez les clients.",
+          "proposal": "Remplacer la phrase par : « La résiliation prend effet à la date souhaitée par le client, sous réserve des délais techniques nécessaires à son traitement. » Cela permet une plus grande flexibilité tout en restant précis."
+        },
+        "endedOn": null,
+        "verifiedQuotes": [],
+        "origin": "model",
+        "versionCardId": null
+      },
+      {
+        "rank": 6,
+        "nature": "incomplete_or_outdated",
+        "documents": [
+          "Conditions_generales_vente_Lumen_2026.md"
+        ],
+        "reason": "single_source",
+        "briefingQuotes": [],
+        "unverifiedQuotes": [],
+        "analysis": {
+          "subject": "Délai de rétractation",
+          "reason": "Le délai de rétractation de 14 jours n'est mentionné que dans les conditions générales de vente ; aucun autre document ne le reprend.",
+          "proposal": "Reprendre le délai de rétractation de 14 jours dans la base."
+        },
+        "endedOn": null,
+        "verifiedQuotes": [
+          {
+            "kind": "document",
+            "excerptRealigned": false,
+            "source": {
+              "zone": "text",
+              "format": "md",
+              "excerpt": "Il dispose d'un délai de rétractation de 14 jours à compter de la souscription, sans avoir à se justifier ni à payer de frais.",
+              "image_id": null,
+              "block_kind": "paragraph",
+              "table_cell": null,
+              "block_index": 0,
+              "document_id": "doc_conditions_generales_vente_lumen_2026_md_4b4de8b2",
+              "heading_path": [
+                "Lumen Énergie — Conditions générales de vente (particuliers)",
+                "2. Souscription et droit de rétractation"
+              ],
+              "excerpt_origin": "source_text"
+            }
+          }
+        ],
+        "origin": "model",
+        "versionCardId": null
+      }
+    ],
+    "unverifiedQuotes": {},
+    "unavailableDetections": [
+      "temporary_notes"
+    ],
+    "extractedValues": [
+      {
+        "unit": {
+          "per": null,
+          "tax": null,
+          "measure": "days",
+          "currency": null
+        },
+        "value": "14",
+        "period": null,
+        "subject": {
+          "kind": "duration",
+          "zone": null,
+          "formula": null,
+          "age_band": null,
+          "item_key": "0737fce8eb91"
+        },
+        "document_id": "doc_conditions_generales_vente_lumen_2026_md_4b4de8b2"
+      },
+      {
+        "unit": {
+          "per": null,
+          "tax": null,
+          "measure": "days",
+          "currency": null
+        },
+        "value": "10",
+        "period": null,
+        "subject": {
+          "kind": "duration",
+          "zone": null,
+          "formula": null,
+          "age_band": null,
+          "item_key": "a5a946b33673"
+        },
+        "document_id": "doc_conditions_generales_vente_lumen_2026_md_4b4de8b2"
+      },
+      {
+        "unit": {
+          "per": null,
+          "tax": null,
+          "measure": "months",
+          "currency": null
+        },
+        "value": "2",
+        "period": null,
+        "subject": {
+          "kind": "duration",
+          "zone": null,
+          "formula": null,
+          "age_band": null,
+          "item_key": "561ff48e7d7f"
+        },
+        "document_id": "doc_conditions_generales_vente_lumen_2026_md_4b4de8b2"
+      },
+      {
+        "unit": {
+          "per": "month",
+          "tax": "ttc",
+          "measure": "amount",
+          "currency": "EUR"
+        },
+        "value": "13.10",
+        "period": {
+          "end": null,
+          "start": "2026-09-01",
+          "status": "current"
+        },
+        "subject": {
+          "kind": "price",
+          "zone": null,
+          "formula": "LUMEN FIXE",
+          "age_band": null,
+          "item_key": "3868c4da1730"
+        },
+        "document_id": "doc_grille_tarifaire_particuliers_2026_09_01_xlsx_6de6c0a8"
+      },
+      {
+        "unit": {
+          "per": null,
+          "tax": "ttc",
+          "measure": "amount",
+          "currency": "EUR"
+        },
+        "value": "0.1980",
+        "period": {
+          "end": null,
+          "start": "2026-09-01",
+          "status": "current"
+        },
+        "subject": {
+          "kind": "price",
+          "zone": null,
+          "formula": "LUMEN FIXE",
+          "age_band": null,
+          "item_key": "e5e47fd5fe0b"
+        },
+        "document_id": "doc_grille_tarifaire_particuliers_2026_09_01_xlsx_6de6c0a8"
+      },
+      {
+        "unit": {
+          "per": "month",
+          "tax": "ttc",
+          "measure": "amount",
+          "currency": "EUR"
+        },
+        "value": "16.40",
+        "period": {
+          "end": null,
+          "start": "2026-09-01",
+          "status": "current"
+        },
+        "subject": {
+          "kind": "price",
+          "zone": null,
+          "formula": "LUMEN FIXE",
+          "age_band": null,
+          "item_key": "3868c4da1730"
+        },
+        "document_id": "doc_grille_tarifaire_particuliers_2026_09_01_xlsx_6de6c0a8"
+      },
+      {
+        "unit": {
+          "per": null,
+          "tax": "ttc",
+          "measure": "amount",
+          "currency": "EUR"
+        },
+        "value": "0.1980",
+        "period": {
+          "end": null,
+          "start": "2026-09-01",
+          "status": "current"
+        },
+        "subject": {
+          "kind": "price",
+          "zone": null,
+          "formula": "LUMEN FIXE",
+          "age_band": null,
+          "item_key": "e5e47fd5fe0b"
+        },
+        "document_id": "doc_grille_tarifaire_particuliers_2026_09_01_xlsx_6de6c0a8"
+      },
+      {
+        "unit": {
+          "per": "month",
+          "tax": "ttc",
+          "measure": "amount",
+          "currency": "EUR"
+        },
+        "value": "13.80",
+        "period": {
+          "end": null,
+          "start": "2026-09-01",
+          "status": "current"
+        },
+        "subject": {
+          "kind": "price",
+          "zone": null,
+          "formula": "LUMEN VERT",
+          "age_band": null,
+          "item_key": "3868c4da1730"
+        },
+        "document_id": "doc_grille_tarifaire_particuliers_2026_09_01_xlsx_6de6c0a8"
+      },
+      {
+        "unit": {
+          "per": null,
+          "tax": "ttc",
+          "measure": "amount",
+          "currency": "EUR"
+        },
+        "value": "0.2190",
+        "period": {
+          "end": null,
+          "start": "2026-09-01",
+          "status": "current"
+        },
+        "subject": {
+          "kind": "price",
+          "zone": null,
+          "formula": "LUMEN VERT",
+          "age_band": null,
+          "item_key": "e5e47fd5fe0b"
+        },
+        "document_id": "doc_grille_tarifaire_particuliers_2026_09_01_xlsx_6de6c0a8"
+      },
+      {
+        "unit": {
+          "per": "month",
+          "tax": "ttc",
+          "measure": "amount",
+          "currency": "EUR"
+        },
+        "value": "17.20",
+        "period": {
+          "end": null,
+          "start": "2026-09-01",
+          "status": "current"
+        },
+        "subject": {
+          "kind": "price",
+          "zone": null,
+          "formula": "LUMEN VERT",
+          "age_band": null,
+          "item_key": "3868c4da1730"
+        },
+        "document_id": "doc_grille_tarifaire_particuliers_2026_09_01_xlsx_6de6c0a8"
+      },
+      {
+        "unit": {
+          "per": null,
+          "tax": "ttc",
+          "measure": "amount",
+          "currency": "EUR"
+        },
+        "value": "0.2190",
+        "period": {
+          "end": null,
+          "start": "2026-09-01",
+          "status": "current"
+        },
+        "subject": {
+          "kind": "price",
+          "zone": null,
+          "formula": "LUMEN VERT",
+          "age_band": null,
+          "item_key": "e5e47fd5fe0b"
+        },
+        "document_id": "doc_grille_tarifaire_particuliers_2026_09_01_xlsx_6de6c0a8"
+      },
+      {
+        "unit": {
+          "per": null,
+          "tax": null,
+          "measure": "months",
+          "currency": null
+        },
+        "value": "24",
+        "period": {
+          "end": null,
+          "start": "2026-09-01",
+          "status": "current"
+        },
+        "subject": {
+          "kind": "duration",
+          "zone": null,
+          "formula": "LUMEN FIXE",
+          "age_band": null,
+          "item_key": "8eec38e951ab"
+        },
+        "document_id": "doc_grille_tarifaire_particuliers_2026_09_01_xlsx_6de6c0a8"
+      },
+      {
+        "unit": {
+          "per": null,
+          "tax": null,
+          "measure": "amount",
+          "currency": "EUR"
+        },
+        "value": "20.00",
+        "period": null,
+        "subject": {
+          "kind": "fee",
+          "zone": null,
+          "formula": null,
+          "age_band": null,
+          "item_key": "191e912f8256"
+        },
+        "document_id": "doc_procedure_reclamations_conseillers_mars_2026_md_8fc1bb5c"
+      },
+      {
+        "unit": {
+          "per": null,
+          "tax": null,
+          "measure": "amount",
+          "currency": "EUR"
+        },
+        "value": "300.00",
+        "period": null,
+        "subject": {
+          "kind": "ceiling",
+          "zone": null,
+          "formula": null,
+          "age_band": null,
+          "item_key": "39a76e829b5b"
+        },
+        "document_id": "doc_procedure_reclamations_conseillers_mars_2026_md_8fc1bb5c"
+      },
+      {
+        "unit": {
+          "per": null,
+          "tax": null,
+          "measure": "days",
+          "currency": null
+        },
+        "value": "15",
+        "period": null,
+        "subject": {
+          "kind": "duration",
+          "zone": null,
+          "formula": null,
+          "age_band": null,
+          "item_key": "30f9f597135e"
+        },
+        "document_id": "doc_procedure_reclamations_conseillers_mars_2026_md_8fc1bb5c"
+      },
+      {
+        "unit": {
+          "per": "month",
+          "tax": null,
+          "measure": "amount",
+          "currency": "EUR"
+        },
+        "value": "12.50",
+        "period": null,
+        "subject": {
+          "kind": "price",
+          "zone": null,
+          "formula": "LUMEN FIXE",
+          "age_band": null,
+          "item_key": "3868c4da1730"
+        },
+        "document_id": "doc_support_formation_nouveaux_conseillers_2025_03_15_md_966a2bea"
+      },
+      {
+        "unit": {
+          "per": null,
+          "tax": null,
+          "measure": "amount",
+          "currency": "EUR"
+        },
+        "value": "0.2100",
+        "period": null,
+        "subject": {
+          "kind": "price",
+          "zone": null,
+          "formula": "LUMEN FIXE",
+          "age_band": null,
+          "item_key": "e5e47fd5fe0b"
+        },
+        "document_id": "doc_support_formation_nouveaux_conseillers_2025_03_15_md_966a2bea"
+      },
+      {
+        "unit": {
+          "per": "month",
+          "tax": null,
+          "measure": "amount",
+          "currency": "EUR"
+        },
+        "value": "13.20",
+        "period": null,
+        "subject": {
+          "kind": "price",
+          "zone": null,
+          "formula": "LUMEN VERT",
+          "age_band": null,
+          "item_key": "3868c4da1730"
+        },
+        "document_id": "doc_support_formation_nouveaux_conseillers_2025_03_15_md_966a2bea"
+      },
+      {
+        "unit": {
+          "per": null,
+          "tax": null,
+          "measure": "amount",
+          "currency": "EUR"
+        },
+        "value": "0.2250",
+        "period": null,
+        "subject": {
+          "kind": "price",
+          "zone": null,
+          "formula": "LUMEN VERT",
+          "age_band": null,
+          "item_key": "e5e47fd5fe0b"
+        },
+        "document_id": "doc_support_formation_nouveaux_conseillers_2025_03_15_md_966a2bea"
+      },
+      {
+        "unit": {
+          "per": null,
+          "tax": null,
+          "measure": "months",
+          "currency": null
+        },
+        "value": "24",
+        "period": null,
+        "subject": {
+          "kind": "duration",
+          "zone": null,
+          "formula": "LUMEN FIXE",
+          "age_band": null,
+          "item_key": "8eec38e951ab"
+        },
+        "document_id": "doc_support_formation_nouveaux_conseillers_2025_03_15_md_966a2bea"
+      }
+    ],
+    "extractionRun": {
+      "calls": 5,
+      "model": "mistral-large-2512",
+      "cost_usd": 0.008948,
+      "documents": [
+        {
+          "status": "extracted",
+          "document_id": "doc_conditions_generales_vente_lumen_2026_md_4b4de8b2"
+        },
+        {
+          "status": "extracted",
+          "document_id": "doc_grille_tarifaire_particuliers_2026_09_01_xlsx_6de6c0a8"
+        },
+        {
+          "status": "extracted",
+          "document_id": "doc_note_de_service_horaires_md_f3f4dc88"
+        },
+        {
+          "status": "extracted",
+          "document_id": "doc_procedure_reclamations_conseillers_mars_2026_md_8fc1bb5c"
+        },
+        {
+          "status": "extracted",
+          "document_id": "doc_support_formation_nouveaux_conseillers_2025_03_15_md_966a2bea"
+        }
+      ],
+      "prompt_id": "extraction_valeurs",
+      "prompt_tokens": 10164,
+      "prompt_version": 4,
+      "duration_seconds": 0.024,
+      "completion_tokens": 2577
+    },
+    "base": {
+      "mode": "build",
+      "reason": "none",
+      "documentIds": [],
+      "briefingExcerpt": null
+    },
+    "unreadImages": null
+  }
+}

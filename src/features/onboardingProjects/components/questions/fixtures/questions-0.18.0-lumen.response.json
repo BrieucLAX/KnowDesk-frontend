@@ -1,0 +1,261 @@
+{
+  "analysisId": "c02a3656-28be-4254-81cc-063cd5b2020c",
+  "schemaVersion": "0.18.0",
+  "arbitrable": true,
+  "summary": {
+    "settled": 1,
+    "waiting": 3,
+    "answered": 0,
+    "requiredLeft": 1,
+    "userAnswers": 0
+  },
+  "questions": [
+    {
+      "id": "b1b4c8f4-89f1-4139-a8c9-4b700a626f7a",
+      "key": "q_c21aeba71d8578cd",
+      "cardId": "card_c21aeba71d8578cd",
+      "type": "contradiction",
+      "category": "contradiction",
+      "status": "a_repondre",
+      "initialStatus": "a_repondre",
+      "required": true,
+      "title": "Horaires d'ouverture du service client téléphonique",
+      "question": "Quels sont les horaires d'ouverture du service client par téléphone ?",
+      "example": "Du lundi au vendredi : de 8 h à 20 h. Le samedi : de 9 h à 12 h.",
+      "values": [
+        {
+          "id": "A",
+          "label": "Du lundi au vendredi, de 9 h à 18 h",
+          "documentId": "doc_conditions_generales_vente_lumen_2026_md_4b4de8b2",
+          "documentName": "Conditions_generales_vente_Lumen_2026.md",
+          "documentType": "conditions_contrats",
+          "date": "2026-01-01",
+          "quotes": [
+            {
+              "documentId": "doc_conditions_generales_vente_lumen_2026_md_4b4de8b2",
+              "documentName": "Conditions_generales_vente_Lumen_2026.md",
+              "location": "Lumen Énergie — Conditions générales de vente (particuliers) › 6. Service client",
+              "excerpt": "Le service client est joignable du lundi au vendredi, de 9 h à 18 h, au 09 00 00 00 00 (appel non surtaxé).",
+              "imageId": null
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "label": "Du lundi au vendredi, de 8 h à 20 h, et le samedi de 9 h à 12 h",
+          "documentId": "doc_note_de_service_horaires_md_f3f4dc88",
+          "documentName": "Note_de_service_horaires.md",
+          "documentType": null,
+          "date": null,
+          "quotes": [
+            {
+              "documentId": "doc_note_de_service_horaires_md_f3f4dc88",
+              "documentName": "Note_de_service_horaires.md",
+              "location": "Note de service — Horaires du service client",
+              "excerpt": "À partir de maintenant, le service client répond au téléphone du lundi au vendredi, de 8 h à 20 h, et le samedi de 9 h à 12 h.",
+              "imageId": null
+            },
+            {
+              "documentId": "doc_procedure_reclamations_conseillers_mars_2026_md_8fc1bb5c",
+              "documentName": "Procedure_reclamations_conseillers_mars_2026.md",
+              "location": "Procédure interne — Traitement des réclamations › Horaires du service client",
+              "excerpt": "Les conseillers répondent au téléphone du lundi au vendredi, de 8 h 30 à 19 h.",
+              "imageId": null
+            }
+          ]
+        }
+      ],
+      "contextQuotes": [],
+      "freeTextAction": "other_answer",
+      "rule": null,
+      "resolution": null,
+      "sameRuleQuestionIds": [],
+      "answer": null,
+      "unclearAnswer": null,
+      "answerOrigin": null,
+      "answeredAt": null,
+      "documentIds": [
+        "doc_conditions_generales_vente_lumen_2026_md_4b4de8b2",
+        "doc_note_de_service_horaires_md_f3f4dc88",
+        "doc_procedure_reclamations_conseillers_mars_2026_md_8fc1bb5c"
+      ]
+    },
+    {
+      "id": "bc49a061-ca1f-414f-b329-9ba1bbe37821",
+      "key": "q_a21ffa1b910f61b3",
+      "cardId": "card_a21ffa1b910f61b3",
+      "type": "contradiction",
+      "category": "remplace_prioritaire",
+      "status": "reglee_auto",
+      "initialStatus": "reglee_auto",
+      "required": true,
+      "title": "Délai de réponse aux réclamations écrites",
+      "question": "Quel est le délai de réponse à une réclamation écrite ?",
+      "example": "Réclamation écrite : 10 jours ouvrés ou 15 jours ouvrés selon la procédure applicable.",
+      "values": [
+        {
+          "id": "g1",
+          "label": "10 jours",
+          "documentId": "doc_conditions_generales_vente_lumen_2026_md_4b4de8b2",
+          "documentName": "Conditions_generales_vente_Lumen_2026.md",
+          "documentType": "conditions_contrats",
+          "date": "2026-01-01",
+          "quotes": [
+            {
+              "documentId": "doc_conditions_generales_vente_lumen_2026_md_4b4de8b2",
+              "documentName": "Conditions_generales_vente_Lumen_2026.md",
+              "location": "Lumen Énergie — Conditions générales de vente (particuliers) › 5. Réclamations",
+              "excerpt": "Lumen Énergie s'engage à répondre à toute réclamation écrite dans un délai de 10 jours ouvrés.",
+              "imageId": null
+            }
+          ]
+        },
+        {
+          "id": "g2",
+          "label": "15 jours",
+          "documentId": "doc_procedure_reclamations_conseillers_mars_2026_md_8fc1bb5c",
+          "documentName": "Procedure_reclamations_conseillers_mars_2026.md",
+          "documentType": "procedures_internes",
+          "date": "2026-03-01",
+          "quotes": [
+            {
+              "documentId": "doc_procedure_reclamations_conseillers_mars_2026_md_8fc1bb5c",
+              "documentName": "Procedure_reclamations_conseillers_mars_2026.md",
+              "location": "Procédure interne — Traitement des réclamations › Délai de réponse",
+              "excerpt": "La réponse écrite au client doit partir dans un délai de 15 jours ouvrés après la réception de la réclamation.",
+              "imageId": null
+            }
+          ]
+        }
+      ],
+      "contextQuotes": [],
+      "freeTextAction": "other_answer",
+      "rule": {
+        "kind": "priorite_type",
+        "documentType": "conditions_contrats",
+        "documentTypeName": "Conditions générales et contrats",
+        "otherDocumentType": "procedures_internes",
+        "otherDocumentTypeName": "Procédures internes"
+      },
+      "resolution": {
+        "retainedValueId": "g1",
+        "discardedValueIds": [
+          "g2"
+        ]
+      },
+      "sameRuleQuestionIds": [],
+      "answer": {
+        "kind": "value",
+        "valueId": "g1"
+      },
+      "unclearAnswer": null,
+      "answerOrigin": "knowdesk",
+      "answeredAt": null,
+      "documentIds": [
+        "doc_conditions_generales_vente_lumen_2026_md_4b4de8b2",
+        "doc_procedure_reclamations_conseillers_mars_2026_md_8fc1bb5c"
+      ]
+    },
+    {
+      "id": "93f196f5-81d4-44ca-b711-043bcfc5592c",
+      "key": "q_6a4e02257ae0c325",
+      "cardId": "card_6a4e02257ae0c325",
+      "type": "incomplet",
+      "category": "incomplet",
+      "status": "a_repondre",
+      "initialStatus": "a_repondre",
+      "required": false,
+      "title": "Tarifs des offres Lumen Fixe et Lumen Vert",
+      "question": "Quels sont les tarifs actuels des offres Lumen Fixe et Lumen Vert pour les particuliers ?",
+      "example": "« Lumen Fixe · Base · 6 kVA · 13,10 € · 0,1980 € … » est juste, sauf dans tel cas, où il faut retenir …",
+      "values": [
+        {
+          "id": "A",
+          "label": "Lumen Fixe · Base · 6 kVA · 13,10 € · 0,1980 € …",
+          "documentId": "doc_grille_tarifaire_particuliers_2026_09_01_xlsx_6de6c0a8",
+          "documentName": "Grille_tarifaire_particuliers_2026-09-01.xlsx",
+          "documentType": "tarifs",
+          "date": "2026-09-01",
+          "quotes": [
+            {
+              "documentId": "doc_grille_tarifaire_particuliers_2026_09_01_xlsx_6de6c0a8",
+              "documentName": "Grille_tarifaire_particuliers_2026-09-01.xlsx",
+              "location": "Particuliers",
+              "excerpt": "| Offre | Option | Puissance | Abonnement mensuel TTC (€) | Prix du kWh TTC (€) |\n|---|---|---|---|---|\n| Lumen Fixe | Base | 6 kVA | 13,10 € | 0,1980 € |\n| Lumen Fixe | Base | 9 kVA | 16,40 € | 0,1980 € |\n| Lumen Vert | Base | 6 kVA | 13,80 € | 0,2190 € |\n| Lumen Vert | Base | 9 kVA | 17,20 € | 0,2190 € |",
+              "imageId": null
+            }
+          ]
+        }
+      ],
+      "contextQuotes": [
+        {
+          "documentId": "doc_grille_tarifaire_particuliers_2026_09_01_xlsx_6de6c0a8",
+          "documentName": "Grille_tarifaire_particuliers_2026-09-01.xlsx",
+          "location": "Particuliers",
+          "excerpt": "| Offre | Option | Puissance | Abonnement mensuel TTC (€) | Prix du kWh TTC (€) |\n|---|---|---|---|---|\n| Lumen Fixe | Base | 6 kVA | 13,10 € | 0,1980 € |\n| Lumen Fixe | Base | 9 kVA | 16,40 € | 0,1980 € |\n| Lumen Vert | Base | 6 kVA | 13,80 € | 0,2190 € |\n| Lumen Vert | Base | 9 kVA | 17,20 € | 0,2190 € |",
+          "imageId": null
+        },
+        {
+          "documentId": "doc_support_formation_nouveaux_conseillers_2025_03_15_md_966a2bea",
+          "documentName": "Support_formation_nouveaux_conseillers_2025-03-15.md",
+          "location": "Formation des nouveaux conseillers — Les offres Lumen › Les deux offres pour les particuliers › Lumen Fixe",
+          "excerpt": "Abonnement mensuel : 12,50 € (option Base, 6 kVA).\n\n- Prix du kWh : 0,2100 €.",
+          "imageId": null
+        },
+        {
+          "documentId": "doc_support_formation_nouveaux_conseillers_2025_03_15_md_966a2bea",
+          "documentName": "Support_formation_nouveaux_conseillers_2025-03-15.md",
+          "location": "Formation des nouveaux conseillers — Les offres Lumen › Les deux offres pour les particuliers › Lumen Vert",
+          "excerpt": "Abonnement mensuel : 13,20 € (option Base, 6 kVA).\n\n- Prix du kWh : 0,2250 €.",
+          "imageId": null
+        }
+      ],
+      "freeTextAction": "complete",
+      "rule": null,
+      "resolution": null,
+      "sameRuleQuestionIds": [],
+      "answer": null,
+      "unclearAnswer": null,
+      "answerOrigin": null,
+      "answeredAt": null,
+      "documentIds": [
+        "doc_grille_tarifaire_particuliers_2026_09_01_xlsx_6de6c0a8",
+        "doc_support_formation_nouveaux_conseillers_2025_03_15_md_966a2bea"
+      ]
+    },
+    {
+      "id": "27d0d475-0ca9-493f-843c-f97c5ad6bec6",
+      "key": "q_d23ab09ad2e7b7d3",
+      "cardId": "card_d23ab09ad2e7b7d3",
+      "type": "incomplet",
+      "category": "incomplet",
+      "status": "a_repondre",
+      "initialStatus": "a_repondre",
+      "required": false,
+      "title": "Frais de résiliation des contrats",
+      "question": "Y a-t-il des frais de résiliation pour les contrats d'énergie ?",
+      "example": null,
+      "values": [],
+      "contextQuotes": [
+        {
+          "documentId": "doc_support_formation_nouveaux_conseillers_2025_03_15_md_966a2bea",
+          "documentName": "Support_formation_nouveaux_conseillers_2025-03-15.md",
+          "location": "Formation des nouveaux conseillers — Les offres Lumen › Questions fréquentes des clients",
+          "excerpt": "« Y a-t-il des frais de résiliation ? » Non, aucun.",
+          "imageId": null
+        }
+      ],
+      "freeTextAction": "complete",
+      "rule": null,
+      "resolution": null,
+      "sameRuleQuestionIds": [],
+      "answer": null,
+      "unclearAnswer": null,
+      "answerOrigin": null,
+      "answeredAt": null,
+      "documentIds": [
+        "doc_support_formation_nouveaux_conseillers_2025_03_15_md_966a2bea"
+      ]
+    }
+  ]
+}

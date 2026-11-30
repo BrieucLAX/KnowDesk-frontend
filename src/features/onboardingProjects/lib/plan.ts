@@ -62,15 +62,16 @@ export interface PlanComment {
 export const SUPPORTED_PLAN_SCHEMAS: readonly string[] = VERSIONS.plans.accepted;
 
 /** Seul un audit 0.16.0 a un plan (le back : 422 AUDIT_NOT_PLANNABLE sinon). */
-export const PLANNABLE_AUDIT_SCHEMAS: readonly string[] = ['0.16.0', '0.17.0'];
+export const PLANNABLE_AUDIT_SCHEMAS: readonly string[] = ['0.16.0', '0.17.0', '0.18.0'];
 
 /**
- * Lot 4 (un seul parcours) : un audit 0.17.0 a toujours un plan, avec ou sans base existante (une
- * base fournie par le client est un document « Base ou FAQ existante »). Un audit 0.16.0 garde la
- * règle d'avant : en mode construire seulement (B-Q4). Ailleurs, rien ne change.
+ * Lot 4 (un seul parcours) : un audit à questions (0.17.0, 0.18.0) a toujours un plan, avec ou sans
+ * base existante (une base fournie par le client est un document « Base ou FAQ existante »). Un
+ * audit 0.16.0 garde la règle d'avant : en mode construire seulement (B-Q4). Ailleurs, rien ne change.
  */
 export const hasPlan = (schemaVersion: string, base: ExistingBase | null | undefined): boolean =>
-  schemaVersion === '0.17.0' || (base?.mode === 'build' && PLANNABLE_AUDIT_SCHEMAS.includes(schemaVersion));
+  schemaVersion === '0.17.0' || schemaVersion === '0.18.0'
+  || (base?.mode === 'build' && PLANNABLE_AUDIT_SCHEMAS.includes(schemaVersion));
 
 export const isPlanActive = (p: Pick<OnboardingPlan, 'status'>) => p.status === 'queued' || p.status === 'running';
 
@@ -265,7 +266,16 @@ const FAILURES = new Map<string, string>(Object.entries({
 /** Échecs de notre fait : relancer n'y change rien tout de suite, nous sommes prévenus. */
 const OUR_SIDE = new Set(['provider_auth', 'pipeline_invalid_error_code', 'plan_invalid', 'invalid_request', 'schema_mismatch', 'internal_error']);
 
+/**
+ * Lot « contrat d'analyse commun » : le plan est refusé parce qu'une réponse ne fait que désigner un
+ * document que KnowDesk n'a pas reconnu avec certitude ; ces questions attendent de nouveau à
+ * l'étape 3, avec leur texte et un message (le back y ramène le projet).
+ */
+export const ANSWERS_UNCLEAR_MESSAGE = 'Certaines de vos réponses ne permettent pas de savoir quel document retenir. '
+  + 'Revenez à l\'étape 3 « Questions » pour les préciser : vos textes y sont gardés.';
+
 export function planFailureMessage(code: string | null): string {
+  if (code === 'answers_unclear') return ANSWERS_UNCLEAR_MESSAGE;
   if (code === 'plan_not_supported') {
     return `${FAILURES.get(code)} Nous sommes prévenus. Ce plan ne compte pas dans votre quota.`;
   }
