@@ -1,4 +1,4 @@
-import { useContext, useEffect, useId, useState } from 'react';
+import { useContext, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { Check } from 'lucide-react';
 import { ActionBarContent } from '../../../../shared/components/ui/ActionBar';
 import { Button } from '../../../../shared/components/ui/Button';
@@ -21,6 +21,8 @@ interface BarProps {
   signals:   Pick<PublicationSignals, 'notReviewed' | 'toComplete'>;
   state:     PublicationState;
   onState:   (s: PublicationState) => void;
+  /** La hauteur du bandeau collé en bas (px), mesurée : l'écran réserve autant de place sous son contenu. */
+  onHeight?: (px: number) => void;
 }
 
 /**
@@ -29,12 +31,26 @@ interface BarProps {
  * message du back (article en rédaction, plan rouvert…). Pendant la publication, l'état se relit ;
  * en échec, « Reprendre la publication » reprend la même publication, sans doublon.
  */
-export function PublicationBar({ projectId, planId, signals, state, onState }: BarProps) {
+export function PublicationBar({ projectId, planId, signals, state, onState, onHeight }: BarProps) {
   const toast = useToast();
   const refreshProject = useContext(ProjectRefreshContext);
   const [busy, setBusy] = useState(false);
   const active = isPublicationActive(state.creation);
   const failed = state.creation?.status === 'failed';
+  const noteRef = useRef<HTMLParagraphElement>(null);
+
+  // Le bandeau est collé en bas de l'écran : sa hauteur (barre de la page qui le porte) est
+  // remontée pour que la liste et l'article gardent autant de marge en bas.
+  useLayoutEffect(() => {
+    const bar = noteRef.current?.closest<HTMLElement>('.actionbar');
+    if (!bar || !onHeight) return;
+    const report = () => onHeight(bar.offsetHeight);
+    report();
+    if (typeof ResizeObserver === 'undefined') return () => onHeight(0);
+    const observer = new ResizeObserver(report);
+    observer.observe(bar);
+    return () => { observer.disconnect(); onHeight(0); };
+  }, [onHeight]);
 
   usePolling(async () => {
     const next = await onboardingApi.getPublication(projectId, planId);
@@ -62,7 +78,7 @@ export function PublicationBar({ projectId, planId, signals, state, onState }: B
   return (
     <ActionBarContent
       note={(
-        <p className="rv-pub">
+        <p className="rv-pub" ref={noteRef}>
           <span className="rv-pub__title">{failed ? 'La publication s\'est interrompue.' : BANNER_TITLE}</span>{' '}
           <span className={blocked ? 'rv-pub__blocked' : 'rv-pub__text'} role="status">{text}</span>
         </p>

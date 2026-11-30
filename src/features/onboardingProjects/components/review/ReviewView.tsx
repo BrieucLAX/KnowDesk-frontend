@@ -75,6 +75,8 @@ export function ReviewView({ projectId, planId, fallback, knowledgeEnabled = fal
 
   /** Lot 5b : la publication (bandeau, lancement, bilan) ; `unavailable` : back d'avant la migration 71. */
   const [publication, setPublication] = useState<PublicationState | 'unavailable' | null>(null);
+  /** Hauteur du bandeau de publication collé en bas : marge réservée sous la liste et l'article. */
+  const [barHeight, setBarHeight] = useState(0);
 
   const loadPublication = useCallback(async () => {
     try {
@@ -164,7 +166,7 @@ export function ReviewView({ projectId, planId, fallback, knowledgeEnabled = fal
   const unplaced = review.unplacedAnswers ?? [];
 
   return (
-    <div className="rv">
+    <div className="rv" style={barHeight > 0 ? { '--rv-bar-h': `${barHeight}px` } as React.CSSProperties : undefined}>
       <div className="rv-top">
         <button type="button" className="rv-back" disabled={busy} onClick={() => setReopening({ erase: null })}>Revenir au plan</button>
         <div className="rv-progress">
@@ -258,7 +260,7 @@ export function ReviewView({ projectId, planId, fallback, knowledgeEnabled = fal
       ) : publication !== null && (
         <PublicationBar
           projectId={projectId} planId={planId} state={publication} onState={setPublication}
-          signals={review.publication ?? publication.signals}
+          signals={review.publication ?? publication.signals} onHeight={setBarHeight}
         />
       )}
 

@@ -15,6 +15,7 @@ vi.mock('../../../editor/components/RichTextEditor', () => ({
 }));
 import { onboardingApi } from '../../api/onboardingApi';
 import { ReviewView } from './ReviewView';
+import { ActionBarHost } from '../../../../shared/components/ui/ActionBar';
 import { bannerText, FIN_TITLE, summaryChips } from '../../lib/publication';
 import type { ReviewState } from '../../lib/review';
 import { publication } from '../../fixtures';
@@ -68,6 +69,24 @@ describe('US 6.1 – Publier la base pour relecture', () => {
     expect(await screen.findByText('7 articles non relus et 1 à compléter seront signalés aux relecteurs.')).toBeInTheDocument();
     // Le lancement est relu après chaque écriture (un article en rédaction le grise).
     expect(api.getPublication).toHaveBeenCalledTimes(2);
+  });
+
+  it('bandeau collé en bas : la relecture garde sous la liste et l\'article une marge égale à sa hauteur', async () => {
+    const spy = vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(function (this: HTMLElement) {
+      return this.classList.contains('actionbar') ? 66 : 0;
+    });
+    try {
+      const { container } = render(
+        <ActionBarHost>
+          <ReviewView projectId="p1" planId={PLAN_ID} fallback={<p>Affichage d'avant</p>} onGoToClarify={vi.fn()}
+            onOpenPlan={vi.fn()} onHead={onHead} knowledgeEnabled onOpenKnowledge={onOpenKnowledge} />
+        </ActionBarHost>,
+      );
+      expect(await screen.findByText('Prêt à partager avec vos équipes ?')).toBeInTheDocument();
+      await waitFor(() => expect((container.querySelector('.rv') as HTMLElement).style.getPropertyValue('--rv-bar-h')).toBe('66px'));
+    } finally {
+      spy.mockRestore();
+    }
   });
 
   it('scénario « tout est relu » : le bandeau indique « Tous les articles sont relus »', async () => {
