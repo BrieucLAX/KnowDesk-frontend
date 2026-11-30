@@ -52,31 +52,31 @@ export const REVIEW_LINK_NOTICE = 'Seules les personnes de votre organisation pe
 const n = (count: number, one: string, many: string) => `${count} ${count > 1 ? many : one}`;
 
 /**
- * Le bandeau de l'étape 5 (US 6.1) : « 5 articles ne sont pas encore relus et 1 article est à
- * compléter : ils seront signalés aux relecteurs. Vous pourrez continuer à tout modifier après la
- * publication. » ; « Tous les articles sont relus » quand rien n'est signalé.
+ * Le texte court du bandeau de l'étape 5 (US 6.1, réduit à une ligne après le test du 29/11) :
+ * « 5 articles non relus et 1 à compléter seront signalés aux relecteurs. », « Tous les articles
+ * sont relus. » quand rien n'est signalé.
  */
 export function bannerText(s: Pick<PublicationSignals, 'notReviewed' | 'toComplete'>): string {
-  const after = 'Vous pourrez continuer à tout modifier après la publication.';
-  const parts: string[] = [];
-  if (s.notReviewed > 0) parts.push(s.notReviewed > 1 ? `${s.notReviewed} articles ne sont pas encore relus` : '1 article n\'est pas encore relu');
-  if (s.toComplete > 0) parts.push(s.toComplete > 1 ? `${s.toComplete} articles sont à compléter` : '1 article est à compléter');
-  if (parts.length === 0) return `Tous les articles sont relus. ${after}`;
-  const pronoun = s.notReviewed + s.toComplete > 1 ? 'ils seront signalés' : 'il sera signalé';
-  return `${parts.join(' et ')} : ${pronoun} aux relecteurs. ${after}`;
+  const { notReviewed: nr, toComplete: tc } = s;
+  if (nr === 0 && tc === 0) return 'Tous les articles sont relus.';
+  const signalled = nr + tc > 1 ? 'seront signalés aux relecteurs.' : 'sera signalé aux relecteurs.';
+  if (nr > 0 && tc > 0) return `${n(nr, 'article non relu', 'articles non relus')} et ${tc} à compléter ${signalled}`;
+  if (nr > 0) return `${n(nr, 'article non relu', 'articles non relus')} ${signalled}`;
+  return `${n(tc, 'article à compléter', 'articles à compléter')} ${signalled}`;
 }
 
 /** Le titre du bandeau : la maquette. */
 export const BANNER_TITLE = 'Prêt à partager avec vos équipes ?';
 export const allReviewed = (s: Pick<PublicationSignals, 'notReviewed' | 'toComplete'>) => s.notReviewed === 0 && s.toComplete === 0;
 
-/** Les trois pastilles du bilan (US 6.2). */
+/** Les pastilles du bilan (US 6.2) ; une pastille qui vaut 0 n'est pas montrée (retours du test du 29/11). */
 export function summaryChips(s: Pick<PublicationSummary, 'reviewed' | 'notReviewed' | 'toComplete'>) {
+  const counts = { reviewed: s.reviewed, notReviewed: s.notReviewed, toComplete: s.toComplete };
   return [
     { key: 'reviewed', tone: 'success' as const, label: `${s.reviewed} relu${s.reviewed > 1 ? 's' : ''} par vous` },
     { key: 'notReviewed', tone: 'warning' as const, label: `${s.notReviewed} non relu${s.notReviewed > 1 ? 's' : ''} · signalé${s.notReviewed > 1 ? 's' : ''}` },
     { key: 'toComplete', tone: 'warning' as const, label: `${s.toComplete} à compléter · signalé${s.toComplete > 1 ? 's' : ''}` },
-  ];
+  ].filter(c => counts[c.key as keyof typeof counts] > 0);
 }
 
 export const FIN_TITLE = 'Votre base est publiée pour relecture';

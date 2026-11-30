@@ -29,6 +29,7 @@ import { fromDocuments } from '../../lib/format';
 import { useStatusSignal } from '../../lib/steps';
 import { BOARD_PLAN_SCHEMA } from '../../lib/planBoard';
 import { PlanBoardView } from '../plan/PlanBoardView';
+import { ActionBarContent } from '../../../../shared/components/ui/ActionBar';
 import { REVIEW_BUILD_SCHEMA } from '../../lib/review';
 import { ReviewView } from '../review/ReviewView';
 
@@ -299,7 +300,13 @@ export function PlanTab({ projectId, analysisId, audit, cards, onGoToClarify, kn
 
   // Le plan pas encore lu : rien d'autre (son format décide de l'écran).
   if (view === 'plan' && shownId !== null && (content === null || content.planId !== shownId)) {
-    return <>{showProgress && <PlanProgress plan={latest} onGoToClarify={onGoToClarify} />}<Skeleton className="obp-skeleton-block" /></>;
+    return (
+      <>
+        {showProgress && <PlanProgress plan={latest} onGoToClarify={onGoToClarify} />}
+        <Skeleton className="obp-skeleton-block" />
+        <ActionBarContent hidden />
+      </>
+    );
   }
   // Lot 4 : le plan de cette étape (0.3.0), modifiable directement, validé depuis la barre d'action.
   if (view === 'plan' && content !== null && content.planId === shownId && content.schemaVersion === BOARD_PLAN_SCHEMA) {
@@ -404,11 +411,16 @@ export function PlanTab({ projectId, analysisId, audit, cards, onGoToClarify, kn
   );
 }
 
-/** Préparation du plan : étapes, avancement i/n, ou l'échec en clair. */
+/**
+ * Préparation du plan : étapes, avancement i/n, ou l'échec en clair. Aucune action dans la barre
+ * pendant ce temps, pas même « Continuer vers … » (retours du test du 29/11) : le plan prêt y
+ * place « Valider le plan et rédiger les articles ».
+ */
 export function PlanProgress({ plan, onGoToClarify }: { plan: OnboardingPlan; onGoToClarify: (cardId?: string) => void }) {
   const states = planStepStates(plan);
   return (
     <section className="obp-analysis" aria-labelledby="obp-plan-progress-title">
+      <ActionBarContent hidden />
       <h2 id="obp-plan-progress-title" className="obp-section-title">
         {plan.status === 'queued' && 'Plan en attente de démarrage'}
         {plan.status === 'running' && 'Plan en préparation'}

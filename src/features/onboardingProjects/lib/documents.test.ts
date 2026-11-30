@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
-  actionNote, attentionSentence, dateLine, DEFAULT_DOCUMENT_TYPES, documentsView, foldedGroups, formatDocumentDate,
-  showAllLabel, sortedTypes, summaryParts,
+  actionNote, attentionSentence, dateLine, DEFAULT_DOCUMENT_TYPES, documentsView, formatDocumentDate,
+  sortedTypes, summaryParts,
 } from './documents';
 import { makeDocument } from '../components/documentsTestUtils';
 
@@ -66,15 +66,6 @@ describe('vue de la liste', () => {
     expect(actionNote(v)).toBe('Classement en cours · 3 sur 4');
     expect(actionNote(documentsView(docs.slice(1), DEFAULT_DOCUMENT_TYPES))).toBe('3 documents classés · 2 à vérifier');
     expect(actionNote(documentsView([], DEFAULT_DOCUMENT_TYPES))).toBeNull();
-  });
-
-  it('au-delà de trois groupes, repli, sauf un groupe qui porte un « À vérifier »', () => {
-    const many = ['conditions_contrats', 'tarifs', 'descriptions_offres', 'procedures_internes', 'base_faq'] as const;
-    const list = many.map((k, i) => makeDocument({ id: String(i), filename: `${i}.pdf`, documentType: k, toVerify: k === 'base_faq' }));
-    const v = documentsView(list, DEFAULT_DOCUMENT_TYPES);
-    const folded = foldedGroups(v.groups);
-    expect([...folded]).toEqual(['procedures_internes']);
-    expect(showAllLabel(v.groups.filter(g => folded.has(g.key)))).toBe('Voir tous les documents · 1 autre de 1 type');
   });
 });
 

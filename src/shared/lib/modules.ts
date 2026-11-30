@@ -60,7 +60,7 @@ export function hasModule(org: Pick<Organization, 'enabledModules'> | null | und
   return modules.includes(module);
 }
 
-/** Organisation de test : celles qui ont le module onboarding (bandeau « Version de test »). */
+/** Organisation de test : celles qui ont le module onboarding. */
 export function isTestOrganization(org: Pick<Organization, 'enabledModules'> | null | undefined): boolean {
   return hasModule(org, ONBOARDING_MODULE);
 }

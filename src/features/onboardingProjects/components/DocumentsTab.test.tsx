@@ -301,7 +301,7 @@ describe('DocumentsTab (étape 1, lot 2a)', () => {
     expect(document.body).not.toHaveTextContent(/échec|echec|erreur|classification_not_supported|pipeline/i);
   });
 
-  it('repli de la maquette : trois groupes, puis « Voir tous les documents · N autres de M types »', async () => {
+  it('aucun repli : tous les groupes sont montrés, sans « Voir tous les documents »', async () => {
     vi.mocked(onboardingApi.listDocuments).mockResolvedValue([
       makeDocument({ id: '1', filename: '1.pdf', documentType: 'conditions_contrats' }),
       makeDocument({ id: '2', filename: '2.pdf', documentType: 'tarifs' }),
@@ -311,10 +311,7 @@ describe('DocumentsTab (étape 1, lot 2a)', () => {
       makeDocument({ id: '6', filename: '6.pdf', documentType: 'base_faq' }),
     ]);
     render(<DocumentsTab project={project} onChanged={() => {}} />);
-    const more = await screen.findByRole('button', { name: 'Voir tous les documents · 3 autres de 2 types' });
-    expect(screen.queryByRole('region', { name: 'Procédures internes' })).not.toBeInTheDocument();
-    fireEvent.click(more);
-    expect(within(group('Procédures internes')).getByText('2 documents')).toBeInTheDocument();
+    expect(within(await screen.findByRole('region', { name: 'Procédures internes' })).getByText('2 documents')).toBeInTheDocument();
     expect(group('Base ou FAQ existante')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Voir tous les documents/ })).not.toBeInTheDocument();
   });

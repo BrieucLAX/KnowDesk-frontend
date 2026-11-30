@@ -2,11 +2,9 @@ import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { Menu, Search, X } from 'lucide-react';
 import { SideNav, type NavRoute } from './SideNav';
 import { MobileNavDrawer } from './MobileNavDrawer';
-import { useAuthStore, selectOrganization } from '../../../store/authStore';
-import { isTestOrganization } from '../../lib/modules';
+import { useAuthStore } from '../../../store/authStore';
 import { useIsMobile } from '../../lib/useMediaQuery';
 import { cn } from '../../lib/cn';
-import { StatusIcon } from '../ui/StatusIcon';
 
 interface AppLayoutProps {
   children:     React.ReactNode;
@@ -15,14 +13,19 @@ interface AppLayoutProps {
   onNavigate?:  (route: NavRoute) => void;
   onHelp?:      () => void;
   searchSlot?:  React.ReactNode;
+  /**
+   * Écran sans barre du haut (projet d'onboarding : ses étapes et l'écran de fin). En bureau,
+   * l'en-tête du parcours commence tout en haut et « Se déconnecter » passe en bas de la
+   * navigation de gauche. Sur mobile, la barre reste : elle porte le bouton du menu.
+   */
+  hideTopbar?:  boolean;
 }
 
 export function AppLayout({
-  children, pageTitle, activeRoute = 'dashboard', onNavigate, onHelp, searchSlot,
+  children, pageTitle, activeRoute = 'dashboard', onNavigate, onHelp, searchSlot, hideTopbar = false,
 }: AppLayoutProps) {
   const logout        = useAuthStore(s => s.logout);
   const impersonating = useAuthStore(s => s.impersonating);
-  const organization  = useAuthStore(selectOrganization);
   const isMobile      = useIsMobile();
   const drawerId      = useId();
 
@@ -72,18 +75,23 @@ export function AppLayout({
 
   const handleDrawerHelp = onHelp ? () => { closeMenu(); onHelp(); } : undefined;
 
+  const withoutTopbar = hideTopbar && !isMobile;
+
   return (
-    <div className={cn('app-layout', isMobile && 'app-layout--mobile')} style={impersonating ? { marginTop: '40px' } : undefined}>
-      {!isMobile && <SideNav active={activeRoute} onNavigate={handleNavigate} onHelp={onHelp} />}
+    <div
+      className={cn('app-layout', isMobile && 'app-layout--mobile', withoutTopbar && 'app-layout--no-topbar')}
+      style={impersonating ? { marginTop: '40px' } : undefined}
+    >
+      {!isMobile && (
+        <SideNav
+          active={activeRoute} onNavigate={handleNavigate} onHelp={onHelp}
+          onLogout={withoutTopbar ? () => { void logout(); } : undefined}
+        />
+      )}
       <div className="app-layout__body">
-        {/* Organisations de test (module onboarding) : bandeau permanent. */}
-        {isTestOrganization(organization) && (
-          <div className="test-version-banner" role="status">
-            <StatusIcon tone="info" size={16} className="test-version-banner__icon" />
-            <span><strong>Version de test</strong> — ce parcours est en cours de développement.</span>
-          </div>
-        )}
-        {isMobile ? (
+        {withoutTopbar ? (
+          pageTitle && <h1 className="sr-only">{pageTitle}</h1>
+        ) : isMobile ? (
           <header className="topbar topbar--mobile" role="banner">
             {pageTitle && <h1 className="topbar__title sr-only">{pageTitle}</h1>}
             {searchOpen ? (

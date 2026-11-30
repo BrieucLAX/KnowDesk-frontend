@@ -26,8 +26,6 @@ export const LIST_MENTION = 'Types, usages et dates proposés par KnowDesk · mo
 /** Aide sous le titre de la liste (US 1.2), mot pour mot ; « interne » est en gras à l'écran. */
 export const USAGE_HELP = 'L\'usage indique si un document peut servir à répondre aux clients. Le contenu d\'un document interne ne sera repris que dans les parties réservées aux conseillers.';
 
-/** Groupes montrés avant « Voir tous les documents » (maquette Documents). */
-export const VISIBLE_GROUPS = 3;
 
 /** Relecture de la liste tant qu'un classement est en cours. */
 export const CLASSIFICATION_POLL_MS = 3000;
@@ -128,20 +126,6 @@ export function documentsView(documents: readonly OnboardingDocument[], types: r
     toVerify:    readable.filter(needsCheck).length,
     withoutDate: readable.filter(lacksDate).length,
   };
-}
-
-/**
- * Les groupes repliés derrière « Voir tous les documents » : au-delà des trois premiers, sauf
- * ceux qui portent un document « À vérifier » (l'encadré y renvoie), toujours montrés.
- */
-export function foldedGroups(groups: readonly DocumentGroup[]): Set<DocumentTypeKey> {
-  return new Set(groups.slice(VISIBLE_GROUPS).filter(g => !g.docs.some(needsCheck)).map(g => g.key));
-}
-
-/** « Voir tous les documents · 24 autres de 4 types ». */
-export function showAllLabel(folded: readonly DocumentGroup[]): string {
-  const n = folded.reduce((sum, g) => sum + g.docs.length, 0);
-  return `Voir tous les documents · ${n} ${n > 1 ? 'autres' : 'autre'} de ${plural(folded.length, 'type', 'types')}`;
 }
 
 // ── Phrases ───────────────────────────────────────────────────

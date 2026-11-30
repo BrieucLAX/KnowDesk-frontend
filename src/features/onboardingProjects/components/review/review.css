@@ -19,9 +19,10 @@
 @media (max-width: 800px) { .rv-list { max-width: none; } }
 
 .rv-cat { border-bottom: 1px solid var(--line); }
-.rv-cat__toggle {
-  font: inherit; color: var(--ink); width: 100%; min-height: 44px; background: none; border: none; padding: 4px 0; cursor: pointer;
-  display: flex; justify-content: space-between; align-items: center; gap: 8px; text-align: left;
+/* Catégorie toujours ouverte : titre simple, sans chevron (aucun repliage). */
+.rv-cat__head {
+  font: inherit; color: var(--ink); width: 100%; min-height: 44px; margin: 0; padding: 4px 0;
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
 }
 .rv-cat__name { font-size: 14px; font-weight: 600; }
 .rv-cat__meta { flex: none; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-muted); }
@@ -131,10 +132,16 @@
 @media (max-width: 600px) { .rv-grid { grid-template-columns: 1fr; } }
 
 /* ── Lot 5b : bandeau de publication (US 6.1, maquette Relecture) ── */
-.rv-pub { display: flex; flex-direction: column; gap: 2px; max-width: 600px; }
+/* Bandeau de publication : une seule ligne (titre et phrase courte), puis le bouton. */
+.rv-pub { margin: 0; font-size: 14px; line-height: 20px; }
 .rv-pub__title { font-weight: 600; color: var(--ink); }
-.rv-pub__text { font-size: 13px; line-height: 20px; color: var(--ink-muted); }
-.rv-pub__blocked { font-size: 13px; line-height: 20px; color: var(--warning); }
+.rv-pub__text { color: var(--ink-muted); }
+.rv-pub__blocked { color: var(--warning); }
+/* Le bandeau reste collé en bas de l'écran, sur une ligne. */
+.actionbar:has(.rv-pub) { padding-top: 12px; padding-bottom: 12px; }
+/* La liste et l'article gardent sous eux une marge égale à la hauteur du bandeau (--rv-bar-h,
+   mesurée par PublicationBar) : en fin de défilement, rien ne reste caché dessous. */
+.rv-list, .rv-detail { margin-bottom: var(--rv-bar-h, 0px); }
 
 /* ── Lot 5b : écran de fin (US 6.2, maquette Fin) ── */
 .rv-fin { display: flex; flex-direction: column; gap: var(--space-6); max-width: 760px; margin: 0 auto; }

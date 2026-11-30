@@ -2,6 +2,19 @@ import React, { useId, useState } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { KnowDeskBadge } from '../../../../shared/components/ui/Origin';
 import { valueSource, type QuestionQuote, type QuestionValue } from '../../lib/questions';
+import { parseExcerpt } from '../../lib/excerpt';
+import { ExcerptText } from '../audit/ExcerptText';
+
+/**
+ * Le texte d'un extrait : entre guillemets ; un extrait tiré d'un tableau (Excel, ou tableau d'un
+ * document, au format markdown) en vrai tableau, comme dans la relecture (`ExcerptText`).
+ */
+function Excerpt({ excerpt }: { excerpt: string }) {
+  const hasTable = parseExcerpt(excerpt).some(b => b.kind === 'table');
+  return hasTable
+    ? <blockquote className="obp-qs-extract__table"><ExcerptText excerpt={excerpt} /></blockquote>
+    : <blockquote>« {excerpt} »</blockquote>;
+}
 
 /** « Voir l'extrait » : la phrase source, le document et la page, dépliés sur place (règle transverse 5). */
 export function ExtractToggle({ quotes }: { quotes: QuestionQuote[] }) {
@@ -21,7 +34,7 @@ export function ExtractToggle({ quotes }: { quotes: QuestionQuote[] }) {
         <div id={id} className="obp-qs-extract__body">
           {quotes.map((q, i) => (
             <figure key={i} className="obp-qs-extract__quote">
-              <blockquote>« {q.excerpt} »</blockquote>
+              <Excerpt excerpt={q.excerpt} />
               <figcaption>{q.location ? `${q.documentName} · ${q.location}` : q.documentName}</figcaption>
             </figure>
           ))}

@@ -11,8 +11,8 @@ import { getErrorMessage } from '../../../shared/lib/apiErrors';
 import { usePolling } from '../../../shared/lib/usePolling';
 import { onboardingApi } from '../api/onboardingApi';
 import {
-  actionNote, attentionSentence, CLASSIFICATION_POLL_MS, displayName, documentsCount, documentsView, foldedGroups,
-  LIST_MENTION, showAllLabel, sortedTypes, summaryParts,
+  actionNote, attentionSentence, CLASSIFICATION_POLL_MS, displayName, documentsCount, documentsView,
+  LIST_MENTION, sortedTypes, summaryParts,
 } from '../lib/documents';
 import { DocumentItem, RemoveButton } from './DocumentItem';
 import { NoticeGate, NoticeReminder } from './NoticeGate';
@@ -49,7 +49,6 @@ export function DocumentsTab({ project, onChanged, onContinue }: DocumentsTabPro
   const [documents, setDocuments] = useState<OnboardingDocument[] | null>(null);
   const [types,     setTypes]     = useState<DocumentTypeDef[]>(() => sortedTypes(null));
   const [summary,   setSummary]   = useState<ImportSummary | null>(null);
-  const [showAll,   setShowAll]   = useState(false);
   const [removing,  setRemoving]  = useState<OnboardingDocument | null>(null);
   const [deleting,  setDeleting]  = useState(false);
 
@@ -147,9 +146,6 @@ export function DocumentsTab({ project, onChanged, onContinue }: DocumentsTabPro
     return <Skeleton className="obp-skeleton-block" />;
   }
 
-  const folded = foldedGroups(view.groups);
-  const shownGroups = showAll ? view.groups : view.groups.filter(g => !folded.has(g.key));
-  const hiddenGroups = view.groups.filter(g => folded.has(g.key));
   const attention = attentionSentence(view.toVerify, view.withoutDate);
   const parts = summaryParts(summary);
   const total = view.readable.length;
@@ -223,14 +219,10 @@ export function DocumentsTab({ project, onChanged, onContinue }: DocumentsTabPro
         {view.untyped.length > 0 && (
           <DocumentGroupCard title="Type à choisir" count={view.untyped.length}>{view.untyped.map(item)}</DocumentGroupCard>
         )}
-        {shownGroups.map(g => (
+        {/* Tous les groupes sont montrés : aucun repli (retours du test du 29/11). */}
+        {view.groups.map(g => (
           <DocumentGroupCard key={g.key} title={g.name} count={g.docs.length}>{g.docs.map(item)}</DocumentGroupCard>
         ))}
-        {!showAll && hiddenGroups.length > 0 && (
-          <button type="button" className="obp-link-button obp-doclist__more" onClick={() => setShowAll(true)}>
-            {showAllLabel(hiddenGroups)}
-          </button>
-        )}
 
         {view.unreadable.length > 0 && (
           <section aria-labelledby="obp-unreadable-title" className="obp-doc-group">

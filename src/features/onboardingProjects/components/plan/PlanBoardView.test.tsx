@@ -7,6 +7,7 @@ vi.mock('../../api/onboardingApi', () => ({
     getPlanBoard: vi.fn(), updateBoardArticle: vi.fn(), moveBoardArticle: vi.fn(), mergeBoardArticle: vi.fn(),
     splitBoardArticle: vi.fn(), deleteBoardArticle: vi.fn(), addBoardArticle: vi.fn(), addBoardCategory: vi.fn(),
     renameBoardCategory: vi.fn(), suggestBoardArticles: vi.fn(), acceptBoardSuggestion: vi.fn(), validatePlan: vi.fn(),
+    listDocuments: vi.fn(),
   },
 }));
 
@@ -42,10 +43,9 @@ const category = (name: RegExp) => screen.getByRole('region', { name });
 const articleRow = (title: string, index = 0) => screen.getAllByRole('button', { name: new RegExp(`^${esc(title)}`) })[index].closest('li')!;
 const openMenu = (title: string) => fireEvent.click(within(articleRow(title)).getByRole('button', { name: `Actions pour « ${title} »` }));
 const menuItem = (label: string) => fireEvent.click(screen.getByRole('menuitem', { name: label }));
-/** Les catégories repliées (toutes sauf la première et les nouvelles) : dépliées pour le test. */
+/** Les catégories sont toujours ouvertes : il suffit d'attendre la planche. */
 async function openAll() {
   await screen.findAllByRole('region');
-  for (const b of screen.queryAllByRole('button', { expanded: false }).filter(x => x.className.includes('pb-cat__toggle'))) fireEvent.click(b);
 }
 
 const onValidated = vi.fn();
@@ -60,7 +60,10 @@ const PAIEMENT = 'Quels moyens de paiement sont acceptés ?';
 const RESILIER = 'Comment résilier mon contrat ?';
 const COLLECTIVITE = 'Comment une collectivité souscrit-elle ?';
 
-beforeEach(() => { api.getPlanBoard.mockResolvedValue(boards.propose()); });
+beforeEach(() => {
+  api.getPlanBoard.mockResolvedValue(boards.propose());
+  api.listDocuments.mockResolvedValue([]);
+});
 afterEach(() => { vi.clearAllMocks(); vi.useRealTimers(); });
 
 describe('US 4.1 – Voir le plan proposé', () => {
@@ -82,13 +85,41 @@ describe('US 4.1 – Voir le plan proposé', () => {
     expect(container.textContent).not.toMatch(/passages couverts|à nouveau|Version|[Cc]ommentaire|[Pp]articuliers et professionnels/);
   });
 
+  it('aucun repli : toutes les catégories sont ouvertes, sans bouton ni chevron de catégorie', async () => {
+    show();
+    await screen.findAllByRole('region');
+    for (const r of screen.getAllByRole('region').filter(x => x.classList.contains('pb-cat'))) {
+      expect(r.querySelector('.pb-cat__head [aria-expanded]')).toBeNull();
+    }
+    expect(articleRow(COLLECTIVITE)).toBeTruthy();
+    expect(articleRow(RESILIER)).toBeTruthy();
+  });
+
   it('passages écartés : une seule ligne, avec « Voir les passages » qui les déplie', async () => {
     show();
     const line = await screen.findByText('15 passages de vos documents ne sont repris dans aucun article.');
     expect(screen.getAllByText(/repris dans aucun article/)).toHaveLength(1);
     fireEvent.click(within(line.closest('section')!).getByRole('button', { name: 'Voir les passages' }));
-    expect(screen.getAllByText('CGV_2024.pdf · page 1').length).toBeGreaterThan(0);
+    expect((await screen.findAllByText('CGV 2024 · page 1')).length).toBeGreaterThan(0);
     expect(screen.getByText('Conditions générales de vente')).toBeInTheDocument();
+  });
+
+  it('passages écartés : le titre lisible du document (sa fiche, sinon le nom du fichier en clair), le texte sans « # » (retours du test du 29/11)', async () => {
+    // La fiche des documents : un titre lisible pour l'un, aucun pour l'autre.
+    api.listDocuments.mockResolvedValue([
+      { id: 'd1', filename: 'Grille_tarifaire_2025-08.pdf', title: 'Grille tarifaire août 2025' },
+      { id: 'd2', filename: 'Memo_equipe.md', title: null },
+    ] as never);
+    show();
+    const line = await screen.findByText('15 passages de vos documents ne sont repris dans aucun article.');
+    fireEvent.click(within(line.closest('section')!).getByRole('button', { name: 'Voir les passages' }));
+    const list = line.closest('section')!.querySelector('ul')!;
+    expect(await within(list).findAllByText('Grille tarifaire août 2025 · page 1')).toHaveLength(1);
+    expect(api.listDocuments).toHaveBeenCalledWith('p1');
+    expect(within(list).getByText('Memo equipe · Conditions')).toBeInTheDocument();
+    expect(within(list).getByText('Procedure accueil telephonique · page 1')).toBeInTheDocument();
+    expect(within(list).getByText('Votre contrat')).toBeInTheDocument();
+    expect(list.textContent).not.toMatch(/#|\.pdf|\.md|_/);
   });
 
   it('déplier un article : « Cet article répondra à » et « Documents sources »', async () => {

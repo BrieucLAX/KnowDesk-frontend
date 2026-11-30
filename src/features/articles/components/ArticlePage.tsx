@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { ArticleVersionHistory } from './ArticleVersionHistory';
 import '../articles.css';
 import { ArticleFaqSection }    from './ArticleFaqSection';
-import { StatusBadge }          from '../../../shared/components/ui/StatusBadge';
 import { Skeleton }       from '../../../shared/components/ui/Skeleton';
 import { NotFoundPage } from '../../../shared/components/ui/NotFoundPage';
 import { useArticle }           from '../hooks/useArticle';
@@ -20,7 +19,7 @@ import { Input } from '../../../shared/components/ui/Input';
 import { getErrorMessage } from '../../../shared/lib/apiErrors';
 import { RichTextEditor } from '../../editor/components/RichTextEditor';
 import { reviewApi } from '../api/reviewApi';
-import { ReviewState } from './ReviewMarks';
+import { ArticleStatusBadge, ReviewState } from './ReviewMarks';
 import { ArticleComments } from './ArticleComments';
 
 interface ArticlePageProps {
@@ -156,7 +155,7 @@ if (state.status === 'error') {
       {/* Header */}
       <header className="article-page__header">
         <div className="article-page__header-meta">
-          <StatusBadge status={article.status} />
+          <ArticleStatusBadge status={article.status} review={article.review} />
           <span className="article-page__version">v{article.version}</span>
         </div>
         <h1 id="article-title" className="article-page__title">

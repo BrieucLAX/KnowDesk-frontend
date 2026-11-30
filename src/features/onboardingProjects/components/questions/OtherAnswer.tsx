@@ -5,7 +5,8 @@ interface OtherAnswerProps {
   question: string;
   example:  string | null;
   open:     boolean;
-  onOpen:   () => void;
+  /** Choisir le troisième choix : il s'ouvre et reste ouvert ; seul le choix d'une valeur le referme. */
+  onChoose: () => void;
   text:     string;
   onText:   (text: string) => void;
   disabled?: boolean;
@@ -16,17 +17,19 @@ interface OtherAnswerProps {
 /**
  * Le troisième choix (US 3.2) : « Autre réponse, ou réponses différentes selon les cas ». Il ouvre
  * la question générée, l'aide imposée et un exemple construit à partir des valeurs ; la question n'a
- * une réponse qu'une fois le champ rempli.
+ * une réponse qu'une fois le champ rempli. C'est un choix comme les valeurs (maquette Carte, `pickO`),
+ * pas un interrupteur : cliquer de nouveau dessus ne le replie pas (retours du test du 29/11).
  */
-export function OtherAnswer({ question, example, open, onOpen, text, onText, disabled = false, children }: OtherAnswerProps) {
+export function OtherAnswer({ question, example, open, onChoose, text, onText, disabled = false, children }: OtherAnswerProps) {
   const id = useId();
   const help = `${id}-aide`;
   return (
     <div className="obp-qs-other">
       <button
         type="button" className={`obp-qs-other__choose${open ? ' is-open' : ''}`}
-        aria-expanded={open} onClick={onOpen} disabled={disabled}
+        aria-pressed={open} onClick={onChoose} disabled={disabled}
       >
+        <span className="obp-qs-other__dot" aria-hidden="true" />
         {OTHER_ANSWER_LABEL}
       </button>
       {open && (
