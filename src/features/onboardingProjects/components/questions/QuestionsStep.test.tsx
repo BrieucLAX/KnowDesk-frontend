@@ -58,7 +58,6 @@ function answered(s: QuestionsState, id: string, answer: Question['answer'], als
 
 /** Une question de la liste, par son libellé (le picto de statut suit le libellé dans le nom). */
 const item = (nav: HTMLElement, title: string) => within(nav).getByRole('button', { name: n => [title, `${title}Répondu`, `${title}Réglée par KnowDesk`].includes(n.replace(/\s+(?=Répondu$|Réglée par KnowDesk$)/, '')) });
-const maybeItem = (nav: HTMLElement, title: string) => within(nav).queryByRole('button', { name: n => [title, `${title}Répondu`, `${title}Réglée par KnowDesk`].includes(n.replace(/\s+(?=Répondu$|Réglée par KnowDesk$)/, '')) });
 
 let lead: string | null = null;
 const onModifyRules = vi.fn();
@@ -93,30 +92,22 @@ describe('US 3.1 : les questions qui attendent une réponse et celles réglées 
     expect(questionsLead({ settled: 1, waiting: 1 })).toBe('Vos règles ont réglé 1 question automatiquement. 1 attend votre réponse.');
   });
 
-  it('deux blocs en catégories, avancement « 0 / 7 », nombre des réglées ; seule la catégorie en cours est ouverte', async () => {
+  it('deux blocs en catégories, avancement « 0 / 7 », nombre des réglées ; toutes les catégories ouvertes, sans repli', async () => {
     const nav = await show();
     expect(within(nav).getByRole('heading', { name: 'À vous de répondre · 12' })).toBeTruthy();
     expect(within(nav).getByRole('heading', { name: /Réglées par KnowDesk · 7/ })).toBeTruthy();
-    const contradictions = within(nav).getByRole('button', { name: /^Contradictions/ });
-    expect(contradictions.textContent).toContain('0 / 7');
-    expect(contradictions.getAttribute('aria-expanded')).toBe('true');
-    for (const name of [/^Documents sans date.*0 \/ 1/, /^Erreurs probables.*0 \/ 2/, /^Informations incomplètes.*0 \/ 2/]) {
-      expect(within(nav).getByRole('button', { name }).getAttribute('aria-expanded')).toBe('false');
+    expect(within(nav).getByRole('heading', { name: /^Contradictions/ }).textContent).toContain('0 / 7');
+    for (const name of [/^Documents sans date.*0 \/ 1/, /^Erreurs probables.*0 \/ 2/, /^Informations incomplètes.*0 \/ 2/,
+      /Remplacé par une information plus récente.*4/, /Remplacé par une information prioritaire.*3/]) {
+      expect(within(nav).getByRole('heading', { name })).toBeTruthy();
     }
-    expect(within(nav).getByRole('button', { name: /Remplacé par une information plus récente.*4/ }).getAttribute('aria-expanded')).toBe('false');
-    expect(within(nav).getByRole('button', { name: /Remplacé par une information prioritaire.*3/ })).toBeTruthy();
-    // La question affichée est surlignée.
-    expect(item(nav, 'Délai de réponse à une réclamation').getAttribute('aria-current')).toBe('true');
-  });
-
-  it('ouvrir une catégorie montre toutes ses questions, un second clic la replie', async () => {
-    const nav = await show();
-    const errors = within(nav).getByRole('button', { name: /^Erreurs probables/ });
-    fireEvent.click(errors);
+    // Aucun bouton de repli : chaque catégorie montre toutes ses questions.
+    expect(nav.querySelector('[aria-expanded]')).toBeNull();
     expect(item(nav, 'Numéro du service client')).toBeTruthy();
     expect(item(nav, 'Horaires d\'ouverture du service client')).toBeTruthy();
-    fireEvent.click(errors);
-    expect(maybeItem(nav, 'Numéro du service client')).toBeNull();
+    expect(item(nav, 'Délai de résiliation')).toBeTruthy();
+    // La question affichée est surlignée.
+    expect(item(nav, 'Délai de réponse à une réclamation').getAttribute('aria-current')).toBe('true');
   });
 
   it('statut dans la liste : seule la question répondue porte le picto vert ; les réglées, le picto prune', async () => {
@@ -125,8 +116,7 @@ describe('US 3.1 : les questions qui attendent une réponse et celles réglées 
     const items = within(nav).getAllByRole('listitem');
     const marked = items.filter(li => within(li).queryByRole('img', { name: 'Répondu' }));
     expect(marked.map(li => li.textContent)).toEqual(['Délai de rappel d\'un client']);
-    fireEvent.click(within(nav).getByRole('button', { name: /Remplacé par une information prioritaire/ }));
-    expect(within(nav).getAllByRole('img', { name: 'Réglée par KnowDesk' })).toHaveLength(3);
+    expect(within(nav).getAllByRole('img', { name: 'Réglée par KnowDesk' })).toHaveLength(7);
   });
 
   it('aucune question en attente : l\'écran le dit, les réglées restent consultables', async () => {
@@ -137,7 +127,6 @@ describe('US 3.1 : les questions qui attendent une réponse et celles réglées 
     const nav = await show(settledOnly);
     expect(await screen.findByRole('heading', { name: 'Aucune question n\'attend votre réponse' })).toBeTruthy();
     expect(screen.getByText(/passer au plan/)).toBeTruthy();
-    fireEvent.click(within(nav).getByRole('button', { name: /plus récente/ }));
     fireEvent.click(item(nav, 'Délai de résiliation'));
     expect(await screen.findByText('Réglé automatiquement par KnowDesk')).toBeTruthy();
   });
@@ -221,7 +210,6 @@ describe('US 3.2 : répondre à une question', () => {
 // ── US 3.3 ───────────────────────────────────────────────────
 async function openSettled(title: string) {
   const nav = await show();
-  fireEvent.click(within(nav).getByRole('button', { name: /Remplacé par une information prioritaire/ }));
   fireEvent.click(item(nav, title));
   return screen.findByRole('article', { name: title });
 }
@@ -294,7 +282,6 @@ describe('US 3.4 : modifier ses règles en cours de route', () => {
     s = answered(s, c.id, { kind: 'value', valueId: 'g1' });
     vi.mocked(onboardingApi.getQuestions).mockResolvedValue(s);
     const nav = await show(s);
-    fireEvent.click(within(nav).getByRole('button', { name: /Remplacé par une information prioritaire/ }));
     fireEvent.click(item(nav, 'Délai de rétractation'));
     fireEvent.click(await screen.findByRole('button', { name: 'Modifier mes règles' }));
     const dialog = await screen.findByRole('dialog', { name: 'Modifier vos règles ?' });
@@ -311,7 +298,6 @@ describe('US 3.4 : modifier ses règles en cours de route', () => {
   it('modifier quand même : l\'étape 2 s\'ouvre', async () => {
     const s = answered(STATE, STATE.questions[7].id, { kind: 'value', valueId: 'g1' });
     const nav = await show(s);
-    fireEvent.click(within(nav).getByRole('button', { name: /Remplacé par une information prioritaire/ }));
     fireEvent.click(item(nav, 'Délai de rétractation'));
     fireEvent.click(await screen.findByRole('button', { name: 'Modifier mes règles' }));
     fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Modifier quand même' }));
@@ -320,7 +306,6 @@ describe('US 3.4 : modifier ses règles en cours de route', () => {
 
   it('étape 3 pas commencée : aucune fenêtre de confirmation', async () => {
     const nav = await show();
-    fireEvent.click(within(nav).getByRole('button', { name: /Remplacé par une information prioritaire/ }));
     fireEvent.click(item(nav, 'Délai de rétractation'));
     fireEvent.click(await screen.findByRole('button', { name: 'Modifier mes règles' }));
     expect(screen.queryByRole('dialog')).toBeNull();

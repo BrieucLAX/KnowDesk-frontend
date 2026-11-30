@@ -42,10 +42,9 @@ const category = (name: RegExp) => screen.getByRole('region', { name });
 const articleRow = (title: string, index = 0) => screen.getAllByRole('button', { name: new RegExp(`^${esc(title)}`) })[index].closest('li')!;
 const openMenu = (title: string) => fireEvent.click(within(articleRow(title)).getByRole('button', { name: `Actions pour « ${title} »` }));
 const menuItem = (label: string) => fireEvent.click(screen.getByRole('menuitem', { name: label }));
-/** Les catégories repliées (toutes sauf la première et les nouvelles) : dépliées pour le test. */
+/** Les catégories sont toujours ouvertes : il suffit d'attendre la planche. */
 async function openAll() {
   await screen.findAllByRole('region');
-  for (const b of screen.queryAllByRole('button', { expanded: false }).filter(x => x.className.includes('pb-cat__toggle'))) fireEvent.click(b);
 }
 
 const onValidated = vi.fn();
@@ -80,6 +79,16 @@ describe('US 4.1 – Voir le plan proposé', () => {
     expect(within(row).getByText('1 document source')).toBeInTheDocument();
     expect(within(articleRow(PAIEMENT)).getByText('2 documents sources')).toBeInTheDocument();
     expect(container.textContent).not.toMatch(/passages couverts|à nouveau|Version|[Cc]ommentaire|[Pp]articuliers et professionnels/);
+  });
+
+  it('aucun repli : toutes les catégories sont ouvertes, sans bouton ni chevron de catégorie', async () => {
+    show();
+    await screen.findAllByRole('region');
+    for (const r of screen.getAllByRole('region').filter(x => x.classList.contains('pb-cat'))) {
+      expect(r.querySelector('.pb-cat__head [aria-expanded]')).toBeNull();
+    }
+    expect(articleRow(COLLECTIVITE)).toBeTruthy();
+    expect(articleRow(RESILIER)).toBeTruthy();
   });
 
   it('passages écartés : une seule ligne, avec « Voir les passages » qui les déplie', async () => {

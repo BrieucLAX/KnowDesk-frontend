@@ -19,9 +19,10 @@
 @media (max-width: 800px) { .rv-list { max-width: none; } }
 
 .rv-cat { border-bottom: 1px solid var(--line); }
-.rv-cat__toggle {
-  font: inherit; color: var(--ink); width: 100%; min-height: 44px; background: none; border: none; padding: 4px 0; cursor: pointer;
-  display: flex; justify-content: space-between; align-items: center; gap: 8px; text-align: left;
+/* Catégorie toujours ouverte : titre simple, sans chevron (aucun repliage). */
+.rv-cat__head {
+  font: inherit; color: var(--ink); width: 100%; min-height: 44px; margin: 0; padding: 4px 0;
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
 }
 .rv-cat__name { font-size: 14px; font-weight: 600; }
 .rv-cat__meta { flex: none; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-muted); }

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { ChevronDown, CircleCheck } from 'lucide-react';
+import { CircleCheck } from 'lucide-react';
 import { Skeleton } from '../../../../shared/components/ui/Skeleton';
 import { ConfirmDialog } from '../../../../shared/components/ui/ConfirmDialog';
 import { KnowDeskCheck, KnowDeskMention } from '../../../../shared/components/ui/Origin';
@@ -25,37 +25,35 @@ interface QuestionsStepProps {
   planAction: (requiredLeft: number) => React.ReactNode;
 }
 
+/** Une catégorie de la liste, toujours ouverte (aucun repliage, retours du test du 29/11). */
 function CategoryList({
-  group, open, onToggle, currentId, onPick, settled,
+  group, currentId, onPick, settled,
 }: {
-  group: CategoryGroup; open: boolean; onToggle: () => void; currentId: string | null;
+  group: CategoryGroup; currentId: string | null;
   onPick: (q: Question) => void; settled: boolean;
 }) {
-  const listId = `qs-cat-${group.id}`;
+  const headId = `qs-cat-${group.id}`;
   return (
-    <div className="obp-qs-cat">
-      <button type="button" className="obp-qs-cat__head" aria-expanded={open} aria-controls={listId} onClick={onToggle}>
+    <div className="obp-qs-cat" role="group" aria-labelledby={headId}>
+      <h3 id={headId} className="obp-qs-cat__head">
         <span className="obp-qs-cat__label">{group.label}</span>
         <span className="obp-qs-cat__meta">{group.meta}</span>
-        <ChevronDown size={16} aria-hidden="true" className={`obp-qs-cat__chevron${open ? ' is-open' : ''}`} />
-      </button>
-      {open && (
-        <ol id={listId} className="obp-qs-cat__list">
-          {group.questions.map(q => (
-            <li key={q.id}>
-              <button
-                type="button" className={`obp-qs-item${q.id === currentId ? ' is-current' : ''}`}
-                aria-current={q.id === currentId ? 'true' : undefined} onClick={() => onPick(q)}
-              >
-                <span className="obp-qs-item__label">{q.title}</span>
-                {isAnswered(q)
-                  ? <CircleCheck size={16} className="obp-q-check" role="img" aria-label="Répondu" />
-                  : settled ? <KnowDeskCheck /> : null}
-              </button>
-            </li>
-          ))}
-        </ol>
-      )}
+      </h3>
+      <ol className="obp-qs-cat__list">
+        {group.questions.map(q => (
+          <li key={q.id}>
+            <button
+              type="button" className={`obp-qs-item${q.id === currentId ? ' is-current' : ''}`}
+              aria-current={q.id === currentId ? 'true' : undefined} onClick={() => onPick(q)}
+            >
+              <span className="obp-qs-item__label">{q.title}</span>
+              {isAnswered(q)
+                ? <CircleCheck size={16} className="obp-q-check" role="img" aria-label="Répondu" />
+                : settled ? <KnowDeskCheck /> : null}
+            </button>
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }
@@ -63,7 +61,7 @@ function CategoryList({
 /**
  * Étape 3 « Questions » (lot 3, US 3.1 à 3.4, maquettes Carte et Changer ; audit 0.17.0). La liste
  * et le détail côte à côte (règle transverse 8) : à gauche « À vous de répondre » et « Réglées par
- * KnowDesk », en catégories repliables, seule celle de la question en cours ouverte d'abord ; à
+ * KnowDesk », en catégories toujours ouvertes ; à
  * droite la carte de la question, la fiche d'une question réglée ou « Changer la réponse ». Tout ce
  * qui se compte est lu dans la réponse du back.
  */
@@ -73,7 +71,6 @@ export function QuestionsStep({ projectId, analysisId, onLead, onModifyRules, pl
   const [failed, setFailed] = useState(false);
   const [currentId, setCurrentId] = useState<string | null>(null);
   const [changing, setChanging] = useState(false);
-  const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
   const [saving, setSaving] = useState(false);
   const [confirmRules, setConfirmRules] = useState(false);
 
@@ -82,8 +79,6 @@ export function QuestionsStep({ projectId, analysisId, onLead, onModifyRules, pl
     onLead?.(questionsLead(next.summary));
     if (focus !== undefined) {
       setCurrentId(focus);
-      const q = next.questions.find(x => x.id === focus);
-      if (q) setOpen(new Set([q.category]));
     }
   }, [onLead]);
 
@@ -113,7 +108,6 @@ export function QuestionsStep({ projectId, analysisId, onLead, onModifyRules, pl
     if (!q) return;
     setChanging(false);
     setCurrentId(q.id);
-    setOpen(prev => new Set([...prev, q.category]));
   };
   const index = current ? ordered.findIndex(q => q.id === current.id) : -1;
   const previous = index > 0 ? ordered[index - 1] : null;
@@ -137,11 +131,6 @@ export function QuestionsStep({ projectId, analysisId, onLead, onModifyRules, pl
       .then(() => setChanging(false));
   const restore = (q: Question) => write(() => onboardingApi.cancelQuestionAnswer(projectId, analysisId, q.id), q.id);
   const askRules = () => { if (summary.userAnswers > 0) setConfirmRules(true); else onModifyRules(); };
-  const toggle = (id: string) => setOpen(prev => {
-    const s = new Set(prev);
-    if (s.has(id)) s.delete(id); else s.add(id);
-    return s;
-  });
 
   const waiting = waitingGroups(questions);
   const settled = settledGroups(questions);
@@ -163,8 +152,7 @@ export function QuestionsStep({ projectId, analysisId, onLead, onModifyRules, pl
             <section className="obp-qs-block" aria-labelledby="qs-waiting">
               <h2 id="qs-waiting" className="obp-qs-block__title">À vous de répondre · {summary.waiting}</h2>
               {waiting.map(g => (
-                <CategoryList key={g.id} group={g} open={open.has(g.id)} onToggle={() => toggle(g.id)}
-                  currentId={currentId} onPick={go} settled={false} />
+                <CategoryList key={g.id} group={g} currentId={currentId} onPick={go} settled={false} />
               ))}
             </section>
           )}
@@ -175,8 +163,7 @@ export function QuestionsStep({ projectId, analysisId, onLead, onModifyRules, pl
               </h2>
               <p className="obp-qs-block__sub">Selon vos règles de l'étape 2</p>
               {settled.map(g => (
-                <CategoryList key={g.id} group={g} open={open.has(g.id)} onToggle={() => toggle(g.id)}
-                  currentId={currentId} onPick={go} settled />
+                <CategoryList key={g.id} group={g} currentId={currentId} onPick={go} settled />
               ))}
             </section>
           )}

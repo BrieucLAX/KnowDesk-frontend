@@ -70,7 +70,6 @@ export function ReviewView({ projectId, planId, fallback, knowledgeEnabled = fal
   const [selected, setSelected] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [open, setOpen] = useState<Record<string, boolean>>({});
   /** « Revenir au plan » : toujours une confirmation ; `erase`, le message du back quand du travail de relecture sera effacé. */
   const [reopening, setReopening] = useState<{ erase: string | null } | null>(null);
 
@@ -161,7 +160,6 @@ export function ReviewView({ projectId, planId, fallback, knowledgeEnabled = fal
   const shownId = selected !== null && review.articles[selected] ? selected : firstArticle(review);
   const article = shownId ? review.articles[shownId] ?? null : null;
   const currentCat = shownId ? categoryOf(review, shownId) : null;
-  const isOpen = (id: string) => open[id] ?? id === currentCat?.id;
   const { reviewed, total } = review.summary;
   const unplaced = review.unplacedAnswers ?? [];
 
@@ -191,38 +189,35 @@ export function ReviewView({ projectId, planId, fallback, knowledgeEnabled = fal
 
       <div className="rv-layout">
         <aside className="rv-list" aria-label="Articles">
+          {/* Catégories toujours ouvertes, sans repli (retours du test du 29/11). */}
           {review.categories.map(c => {
-            const expanded = isOpen(c.id);
-            const Chevron = expanded ? ChevronDown : ChevronRight;
+            const headId = `rv-cat-${c.id}`;
             return (
-              <div key={c.id} className="rv-cat">
-                <button type="button" className="rv-cat__toggle" aria-expanded={expanded} onClick={() => setOpen(o => ({ ...o, [c.id]: !expanded }))}>
+              <div key={c.id} className="rv-cat" role="group" aria-labelledby={headId}>
+                <h3 id={headId} className="rv-cat__head">
                   <span className="rv-cat__name">{c.name}</span>
                   <span className="rv-cat__meta">
                     <span aria-label={`${c.reviewed} relus sur ${c.total}`}>{c.reviewed} / {c.total}</span>
-                    <Chevron size={18} aria-hidden="true" />
                   </span>
-                </button>
-                {expanded && (
-                  <ul className="rv-cat__items">
-                    {c.articles.length === 0 && <li className="rv-muted">Aucun article dans cette catégorie.</li>}
-                    {c.articles.map(item => {
-                      const badge = statusBadge(item);
-                      const current = !adding && item.id === shownId;
-                      return (
-                        <li key={item.id}>
-                          <button
-                            type="button" className={cn('rv-item', current && 'rv-item--current')} aria-current={current ? 'true' : undefined}
-                            onClick={() => { setSelected(item.id); setAdding(false); }}
-                          >
-                            <span className="rv-item__title">{item.title}</span>
-                            <span className={cn('rv-badge', `rv-badge--${badge.tone}`)}>{badge.label}</span>
-                          </button>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                )}
+                </h3>
+                <ul className="rv-cat__items">
+                  {c.articles.length === 0 && <li className="rv-muted">Aucun article dans cette catégorie.</li>}
+                  {c.articles.map(item => {
+                    const badge = statusBadge(item);
+                    const current = !adding && item.id === shownId;
+                    return (
+                      <li key={item.id}>
+                        <button
+                          type="button" className={cn('rv-item', current && 'rv-item--current')} aria-current={current ? 'true' : undefined}
+                          onClick={() => { setSelected(item.id); setAdding(false); }}
+                        >
+                          <span className="rv-item__title">{item.title}</span>
+                          <span className={cn('rv-badge', `rv-badge--${badge.tone}`)}>{badge.label}</span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
               </div>
             );
           })}

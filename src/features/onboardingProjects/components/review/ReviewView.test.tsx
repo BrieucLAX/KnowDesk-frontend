@@ -49,11 +49,10 @@ const TECHNICAL = /doc_(?!base)|card_|data-phrase|REVIEW_|Articles rédigés le|
 const esc = (t: string) => t.replace(/[?()]/g, '\\$&');
 const list = () => screen.getByRole('complementary', { name: 'Articles' });
 const item = (title: string) => within(list()).getByRole('button', { name: new RegExp(`^${esc(title)}`) });
-const category = (name: string) => within(list()).getByRole('button', { name: new RegExp(`^${name}`) });
+const category = (name: string) => within(list()).getByRole('heading', { name: new RegExp(`^${name}`) });
 const article = () => screen.getByRole('article');
 const open = async (title: string) => {
   await screen.findByRole('complementary', { name: 'Articles' });
-  for (const b of within(list()).queryAllByRole('button', { expanded: false })) fireEvent.click(b);
   fireEvent.click(item(title));
   await screen.findByRole('heading', { level: 2, name: title });
 };
@@ -93,7 +92,6 @@ describe('US 5.1 – Suivre la relecture article par article', () => {
     expect(screen.getByRole('progressbar', { name: 'Articles relus' })).toHaveAttribute('aria-valuemax', '9');
     expect(category('Votre contrat')).toHaveTextContent('0 / 3');
     expect(category('Contrat et tarifs')).toHaveTextContent('0 / 5');
-    for (const b of within(list()).queryAllByRole('button', { expanded: false })) fireEvent.click(b);
     expect(item(DELAI)).toHaveTextContent('1 à vérifier');
     expect(item(PARRAINER)).toHaveTextContent('À rédiger');
     expect(item(RESILIER)).toHaveTextContent('À relire');
@@ -103,6 +101,15 @@ describe('US 5.1 – Suivre la relecture article par article', () => {
     expect(document.body.textContent).not.toMatch(TECHNICAL);
     // Aucune réponse hors article : pas d'encart.
     expect(screen.queryByText(/ne figurent? dans aucun article/)).not.toBeInTheDocument();
+  });
+
+  it('aucun repli : toutes les catégories ouvertes, sans chevron ni bouton de catégorie', async () => {
+    show();
+    await screen.findByRole('complementary', { name: 'Articles' });
+    expect(list().querySelector('[aria-expanded]')).toBeNull();
+    expect(item(DELAI)).toBeInTheDocument();
+    expect(item(PARRAINER)).toBeInTheDocument();
+    expect(item(RESILIER)).toBeInTheDocument();
   });
 
   it('un article passe à « Relu » : sa dernière phrase traitée, sa catégorie et la progression gagnent 1', async () => {
@@ -452,7 +459,6 @@ describe('US 5.5 – Ajouter un article après la rédaction', () => {
     expect(category('Contrat et tarifs')).toHaveTextContent('0 / 6');
     expect(screen.getByText('0 article relu sur 10')).toBeInTheDocument();
     // Les autres articles restent tels quels ; on continue à relire.
-    for (const b of within(list()).queryAllByRole('button', { expanded: false })) fireEvent.click(b);
     expect(item(DELAI)).toHaveTextContent('1 à vérifier');
     fireEvent.click(item(DELAI));
     expect(await screen.findByRole('heading', { level: 2, name: DELAI })).toBeInTheDocument();

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
-import { ChevronDown, ChevronRight, GripVertical, Info, Pencil, Sparkles } from 'lucide-react';
+import { ChevronRight, GripVertical, Info, Pencil, Sparkles } from 'lucide-react';
 import { Button } from '../../../../shared/components/ui/Button';
 import { Input } from '../../../../shared/components/ui/Input';
 import { Select } from '../../../../shared/components/ui/Select';
@@ -54,7 +54,6 @@ export function PlanBoardView({ projectId, planId, onLead, onValidated, onOpenAr
   const [catForm, setCatForm] = useState(false);
   const [panel, setPanel] = useState<Panel | null>(null);
   const [removing, setRemoving] = useState<{ article: BoardArticle; message: string } | null>(null);
-  const [open, setOpen] = useState<Record<string, boolean>>({});
   const dragging = useRef<string | null>(null);
 
   const load = useCallback(async () => {
@@ -92,7 +91,6 @@ export function PlanBoardView({ projectId, planId, onLead, onValidated, onOpenAr
 
   const editable = board.editable;
   const categories = board.categories;
-  const isOpen = (c: BoardCategory, i: number) => open[c.id] ?? (i === 0 || c.isNew);
   const discarded = discardedLabel(board.discarded.count);
 
   const remove = async (article: BoardArticle, confirm: boolean) => {
@@ -182,12 +180,8 @@ export function PlanBoardView({ projectId, planId, onLead, onValidated, onOpenAr
         />
       )}
 
-      {categories.map((c, i) => (
-        <CategorySection
-          key={c.id} category={c} open={isOpen(c, i)} ctx={ctx}
-          onToggle={() => setOpen(o => ({ ...o, [c.id]: !isOpen(c, i) }))}
-        />
-      ))}
+      {/* Toutes les catégories ouvertes, sans repli (retours du test du 29/11). */}
+      {categories.map(c => <CategorySection key={c.id} category={c} ctx={ctx} />)}
 
       {editable ? (
         <ActionBarContent note={board.launch.allowed
@@ -236,14 +230,13 @@ interface CategoryCtx {
   onDrop:    (categoryId: string, position?: number) => void;
 }
 
-function CategorySection({ category: c, open, onToggle, ctx }: { category: BoardCategory; open: boolean; onToggle: () => void; ctx: CategoryCtx }) {
+function CategorySection({ category: c, ctx }: { category: BoardCategory; ctx: CategoryCtx }) {
   const [renaming, setRenaming] = useState(false);
   const [adding, setAdding] = useState(false);
   const [over, setOver] = useState(false);
   const titleId = useId();
   const { projectId, planId, editable, busy, run } = ctx;
   const suggestions = c.suggestions;
-  const Chevron = open ? ChevronDown : ChevronRight;
 
   return (
     <section
@@ -265,10 +258,7 @@ function CategorySection({ category: c, open, onToggle, ctx }: { category: Board
         ) : (
           <>
             <h2 className="pb-cat__title" id={titleId}>
-              <button type="button" className="pb-cat__toggle" aria-expanded={open} onClick={onToggle}>
-                <Chevron size={18} aria-hidden="true" />
-                <span>{c.name}</span>
-              </button>
+              <span className="pb-cat__name">{c.name}</span>
               {c.isNew && <span className="badge badge--primary">Nouvelle</span>}
               {!c.isNew && c.modifiedByUser && <ByYouBadge modified />}
             </h2>
@@ -284,76 +274,72 @@ function CategorySection({ category: c, open, onToggle, ctx }: { category: Board
         )}
       </div>
 
-      {open && (
-        <>
-          {c.articles.length === 0 && (
-            <p className="pb-cat__empty">
-              {c.isNew
-                ? 'Cette catégorie est vide. Glissez-y des articles existants, ajoutez-en, ou laissez KnowDesk vous en suggérer.'
-                : 'Cette catégorie ne contient plus d\'article.'}
-            </p>
-          )}
-          <ul className="pb-articles">
-            {c.articles.map((a, i) => (
-              <ArticleRow key={a.id} article={a} category={c} index={i} ctx={ctx} />
+      {c.articles.length === 0 && (
+        <p className="pb-cat__empty">
+          {c.isNew
+            ? 'Cette catégorie est vide. Glissez-y des articles existants, ajoutez-en, ou laissez KnowDesk vous en suggérer.'
+            : 'Cette catégorie ne contient plus d\'article.'}
+        </p>
+      )}
+      <ul className="pb-articles">
+        {c.articles.map((a, i) => (
+          <ArticleRow key={a.id} article={a} category={c} index={i} ctx={ctx} />
+        ))}
+      </ul>
+
+      {suggestions?.status === 'en_cours' && (
+        <p className="pb-note" role="status">KnowDesk cherche des articles dans vos documents…</p>
+      )}
+      {suggestions?.status === 'echec' && (
+        <p className="pb-note pb-note--danger" role="status">KnowDesk n'a pas pu proposer d'articles pour l'instant. Réessayez dans quelques minutes.</p>
+      )}
+      {suggestions?.status === 'pret' && suggestions.items.length === 0 && (
+        <p className="pb-note" role="status">KnowDesk n'a pas d'autre article à proposer à partir de vos documents.</p>
+      )}
+      {suggestions?.status === 'pret' && suggestions.items.length > 0 && (
+        <KnowDeskBlock className="pb-suggestions" mention="Suggéré par KnowDesk à partir de vos documents" aria-label="Articles suggérés">
+          <ul className="pb-suggestions__list">
+            {suggestions.items.map(s => (
+              <li key={s.id} className="pb-suggestion">
+                <span className="pb-suggestion__text">
+                  <strong>{s.title}</strong>
+                  <span className="pb-meta">{audienceLabel(s.audience)} · {suggestionMeta(s)}</span>
+                </span>
+                {editable && (
+                  <Button variant="secondary" size="sm" disabled={busy}
+                    aria-label={`Ajouter « ${s.title} »`}
+                    onClick={() => { void run(() => onboardingApi.acceptBoardSuggestion(projectId, planId, c.id, s.id)); }}
+                  >Ajouter</Button>
+                )}
+              </li>
             ))}
           </ul>
+        </KnowDeskBlock>
+      )}
 
-          {suggestions?.status === 'en_cours' && (
-            <p className="pb-note" role="status">KnowDesk cherche des articles dans vos documents…</p>
-          )}
-          {suggestions?.status === 'echec' && (
-            <p className="pb-note pb-note--danger" role="status">KnowDesk n'a pas pu proposer d'articles pour l'instant. Réessayez dans quelques minutes.</p>
-          )}
-          {suggestions?.status === 'pret' && suggestions.items.length === 0 && (
-            <p className="pb-note" role="status">KnowDesk n'a pas d'autre article à proposer à partir de vos documents.</p>
-          )}
-          {suggestions?.status === 'pret' && suggestions.items.length > 0 && (
-            <KnowDeskBlock className="pb-suggestions" mention="Suggéré par KnowDesk à partir de vos documents" aria-label="Articles suggérés">
-              <ul className="pb-suggestions__list">
-                {suggestions.items.map(s => (
-                  <li key={s.id} className="pb-suggestion">
-                    <span className="pb-suggestion__text">
-                      <strong>{s.title}</strong>
-                      <span className="pb-meta">{audienceLabel(s.audience)} · {suggestionMeta(s)}</span>
-                    </span>
-                    {editable && (
-                      <Button variant="secondary" size="sm" disabled={busy}
-                        aria-label={`Ajouter « ${s.title} »`}
-                        onClick={() => { void run(() => onboardingApi.acceptBoardSuggestion(projectId, planId, c.id, s.id)); }}
-                      >Ajouter</Button>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </KnowDeskBlock>
-          )}
+      {adding && (
+        <AddArticleForm
+          audiences={ctx.board.audiences} busy={busy}
+          onCancel={() => setAdding(false)}
+          onAdd={async body => {
+            if (await run(() => onboardingApi.addBoardArticle(projectId, planId, { categoryId: c.id, ...body }))) setAdding(false);
+          }}
+        />
+      )}
 
-          {adding && (
-            <AddArticleForm
-              audiences={ctx.board.audiences} busy={busy}
-              onCancel={() => setAdding(false)}
-              onAdd={async body => {
-                if (await run(() => onboardingApi.addBoardArticle(projectId, planId, { categoryId: c.id, ...body }))) setAdding(false);
-              }}
-            />
+      {editable && (
+        <div className="pb-cat__foot">
+          {!adding && (
+            <button type="button" className="pb-link-btn" onClick={() => setAdding(true)}>+ Ajouter un article</button>
           )}
-
-          {editable && (
-            <div className="pb-cat__foot">
-              {!adding && (
-                <button type="button" className="pb-link-btn" onClick={() => setAdding(true)}>+ Ajouter un article</button>
-              )}
-              {c.isNew && suggestions?.status !== 'en_cours' && (
-                <button type="button" className="pb-link-btn" disabled={busy}
-                  onClick={() => { void run(() => onboardingApi.suggestBoardArticles(projectId, planId, c.id)); }}
-                >
-                  <Sparkles size={16} aria-hidden="true" />Suggérer des articles
-                </button>
-              )}
-            </div>
+          {c.isNew && suggestions?.status !== 'en_cours' && (
+            <button type="button" className="pb-link-btn" disabled={busy}
+              onClick={() => { void run(() => onboardingApi.suggestBoardArticles(projectId, planId, c.id)); }}
+            >
+              <Sparkles size={16} aria-hidden="true" />Suggérer des articles
+            </button>
           )}
-        </>
+        </div>
       )}
     </section>
   );

@@ -86,7 +86,6 @@
 .obp-doclist__summary { margin: 0; font-size: 13px; color: var(--ink-muted); }
 .obp-doclist__help { margin: 0; font-size: 13px; line-height: 20px; color: var(--ink-muted); }
 .obp-doclist__classifying { margin: 0; font-size: 13px; color: var(--ink-muted); }
-.obp-doclist__more { align-self: flex-start; }
 
 .obp-link-button {
   padding: 4px; margin: 0;
