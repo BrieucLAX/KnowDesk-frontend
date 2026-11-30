@@ -5,8 +5,10 @@
  * l'interface (génériques, règle transverse 3) et les phrases imposées par les US.
  */
 
-/** Audits à questions : une analyse plus ancienne se consulte avec l'affichage d'avant, en lecture seule. */
-export const QUESTIONS_AUDIT_SCHEMAS: readonly string[] = ['0.17.0'];
+/** Audits à questions : une analyse plus ancienne se consulte avec l'affichage d'avant, en lecture
+ * seule. 0.17.0 (lot 3) et 0.18.0 (lot « contrat d'analyse commun » : une question « incomplet » peut
+ * proposer la valeur que ses documents donnent, et une réponse à préciser revient avec son texte). */
+export const QUESTIONS_AUDIT_SCHEMAS: readonly string[] = ['0.17.0', '0.18.0'];
 export const isQuestionsAudit = (version: string): boolean => QUESTIONS_AUDIT_SCHEMAS.includes(version);
 
 export type QuestionType = 'contradiction' | 'sans_date' | 'erreur_probable' | 'incomplet';
@@ -71,6 +73,12 @@ export interface Question {
   answerOrigin:  'knowdesk' | 'utilisateur' | null;
   answeredAt:    string | null;
   documentIds:   string[];
+  /**
+   * Lot « contrat d'analyse commun » : une réponse qui ne faisait que désigner un document que
+   * KnowDesk n'a pas reconnu avec certitude ; la question est revenue en attente. Son texte est
+   * remis dans le champ libre, avec le message du back. Absent d'un back plus ancien.
+   */
+  unclearAnswer?: { text: string; message: string } | null;
 }
 
 export interface QuestionsSummary {

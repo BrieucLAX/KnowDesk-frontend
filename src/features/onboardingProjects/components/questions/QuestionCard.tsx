@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, CircleCheck } from 'lucide-react';
 import { Button } from '../../../../shared/components/ui/Button';
 import { Badge } from '../../../../shared/components/ui/StatusBadge';
+import { Alert } from '../../../../shared/components/ui/Alert';
 import { ruleLine, TYPE_TAG, type Question, type QuestionAnswer } from '../../lib/questions';
 import { ExtractToggle, ValueChoices } from './ValueChoices';
 import { OtherAnswer } from './OtherAnswer';
@@ -13,7 +14,7 @@ import { OtherAnswer } from './OtherAnswer';
  */
 function otherOpenAtFirst(q: Question): boolean {
   if (q.answer?.kind === 'value') return false;
-  return q.values.length === 0 || q.answer?.kind === 'text' || q.type === 'incomplet';
+  return q.values.length === 0 || q.answer?.kind === 'text' || q.type === 'incomplet' || Boolean(q.unclearAnswer);
 }
 
 interface QuestionCardProps {
@@ -36,12 +37,15 @@ export function QuestionCard({ question: q, readOnly, saving, onAnswer, onPrevio
   // La réponse saisie, telle que le back la rend (`answer: { kind: 'text', text }`) : elle reste
   // affichée dans le champ, modifiable, et se réenregistre par la même route.
   const textAnswer = q.answer?.kind === 'text' ? q.answer.text : '';
+  // Une réponse à préciser (lot « contrat d'analyse commun ») : la question est revenue en attente,
+  // son texte est remis dans le champ, rien n'est perdu ; le message du back dit quoi faire.
+  const unclear = q.answer === null ? q.unclearAnswer ?? null : null;
   const [other, setOther] = useState(otherOpenAtFirst(q));
-  const [text, setText] = useState(textAnswer);
+  const [text, setText] = useState(textAnswer || unclear?.text || '');
   // Une autre question : son état à elle.
   useEffect(() => {
     setOther(otherOpenAtFirst(q));
-    setText(textAnswer);
+    setText(textAnswer || unclear?.text || '');
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q.id]);
   // Une réponse texte rendue par le back (enregistrement, relecture) : le champ la montre, ouvert.
@@ -68,13 +72,14 @@ export function QuestionCard({ question: q, readOnly, saving, onAnswer, onPrevio
       </div>
       <fieldset className="obp-qs-card__answers" disabled={readOnly}>
         <legend className="obp-qs-card__question">{q.question}</legend>
+        {unclear && <Alert tone="warning" className="obp-qs-card__unclear">{unclear.message}</Alert>}
         {q.values.length > 0 && (
           <ValueChoices
             values={q.values} selected={selected} disabled={readOnly || saving}
             onSelect={valueId => { setOther(false); onAnswer({ kind: 'value', valueId }); }}
           />
         )}
-        {q.values.length === 0 && q.contextQuotes.length > 0 && (
+        {(q.values.length === 0 || q.type === 'incomplet') && q.contextQuotes.length > 0 && (
           <div className="obp-qs-context">
             <p className="obp-qs-context__title">Ce que disent vos documents</p>
             <ExtractToggle quotes={q.contextQuotes} />
