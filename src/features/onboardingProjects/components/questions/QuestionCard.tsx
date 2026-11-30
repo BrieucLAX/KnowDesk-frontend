@@ -60,7 +60,7 @@ export function QuestionCard({ question: q, readOnly, saving, onAnswer, onPrevio
           </div>
         )}
         <OtherAnswer
-          question={q.question} example={q.example ?? null} open={other} onOpen={() => setOther(o => !o)}
+          question={q.question} example={q.example ?? null} open={other} onChoose={() => setOther(true)}
           text={text} onText={setText} disabled={readOnly || saving}
         >
           <div className="obp-qs-other__actions">

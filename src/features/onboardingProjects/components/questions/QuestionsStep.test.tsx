@@ -220,6 +220,28 @@ describe('US 3.2 : répondre à une question', () => {
     await waitFor(() => expect(onboardingApi.answerQuestion).toHaveBeenCalledWith('p1', STATE.analysisId, q.id, { answer: { kind: 'text', text: 'Écrite : 10 jours.' }, applyToSameRule: false }));
   });
 
+  it('autre réponse : la zone reste ouverte quand on clique dedans ou à côté ; seul le choix d\'une valeur la referme', async () => {
+    const q = byTitle(STATE, 'Délai de réponse à une réclamation');
+    vi.mocked(onboardingApi.answerQuestion).mockResolvedValue(answered(STATE, q.id, { kind: 'value', valueId: 'g1' }));
+    await show();
+    const card = await screen.findByRole('article', { name: q.title });
+    const other = within(card).getByRole('button', { name: 'Autre réponse, ou réponses différentes selon les cas' });
+    fireEvent.click(other);
+    expect(other.getAttribute('aria-pressed')).toBe('true');
+    const field = within(card).getByRole('textbox', { name: q.question });
+    fireEvent.click(other);
+    fireEvent.focus(field);
+    fireEvent.click(field);
+    fireEvent.change(field, { target: { value: 'Écrite : 10 jours.' } });
+    fireEvent.blur(field);
+    fireEvent.click(within(card).getByText(q.question, { selector: 'label' }));
+    expect(within(card).getByRole('textbox', { name: q.question })).toHaveProperty('value', 'Écrite : 10 jours.');
+    expect(other.getAttribute('aria-pressed')).toBe('true');
+    fireEvent.click(within(card).getByRole('button', { name: /10 jours.*Procedure_reclamations/ }));
+    await waitFor(() => expect(within(card).queryByRole('textbox')).toBeNull());
+    expect(other.getAttribute('aria-pressed')).toBe('false');
+  });
+
   it('passer : la question suivante s\'affiche, la question passée reste sans picto, rien n\'est écrit', async () => {
     const nav = await show();
     const card = await screen.findByRole('article', { name: 'Délai de réponse à une réclamation' });
@@ -293,6 +315,17 @@ describe('US 3.3 : revoir et changer une réponse réglée par KnowDesk', () => 
     fireEvent.click(within(change).getByRole('checkbox', { name: /Appliquer aussi ma réponse/ }));
     fireEvent.click(within(change).getByRole('button', { name: 'Enregistrer ma réponse' }));
     await waitFor(() => expect(onboardingApi.answerQuestion).toHaveBeenCalledWith('p1', STATE.analysisId, q.id, { answer: { kind: 'value', valueId: 'g1' }, applyToSameRule: true }));
+  });
+
+  it('changer la réponse, autre réponse : la zone reste ouverte au second clic', async () => {
+    const sheet = await openSettled('Durée de l\'offre de bienvenue');
+    fireEvent.click(within(sheet).getByRole('button', { name: 'Changer la réponse' }));
+    const change = await screen.findByRole('article', { name: 'Changer la réponse retenue' });
+    const other = within(change).getByRole('button', { name: 'Autre réponse, ou réponses différentes selon les cas' });
+    fireEvent.click(other);
+    fireEvent.click(other);
+    expect(other.getAttribute('aria-pressed')).toBe('true');
+    expect(within(change).getByRole('textbox')).toBeTruthy();
   });
 
   it('annuler : la fiche s\'affiche sans changement, rien n\'est écrit', async () => {
