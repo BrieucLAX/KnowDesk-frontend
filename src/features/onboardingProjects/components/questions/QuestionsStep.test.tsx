@@ -273,7 +273,6 @@ describe('US 3.2 : répondre à une question', () => {
     const s: QuestionsState = { ...STATE, questions: STATE.questions.map(x => (x.id === q.id ? q : x)) };
     vi.mocked(onboardingApi.answerQuestion).mockResolvedValue(answered(s, q.id, { kind: 'value', valueId: 'g1' }));
     const nav = await show(s);
-    fireEvent.click(within(nav).getByRole('button', { name: /^Informations incomplètes/ }));
     fireEvent.click(item(nav, q.title));
     const card = await screen.findByRole('article', { name: q.title });
     expect(within(card).getByText('Information incomplète')).toBeTruthy();
@@ -289,7 +288,6 @@ describe('US 3.2 : répondre à une question', () => {
 
   it('information incomplète sans valeur : rien ne change (ce que disent les documents, le champ libre)', async () => {
     const nav = await show();
-    fireEvent.click(within(nav).getByRole('button', { name: /^Informations incomplètes/ }));
     fireEvent.click(item(nav, 'Pièces à fournir pour une souscription'));
     const card = await screen.findByRole('article', { name: 'Pièces à fournir pour une souscription' });
     expect(within(card).getByText('Ce que disent vos documents')).toBeTruthy();
