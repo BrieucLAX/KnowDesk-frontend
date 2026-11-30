@@ -242,6 +242,42 @@ describe('US 3.2 : répondre à une question', () => {
     expect(other.getAttribute('aria-pressed')).toBe('false');
   });
 
+  it('réponse texte enregistrée : elle reste affichée et modifiable, une modification se réenregistre', async () => {
+    const q = byTitle(STATE, 'Délai de réponse à une réclamation');
+    const first = 'Écrite : 10 jours. Téléphone : 15 jours.';
+    const second = 'Écrite : 10 jours ouvrés. Téléphone : 15 jours.';
+    vi.mocked(onboardingApi.answerQuestion)
+      .mockResolvedValueOnce(answered(STATE, q.id, { kind: 'text', text: first }))
+      .mockResolvedValueOnce(answered(STATE, q.id, { kind: 'text', text: second }));
+    await show();
+    const card = await screen.findByRole('article', { name: q.title });
+    fireEvent.click(within(card).getByRole('button', { name: 'Autre réponse, ou réponses différentes selon les cas' }));
+    fireEvent.change(within(card).getByRole('textbox', { name: q.question }), { target: { value: first } });
+    fireEvent.click(within(card).getByRole('button', { name: 'Enregistrer la réponse' }));
+    expect(await within(card).findByRole('status')).toHaveProperty('textContent', 'Réponse enregistrée');
+    const field = within(card).getByRole('textbox', { name: q.question }) as HTMLTextAreaElement;
+    expect(field.value).toBe(first);
+    const save = within(card).getByRole('button', { name: 'Enregistrer la réponse' }) as HTMLButtonElement;
+    expect(save.disabled).toBe(true);
+    fireEvent.change(field, { target: { value: second } });
+    expect(within(card).queryByRole('status')).toBeNull();
+    expect(save.disabled).toBe(false);
+    fireEvent.click(save);
+    await waitFor(() => expect(onboardingApi.answerQuestion).toHaveBeenLastCalledWith('p1', STATE.analysisId, q.id, { answer: { kind: 'text', text: second }, applyToSameRule: false }));
+    expect(await within(card).findByRole('status')).toBeTruthy();
+    expect((within(card).getByRole('textbox', { name: q.question }) as HTMLTextAreaElement).value).toBe(second);
+  });
+
+  it('réponse texte rendue par le back à l\'arrivée : le champ la montre, ouvert', async () => {
+    const q = byTitle(STATE, 'Délai de réponse à une réclamation');
+    const nav = await show(answered(STATE, q.id, { kind: 'text', text: 'Écrite : 10 jours.' }));
+    fireEvent.click(item(nav, q.title));
+    const card = await screen.findByRole('article', { name: q.title });
+    expect((within(card).getByRole('textbox', { name: q.question }) as HTMLTextAreaElement).value).toBe('Écrite : 10 jours.');
+    expect(within(card).getByRole('button', { name: 'Autre réponse, ou réponses différentes selon les cas' }).getAttribute('aria-pressed')).toBe('true');
+    expect(within(card).getByRole('status').textContent).toBe('Réponse enregistrée');
+  });
+
   it('passer : la question suivante s\'affiche, la question passée reste sans picto, rien n\'est écrit', async () => {
     const nav = await show();
     const card = await screen.findByRole('article', { name: 'Délai de réponse à une réclamation' });

@@ -126,7 +126,8 @@
   font: inherit; font-size: 14px; color: var(--ink); background: var(--surface-raised); resize: vertical;
 }
 .obp-qs-other__field:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
-.obp-qs-other__actions { display: flex; justify-content: flex-end; }
+.obp-qs-other__actions { display: flex; justify-content: flex-end; align-items: center; gap: 12px; }
+.obp-qs-other__saved { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--success); }
 
 /* Encart d'information (règle appliquée, portée). */
 .obp-qs-info { display: flex; gap: 12px; padding: 16px 20px; background: var(--info-soft); border-radius: 12px; font-size: 14px; color: var(--ink); }
