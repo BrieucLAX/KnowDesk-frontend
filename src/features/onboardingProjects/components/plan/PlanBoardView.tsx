@@ -88,7 +88,8 @@ export function PlanBoardView({ projectId, planId, onLead, onValidated, onOpenAr
     }
   };
 
-  if (board === null) return <Skeleton className="obp-skeleton-block" />;
+  // Le plan pas encore lu : aucune action dans la barre, pas même « Continuer vers … ».
+  if (board === null) return <><Skeleton className="obp-skeleton-block" /><ActionBarContent hidden /></>;
 
   const editable = board.editable;
   const categories = board.categories;

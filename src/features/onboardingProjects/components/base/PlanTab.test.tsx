@@ -16,6 +16,7 @@ vi.mock('../../api/onboardingApi', () => ({
 
 import { onboardingApi } from '../../api/onboardingApi';
 import { BaseTabSteps } from './BaseTabSteps.testUtils';
+import { ActionBarHost } from '../../../../shared/components/ui/ActionBar';
 import { CorrectionEntry } from './CorrectionEntry';
 import type { AuditResponse } from '../../lib/audit';
 import type { Decision } from '../../lib/decisions';
@@ -246,6 +247,21 @@ describe('« Nouvelle base » en mode construire : le plan en lecture seule', ()
     expect(screen.getByRole('alert')).toHaveTextContent(/ne sait pas encore préparer un plan/);
   });
 
+  it('en préparation : aucune action dans la barre, pas même « Continuer vers … » (retours du test du 29/11)', async () => {
+    const fallback = { children: <button type="button">Continuer vers la relecture</button> };
+    for (const status of ['queued', 'running', 'failed'] as const) {
+      mockPlan([planRow({ status, stage: status === 'running' ? 'complement' : null, finishedAt: null })]);
+      const { unmount, container } = render(
+        <ActionBarHost fallback={fallback}><BaseTabSteps initial="plan" project={project} onGoToClarify={() => {}} /></ActionBarHost>,
+      );
+      expect(await screen.findByRole('heading', { name: /^(Plan en attente de démarrage|Plan en préparation|Préparation du plan interrompue)$/ })).toBeInTheDocument();
+      const bar = container.querySelector<HTMLElement>('[aria-label="Action de l\'étape"]')!;
+      expect(bar.hidden).toBe(true);
+      expect(bar.textContent).toBe('');
+      unmount();
+    }
+  });
+
   it('sans plan : renvoie à « À clarifier »', async () => {
     mockPlan([]);
     render(<BaseTabSteps initial="plan" project={project} onGoToClarify={() => {}} />);
@@ -278,6 +294,22 @@ describe('Lot 4 : un plan 0.3.0 se modifie directement et se valide (US 4.1, 4.5
     fireEvent.click(screen.getByRole('button', { name: 'Valider le plan et rédiger les articles' }));
     await waitFor(() => expect(screen.getByRole('tab', { name: 'Articles rédigés' })).toHaveAttribute('aria-selected', 'true'));
     expect(onboardingApi.validatePlan).toHaveBeenCalledWith('p1', board.planId);
+  });
+  it('plan prêt : seule action de la barre, « Valider le plan et rédiger les articles » (retours du test du 29/11)', async () => {
+    vi.mocked(onboardingApi.listAnalyses).mockResolvedValue({ data: [analysis], meta: { quota: { used: 1, max: 5 } } });
+    vi.mocked(onboardingApi.getAudit).mockResolvedValue(AUDIT);
+    vi.mocked(onboardingApi.listAuditImages).mockResolvedValue([]);
+    vi.mocked(onboardingApi.listDecisions).mockResolvedValue({ decisions: [], counts: { decided: 0, later: 0, skipped: 0 }, arbitrable: true });
+    vi.mocked(onboardingApi.listPlans).mockResolvedValue({ data: [planRow({ id: board.planId })], meta: { quota: { used: 1, max: 30 } } });
+    vi.mocked(onboardingApi.getPlanContent).mockResolvedValue(content);
+    vi.mocked(onboardingApi.listPlanComments).mockResolvedValue([]);
+    vi.mocked(onboardingApi.listBuilds).mockResolvedValue({ data: [], meta: { quota: { used: 0, max: 30 }, launch: { allowed: true } } });
+    vi.mocked(onboardingApi.getPlanBoard).mockResolvedValue(board);
+    const fallback = { children: <button type="button">Continuer vers la relecture</button> };
+    render(<ActionBarHost fallback={fallback}><BaseTabSteps initial="plan" project={project} onGoToClarify={() => {}} /></ActionBarHost>);
+    expect(await screen.findByText(/articles pour tous les publics/)).toBeInTheDocument();
+    const bar = screen.getByRole('region', { name: 'Action de l\'étape' });
+    expect(within(bar).getAllByRole('button').map(b => b.textContent)).toEqual(['Valider le plan et rédiger les articles']);
   });
 });
 
