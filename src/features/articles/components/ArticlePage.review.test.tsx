@@ -49,6 +49,16 @@ describe('ArticlePage : article en relecture (lot 5b, US 6.2, réponses réelles
     expect(await screen.findByText('À compléter : cet article est vide.')).toBeTruthy();
     expect(screen.getByText('En relecture', { selector: '.badge' })).toBeTruthy();
     expect(screen.getByText('À compléter', { selector: '.badge' })).toBeTruthy();
+    // En relecture, l'article est un brouillon pour le back, mais l'écran ne dit pas « Brouillon ».
+    expect(screen.queryByText('Brouillon')).toBeNull();
+  });
+
+  it('un vrai brouillon, hors relecture, garde « Brouillon »', async () => {
+    mockArticle({ ...detail(NOT_REVIEWED, '<p>x</p>'), status: 'draft', review: { ...NOT_REVIEWED.review, inReview: false, signal: null } });
+    render(<ArticlePage articleId={NOT_REVIEWED.id} />);
+    await screen.findByText('Comment souscrire en ligne ?');
+    expect(screen.getByText('Brouillon', { selector: '.badge' })).toBeTruthy();
+    expect(screen.queryByText('En relecture', { selector: '.badge' })).toBeNull();
   });
 
   it('article non relu : « Signalé aux relecteurs : pas encore relu par le chargé qualité. »', async () => {

@@ -57,8 +57,20 @@ describe('KnowledgePage : base en relecture (lot 5b, US 6.1 et 6.2, réponses r�
     expect(screen.getAllByText('En relecture', { selector: '.badge' })).toHaveLength(9);
     expect(screen.getAllByText('Non relu', { selector: '.badge' })).toHaveLength(8);
     expect(screen.getAllByText('À compléter', { selector: '.badge' })).toHaveLength(1);
+    // Un article en relecture n'affiche plus « Brouillon », et n'est pas compté dans « Brouillons ».
+    expect(screen.queryAllByText('Brouillon', { selector: '.badge' })).toHaveLength(0);
+    expect(tabCount('Brouillons')).toBe('0');
     fireEvent.click(screen.getByRole('button', { name: 'Voir les articles en relecture' }));
     expect(screen.getByRole('button', { name: /^En relecture/ }).getAttribute('aria-selected') ?? screen.getByRole('button', { name: /^En relecture/ }).getAttribute('aria-pressed')).toBe('true');
+  });
+
+  it('un vrai brouillon hors relecture garde « Brouillon » et reste dans « Brouillons »', async () => {
+    const draft = { ...LIST[0], id: 'brouillon-hors-relecture', title: 'Un brouillon ordinaire', status: 'draft', review: null };
+    vi.mocked(apiClient.getWithMeta).mockImplementation(async () => ({ data: [...LIST, draft], meta: { total: LIST.length + 1 } }) as never);
+    renderPage();
+    await screen.findByText('Un brouillon ordinaire');
+    expect(screen.getAllByText('Brouillon', { selector: '.badge' })).toHaveLength(1);
+    await waitFor(() => expect(tabCount('Brouillons')).toBe('1'));
   });
 
   it('le lien de relecture /knowledge?relecture=1 ouvre l\'onglet « En relecture »', async () => {

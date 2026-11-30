@@ -10,7 +10,6 @@ import { ActionMenu }     from '../../../shared/components/ui/ActionMenu';
 import { PageToolbar, PageToolbarSearch } from '../../../shared/components/layout/PageToolbar';
 import '../knowledge.css';
 import { EmptyState }       from '../../../shared/components/ui/EmptyState';
-import { StatusBadge }      from '../../../shared/components/ui/StatusBadge';
 import { Skeleton }         from '../../../shared/components/ui/Skeleton';
 import { Modal }            from '../../../shared/components/ui/Modal';
 import { Button }           from '../../../shared/components/ui/Button';
@@ -35,7 +34,7 @@ import { ImportModal }      from '../../imports/components/ImportModal';
 import type { Category }    from '../types';
 import type { ArticleListItem } from '../../articles/types';
 import { readReview, reviewApi, type ReviewSummary } from '../../articles/api/reviewApi';
-import { ReviewBadges } from '../../articles/components/ReviewMarks';
+import { ArticleStatusBadge, ReviewBadges } from '../../articles/components/ReviewMarks';
 import { OpenedNotice, ReviewBanner } from './ReviewBanner';
 import { StatusIcon } from '../../../shared/components/ui/StatusIcon';
 import { Lock, Plus } from 'lucide-react';
@@ -61,6 +60,8 @@ function matchesFilter(a: ArticleListItem, filter: ArticleFilter): boolean {
   if (filter === 'stale') return a.isStale;
   // Lot 5b : les articles publiés pour relecture, pas encore ouverts.
   if (filter === 'review') return a.review?.inReview === true;
+  // Un article en relecture n'est pas un brouillon pour l'utilisateur (badge « En relecture »).
+  if (filter === 'draft') return a.status === 'draft' && a.review?.inReview !== true;
   return filter === 'all' || a.status === filter;
 }
 
@@ -725,7 +726,7 @@ export function KnowledgePage({ onOpenArticle, onNewArticle }: KnowledgePageProp
                       <time dateTime={article.updatedAt}>{formatRelative(article.updatedAt)}</time>
                     </>
                   )}
-                  meta={<StatusBadge status={article.status} />}
+                  meta={<ArticleStatusBadge status={article.status} review={article.review} />}
                   onClick={() => onOpenArticle(article.id)}
                   ariaLabel={`${article.title}, ${article.status}, version ${article.version}`}
                 />
@@ -1288,7 +1289,7 @@ function KnowledgeListView(props: KnowledgeListViewProps) {
             { key: 'status',     label: 'Statut',     sortable: true,
               render: a => (
                 <div className="knowledge-list__status-cell">
-                  <StatusBadge status={a.status} />
+                  <ArticleStatusBadge status={a.status} review={a.review} />
                   {a.isStale && <span className="badge badge--warning" title="Non modifié depuis plus de 6 mois"><StatusIcon tone="warning" size={14} className="badge__icon" />À réviser</span>}
                   <ReviewBadges review={a.review} />
                 </div>
@@ -1336,7 +1337,7 @@ function KnowledgeListView(props: KnowledgeListViewProps) {
                 )}
                 meta={(
                   <>
-                    <StatusBadge status={a.status} />
+                    <ArticleStatusBadge status={a.status} review={a.review} />
                     {a.isStale && <span className="badge badge--warning"><StatusIcon tone="warning" size={14} className="badge__icon" />À réviser</span>}
                     <ReviewBadges review={a.review} />
                   </>
