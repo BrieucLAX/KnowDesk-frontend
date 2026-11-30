@@ -17,7 +17,14 @@ const SEPARATOR = /^\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?$/;
 /** Le texte sans le gras markdown. */
 export const stripMarkup = (s: string): string => s.replace(/\*\*(.+?)\*\*/g, '$1').replace(/\*\*/g, '');
 
-const isTableLine = (line: string) => line.trimStart().startsWith('|');
+/**
+ * Une ligne de tableau commence par `|` ; un extrait peut aussi commencer au milieu de sa première
+ * ligne (« Mise en service | 30 jours | 24 € | ») : elle finit alors par `|` et en compte au moins deux.
+ */
+const isTableLine = (line: string) => {
+  const t = line.trim();
+  return t.startsWith('|') || (t.endsWith('|') && (t.match(/\|/g) ?? []).length >= 2);
+};
 
 function cells(line: string): string[] {
   const inner = line.trim().replace(/^\|/, '').replace(/\|$/, '');

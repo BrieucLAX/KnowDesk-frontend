@@ -58,3 +58,21 @@ describe('joinParagraphLines', () => {
     expect(joinParagraphLines('Une seule ligne.')).toBe('Une seule ligne.');
   });
 });
+
+describe('extrait d\'un fichier Excel (étape 3, retours du test du 29/11)', () => {
+  it('tableau markdown d\'une feuille : en-tête, tirets, lignes', () => {
+    expect(parseExcerpt('| Prestation | Délai | Prix |\n| --- | --- | --- |\n| Mise en service | 30 jours | 24 € |')).toEqual([
+      { kind: 'table', header: ['Prestation', 'Délai', 'Prix'], rows: [['Mise en service', '30 jours', '24 €']] },
+    ]);
+  });
+
+  it('extrait qui commence au milieu de la première ligne : la ligne reste dans le tableau', () => {
+    expect(parseExcerpt('Mise en service | 30 jours | 24 € |\n| Résiliation | 15 jours | 0 € |')).toEqual([
+      { kind: 'table', header: null, rows: [['Mise en service', '30 jours', '24 €'], ['Résiliation', '15 jours', '0 €']] },
+    ]);
+  });
+
+  it('une phrase avec une seule barre n\'est pas un tableau', () => {
+    expect(parseExcerpt('Délai : 30 jours |')).toEqual([{ kind: 'text', text: 'Délai : 30 jours |' }]);
+  });
+});

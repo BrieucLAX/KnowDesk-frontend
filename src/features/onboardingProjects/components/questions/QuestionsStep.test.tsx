@@ -56,6 +56,17 @@ function answered(s: QuestionsState, id: string, answer: Question['answer'], als
   };
 }
 
+/** La même analyse, la première valeur de la première question citant une feuille Excel (tableau markdown). */
+function withExcelExcerpt(s: QuestionsState): QuestionsState {
+  const copy = structuredClone(s);
+  const q = copy.questions.find(x => x.title === 'Délai de réponse à une réclamation')!;
+  q.values[0].quotes = [{
+    documentId: q.values[0].documentId, documentName: 'Grille_tarifaire_2026.xlsx', location: 'feuille Tarifs', imageId: null,
+    excerpt: '| Prestation | Délai | Prix |\n| --- | --- | --- |\n| Mise en service | 30 jours | 24 € |\n| Résiliation | 15 jours | 0 € |',
+  }];
+  return copy;
+}
+
 /** Une question de la liste, par son libellé (le picto de statut suit le libellé dans le nom). */
 const item = (nav: HTMLElement, title: string) => within(nav).getByRole('button', { name: n => [title, `${title}Répondu`, `${title}Réglée par KnowDesk`].includes(n.replace(/\s+(?=Répondu$|Réglée par KnowDesk$)/, '')) });
 const maybeItem = (nav: HTMLElement, title: string) => within(nav).queryByRole('button', { name: n => [title, `${title}Répondu`, `${title}Réglée par KnowDesk`].includes(n.replace(/\s+(?=Répondu$|Réglée par KnowDesk$)/, '')) });
@@ -177,6 +188,18 @@ describe('US 3.2 : répondre à une question', () => {
     expect(within(card).getByText('Procedure_reclamations.pdf · page 2')).toBeTruthy();
     expect(within(card).queryAllByRole('button', { pressed: true })).toHaveLength(0);
     expect(onboardingApi.answerQuestion).not.toHaveBeenCalled();
+  });
+
+  it('extrait d\'un fichier Excel : un vrai tableau, sans les barres ni les tirets', async () => {
+    const s = withExcelExcerpt(STATE);
+    await show(s);
+    const card = await screen.findByRole('article', { name: 'Délai de réponse à une réclamation' });
+    fireEvent.click(within(card).getAllByRole('button', { name: 'Voir l\'extrait' })[0]);
+    const table = within(card).getByRole('table');
+    expect(within(table).getAllByRole('columnheader').map(c => c.textContent)).toEqual(['Prestation', 'Délai', 'Prix']);
+    expect(within(table).getAllByRole('row')[1].textContent).toBe('Mise en service30 jours24 €');
+    expect(card.textContent).not.toContain('| ---');
+    expect(within(card).getByText('Grille_tarifaire_2026.xlsx · feuille Tarifs')).toBeTruthy();
   });
 
   it('autre réponse : la question, l\'aide et l\'exemple ; une réponse seulement une fois le champ rempli', async () => {

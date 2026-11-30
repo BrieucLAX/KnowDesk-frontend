@@ -97,6 +97,8 @@
 .obp-qs-extract__body { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
 .obp-qs-extract__quote { margin: 0; padding-left: 12px; border-left: 3px solid var(--line); }
 .obp-qs-extract__quote blockquote { margin: 0; font-size: 14px; color: var(--ink); overflow-wrap: anywhere; }
+/* Extrait tiré d'un tableau (Excel) : un vrai tableau, qui défile s'il est trop large. */
+.obp-qs-extract__quote blockquote.obp-qs-extract__table { overflow-wrap: normal; min-width: 0; }
 .obp-qs-extract__quote figcaption { margin-top: 4px; font-size: 13px; color: var(--ink-muted); }
 
 .obp-qs-context { padding: 16px 20px; background: var(--surface); border-radius: 12px; }
