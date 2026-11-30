@@ -56,6 +56,11 @@ export interface Question {
   title:         string;
   question:      string;
   example:       string | null;
+  /**
+   * Les réponses à cliquer : les valeurs en désaccord d'une contradiction ; pour une information
+   * incomplète, la valeur que les documents donnent (même forme, réponse `{ kind: 'value' }`), proposée
+   * en plus du champ libre. Vide : seulement le champ (et `contextQuotes`).
+   */
   values:        QuestionValue[];
   contextQuotes: QuestionQuote[];
   freeTextAction: 'other_answer' | 'complete';

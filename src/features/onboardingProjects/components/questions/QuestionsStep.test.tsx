@@ -20,6 +20,7 @@ import {
 import type { OnboardingAnalysis, OnboardingProject } from '../../types';
 import AUDIT from './fixtures/audit-0.17.0-parcours.response.json';
 import QUESTIONS from './fixtures/questions-0.17.0-parcours.response.json';
+import INCOMPLETE_WITH_VALUE from './fixtures/question-incomplet-avec-valeur.json';
 
 /**
  * Étape 3 « Questions » (lot 3, US 3.1 à 3.4) par l'écran qui aiguille (`AuditTab`), avec les
@@ -276,6 +277,35 @@ describe('US 3.2 : répondre à une question', () => {
     expect((within(card).getByRole('textbox', { name: q.question }) as HTMLTextAreaElement).value).toBe('Écrite : 10 jours.');
     expect(within(card).getByRole('button', { name: 'Autre réponse, ou réponses différentes selon les cas' }).getAttribute('aria-pressed')).toBe('true');
     expect(within(card).getByRole('status').textContent).toBe('Réponse enregistrée');
+  });
+
+  it('information incomplète dont les documents donnent une valeur : la valeur cliquable, en plus du champ libre', async () => {
+    const q = INCOMPLETE_WITH_VALUE as unknown as Question;
+    const s: QuestionsState = { ...STATE, questions: STATE.questions.map(x => (x.id === q.id ? q : x)) };
+    vi.mocked(onboardingApi.answerQuestion).mockResolvedValue(answered(s, q.id, { kind: 'value', valueId: 'g1' }));
+    const nav = await show(s);
+    fireEvent.click(within(nav).getByRole('button', { name: /^Informations incomplètes/ }));
+    fireEvent.click(item(nav, q.title));
+    const card = await screen.findByRole('article', { name: q.title });
+    expect(within(card).getByText('Information incomplète')).toBeTruthy();
+    // Le même encadré que pour une contradiction (`ValueChoices`), et le champ libre ouvert.
+    const value = within(card).getByRole('button', { name: /Pièce d'identité et justificatif de domicile de moins de 3 mois.*CGV_2024\.pdf · janv\. 2024/ });
+    expect(value.closest('.obp-qs-value')).toBeTruthy();
+    expect(within(card).getByRole('textbox', { name: q.question })).toBeTruthy();
+    expect(within(card).queryByText('Ce que disent vos documents')).toBeNull();
+    fireEvent.click(value);
+    await waitFor(() => expect(onboardingApi.answerQuestion).toHaveBeenCalledWith('p1', STATE.analysisId, q.id, { answer: { kind: 'value', valueId: 'g1' }, applyToSameRule: false }));
+    await waitFor(() => expect(value.getAttribute('aria-pressed')).toBe('true'));
+  });
+
+  it('information incomplète sans valeur : rien ne change (ce que disent les documents, le champ libre)', async () => {
+    const nav = await show();
+    fireEvent.click(within(nav).getByRole('button', { name: /^Informations incomplètes/ }));
+    fireEvent.click(item(nav, 'Pièces à fournir pour une souscription'));
+    const card = await screen.findByRole('article', { name: 'Pièces à fournir pour une souscription' });
+    expect(within(card).getByText('Ce que disent vos documents')).toBeTruthy();
+    expect(within(card).queryAllByRole('button', { pressed: false }).filter(b => b.classList.contains('obp-qs-value__choose'))).toHaveLength(0);
+    expect(within(card).getByRole('textbox', { name: 'Quelles pièces le client doit-il fournir ?' })).toBeTruthy();
   });
 
   it('passer : la question suivante s\'affiche, la question passée reste sans picto, rien n\'est écrit', async () => {

@@ -6,6 +6,16 @@ import { ruleLine, TYPE_TAG, type Question, type QuestionAnswer } from '../../li
 import { ExtractToggle, ValueChoices } from './ValueChoices';
 import { OtherAnswer } from './OtherAnswer';
 
+/**
+ * Le champ libre est ouvert d'emblée sans valeur à choisir, avec une réponse texte, et sur une
+ * information incomplète : la valeur que les documents donnent (`values`) y est proposée en plus du
+ * champ, pas à sa place. Une valeur choisie le laisse fermé.
+ */
+function otherOpenAtFirst(q: Question): boolean {
+  if (q.answer?.kind === 'value') return false;
+  return q.values.length === 0 || q.answer?.kind === 'text' || q.type === 'incomplet';
+}
+
 interface QuestionCardProps {
   question:  Question;
   readOnly:  boolean;
@@ -26,11 +36,11 @@ export function QuestionCard({ question: q, readOnly, saving, onAnswer, onPrevio
   // La réponse saisie, telle que le back la rend (`answer: { kind: 'text', text }`) : elle reste
   // affichée dans le champ, modifiable, et se réenregistre par la même route.
   const textAnswer = q.answer?.kind === 'text' ? q.answer.text : '';
-  const [other, setOther] = useState(q.values.length === 0 || textAnswer !== '');
+  const [other, setOther] = useState(otherOpenAtFirst(q));
   const [text, setText] = useState(textAnswer);
   // Une autre question : son état à elle.
   useEffect(() => {
-    setOther(q.values.length === 0 || textAnswer !== '');
+    setOther(otherOpenAtFirst(q));
     setText(textAnswer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q.id]);
