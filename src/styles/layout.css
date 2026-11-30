@@ -11,7 +11,17 @@
   grid-template-columns: var(--sidenav-w) 1fr;
   min-height: 100vh; min-height: 100dvh;
 }
+/* La colonne blanche de la navigation descend jusqu'en bas de la page, quelle que soit sa
+   longueur : fond et bordure portés par la colonne de la grille ; la barre (.sidenav), collante,
+   garde la hauteur de l'écran par-dessus. */
+.app-layout::before {
+  content: ''; grid-column: 1; grid-row: 1;
+  background: var(--neutral-0);
+  border-right: 1px solid var(--neutral-100);
+}
+.app-layout > .sidenav { grid-column: 1; grid-row: 1; align-self: start; }
 .app-layout__body {
+  grid-column: 2; grid-row: 1;
   display: flex; flex-direction: column;
   min-width: 0; background: var(--neutral-50);
 }
@@ -132,6 +142,8 @@
    « Menu », le nom KnowDesk et le bouton de recherche ; la navigation s'ouvre
    dans un volet (MobileNavDrawer). Zones protégées : env(safe-area-inset-*). */
 .app-layout--mobile { grid-template-columns: minmax(0, 1fr); }
+.app-layout--mobile::before { content: none; }
+.app-layout--mobile .app-layout__body { grid-column: 1; }
 .app-layout--mobile .app-layout__content {
   padding: 20px max(16px, env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
 }
