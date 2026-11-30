@@ -462,6 +462,7 @@ if (!isLoggedIn) {
             if (route === 'onboarding') go({ screen: 'onboarding' });
           }}
           searchSlot={hasModule(organization, 'knowledge') ? <SearchBar onSelect={handleSearchSelect} /> : null}
+          hideTopbar={shown.screen === 'onboarding-project'}
         >
           {shown.screen === 'dashboard' && (
             <DashboardPage

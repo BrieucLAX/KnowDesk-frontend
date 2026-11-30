@@ -2,7 +2,7 @@ import React, { useState, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import {
   Bell, BookOpen, ChartColumn, CircleHelp, FileSearch, GraduationCap, House,
-  LifeBuoy, ListOrdered, MessageCircle, Radar, Settings, Users,
+  LifeBuoy, ListOrdered, LogOut, MessageCircle, Radar, Settings, Users,
 } from 'lucide-react';
 import { cn } from '../../lib/cn';
 import { computeInitials } from '../../lib/initials';
@@ -33,6 +33,8 @@ interface SideNavProps {
   onNavigate: (route: NavRoute) => void;
   /** Absent : pas de bouton Aide (organisation sans le module help). */
   onHelp?:    () => void;
+  /** « Se déconnecter » en bas de la navigation : écrans sans barre du haut (AppLayout `hideTopbar`). */
+  onLogout?:  () => void;
 }
 
 const NAV_ITEMS: NavItem[] = [
@@ -52,7 +54,7 @@ const BOTTOM_ITEMS: NavItem[] = [
   { id: 'settings',  label: 'Paramètres', href: '/settings', icon: <Settings size={20} />, module: 'settings' },
 ];
 
-export function SideNav({ active, onNavigate, onHelp }: SideNavProps) {
+export function SideNav({ active, onNavigate, onHelp, onLogout }: SideNavProps) {
   const role    = useAuthStore(selectUserRole);
   const isAdmin = role === 'admin' || role === 'manager';
   const organization = useAuthStore(selectOrganization);
@@ -135,6 +137,14 @@ const initials = (() => {
     <span className="sidenav__label">Mon compte</span>
   </button>
 </li>
+{onLogout && (
+<li>
+  <button type="button" className="sidenav__item sidenav__item--logout" onClick={onLogout}>
+    <span className="sidenav__icon" aria-hidden="true"><LogOut size={20} /></span>
+    <span className="sidenav__label">Se déconnecter</span>
+  </button>
+</li>
+)}
         </ul>
       </nav>
     </>
