@@ -1,10 +1,20 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CircleCheck } from 'lucide-react';
 import { Button } from '../../../../shared/components/ui/Button';
 import { Badge } from '../../../../shared/components/ui/StatusBadge';
 import { ruleLine, TYPE_TAG, type Question, type QuestionAnswer } from '../../lib/questions';
 import { ExtractToggle, ValueChoices } from './ValueChoices';
 import { OtherAnswer } from './OtherAnswer';
+
+/**
+ * Le champ libre est ouvert d'emblée sans valeur à choisir, avec une réponse texte, et sur une
+ * information incomplète : la valeur que les documents donnent (`values`) y est proposée en plus du
+ * champ, pas à sa place. Une valeur choisie le laisse fermé.
+ */
+function otherOpenAtFirst(q: Question): boolean {
+  if (q.answer?.kind === 'value') return false;
+  return q.values.length === 0 || q.answer?.kind === 'text' || q.type === 'incomplet';
+}
 
 interface QuestionCardProps {
   question:  Question;
@@ -23,13 +33,24 @@ interface QuestionCardProps {
  * un texte, une fois enregistré. « Passer » n'enregistre rien.
  */
 export function QuestionCard({ question: q, readOnly, saving, onAnswer, onPrevious, onSkip, onNext }: QuestionCardProps) {
+  // La réponse saisie, telle que le back la rend (`answer: { kind: 'text', text }`) : elle reste
+  // affichée dans le champ, modifiable, et se réenregistre par la même route.
   const textAnswer = q.answer?.kind === 'text' ? q.answer.text : '';
-  const [other, setOther] = useState(q.values.length === 0 || textAnswer !== '');
+  const [other, setOther] = useState(otherOpenAtFirst(q));
   const [text, setText] = useState(textAnswer);
+  // Une autre question : son état à elle.
   useEffect(() => {
-    setOther(q.values.length === 0 || textAnswer !== '');
+    setOther(otherOpenAtFirst(q));
     setText(textAnswer);
-  }, [q.id, q.values.length, textAnswer]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [q.id]);
+  // Une réponse texte rendue par le back (enregistrement, relecture) : le champ la montre, ouvert.
+  useEffect(() => {
+    if (textAnswer === '') return;
+    setText(textAnswer);
+    setOther(true);
+  }, [textAnswer]);
+  const saved = textAnswer !== '' && text.trim() === textAnswer;
 
   const selected = q.answer?.kind === 'value' ? q.answer.valueId : null;
   const rule = ruleLine(q);
@@ -60,13 +81,18 @@ export function QuestionCard({ question: q, readOnly, saving, onAnswer, onPrevio
           </div>
         )}
         <OtherAnswer
-          question={q.question} example={q.example ?? null} open={other} onOpen={() => setOther(o => !o)}
+          question={q.question} example={q.example ?? null} open={other} onChoose={() => setOther(true)}
           text={text} onText={setText} disabled={readOnly || saving}
         >
           <div className="obp-qs-other__actions">
+            {saved && (
+              <span className="obp-qs-other__saved" role="status">
+                <CircleCheck size={16} aria-hidden="true" />Réponse enregistrée
+              </span>
+            )}
             <Button
               variant="secondary" size="md" loading={saving}
-              disabled={readOnly || text.trim() === '' || text.trim() === textAnswer}
+              disabled={readOnly || text.trim() === '' || saved}
               onClick={() => onAnswer({ kind: 'text', text: text.trim() })}
             >
               Enregistrer la réponse

@@ -1,0 +1,52 @@
+{
+  "id": "943c661a-d8ef-4cb5-8bb1-c365e54d60b3",
+  "key": "q_2671d7cce429a95b",
+  "cardId": "card_2671d7cce429a95b",
+  "type": "incomplet",
+  "category": "incomplet",
+  "status": "a_repondre",
+  "initialStatus": "a_repondre",
+  "required": false,
+  "title": "Pièces à fournir pour une souscription",
+  "question": "Quelles pièces le client doit-il fournir ?",
+  "example": null,
+  "values": [
+    {
+      "id": "g1",
+      "label": "Pièce d'identité et justificatif de domicile de moins de 3 mois",
+      "documentId": "doc_cgv",
+      "documentName": "CGV_2024.pdf",
+      "documentType": "conditions_contrats",
+      "date": "2024-01-15",
+      "quotes": [
+        {
+          "documentId": "doc_cgv",
+          "documentName": "CGV_2024.pdf",
+          "location": "page 3",
+          "excerpt": "À la souscription, le client fournit une pièce d'identité et un justificatif de domicile de moins de 3 mois.",
+          "imageId": null
+        }
+      ]
+    }
+  ],
+  "contextQuotes": [
+    {
+      "documentId": "doc_offre",
+      "documentName": "Fiche_offre_Confort.docx",
+      "location": "Conditions",
+      "excerpt": "Le client fournit les pièces habituelles.",
+      "imageId": null
+    }
+  ],
+  "freeTextAction": "complete",
+  "rule": null,
+  "resolution": null,
+  "sameRuleQuestionIds": [],
+  "answer": null,
+  "answerOrigin": null,
+  "answeredAt": null,
+  "documentIds": [
+    "doc_offre",
+    "doc_cgv"
+  ]
+}

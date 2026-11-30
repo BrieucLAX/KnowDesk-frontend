@@ -20,6 +20,7 @@ import {
 import type { OnboardingAnalysis, OnboardingProject } from '../../types';
 import AUDIT from './fixtures/audit-0.17.0-parcours.response.json';
 import QUESTIONS from './fixtures/questions-0.17.0-parcours.response.json';
+import INCOMPLETE_WITH_VALUE from './fixtures/question-incomplet-avec-valeur.json';
 
 /**
  * Étape 3 « Questions » (lot 3, US 3.1 à 3.4) par l'écran qui aiguille (`AuditTab`), avec les
@@ -54,6 +55,17 @@ function answered(s: QuestionsState, id: string, answer: Question['answer'], als
       userAnswers: questions.filter(q => q.answerOrigin === 'utilisateur').length,
     },
   };
+}
+
+/** La même analyse, la première valeur de la première question citant une feuille Excel (tableau markdown). */
+function withExcelExcerpt(s: QuestionsState): QuestionsState {
+  const copy = structuredClone(s);
+  const q = copy.questions.find(x => x.title === 'Délai de réponse à une réclamation')!;
+  q.values[0].quotes = [{
+    documentId: q.values[0].documentId, documentName: 'Grille_tarifaire_2026.xlsx', location: 'feuille Tarifs', imageId: null,
+    excerpt: '| Prestation | Délai | Prix |\n| --- | --- | --- |\n| Mise en service | 30 jours | 24 € |\n| Résiliation | 15 jours | 0 € |',
+  }];
+  return copy;
 }
 
 /** Une question de la liste, par son libellé (le picto de statut suit le libellé dans le nom). */
@@ -168,6 +180,18 @@ describe('US 3.2 : répondre à une question', () => {
     expect(onboardingApi.answerQuestion).not.toHaveBeenCalled();
   });
 
+  it('extrait d\'un fichier Excel : un vrai tableau, sans les barres ni les tirets', async () => {
+    const s = withExcelExcerpt(STATE);
+    await show(s);
+    const card = await screen.findByRole('article', { name: 'Délai de réponse à une réclamation' });
+    fireEvent.click(within(card).getAllByRole('button', { name: 'Voir l\'extrait' })[0]);
+    const table = within(card).getByRole('table');
+    expect(within(table).getAllByRole('columnheader').map(c => c.textContent)).toEqual(['Prestation', 'Délai', 'Prix']);
+    expect(within(table).getAllByRole('row')[1].textContent).toBe('Mise en service30 jours24 €');
+    expect(card.textContent).not.toContain('| ---');
+    expect(within(card).getByText('Grille_tarifaire_2026.xlsx · feuille Tarifs')).toBeTruthy();
+  });
+
   it('autre réponse : la question, l\'aide et l\'exemple ; une réponse seulement une fois le champ rempli', async () => {
     const q = byTitle(STATE, 'Délai de réponse à une réclamation');
     vi.mocked(onboardingApi.answerQuestion).mockResolvedValue(answered(STATE, q.id, { kind: 'text', text: 'Écrite : 10 jours.' }));
@@ -184,6 +208,93 @@ describe('US 3.2 : répondre à une question', () => {
     fireEvent.change(field, { target: { value: 'Écrite : 10 jours.' } });
     fireEvent.click(save);
     await waitFor(() => expect(onboardingApi.answerQuestion).toHaveBeenCalledWith('p1', STATE.analysisId, q.id, { answer: { kind: 'text', text: 'Écrite : 10 jours.' }, applyToSameRule: false }));
+  });
+
+  it('autre réponse : la zone reste ouverte quand on clique dedans ou à côté ; seul le choix d\'une valeur la referme', async () => {
+    const q = byTitle(STATE, 'Délai de réponse à une réclamation');
+    vi.mocked(onboardingApi.answerQuestion).mockResolvedValue(answered(STATE, q.id, { kind: 'value', valueId: 'g1' }));
+    await show();
+    const card = await screen.findByRole('article', { name: q.title });
+    const other = within(card).getByRole('button', { name: 'Autre réponse, ou réponses différentes selon les cas' });
+    fireEvent.click(other);
+    expect(other.getAttribute('aria-pressed')).toBe('true');
+    const field = within(card).getByRole('textbox', { name: q.question });
+    fireEvent.click(other);
+    fireEvent.focus(field);
+    fireEvent.click(field);
+    fireEvent.change(field, { target: { value: 'Écrite : 10 jours.' } });
+    fireEvent.blur(field);
+    fireEvent.click(within(card).getByText(q.question, { selector: 'label' }));
+    expect(within(card).getByRole('textbox', { name: q.question })).toHaveProperty('value', 'Écrite : 10 jours.');
+    expect(other.getAttribute('aria-pressed')).toBe('true');
+    fireEvent.click(within(card).getByRole('button', { name: /10 jours.*Procedure_reclamations/ }));
+    await waitFor(() => expect(within(card).queryByRole('textbox')).toBeNull());
+    expect(other.getAttribute('aria-pressed')).toBe('false');
+  });
+
+  it('réponse texte enregistrée : elle reste affichée et modifiable, une modification se réenregistre', async () => {
+    const q = byTitle(STATE, 'Délai de réponse à une réclamation');
+    const first = 'Écrite : 10 jours. Téléphone : 15 jours.';
+    const second = 'Écrite : 10 jours ouvrés. Téléphone : 15 jours.';
+    vi.mocked(onboardingApi.answerQuestion)
+      .mockResolvedValueOnce(answered(STATE, q.id, { kind: 'text', text: first }))
+      .mockResolvedValueOnce(answered(STATE, q.id, { kind: 'text', text: second }));
+    await show();
+    const card = await screen.findByRole('article', { name: q.title });
+    fireEvent.click(within(card).getByRole('button', { name: 'Autre réponse, ou réponses différentes selon les cas' }));
+    fireEvent.change(within(card).getByRole('textbox', { name: q.question }), { target: { value: first } });
+    fireEvent.click(within(card).getByRole('button', { name: 'Enregistrer la réponse' }));
+    expect(await within(card).findByRole('status')).toHaveProperty('textContent', 'Réponse enregistrée');
+    const field = within(card).getByRole('textbox', { name: q.question }) as HTMLTextAreaElement;
+    expect(field.value).toBe(first);
+    const save = within(card).getByRole('button', { name: 'Enregistrer la réponse' }) as HTMLButtonElement;
+    expect(save.disabled).toBe(true);
+    fireEvent.change(field, { target: { value: second } });
+    expect(within(card).queryByRole('status')).toBeNull();
+    expect(save.disabled).toBe(false);
+    fireEvent.click(save);
+    await waitFor(() => expect(onboardingApi.answerQuestion).toHaveBeenLastCalledWith('p1', STATE.analysisId, q.id, { answer: { kind: 'text', text: second }, applyToSameRule: false }));
+    expect(await within(card).findByRole('status')).toBeTruthy();
+    expect((within(card).getByRole('textbox', { name: q.question }) as HTMLTextAreaElement).value).toBe(second);
+  });
+
+  it('réponse texte rendue par le back à l\'arrivée : le champ la montre, ouvert', async () => {
+    const q = byTitle(STATE, 'Délai de réponse à une réclamation');
+    const nav = await show(answered(STATE, q.id, { kind: 'text', text: 'Écrite : 10 jours.' }));
+    fireEvent.click(item(nav, q.title));
+    const card = await screen.findByRole('article', { name: q.title });
+    expect((within(card).getByRole('textbox', { name: q.question }) as HTMLTextAreaElement).value).toBe('Écrite : 10 jours.');
+    expect(within(card).getByRole('button', { name: 'Autre réponse, ou réponses différentes selon les cas' }).getAttribute('aria-pressed')).toBe('true');
+    expect(within(card).getByRole('status').textContent).toBe('Réponse enregistrée');
+  });
+
+  it('information incomplète dont les documents donnent une valeur : la valeur cliquable, en plus du champ libre', async () => {
+    const q = INCOMPLETE_WITH_VALUE as unknown as Question;
+    const s: QuestionsState = { ...STATE, questions: STATE.questions.map(x => (x.id === q.id ? q : x)) };
+    vi.mocked(onboardingApi.answerQuestion).mockResolvedValue(answered(s, q.id, { kind: 'value', valueId: 'g1' }));
+    const nav = await show(s);
+    fireEvent.click(within(nav).getByRole('button', { name: /^Informations incomplètes/ }));
+    fireEvent.click(item(nav, q.title));
+    const card = await screen.findByRole('article', { name: q.title });
+    expect(within(card).getByText('Information incomplète')).toBeTruthy();
+    // Le même encadré que pour une contradiction (`ValueChoices`), et le champ libre ouvert.
+    const value = within(card).getByRole('button', { name: /Pièce d'identité et justificatif de domicile de moins de 3 mois.*CGV_2024\.pdf · janv\. 2024/ });
+    expect(value.closest('.obp-qs-value')).toBeTruthy();
+    expect(within(card).getByRole('textbox', { name: q.question })).toBeTruthy();
+    expect(within(card).queryByText('Ce que disent vos documents')).toBeNull();
+    fireEvent.click(value);
+    await waitFor(() => expect(onboardingApi.answerQuestion).toHaveBeenCalledWith('p1', STATE.analysisId, q.id, { answer: { kind: 'value', valueId: 'g1' }, applyToSameRule: false }));
+    await waitFor(() => expect(value.getAttribute('aria-pressed')).toBe('true'));
+  });
+
+  it('information incomplète sans valeur : rien ne change (ce que disent les documents, le champ libre)', async () => {
+    const nav = await show();
+    fireEvent.click(within(nav).getByRole('button', { name: /^Informations incomplètes/ }));
+    fireEvent.click(item(nav, 'Pièces à fournir pour une souscription'));
+    const card = await screen.findByRole('article', { name: 'Pièces à fournir pour une souscription' });
+    expect(within(card).getByText('Ce que disent vos documents')).toBeTruthy();
+    expect(within(card).queryAllByRole('button', { pressed: false }).filter(b => b.classList.contains('obp-qs-value__choose'))).toHaveLength(0);
+    expect(within(card).getByRole('textbox', { name: 'Quelles pièces le client doit-il fournir ?' })).toBeTruthy();
   });
 
   it('passer : la question suivante s\'affiche, la question passée reste sans picto, rien n\'est écrit', async () => {
@@ -258,6 +369,17 @@ describe('US 3.3 : revoir et changer une réponse réglée par KnowDesk', () => 
     fireEvent.click(within(change).getByRole('checkbox', { name: /Appliquer aussi ma réponse/ }));
     fireEvent.click(within(change).getByRole('button', { name: 'Enregistrer ma réponse' }));
     await waitFor(() => expect(onboardingApi.answerQuestion).toHaveBeenCalledWith('p1', STATE.analysisId, q.id, { answer: { kind: 'value', valueId: 'g1' }, applyToSameRule: true }));
+  });
+
+  it('changer la réponse, autre réponse : la zone reste ouverte au second clic', async () => {
+    const sheet = await openSettled('Durée de l\'offre de bienvenue');
+    fireEvent.click(within(sheet).getByRole('button', { name: 'Changer la réponse' }));
+    const change = await screen.findByRole('article', { name: 'Changer la réponse retenue' });
+    const other = within(change).getByRole('button', { name: 'Autre réponse, ou réponses différentes selon les cas' });
+    fireEvent.click(other);
+    fireEvent.click(other);
+    expect(other.getAttribute('aria-pressed')).toBe('true');
+    expect(within(change).getByRole('textbox')).toBeTruthy();
   });
 
   it('annuler : la fiche s\'affiche sans changement, rien n\'est écrit', async () => {

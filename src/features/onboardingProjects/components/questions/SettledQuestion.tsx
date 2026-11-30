@@ -132,7 +132,7 @@ export function ChangeAnswer({ question: q, all, saving, onSave, onCancel }: Cha
         />
         <OtherAnswer
           question={q.question} example={q.example ?? null} open={other} disabled={saving}
-          onOpen={() => setOther(o => !o)} text={text} onText={setText}
+          onChoose={() => setOther(true)} text={text} onText={setText}
         />
       </fieldset>
       <div className="obp-qs-info" role="note">
