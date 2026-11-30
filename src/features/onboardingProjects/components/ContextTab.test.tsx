@@ -101,6 +101,26 @@ describe('US 2.1 : fiche de cadrage pré-remplie', () => {
     expect(within(offers).getByRole('button', { name: 'Offre Pro · Professionnels' })).toBeInTheDocument();
   });
 
+  it('étiquette d\'une offre (retours du test du 29/11) : nom · gamme · publics, seulement ce qui existe, sans séparateur orphelin', async () => {
+    const s = sheet();
+    s.sections.offres.items = [
+      { ...s.sections.offres.items[0], id: 'o1', name: 'Tarif réglementé', range: 'Électricité', audienceIds: ['a1', 'a2'] },
+      { ...s.sections.offres.items[0], id: 'o2', name: 'Offre Gaz', range: 'Gaz naturel', audienceIds: [] },
+      { ...s.sections.offres.items[0], id: 'o3', name: 'Offre Pro', range: '  ', audienceIds: ['a2', 'inconnu'] },
+      { ...s.sections.offres.items[0], id: 'o4', name: 'Offre seule', range: null, audienceIds: [] },
+    ];
+    vi.mocked(onboardingApi.getContext).mockResolvedValue(s);
+    renderTab();
+    const offers = await findSection('Vos offres');
+    const tags = within(offers).getAllByRole('listitem').map(li => li.textContent?.trim()).filter(t => t !== 'Ajouter');
+    expect(tags).toEqual([
+      'Tarif réglementé · Électricité · Particuliers, Professionnels',
+      'Offre Gaz · Gaz naturel',
+      'Offre Pro · Professionnels',
+      'Offre seule',
+    ]);
+  });
+
   it('ajouter une offre : elle s\'affiche en pétrole clair avec « Ajouté par vous »', async () => {
     const s = sheet();
     vi.mocked(onboardingApi.addOffer).mockResolvedValue(sheet({}, {
