@@ -17,7 +17,7 @@ import { onboardingApi } from '../../api/onboardingApi';
 import { TextArea } from '../TextArea';
 import {
   ALL_AUDIENCES, ARTICLE_HAS_ANSWERS, articleCountLabel, audienceLabel, BOARD_POLL_MS, boardBusy, boardLead,
-  discardedLabel, sourcesLine, suggestionMeta, summaryLabel, TITLE_REQUIRED,
+  discardedLabel, documentTitle, plainExcerpt, sourcesLine, suggestionMeta, summaryLabel, titlesByFilename, TITLE_REQUIRED,
   type BoardArticle, type BoardCategory, type PlanBoard,
 } from '../../lib/planBoard';
 import './planBoard.css';
@@ -51,6 +51,8 @@ export function PlanBoardView({ projectId, planId, onLead, onValidated, onOpenAr
   const [busy, setBusy] = useState(false);
   const [validating, setValidating] = useState(false);
   const [showDiscarded, setShowDiscarded] = useState(false);
+  /** Les titres lisibles des documents (leur fiche), lus quand on déplie les passages écartés. */
+  const [docTitles, setDocTitles] = useState<ReadonlyMap<string, string> | null>(null);
   const [catForm, setCatForm] = useState(false);
   const [panel, setPanel] = useState<Panel | null>(null);
   const [removing, setRemoving] = useState<{ article: BoardArticle; message: string } | null>(null);
@@ -66,6 +68,16 @@ export function PlanBoardView({ projectId, planId, onLead, onValidated, onOpenAr
     load().catch(err => toast.error(getErrorMessage(err)));
   }, [load, toast]);
   usePolling(load, BOARD_POLL_MS, boardBusy(board));
+  useEffect(() => {
+    if (!showDiscarded || docTitles !== null) return;
+    let alive = true;
+    // Sans les fiches (échec de lecture), le nom de fichier en clair suffit : rien à signaler.
+    Promise.resolve()
+      .then(() => onboardingApi.listDocuments(projectId))
+      .then(docs => { if (alive) setDocTitles(titlesByFilename(docs)); })
+      .catch(() => { if (alive) setDocTitles(new Map()); });
+    return () => { alive = false; };
+  }, [showDiscarded, docTitles, projectId]);
 
   useEffect(() => {
     if (!onLead) return;
@@ -157,8 +169,8 @@ export function PlanBoardView({ projectId, planId, onLead, onValidated, onOpenAr
             <ul className="pb-discarded__list">
               {board.discarded.passages.map(p => (
                 <li key={p.id}>
-                  <span className="pb-doc">{p.documentPath} · {p.location}</span>
-                  <blockquote className="pb-excerpt">{p.excerpt}</blockquote>
+                  <span className="pb-doc">{documentTitle(p.documentPath, docTitles ?? new Map())} · {p.location}</span>
+                  <blockquote className="pb-excerpt">{plainExcerpt(p.excerpt)}</blockquote>
                 </li>
               ))}
             </ul>

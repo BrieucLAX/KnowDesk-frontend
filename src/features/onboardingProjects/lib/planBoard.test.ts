@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { boardBusy, boardLead, discardedLabel, sourcesLine, summaryLabel, type PlanBoard } from './planBoard';
+import { boardBusy, boardLead, discardedLabel, documentTitle, plainExcerpt, plainFileTitle, sourcesLine, summaryLabel, titlesByFilename, type PlanBoard } from './planBoard';
 import { hasPlan, readPlan } from './plan';
 import { boards, planContent03 } from '../fixtures';
 
@@ -48,5 +48,26 @@ describe('Plan de la base (lot 4) : libellés', () => {
     expect(plan).not.toBeNull();
     expect(plan!.chapters.flatMap(c => c.subjects).length).toBeGreaterThan(0);
     expect(plan!.chapters.flatMap(c => c.subjects).every(s => s.question !== '')).toBe(true);
+  });
+});
+
+describe('passages écartés : titre du document et texte sans marques de titre (retours du test du 29/11)', () => {
+  it('plainFileTitle : sans extension, « _ » et « - » en espaces', () => {
+    expect(plainFileTitle('Grille_tarifaire_2025-08.pdf')).toBe('Grille tarifaire 2025 08');
+    expect(plainFileTitle('dossier/Memo_equipe.md')).toBe('Memo equipe');
+    expect(plainFileTitle('Sans extension')).toBe('Sans extension');
+  });
+
+  it('documentTitle : le titre de la fiche du document d\'abord', () => {
+    const titles = titlesByFilename([{ filename: 'CGV_2024.pdf', title: ' Conditions générales 2024 ' }, { filename: 'Memo.md', title: null }]);
+    expect(documentTitle('CGV_2024.pdf', titles)).toBe('Conditions générales 2024');
+    expect(documentTitle('Memo.md', titles)).toBe('Memo');
+  });
+
+  it('plainExcerpt : « # » en tête de ligne, soulignés et gras retirés ; le texte inchangé', () => {
+    expect(plainExcerpt('# Conditions')).toBe('Conditions');
+    expect(plainExcerpt('## Résiliation\nSous **20 jours**.')).toBe('Résiliation\nSous 20 jours.');
+    expect(plainExcerpt('Tarifs\n======\nPrix #1 : 12 €')).toBe('Tarifs\nPrix #1 : 12 €');
+    expect(plainExcerpt('###### Titre')).toBe('Titre');
   });
 });

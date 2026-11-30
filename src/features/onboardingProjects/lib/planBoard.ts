@@ -148,3 +148,42 @@ export const suggestionMeta = (s: Pick<BoardSuggestion, 'passagesCount' | 'docum
 export const boardBusy = (board: PlanBoard | null) =>
   board !== null && board.categories.some(c =>
     c.suggestions?.status === 'en_cours' || c.articles.some(a => a.sourcesStatus === 'en_cours'));
+
+// ── Passages écartés (retours du test du 29/11, point 5b) ────
+
+/**
+ * Le nom de fichier en titre, à défaut du titre du document : sans extension, « _ » et « - » en
+ * espaces (comme `_stem` / `plain_title` du pipeline). « Grille_tarifaire-2026.xlsx » → « Grille tarifaire 2026 ».
+ */
+export function plainFileTitle(path: string): string {
+  const name = path.split('/').pop() || path;
+  const stem = name.replace(/\.[A-Za-z0-9]{1,5}$/, '') || name;
+  return stem.replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim() || name;
+}
+
+/**
+ * Le titre lisible d'un document cité par la planche : la planche ne donne que son nom de fichier
+ * (`documentPath`) ; le titre vient de la fiche du document (`GET …/documents`, `title`), retrouvée
+ * par son nom de fichier, sinon le nom de fichier en clair.
+ */
+export function documentTitle(path: string, titles: ReadonlyMap<string, string>): string {
+  return titles.get(path)?.trim() || plainFileTitle(path);
+}
+
+/** Les titres des documents du projet, par nom de fichier (seulement ceux qui en ont un). */
+export function titlesByFilename(docs: ReadonlyArray<{ filename: string; title: string | null }>): Map<string, string> {
+  return new Map(docs.filter(d => d.title?.trim()).map(d => [d.filename, d.title!.trim()]));
+}
+
+/**
+ * Le texte d'un passage sans ses marques de titre markdown : « # » à « ###### » en tête de ligne,
+ * soulignés « === » / « --- » d'un titre, gras « ** » / « __ ». Le texte lui-même n'est pas modifié.
+ */
+export function plainExcerpt(text: string): string {
+  return text
+    .split('\n')
+    .filter(line => !/^\s*(=+|-{3,})\s*$/.test(line))
+    .map(line => line.replace(/^(\s*)#{1,6}(\s+|$)/, '$1').replace(/\*\*(.+?)\*\*/g, '$1').replace(/__(.+?)__/g, '$1'))
+    .join('\n')
+    .trim();
+}
