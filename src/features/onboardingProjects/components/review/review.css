@@ -132,10 +132,14 @@
 @media (max-width: 600px) { .rv-grid { grid-template-columns: 1fr; } }
 
 /* ── Lot 5b : bandeau de publication (US 6.1, maquette Relecture) ── */
-.rv-pub { display: flex; flex-direction: column; gap: 2px; max-width: 600px; }
+/* Bandeau de publication : une seule ligne (titre et phrase courte), puis le bouton. */
+.rv-pub { margin: 0; font-size: 14px; line-height: 20px; }
 .rv-pub__title { font-weight: 600; color: var(--ink); }
-.rv-pub__text { font-size: 13px; line-height: 20px; color: var(--ink-muted); }
-.rv-pub__blocked { font-size: 13px; line-height: 20px; color: var(--warning); }
+.rv-pub__text { color: var(--ink-muted); }
+.rv-pub__blocked { color: var(--warning); }
+/* À l'étape 5, la barre n'est pas collée en bas de l'écran : elle se pose après la liste et
+   l'article, sans jamais les recouvrir. */
+.actionbar:has(.rv-pub) { position: static; padding-top: 12px; padding-bottom: 12px; }
 
 /* ── Lot 5b : écran de fin (US 6.2, maquette Fin) ── */
 .rv-fin { display: flex; flex-direction: column; gap: var(--space-6); max-width: 760px; margin: 0 auto; }

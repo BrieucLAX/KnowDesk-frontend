@@ -52,22 +52,20 @@ beforeEach(() => {
 afterEach(() => { vi.clearAllMocks(); vi.useRealTimers(); });
 
 describe('US 6.1 – Publier la base pour relecture', () => {
-  it('le texte du bandeau, mot pour mot (US 6.1 et maquette)', () => {
-    expect(bannerText({ notReviewed: 5, toComplete: 1 })).toBe(
-      '5 articles ne sont pas encore relus et 1 article est à compléter : ils seront signalés aux relecteurs. Vous pourrez continuer à tout modifier après la publication.',
-    );
-    expect(bannerText({ notReviewed: 4, toComplete: 1 })).toMatch(/^4 articles ne sont pas encore relus et 1 article est à compléter/);
-    expect(bannerText({ notReviewed: 0, toComplete: 0 })).toBe('Tous les articles sont relus. Vous pourrez continuer à tout modifier après la publication.');
-    expect(bannerText({ notReviewed: 1, toComplete: 0 })).toBe('1 article n\'est pas encore relu : il sera signalé aux relecteurs. Vous pourrez continuer à tout modifier après la publication.');
+  it('le texte court du bandeau, sur une ligne (retours du test du 29/11)', () => {
+    expect(bannerText({ notReviewed: 5, toComplete: 1 })).toBe('5 articles non relus et 1 à compléter seront signalés aux relecteurs.');
+    expect(bannerText({ notReviewed: 0, toComplete: 0 })).toBe('Tous les articles sont relus.');
+    expect(bannerText({ notReviewed: 1, toComplete: 0 })).toBe('1 article non relu sera signalé aux relecteurs.');
+    expect(bannerText({ notReviewed: 0, toComplete: 2 })).toBe('2 articles à compléter seront signalés aux relecteurs.');
   });
 
   it('scénario « bandeau à jour » : relire un article de plus retire 1 aux non relus', async () => {
     api.markReviewed.mockResolvedValue(reviewedOne(publication.review()));
     show();
-    expect(await screen.findByText(/^8 articles ne sont pas encore relus et 1 article est à compléter : ils seront signalés aux relecteurs\./)).toBeInTheDocument();
+    expect(await screen.findByText('8 articles non relus et 1 à compléter seront signalés aux relecteurs.')).toBeInTheDocument();
     expect(screen.getByText('Prêt à partager avec vos équipes ?')).toBeInTheDocument();
     fireEvent.click(await screen.findByRole('button', { name: 'Marquer comme relu' }));
-    expect(await screen.findByText(/^7 articles ne sont pas encore relus et 1 article est à compléter/)).toBeInTheDocument();
+    expect(await screen.findByText('7 articles non relus et 1 à compléter seront signalés aux relecteurs.')).toBeInTheDocument();
     // Le lancement est relu après chaque écriture (un article en rédaction le grise).
     expect(api.getPublication).toHaveBeenCalledTimes(2);
   });
@@ -75,7 +73,7 @@ describe('US 6.1 – Publier la base pour relecture', () => {
   it('scénario « tout est relu » : le bandeau indique « Tous les articles sont relus »', async () => {
     api.getReview.mockResolvedValue(publication.allReviewed());
     show();
-    expect(await screen.findByText(/^Tous les articles sont relus\./)).toBeInTheDocument();
+    expect(await screen.findByText('Tous les articles sont relus.')).toBeInTheDocument();
   });
 
   it('scénario « publier avec des articles non relus » : « Publier pour relecture », puis l\'écran de fin et son bilan', async () => {
@@ -102,7 +100,9 @@ describe('US 6.1 – Publier la base pour relecture', () => {
     api.getPublication.mockResolvedValue({ ...publication.initial(), launch: { allowed: false, code: 'ONBOARDING_IN_PROGRESS', message: 'Une analyse, un plan ou une rédaction est en cours : attendez qu\'elle se termine pour créer la base.' } });
     show();
     expect(await screen.findByRole('button', { name: 'Publier pour relecture' })).toBeDisabled();
+    // Le message du back prend la place de la phrase : le bandeau reste sur une ligne.
     expect(screen.getByText(/attendez qu'elle se termine/)).toBeInTheDocument();
+    expect(screen.queryByText(/signalés aux relecteurs/)).not.toBeInTheDocument();
   });
 
   it('publication interrompue : « Reprendre la publication » relance la même publication', async () => {

@@ -54,16 +54,18 @@ export function PublicationBar({ projectId, planId, signals, state, onState }: B
   };
 
   const blocked = !state.launch.allowed && !active && !failed;
+  // Une seule ligne (retours du test du 29/11) : le titre, puis une phrase courte ; grisé, le
+  // message du back prend la place de la phrase.
+  const text = failed
+    ? 'Reprenez-la : ce qui a déjà été publié ne sera pas publié deux fois.'
+    : blocked && state.launch.message ? state.launch.message : bannerText(signals);
   return (
     <ActionBarContent
       note={(
-        <div className="rv-pub">
-          <span className="rv-pub__title">{failed ? 'La publication s\'est interrompue.' : BANNER_TITLE}</span>
-          <span className="rv-pub__text" role="status">
-            {failed ? 'Reprenez-la : ce qui a déjà été publié ne sera pas publié deux fois.' : bannerText(signals)}
-          </span>
-          {blocked && state.launch.message && <span className="rv-pub__blocked" role="status">{state.launch.message}</span>}
-        </div>
+        <p className="rv-pub">
+          <span className="rv-pub__title">{failed ? 'La publication s\'est interrompue.' : BANNER_TITLE}</span>{' '}
+          <span className={blocked ? 'rv-pub__blocked' : 'rv-pub__text'} role="status">{text}</span>
+        </p>
       )}
     >
       <Button variant="primary" size="md" disabled={blocked} loading={busy || active} onClick={() => { void publish(); }}>
