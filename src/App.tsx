@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { LoginPage }        from './features/auth/components/LoginPage';
+import { ConsentPage }      from './features/mcp/components/ConsentPage';
 import { VerifyEmailPage }  from './features/auth/components/VerifyEmailPage';
 import { PrivacyPage }      from './features/privacy/PrivacyPage';
 import { EmailVerificationBanner } from './features/auth/components/EmailVerificationBanner';
@@ -169,6 +170,7 @@ function isSpecialPath(pathname: string, search: string): boolean {
   if (pathname === '/accept-invitation') return true;
   if (pathname === '/verify-email')      return true;
   if (pathname === '/privacy')           return true;
+  if (pathname === '/oauth/consent')     return true;
   if (search.includes('superadmin'))     return true;
   if (search.includes('api-docs'))       return true;
   return false;
@@ -427,6 +429,15 @@ if (isAcceptInvitation && invitationToken) {
 // d'analogue sur les routes protégées, ici on couvre le boot global.
 if (!isLoggedIn && !bootValidated) {
   return <div style={{ minHeight: '100vh' }} aria-busy="true" aria-label="Chargement de la session" />;
+}
+
+// Consentement OAuth du serveur MCP (`/oauth/consent?request=<id>`) : hors de la navigation de
+// l'app ; sans session, la connexion d'abord, puis retour ici avec la même adresse (le chemin est
+// spécial : l'adresse et son paramètre `request` ne sont jamais réécrits).
+if (window.location.pathname === '/oauth/consent') {
+  return isLoggedIn
+    ? <><ImpersonateBanner /><ConsentPage /></>
+    : <LoginPage onLoginSuccess={setSession} />;
 }
 
 if (!isLoggedIn) {
