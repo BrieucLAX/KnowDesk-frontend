@@ -1,0 +1,27 @@
+{
+  "id": "4KGLponNRFqbTfoZTtY3OQTQY_q658s3",
+  "client": {
+    "name": "Claude",
+    "uri": null,
+    "logoUri": null,
+    "redirectHost": "claude.ai",
+    "verified": false
+  },
+  "scopes": [
+    {
+      "name": "knowledge:read",
+      "description": "Lire les articles publiés de votre base de connaissance auxquels vous avez accès."
+    }
+  ],
+  "user": {
+    "email": "camille.martin@fixtures.local",
+    "firstName": "Camille",
+    "lastName": "Martin"
+  },
+  "organization": {
+    "id": "0756c67c-63f4-40c0-809f-bfe9505f0c64",
+    "name": "Lumen Énergie"
+  },
+  "mcpEnabled": true,
+  "expiresAt": "2026-12-02T09:11:15.777Z"
+}

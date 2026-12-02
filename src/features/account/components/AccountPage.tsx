@@ -5,7 +5,8 @@ import { Button }      from '../../../shared/components/ui/Button';
 import { Input }       from '../../../shared/components/ui/Input';
 import { PageHeader }  from '../../../shared/components/layout/PageHeader';
 import { useAuthStore, selectUserRole, selectOrganization } from '../../../store/authStore';
-import { canRunSetupWizard } from '../../../shared/lib/modules';
+import { canRunSetupWizard, hasModule, MCP_MODULE } from '../../../shared/lib/modules';
+import { ConnectChatSection } from '../../mcp/components/ConnectChatSection';
 import { useToast }    from '../../../shared/lib/useToast';
 import { ApiError }    from '../../../shared/lib/apiClient';
 import { Check, CircleCheck, RotateCcw } from 'lucide-react';
@@ -212,6 +213,8 @@ export function AccountPage() {
           </div>
         </form>
       </section>
+
+      {hasModule(organization, MCP_MODULE) && <ConnectChatSection />}
 
       {role === 'admin' && canRunSetupWizard(organization) && (
         <section className="account-section">

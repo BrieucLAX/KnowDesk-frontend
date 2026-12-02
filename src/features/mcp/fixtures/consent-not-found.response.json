@@ -1,0 +1,7 @@
+{
+  "data": null,
+  "error": {
+    "code": "OAUTH_REQUEST_NOT_FOUND",
+    "message": "Cette demande de connexion est introuvable ou a expiré. Relancez la connexion depuis votre assistant."
+  }
+}

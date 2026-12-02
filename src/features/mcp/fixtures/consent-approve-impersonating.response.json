@@ -1,0 +1,7 @@
+{
+  "data": null,
+  "error": {
+    "code": "FORBIDDEN",
+    "message": "Impossible de connecter une application en agissant au nom d'un utilisateur."
+  }
+}

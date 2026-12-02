@@ -1,0 +1,7 @@
+{
+  "data": null,
+  "error": {
+    "code": "MCP_DISABLED",
+    "message": "L'accès depuis un assistant IA (MCP) n'est pas activé pour votre organisation. Demandez à votre contact Knowdesk de l'activer."
+  }
+}

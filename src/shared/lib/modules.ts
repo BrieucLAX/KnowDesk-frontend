@@ -32,6 +32,12 @@ export const LEGACY_MODULES = [
 export const ONBOARDING_MODULE = 'onboarding' as const;
 
 /**
+ * Serveur MCP (back, `docs/mcp.md`) : relier son chat (Claude, Le Chat) à la base. Jamais par
+ * défaut : posé par organisation. Garde la section « Connecter à votre chat » de Mon compte.
+ */
+export const MCP_MODULE = 'mcp' as const;
+
+/**
  * Modules dérivés (séquence 1 du masquage, 2026-11-15), donnés par le back à toute organisation
  * qui a le module source, sauf s'ils sont dans la liste globale `DISABLED_MODULES` :
  * `kbscore` (score de la base, depuis `knowledge`), `analytics_collect` (collecte des vues et des
@@ -44,7 +50,7 @@ export const DERIVED_MODULES = {
 } as const;
 
 export type ModuleName =
-  | typeof LEGACY_MODULES[number] | typeof ONBOARDING_MODULE | keyof typeof DERIVED_MODULES;
+  | typeof LEGACY_MODULES[number] | typeof ONBOARDING_MODULE | typeof MCP_MODULE | keyof typeof DERIVED_MODULES;
 
 /** Modules d'une organisation historique sans `enabledModules` : tout, modules dérivés compris. */
 const FALLBACK_MODULES: readonly string[] = [...LEGACY_MODULES, ...Object.keys(DERIVED_MODULES)];

@@ -1,0 +1,10 @@
+[
+  {
+    "id": "e411a87c-451c-4b8e-9385-bb93f207fd35",
+    "clientName": "Claude",
+    "redirectHost": "claude.ai",
+    "scope": "knowledge:read",
+    "createdAt": "2026-12-02T09:01:15.821Z",
+    "lastUsedAt": "2026-12-02T09:01:15.834Z"
+  }
+]

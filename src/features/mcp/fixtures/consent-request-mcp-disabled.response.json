@@ -1,0 +1,27 @@
+{
+  "id": "_D_5NHiI0eG3uE-ytp6wZvRSCyh_vwax",
+  "client": {
+    "name": "Claude",
+    "uri": null,
+    "logoUri": null,
+    "redirectHost": "claude.ai",
+    "verified": false
+  },
+  "scopes": [
+    {
+      "name": "knowledge:read",
+      "description": "Lire les articles publiés de votre base de connaissance auxquels vous avez accès."
+    }
+  ],
+  "user": {
+    "email": "camille.martin@fixtures.local",
+    "firstName": "Camille",
+    "lastName": "Martin"
+  },
+  "organization": {
+    "id": "dd699f68-3044-49f3-9ad3-2442362e13c8",
+    "name": "Org sans MCP"
+  },
+  "mcpEnabled": false,
+  "expiresAt": "2026-12-02T09:11:15.896Z"
+}
