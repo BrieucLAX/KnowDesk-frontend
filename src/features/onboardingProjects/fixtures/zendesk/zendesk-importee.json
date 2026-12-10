@@ -1,0 +1,41 @@
+{
+  "import": {
+    "id": "3af48fe5-443a-456a-a05d-b9c6f799f254",
+    "filename": "Zendesk · ondine.zendesk.com",
+    "status": "succeeded",
+    "errorCode": null,
+    "createdAt": "2026-12-10T15:59:03.365Z",
+    "finishedAt": "2026-12-10T15:59:03.514Z",
+    "summary": {
+      "pages": 31,
+      "images": 2,
+      "ignored": [],
+      "emptyPages": 0,
+      "indexPages": [
+        {
+          "title": "Questions fréquentes",
+          "text": "Les réponses ci-dessous peuvent être lues telles quelles à l'abonné."
+        }
+      ],
+      "attached": [],
+      "imagesNotKept": []
+    },
+    "source": "zendesk"
+  },
+  "planId": "4663c663-c9c8-46c4-87b9-d83f3a5365ba",
+  "zendesk": {
+    "id": "3af48fe5-443a-456a-a05d-b9c6f799f254",
+    "status": "done",
+    "errorCode": null,
+    "subdomain": "ondine",
+    "locale": "fr",
+    "createdAt": "2026-12-10T15:59:02.541Z",
+    "message": null,
+    "counts": {
+      "categories": 3,
+      "sections": 8,
+      "articles": 31
+    },
+    "filesNotKept": []
+  }
+}

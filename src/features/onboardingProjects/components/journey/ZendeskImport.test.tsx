@@ -1,0 +1,93 @@
+import React from 'react';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
+
+vi.mock('../../api/onboardingApi', () => ({
+  onboardingApi: { getBaseImport: vi.fn(), getNotice: vi.fn(), uploadBase: vi.fn(), previewZendesk: vi.fn(), startZendesk: vi.fn() },
+}));
+
+import { onboardingApi } from '../../api/onboardingApi';
+import { ApiError } from '../../../../shared/lib/apiClient';
+import { BaseImportStep } from './BaseImportStep';
+import type { BaseImportState, ZendeskPreview } from '../../lib/baseImport';
+import PREVIEW from '../../fixtures/zendesk/zendesk-apercu.json';
+import PREVIEW_EN from '../../fixtures/zendesk/zendesk-apercu-en.json';
+import REFUSED from '../../fixtures/zendesk/zendesk-refus.json';
+import STARTED from '../../fixtures/zendesk/zendesk-demarre.json';
+import FAILED from '../../fixtures/zendesk/zendesk-echec.json';
+import IMPORTED from '../../fixtures/zendesk/zendesk-importee.json';
+
+/**
+ * KD-27 (KD-20, lot 2) : « Importer depuis Zendesk » à l'étape « Base existante », sur les réponses
+ * réelles du back local (fixtures/zendesk/*.json, faux centre d'aide « Ondine Eau »).
+ */
+const api = vi.mocked(onboardingApi);
+const clone = <T,>(v: unknown): T => JSON.parse(JSON.stringify(v)) as T;
+const NOTICE = { version: 'v', text: 'Texte', sha256: 'h', acceptedAt: '2026-12-10T08:00:00Z' };
+
+beforeEach(() => {
+  for (const fn of Object.values(api)) fn.mockReset();
+  api.getNotice.mockResolvedValue(NOTICE);
+  api.getBaseImport.mockResolvedValue({ import: null, planId: null, zendesk: null } as BaseImportState);
+});
+
+async function openZendesk() {
+  render(<BaseImportStep projectId="p1" onContinue={() => {}} />);
+  fireEvent.click(await screen.findByRole('radio', { name: 'Importer depuis Zendesk' }));
+  fireEvent.change(screen.getByLabelText('Sous-domaine Zendesk'), { target: { value: 'ondine' } });
+  fireEvent.change(screen.getByLabelText('Adresse e-mail de l\'agent'), { target: { value: 'agent@ondine.test' } });
+  fireEvent.change(screen.getByLabelText('Jeton d\'API'), { target: { value: 'jeton-secret' } });
+}
+
+describe('KD-27 : importer depuis Zendesk', () => {
+  it('connexion valide : l\'aperçu, la langue, puis l\'import ; le jeton n\'est jamais réaffiché', async () => {
+    api.previewZendesk.mockResolvedValueOnce(clone<ZendeskPreview>(PREVIEW)).mockResolvedValueOnce(clone<ZendeskPreview>(PREVIEW_EN))
+      .mockResolvedValueOnce(clone<ZendeskPreview>(PREVIEW));
+    api.startZendesk.mockResolvedValue(clone<BaseImportState>(STARTED));
+    await openZendesk();
+    expect(screen.getByLabelText('Jeton d\'API')).toHaveAttribute('type', 'password');
+    expect(screen.getByText('Comment créer un jeton d\'API ?')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Se connecter' }));
+    expect(await screen.findByText('3 catégories · 8 sections · 31 articles')).toBeInTheDocument();
+    expect(screen.getByText(/3 brouillons ne seront pas importés, ni les articles archivés\./)).toBeInTheDocument();
+    expect(api.previewZendesk).toHaveBeenCalledWith('p1', { subdomain: 'ondine', email: 'agent@ondine.test', token: 'jeton-secret' });
+    // Deux langues : le choix refait l'aperçu.
+    fireEvent.change(screen.getByLabelText('Langue à importer'), { target: { value: 'en-us' } });
+    expect(await screen.findByText('3 catégories · 8 sections · 5 articles')).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText('Langue à importer'), { target: { value: 'fr' } });
+    expect(await screen.findByText('3 catégories · 8 sections · 31 articles')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Importer les 31 articles' }));
+    await waitFor(() => expect(api.startZendesk).toHaveBeenCalledWith('p1', { subdomain: 'ondine', email: 'agent@ondine.test', token: 'jeton-secret', locale: 'fr' }));
+    expect(await screen.findByRole('status')).toHaveTextContent('Import depuis « ondine.zendesk.com » en cours');
+    expect(screen.queryByDisplayValue('jeton-secret')).not.toBeInTheDocument();
+  });
+
+  it('jeton invalide : le message du back, rien n\'est importé', async () => {
+    api.previewZendesk.mockRejectedValue(new ApiError(REFUSED.error.code, REFUSED.error.message, 422));
+    await openZendesk();
+    fireEvent.click(screen.getByRole('button', { name: 'Se connecter' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Zendesk a refusé la connexion : vérifiez l\'adresse e-mail de l\'agent et le jeton d\'API.');
+    expect(screen.queryByRole('button', { name: /Importer les/ })).not.toBeInTheDocument();
+    expect(api.startZendesk).not.toHaveBeenCalled();
+  });
+
+  it('import en échec : le message de la récupération, une nouvelle tentative possible', async () => {
+    api.getBaseImport.mockResolvedValue(clone<BaseImportState>(FAILED));
+    render(<BaseImportStep projectId="p1" onContinue={() => {}} />);
+    expect(await screen.findByRole('alert')).toHaveTextContent('L\'import depuis Zendesk n\'a pas abouti. Zendesk a refusé la connexion');
+    fireEvent.click(screen.getByRole('radio', { name: 'Importer depuis Zendesk' }));
+    expect(screen.getByRole('button', { name: 'Se connecter' })).toBeInTheDocument();
+  });
+
+  it('import terminé : « 31 articles importés », l\'introduction de la page de questions listée, la suite vers le plan', async () => {
+    api.getBaseImport.mockResolvedValue(clone<BaseImportState>(IMPORTED));
+    const onContinue = vi.fn();
+    render(<BaseImportStep projectId="p1" onContinue={onContinue} />);
+    expect(await screen.findByText(/31 articles importés · 2 images · 0 fichier ignoré/)).toBeInTheDocument();
+    const line = screen.getByText(/1 page non reprise/).closest('p')!;
+    fireEvent.click(within(line).getByRole('button', { name: 'Voir la liste' }));
+    expect(screen.getByRole('list', { name: 'Pages non reprises' })).toHaveTextContent('Questions fréquentes');
+    fireEvent.click(screen.getByRole('button', { name: /Continuer vers le plan/ }));
+    expect(onContinue).toHaveBeenCalled();
+  });
+});

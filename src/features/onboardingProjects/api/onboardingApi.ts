@@ -17,7 +17,7 @@ import type { OnboardingPlan, PlanComment, PlanContent, PlanQuota } from '../lib
 import type { BuildComment, BuildContent, BuildsMeta, OnboardingBuild } from '../lib/build';
 import type { PlanEditOp, PlanEditsState } from '../lib/planEdits';
 import type { PlanBoard } from '../lib/planBoard';
-import type { BaseImportState } from '../lib/baseImport';
+import type { BaseImportState, ZendeskCredentialsInput, ZendeskPreview } from '../lib/baseImport';
 import type { ReviewArticle, ReviewState } from '../lib/review';
 import type { KnowledgeBaseCreation, KnowledgeBasePreview, LatestKnowledgeBaseCreation,
   BuildKnowledgeBaseCreation, BuildKnowledgeBasePreview, BuildKnowledgeBaseState } from '../lib/knowledgeBase';
@@ -56,6 +56,13 @@ export const onboardingApi = {
     form.append('file', file, file.name);
     return apiClient.postForm<BaseImportState>(`${BASE}/projects/${projectId}/base`, form);
   },
+
+  /** KD-27 : l'aperçu d'un centre d'aide Zendesk (rien n'est gardé) ; 422 ZENDESK_AUTH, ZENDESK_NOT_FOUND… */
+  previewZendesk: (projectId: string, body: ZendeskCredentialsInput) =>
+    apiClient.post<ZendeskPreview>(`${BASE}/projects/${projectId}/base/zendesk/preview`, body),
+  /** KD-27 : l'import depuis Zendesk part (202) ; les identifiants ne reviennent jamais. */
+  startZendesk: (projectId: string, body: ZendeskCredentialsInput & { locale: string }) =>
+    apiClient.post<BaseImportState>(`${BASE}/projects/${projectId}/base/zendesk`, body),
 
   uploadDocuments: (projectId: string, files: File[]) => {
     const form = new FormData();

@@ -23,6 +23,8 @@ export interface BaseImportSummary {
 }
 
 export interface BaseImport {
+  /** KD-27 : `zendesk` pour un import fait depuis un centre d'aide Zendesk. Absent : back d'avant. */
+  source?:    'file' | 'zendesk';
   id:         string;
   filename:   string;
   status:     BaseImportStatus;
@@ -32,9 +34,35 @@ export interface BaseImport {
   summary:    BaseImportSummary | null;
 }
 
+/** KD-27 : la récupération d'un centre d'aide Zendesk (en cours, en échec, ou celle de l'import courant). */
+export interface ZendeskImport {
+  id:          string;
+  status:      'queued' | 'running' | 'done' | 'failed';
+  errorCode:   string | null;
+  /** Le message du back pour un échec (générique, jamais de contenu). */
+  message:     string | null;
+  subdomain:   string;
+  locale:      string;
+  createdAt:   string;
+  counts:      { categories: number; sections: number; articles: number } | null;
+  filesNotKept: Array<{ name: string; article: string }>;
+}
+
+/** L'aperçu d'un centre d'aide, avant l'import. */
+export interface ZendeskPreview {
+  subdomain: string;
+  locales:   string[];
+  locale:    string;
+  counts:    { categories: number; sections: number; articles: number; drafts: number };
+}
+
+export interface ZendeskCredentialsInput { subdomain: string; email: string; token: string; locale?: string }
+
 export interface BaseImportState {
   /** null : aucune base importée dans ce projet. */
   import: BaseImport | null;
+  /** KD-27 : absent avant le lot 2 ; null sans récupération Zendesk. */
+  zendesk?: ZendeskImport | null;
   /** Le plan repris de la base, une fois l'import réussi. */
   planId: string | null;
 }
@@ -57,10 +85,10 @@ export function checkBaseFile(files: readonly File[]): string | null {
 
 const n = (count: number, one: string, many: string) => `${count} ${count > 1 ? many : one}`;
 
-/** « N pages importées · N images · N fichiers ignorés » (KD-22). */
-export function baseSummaryLine(s: BaseImportSummary): string {
+/** « N pages importées · N images · N fichiers ignorés » (KD-22) ; « N articles importés » depuis Zendesk (KD-27). */
+export function baseSummaryLine(s: BaseImportSummary, source: BaseImport['source'] = 'file'): string {
   return [
-    n(s.pages, 'page importée', 'pages importées'),
+    source === 'zendesk' ? n(s.pages, 'article importé', 'articles importés') : n(s.pages, 'page importée', 'pages importées'),
     n(s.images, 'image', 'images'),
     n(s.ignored.length, 'fichier ignoré', 'fichiers ignorés'),
   ].join(' · ');
@@ -98,3 +126,23 @@ export const attachedLine = (count: number) =>
   count > 1 ? `${count} passages rattachés à l'article précédent` : '1 passage rattaché à l\'article précédent';
 /** « N images non reprises ». */
 export const imagesNotKeptLine = (count: number) => (count > 1 ? `${count} images non reprises` : '1 image non reprise');
+
+// ── KD-27 : Zendesk ───────────────────────────────────────────
+
+/** « 3 catégories · 8 sections · 31 articles » : l'aperçu d'un centre d'aide. */
+export function zendeskCountsLine(c: { categories: number; sections: number; articles: number }): string {
+  return [n(c.categories, 'catégorie', 'catégories'), n(c.sections, 'section', 'sections'), n(c.articles, 'article', 'articles')].join(' · ');
+}
+
+/** Le nom lisible d'une langue du centre d'aide (« fr » → « français »), sinon son code. */
+export function localeLabel(locale: string): string {
+  try {
+    const name = new Intl.DisplayNames(['fr'], { type: 'language' }).of(locale);
+    return name && name.toLowerCase() !== locale.toLowerCase() ? `${name} (${locale})` : locale;
+  } catch {
+    return locale;
+  }
+}
+
+/** « N pièces jointes non reprises ». */
+export const filesNotKeptLine = (count: number) => (count > 1 ? `${count} pièces jointes non reprises` : '1 pièce jointe non reprise');

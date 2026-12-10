@@ -1,0 +1,14 @@
+{
+  "subdomain": "ondine",
+  "locales": [
+    "fr",
+    "en-us"
+  ],
+  "locale": "en-us",
+  "counts": {
+    "categories": 3,
+    "sections": 8,
+    "articles": 5,
+    "drafts": 0
+  }
+}

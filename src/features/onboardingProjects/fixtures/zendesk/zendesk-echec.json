@@ -1,0 +1,15 @@
+{
+  "import": null,
+  "planId": null,
+  "zendesk": {
+    "id": "d23738c9-7c9b-4ed0-907c-1828a320c431",
+    "status": "failed",
+    "errorCode": "zendesk_auth",
+    "subdomain": "ondine",
+    "locale": "fr",
+    "createdAt": "2026-12-10T15:58:42.687Z",
+    "message": "Zendesk a refusé la connexion : vérifiez l'adresse e-mail de l'agent et le jeton d'API.",
+    "counts": null,
+    "filesNotKept": []
+  }
+}

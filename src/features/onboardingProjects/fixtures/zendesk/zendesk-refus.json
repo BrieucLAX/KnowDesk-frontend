@@ -1,0 +1,7 @@
+{
+  "data": null,
+  "error": {
+    "code": "ZENDESK_AUTH",
+    "message": "Zendesk a refusé la connexion : vérifiez l'adresse e-mail de l'agent et le jeton d'API."
+  }
+}

@@ -12,11 +12,12 @@ import { cn } from '../../../../shared/lib/cn';
 import { onboardingApi } from '../../api/onboardingApi';
 import {
   BASE_ACCEPT, BASE_FORMATS_TEXT, BASE_IMPORT_UNAVAILABLE, BASE_POLL_MS, baseSummaryLine, checkBaseFile, emptyPagesLine,
-  attachedLine, IGNORED_REASON_LABEL, imagesNotKeptLine, IMPORT_FAILED_MESSAGE, indexPagesLine, PAGE_TOO_LARGE_MESSAGE, type BaseImportState,
+  attachedLine, filesNotKeptLine, IGNORED_REASON_LABEL, imagesNotKeptLine, IMPORT_FAILED_MESSAGE, indexPagesLine, PAGE_TOO_LARGE_MESSAGE, type BaseImportState,
 } from '../../lib/baseImport';
 import { useStatusSignal } from '../../lib/steps';
 import type { OnboardingNotice } from '../../types';
 import { NoticeGate, NoticeReminder } from '../NoticeGate';
+import { ZendeskImport } from './ZendeskImport';
 import './journey.css';
 
 interface BaseImportStepProps {
@@ -40,6 +41,10 @@ export function BaseImportStep({ projectId, onContinue }: BaseImportStepProps) {
   const [error, setError] = useState('');
   const [showIgnored, setShowIgnored] = useState(false);
   const [replacing, setReplacing] = useState<File | null>(null);
+  /** KD-27 : la source choisie, fichier ou Zendesk. */
+  const [source, setSource] = useState<'file' | 'zendesk'>('file');
+  /** KD-27 : « Importer depuis Zendesk » remplace une base importée : confirmé avant. */
+  const [replacingZendesk, setReplacingZendesk] = useState<(() => void) | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -59,7 +64,10 @@ export function BaseImportStep({ projectId, onContinue }: BaseImportStepProps) {
   }, [load, reloadNotice, toast]);
 
   const current = state !== null && state !== 'unavailable' ? state.import : null;
-  const running = current !== null && (current.status === 'queued' || current.status === 'running');
+  const zendesk = state !== null && state !== 'unavailable' ? state.zendesk ?? null : null;
+  // KD-27 : la récupération Zendesk qui tourne, puis l'import ordinaire qu'elle devient.
+  const fetching = zendesk !== null && (zendesk.status === 'queued' || zendesk.status === 'running');
+  const running = fetching || (current !== null && (current.status === 'queued' || current.status === 'running'));
   usePolling(load, BASE_POLL_MS, running);
   // Import réussi : le projet passe à l'étape « Plan » ; la page relit le statut.
   useStatusSignal(state === null ? undefined : current?.status ?? null);
@@ -136,8 +144,16 @@ export function BaseImportStep({ projectId, onContinue }: BaseImportStepProps) {
 
   return (
     <>
-      {current?.status === 'failed' && (
+      {current?.status === 'failed' && !(zendesk?.status === 'failed') && (
         <p className="obp-alert" role="alert">{current.errorCode === 'page_too_large' ? PAGE_TOO_LARGE_MESSAGE : IMPORT_FAILED_MESSAGE}</p>
+      )}
+      {zendesk?.status === 'failed' && (
+        <p className="obp-alert" role="alert">L'import depuis Zendesk n'a pas abouti. {zendesk.message}</p>
+      )}
+      {fetching && (
+        <p className="bi-progress" role="status" aria-live="polite">
+          Import depuis « {zendesk!.subdomain}.zendesk.com » en cours : KnowDesk lit les articles publiés, leurs images et leurs pièces jointes.
+        </p>
       )}
 
       {summary && (
@@ -147,7 +163,7 @@ export function BaseImportStep({ projectId, onContinue }: BaseImportStepProps) {
             {current?.filename}
           </h2>
           <p className="bi-summary__line">
-            {baseSummaryLine(summary)}
+            {baseSummaryLine(summary, current?.source)}
             {summary.ignored.length > 0 && (
               <>
                 {' '}
@@ -177,6 +193,11 @@ export function BaseImportStep({ projectId, onContinue }: BaseImportStepProps) {
               {summary.attached!.map((p, i) => <li key={i}><strong>{p.article}</strong> <span className="obp-muted">· « {p.excerpt} »</span></li>)}
             </SummaryList>
           )}
+          {(zendesk?.filesNotKept.length ?? 0) > 0 && current?.source === 'zendesk' && (
+            <SummaryList label={filesNotKeptLine(zendesk!.filesNotKept.length)} listLabel="Pièces jointes non reprises">
+              {zendesk!.filesNotKept.map((f, i) => <li key={i}><strong>{f.article}</strong> <span className="obp-muted">· {f.name}</span></li>)}
+            </SummaryList>
+          )}
           {(summary.imagesNotKept?.length ?? 0) > 0 && (
             <SummaryList label={imagesNotKeptLine(summary.imagesNotKept!.length)} listLabel="Images non reprises"
               help="Elles n'apparaissent pas dans les articles : ajoutez-les à la relecture si elles sont utiles.">
@@ -188,7 +209,22 @@ export function BaseImportStep({ projectId, onContinue }: BaseImportStepProps) {
         </section>
       )}
 
-      {notice.acceptedAt ? <>{dropzone}<NoticeReminder notice={notice} /></> : <NoticeGate notice={notice} onChange={setNotice} />}
+      {notice.acceptedAt ? (
+        <>
+          <div className="bi-sources" role="radiogroup" aria-label="Comment importer votre base">
+            <button type="button" role="radio" aria-checked={source === 'file'} className={cn('bi-source', source === 'file' && 'bi-source--on')}
+              onClick={() => setSource('file')}>Déposer un fichier</button>
+            <button type="button" role="radio" aria-checked={source === 'zendesk'} className={cn('bi-source', source === 'zendesk' && 'bi-source--on')}
+              onClick={() => setSource('zendesk')}>Importer depuis Zendesk</button>
+          </div>
+          {source === 'file' ? dropzone : !running && (
+            <ZendeskImport projectId={projectId} replacing={current?.status === 'succeeded'}
+              onConfirmReplace={run => setReplacingZendesk(() => run)}
+              onStarted={next => { setError(''); setState(next); }} />
+          )}
+          <NoticeReminder notice={notice} />
+        </>
+      ) : <NoticeGate notice={notice} onChange={setNotice} />}
 
       <ActionBarContent note={ready ? 'Le plan reprend la structure de votre base. Aucune rédaction : le texte est gardé tel quel.' : undefined}>
         <Button variant="primary" size="md" disabled={!ready} onClick={onContinue}>
@@ -196,6 +232,17 @@ export function BaseImportStep({ projectId, onContinue }: BaseImportStepProps) {
         </Button>
       </ActionBarContent>
 
+      {replacingZendesk && (
+        <ConfirmDialog
+          title="Remplacer votre base ?"
+          description="La base importée et son plan, avec vos modifications, seront remplacés par le contenu de votre centre d'aide Zendesk."
+          confirmLabel="Remplacer"
+          cancelLabel="Annuler"
+          variant="danger"
+          onConfirm={() => { const run = replacingZendesk; setReplacingZendesk(null); run(); }}
+          onCancel={() => setReplacingZendesk(null)}
+        />
+      )}
       {replacing && (
         <ConfirmDialog
           title="Remplacer votre base ?"
