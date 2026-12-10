@@ -48,4 +48,10 @@ describe('Éditeur de la relecture : encadré conseillers et phrases à vérifie
       for (const src of srcs) expect(out).toContain(`src="${src}"`);
     }
   });
+
+  it('KD-20 : l\'encadré d\'une base importée reste un encadré', () => {
+    const html = '<p>Avant.</p><div data-type="callout" data-callout="info"><p>Un conseil.</p></div>';
+    // L'éditeur ajoute sa classe, que le back retire : l'encadré, son type et son texte restent.
+    expect(roundTrip(html).replace(' class="callout"', '')).toBe(html);
+  });
 });

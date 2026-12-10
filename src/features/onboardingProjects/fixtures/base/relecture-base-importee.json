@@ -1,73 +1,70 @@
 {
-  "planId": "b26fb78a-0862-46cf-a258-d609f989ad33",
+  "planId": "c26a51fb-9474-4eea-acb9-eb0f8977fe1a",
   "buildId": null,
   "imported": true,
   "summary": {
     "reviewed": 0,
-    "total": 44
+    "total": 25,
+    "faqs": {
+      "reviewed": 0,
+      "total": 15
+    }
   },
   "publication": {
-    "notReviewed": 44,
+    "notReviewed": 25,
     "toComplete": 0,
     "reviewed": 0,
     "writing": 0,
-    "total": 44,
+    "total": 25,
     "published": false
   },
   "writing": false,
   "audiences": [],
   "categories": [
     {
-      "id": "302ed14f-a4e6-41d0-a446-db0225bfa558",
+      "id": "1327a7b3-3d7c-4110-949d-9fc02b19621c",
       "name": "Abonnement et contrat",
       "position": 0,
       "reviewed": 0,
-      "total": 7,
+      "total": 6,
       "articles": [
         {
-          "id": "0a455aee-32c6-47de-9e86-091973f4355f",
-          "title": "Abonnement et contrat",
-          "status": "a_relire",
-          "phrasesLeft": 0,
-          "kind": "article"
-        },
-        {
-          "id": "46a12963-c4d0-4e5b-94ea-96ca0d91a2ed",
+          "id": "c4a04537-b0ff-4f34-b36c-55af77ffb61e",
           "title": "Abonnement pour un professionnel",
           "status": "a_relire",
           "phrasesLeft": 0,
           "kind": "article"
         },
         {
-          "id": "3bc02836-5cbd-4300-a381-f20106006038",
+          "id": "6fa0a736-8d84-4ba8-a348-0b2524d2bc81",
           "title": "Changer de titulaire",
           "status": "a_relire",
           "phrasesLeft": 0,
           "kind": "article"
         },
         {
-          "id": "56098fcd-802e-403d-a35a-c2bae20f2473",
+          "id": "d62e2144-279d-4642-8118-2b4bf638c669",
           "title": "Conditions générales",
           "status": "a_relire",
           "phrasesLeft": 0,
           "kind": "article"
         },
         {
-          "id": "a6004b27-df5d-4fd1-be7d-44ea7641f5f2",
+          "id": "b60c5335-dc6a-4fc1-b1ff-fbf1ac15d03e",
           "title": "Logement collectif",
           "status": "a_relire",
           "phrasesLeft": 0,
           "kind": "article"
         },
         {
-          "id": "b99c931e-3d29-495f-9e85-b76b234fa748",
+          "id": "47e98981-80c1-42d1-9e16-360a654b00b9",
           "title": "Ouvrir un abonnement",
           "status": "a_relire",
           "phrasesLeft": 0,
           "kind": "article"
         },
         {
-          "id": "233b36a9-4fd1-4f8c-bad4-7d7a53239256",
+          "id": "59a46017-0728-4211-a045-70ed77364cb3",
           "title": "Résilier un abonnement",
           "status": "a_relire",
           "phrasesLeft": 0,
@@ -76,63 +73,56 @@
       ]
     },
     {
-      "id": "c64e9797-e205-47fe-a02a-a7ad8aac15ca",
+      "id": "29e31552-7ada-43ae-ad6a-5e44777e5a2f",
       "name": "Facturation et paiement",
       "position": 1,
       "reviewed": 0,
-      "total": 8,
+      "total": 7,
       "articles": [
         {
-          "id": "dfd0afef-08e7-4e68-a8dc-9c9b5895d649",
-          "title": "Facturation et paiement",
-          "status": "a_relire",
-          "phrasesLeft": 0,
-          "kind": "article"
-        },
-        {
-          "id": "068311f2-a195-4426-bfe1-bbbe3c60f4e2",
+          "id": "bf217595-2f94-45d4-ad80-d27442287029",
           "title": "Contester une facture",
           "status": "a_relire",
           "phrasesLeft": 0,
           "kind": "article"
         },
         {
-          "id": "a4255a1f-d735-4e64-b8b5-3a3b38c218e8",
+          "id": "eff98da6-ce41-4600-8c15-d98166f9a661",
           "title": "Difficultés de paiement",
           "status": "a_relire",
           "phrasesLeft": 0,
           "kind": "article"
         },
         {
-          "id": "486e1d23-b733-4afc-ba48-fe697ca3bb1d",
+          "id": "d569c0fb-8a1e-460b-b4af-641646e93b0d",
           "title": "Facture élevée",
           "status": "a_relire",
           "phrasesLeft": 0,
           "kind": "article"
         },
         {
-          "id": "1739c4b6-bb39-4703-9899-8124fd8f654b",
+          "id": "a6d5c29a-50d5-4834-88bd-0daf4b0a0c2f",
           "title": "Lire sa facture",
           "status": "a_relire",
           "phrasesLeft": 0,
           "kind": "article"
         },
         {
-          "id": "1ee68a2f-3180-4853-8de6-77a4ee5ba1b2",
+          "id": "7145d88a-ad26-473a-9bd9-5f9bdd3d833f",
           "title": "Mensualisation",
           "status": "a_relire",
           "phrasesLeft": 0,
           "kind": "article"
         },
         {
-          "id": "5a056c49-16da-43b7-8d26-ce7ebdaee3f2",
+          "id": "d576fbd0-04d7-492e-a69f-2c19adcb9c6d",
           "title": "Moyens de paiement",
           "status": "a_relire",
           "phrasesLeft": 0,
           "kind": "article"
         },
         {
-          "id": "c49d6f5f-89ea-46c7-82ff-6c35d9d48020",
+          "id": "b097c53d-e18e-4afb-a95c-1cf69d716e4e",
           "title": "Tarifs 2026",
           "status": "a_relire",
           "phrasesLeft": 0,
@@ -141,63 +131,56 @@
       ]
     },
     {
-      "id": "52a5511f-1660-4e10-8be9-2453a4be3d50",
+      "id": "b443c74a-206f-4296-95d8-453d9c127c16",
       "name": "Interventions et compteur",
       "position": 2,
       "reviewed": 0,
-      "total": 8,
+      "total": 7,
       "articles": [
         {
-          "id": "bded1ff5-70b6-4a6d-97fe-c668b4403e9c",
-          "title": "Interventions et compteur",
-          "status": "a_relire",
-          "phrasesLeft": 0,
-          "kind": "article"
-        },
-        {
-          "id": "7f49408b-5d5d-4e1b-8fc2-65901b39ceac",
+          "id": "c268b040-cf60-4483-a4fa-3feaf934043a",
           "title": "Coupure d'eau programmée",
           "status": "a_relire",
           "phrasesLeft": 0,
           "kind": "article"
         },
         {
-          "id": "1a7c70bd-3314-4932-9532-e317aa23097b",
+          "id": "f5e50cee-5237-4d33-83a0-67883fda9165",
           "title": "Fuite après compteur",
           "status": "a_relire",
           "phrasesLeft": 0,
           "kind": "article"
         },
         {
-          "id": "b2d3936e-165c-42c7-8ff3-76383847a105",
+          "id": "d915f5f6-3744-493c-b9b7-b5bfd22cb2a7",
           "title": "Fuite sur la voie publique",
           "status": "a_relire",
           "phrasesLeft": 0,
           "kind": "article"
         },
         {
-          "id": "51cf833b-fb37-4493-8a7e-3d3e90940187",
+          "id": "cb67ae16-1ed3-449f-8d29-f1c3acea9793",
           "title": "Pose d’un compteur",
           "status": "a_relire",
           "phrasesLeft": 0,
           "kind": "article"
         },
         {
-          "id": "125b1760-5480-4c96-b64d-ccfeaa6bb642",
+          "id": "d7150b08-f2de-47a5-9211-16d11eb776c1",
           "title": "Protéger son compteur du gel",
           "status": "a_relire",
           "phrasesLeft": 0,
           "kind": "article"
         },
         {
-          "id": "48a55fd2-4492-4f34-8178-0ab10e3db82d",
+          "id": "19697e35-1f5e-4061-bddd-6216e3eabe00",
           "title": "Qualité de l'eau",
           "status": "a_relire",
           "phrasesLeft": 0,
           "kind": "article"
         },
         {
-          "id": "fb4f5924-cb4c-425b-9ed1-150e8e402129",
+          "id": "a38ddc07-2940-43ca-96aa-54e20a504cb8",
           "title": "Relever son compteur",
           "status": "a_relire",
           "phrasesLeft": 0,
@@ -206,154 +189,147 @@
       ]
     },
     {
-      "id": "3a912ce1-61d2-4542-b385-a2157ba7ac89",
+      "id": "89fb8f09-d15f-4a13-82c4-882be8497414",
       "name": "Service client",
       "position": 3,
       "reviewed": 0,
-      "total": 21,
+      "total": 5,
       "articles": [
         {
-          "id": "c8ac8d31-b01d-4b11-94de-9820de9e9f99",
-          "title": "Service client",
-          "status": "a_relire",
-          "phrasesLeft": 0,
-          "kind": "article"
-        },
-        {
-          "id": "d8a1f54a-cc97-47d4-ad96-a3121af1774e",
+          "id": "8819fbf7-e008-4320-ac1d-0076ae193b49",
           "title": "Accessibilité",
           "status": "a_relire",
           "phrasesLeft": 0,
           "kind": "article"
         },
         {
-          "id": "80a37154-7800-4258-9f3c-1c842b35a2c3",
+          "id": "6dd6cc28-8e8b-4d5d-bb88-86c16f13cfdf",
           "title": "Accueil téléphonique",
           "status": "a_relire",
           "phrasesLeft": 0,
           "kind": "article"
         },
         {
-          "id": "14758548-31aa-4cb7-9928-8325aacf82d8",
+          "id": "7bd5a580-c90c-4069-b9e7-b0b48087aa77",
           "title": "Horaires et contacts",
           "status": "a_relire",
           "phrasesLeft": 0,
           "kind": "article"
         },
         {
-          "id": "35b1cd09-4d83-4651-b905-8fe8f41dc7ac",
+          "id": "144669f9-5dc9-4459-b412-10b68c22acf2",
           "title": "Questions fréquentes",
           "status": "a_relire",
           "phrasesLeft": 0,
           "kind": "article"
         },
         {
-          "id": "8c62f487-cbdd-4b78-916c-047b4ba3efd6",
+          "id": "3887c2e7-a476-4af4-a0ba-e5ff8f3f1631",
           "title": "Comment ouvrir un abonnement ?",
           "status": "a_relire",
           "phrasesLeft": 0,
           "kind": "faq"
         },
         {
-          "id": "8d5e7b35-cdb3-40c4-8a44-367b88c3cbe7",
+          "id": "1b2ac6c9-cc77-4d2d-91ca-4e198b6b5cb3",
           "title": "Quel est le délai d'ouverture ?",
           "status": "a_relire",
           "phrasesLeft": 0,
           "kind": "faq"
         },
         {
-          "id": "20bd8c55-6d18-42bc-8b7e-8235c8facdd4",
+          "id": "7a3399fc-722d-47a1-abc2-ded1eeceecc3",
           "title": "Faut-il être présent à l'ouverture ?",
           "status": "a_relire",
           "phrasesLeft": 0,
           "kind": "faq"
         },
         {
-          "id": "ee806ded-4567-45f9-8bb9-928083abdfe3",
+          "id": "6dc2881b-db5b-4072-88e5-97cd9dbb56f8",
           "title": "Comment résilier mon abonnement ?",
           "status": "a_relire",
           "phrasesLeft": 0,
           "kind": "faq"
         },
         {
-          "id": "a1397667-7d98-40db-987c-13e4ae9efcef",
+          "id": "8143d66d-caac-4d5b-9b11-ab7b1a54c0ab",
           "title": "Des frais sont-ils dus à la résiliation ?",
           "status": "a_relire",
           "phrasesLeft": 0,
           "kind": "faq"
         },
         {
-          "id": "36e2ecf5-7256-45ae-9c00-3ec3cdaaf3cb",
+          "id": "6ec057dc-7847-4c9c-a583-5fbc8d0c8d01",
           "title": "Quand ma facture est-elle émise ?",
           "status": "a_relire",
           "phrasesLeft": 0,
           "kind": "faq"
         },
         {
-          "id": "fdd8a630-830c-4358-9898-97feb59cad0a",
+          "id": "97e02af8-7542-4bd5-ab14-ae0242e36e0c",
           "title": "Puis-je être mensualisé ?",
           "status": "a_relire",
           "phrasesLeft": 0,
           "kind": "faq"
         },
         {
-          "id": "78da8995-6f46-4c16-b4c9-f54493b94e24",
+          "id": "4db66aad-91f9-4deb-b0d2-7ddfd2a3098c",
           "title": "Quels moyens de paiement sont acceptés ?",
           "status": "a_relire",
           "phrasesLeft": 0,
           "kind": "faq"
         },
         {
-          "id": "3e1a8893-cb6f-4d6f-9796-670914383d8d",
+          "id": "dbb8f39a-0889-4671-89dc-93a7bbd4ded2",
           "title": "Que faire en cas de facture élevée ?",
           "status": "a_relire",
           "phrasesLeft": 0,
           "kind": "faq"
         },
         {
-          "id": "83c53c0d-454e-40a8-9b85-9d66e36c61be",
+          "id": "cc3a6422-e2ed-4363-a551-03b9527e593c",
           "title": "Comment signaler une fuite ?",
           "status": "a_relire",
           "phrasesLeft": 0,
           "kind": "faq"
         },
         {
-          "id": "5e9e985c-1ae8-437a-9e7c-b6e27710cf30",
+          "id": "6b7efac9-283d-47b4-a5b9-dcf5e0b31733",
           "title": "Qui répare une fuite après le compteur ?",
           "status": "a_relire",
           "phrasesLeft": 0,
           "kind": "faq"
         },
         {
-          "id": "e5e500fa-6385-43ed-9ff8-2f61b94e1c74",
+          "id": "7c5a7021-3789-4e2f-a6ce-930dd1d836a5",
           "title": "Mon eau a un goût de chlore, est-ce normal ?",
           "status": "a_relire",
           "phrasesLeft": 0,
           "kind": "faq"
         },
         {
-          "id": "601ce3d0-92b4-4abc-ac68-7231c193780c",
+          "id": "c0d45de2-d4a7-496e-b1b9-e0f98d38737f",
           "title": "Comment connaître la dureté de l'eau ?",
           "status": "a_relire",
           "phrasesLeft": 0,
           "kind": "faq"
         },
         {
-          "id": "4eec1662-b472-45e3-bb81-53c156238b50",
+          "id": "262f90b5-3e2c-4c23-8f79-635bd96f14d5",
           "title": "Puis-je contester une facture ?",
           "status": "a_relire",
           "phrasesLeft": 0,
           "kind": "faq"
         },
         {
-          "id": "c22e8104-08a1-4d28-8bd8-f4f722610ce0",
+          "id": "f7a1fe07-b6f5-4999-ac65-830121a9fdeb",
           "title": "Comment joindre le service client ?",
           "status": "a_relire",
           "phrasesLeft": 0,
           "kind": "faq"
         },
         {
-          "id": "aa04cef5-e003-4a62-a129-c6b06e8e185e",
+          "id": "bdb4e96e-25d8-4572-b3f2-2856ee05241a",
           "title": "Traiter une réclamation",
           "status": "a_relire",
           "phrasesLeft": 0,
@@ -363,130 +339,10 @@
     }
   ],
   "articles": {
-    "bded1ff5-70b6-4a6d-97fe-c668b4403e9c": {
-      "id": "bded1ff5-70b6-4a6d-97fe-c668b4403e9c",
-      "title": "Interventions et compteur",
-      "categoryId": "52a5511f-1660-4e10-8be9-2453a4be3d50",
-      "status": "a_relire",
-      "origin": "base_existante",
-      "usage": "clients_conseillers",
-      "usageOrigin": "knowdesk",
-      "audience": null,
-      "html": "<p>Les interventions sur le réseau et le compteur.</p><ul><li><p><a href=\"#kd-page-page_1d9affbcb1fd\">Pose d’un compteur</a></p></li><li><p><a href=\"#kd-page-page_d864e286a3b9\">Relever son compteur</a></p></li><li><p><a href=\"#kd-page-page_ee44477a8b61\">Fuite après compteur</a></p></li><li><p><a href=\"#kd-page-page_e79aee32a184\">Fuite sur la voie publique</a></p></li><li><p><a href=\"#kd-page-page_20cf1b63feb7\">Coupure d'eau programmée</a></p></li><li><p><a href=\"#kd-page-page_99135aa47a05\">Protéger son compteur du gel</a></p></li><li><p><a href=\"#kd-page-page_9220722c4ae1\">Qualité de l'eau</a></p></li></ul>",
-      "textOrigin": "knowdesk",
-      "covers": null,
-      "questions": [
-        "Interventions et compteur"
-      ],
-      "emptyReason": null,
-      "sourceDocuments": [],
-      "phrases": [],
-      "phrasesLeft": 0,
-      "modifiedByUser": false,
-      "reviewedAt": null,
-      "kind": "article",
-      "cutByKnowdesk": false
-    },
-    "0a455aee-32c6-47de-9e86-091973f4355f": {
-      "id": "0a455aee-32c6-47de-9e86-091973f4355f",
-      "title": "Abonnement et contrat",
-      "categoryId": "302ed14f-a4e6-41d0-a446-db0225bfa558",
-      "status": "a_relire",
-      "origin": "base_existante",
-      "usage": "clients_conseillers",
-      "usageOrigin": "knowdesk",
-      "audience": null,
-      "html": "<p>Tout ce qui concerne l'ouverture, la vie et la fin d'un abonnement.</p><ul><li><p><a href=\"#kd-page-page_ded3ff441233\">Ouvrir un abonnement</a></p></li><li><p><a href=\"#kd-page-page_ffda3cf65bd6\">Résilier un abonnement</a></p></li><li><p><a href=\"#kd-page-page_9483c80b93d1\">Changer de titulaire</a></p></li><li><p><a href=\"#kd-page-page_abee0241bff5\">Abonnement pour un professionnel</a></p></li><li><p><a href=\"#kd-page-page_3e4c1952ff8f\">Conditions générales</a></p></li><li><p><a href=\"#kd-page-page_5bfa47fb491c\">Logement collectif</a></p></li><li><p><a href=\"#kd-page-page_942fac1a61ae\">Notes de l'équipe</a></p></li></ul>",
-      "textOrigin": "knowdesk",
-      "covers": null,
-      "questions": [
-        "Abonnement et contrat"
-      ],
-      "emptyReason": null,
-      "sourceDocuments": [],
-      "phrases": [],
-      "phrasesLeft": 0,
-      "modifiedByUser": false,
-      "reviewedAt": null,
-      "kind": "article",
-      "cutByKnowdesk": false
-    },
-    "c8ac8d31-b01d-4b11-94de-9820de9e9f99": {
-      "id": "c8ac8d31-b01d-4b11-94de-9820de9e9f99",
-      "title": "Service client",
-      "categoryId": "3a912ce1-61d2-4542-b385-a2157ba7ac89",
-      "status": "a_relire",
-      "origin": "base_existante",
-      "usage": "clients_conseillers",
-      "usageOrigin": "knowdesk",
-      "audience": null,
-      "html": "<p>Accueil, horaires et réclamations.</p><ul><li><p><a href=\"#kd-page-page_10f6a4a92d27\">Questions fréquentes</a></p></li><li><p><a href=\"#kd-page-page_14c17bfecbaf\">Horaires et contacts</a></p></li><li><p><a href=\"#kd-page-page_024a201c73fd\">Traiter une réclamation</a></p></li><li><p><a href=\"#kd-page-page_18bafa9bdbb8\">Accessibilité</a></p></li><li><p><a href=\"#kd-page-page_8e17414b24b6\">Accueil téléphonique</a></p></li></ul><p><img src=\"https://cdn.knowdesk.test/orgs/084d9820-7bd3-4783-8d89-d798406d9692/onboarding/fc639641-6fa8-45fb-a881-eaa7fa7a0c21/base-images/2ecbf6b7-66a3-41f9-a597-77ce89762506/61b5ed02-a919-4fa8-a789-9de2e82f4ff5-img_16c34edc1083d22a.png\" alt=\"Logo\"></p>",
-      "textOrigin": "knowdesk",
-      "covers": null,
-      "questions": [
-        "Service client"
-      ],
-      "emptyReason": null,
-      "sourceDocuments": [],
-      "phrases": [],
-      "phrasesLeft": 0,
-      "modifiedByUser": false,
-      "reviewedAt": null,
-      "kind": "article",
-      "cutByKnowdesk": false
-    },
-    "dfd0afef-08e7-4e68-a8dc-9c9b5895d649": {
-      "id": "dfd0afef-08e7-4e68-a8dc-9c9b5895d649",
-      "title": "Facturation et paiement",
-      "categoryId": "c64e9797-e205-47fe-a02a-a7ad8aac15ca",
-      "status": "a_relire",
-      "origin": "base_existante",
-      "usage": "clients_conseillers",
-      "usageOrigin": "knowdesk",
-      "audience": null,
-      "html": "<p>Les tarifs, la facture et le paiement.</p><ul><li><p><a href=\"#kd-page-page_43d3dd96be9c\">Tarifs 2026</a></p></li><li><p><a href=\"#kd-page-page_3787bf89d805\">Lire sa facture</a></p></li><li><p><a href=\"#kd-page-page_5880f9ede947\">Mensualisation</a></p></li><li><p><a href=\"#kd-page-page_2d02cbb6d021\">Moyens de paiement</a></p></li><li><p><a href=\"#kd-page-page_faf4fab54437\">Difficultés de paiement</a></p></li><li><p><a href=\"#kd-page-page_9d8e6909b751\">Facture élevée</a></p></li><li><p><a href=\"#kd-page-page_b76a00e77879\">Contester une facture</a></p></li></ul>",
-      "textOrigin": "knowdesk",
-      "covers": null,
-      "questions": [
-        "Facturation et paiement"
-      ],
-      "emptyReason": null,
-      "sourceDocuments": [],
-      "phrases": [],
-      "phrasesLeft": 0,
-      "modifiedByUser": false,
-      "reviewedAt": null,
-      "kind": "article",
-      "cutByKnowdesk": false
-    },
-    "068311f2-a195-4426-bfe1-bbbe3c60f4e2": {
-      "id": "068311f2-a195-4426-bfe1-bbbe3c60f4e2",
-      "title": "Contester une facture",
-      "categoryId": "c64e9797-e205-47fe-a02a-a7ad8aac15ca",
-      "status": "a_relire",
-      "origin": "base_existante",
-      "usage": "clients_conseillers",
-      "usageOrigin": "knowdesk",
-      "audience": null,
-      "html": "<p>La contestation est écrite et adressée dans les deux mois. Elle suspend le recouvrement jusqu'à la réponse. Consulter aussi la procédure de médiation.</p>",
-      "textOrigin": "knowdesk",
-      "covers": null,
-      "questions": [
-        "Contester une facture"
-      ],
-      "emptyReason": null,
-      "sourceDocuments": [],
-      "phrases": [],
-      "phrasesLeft": 0,
-      "modifiedByUser": false,
-      "reviewedAt": null,
-      "kind": "article",
-      "cutByKnowdesk": false
-    },
-    "46a12963-c4d0-4e5b-94ea-96ca0d91a2ed": {
-      "id": "46a12963-c4d0-4e5b-94ea-96ca0d91a2ed",
+    "c4a04537-b0ff-4f34-b36c-55af77ffb61e": {
+      "id": "c4a04537-b0ff-4f34-b36c-55af77ffb61e",
       "title": "Abonnement pour un professionnel",
-      "categoryId": "302ed14f-a4e6-41d0-a446-db0225bfa558",
+      "categoryId": "1327a7b3-3d7c-4110-949d-9fc02b19621c",
       "status": "a_relire",
       "origin": "base_existante",
       "usage": "clients_conseillers",
@@ -505,12 +361,42 @@
       "modifiedByUser": false,
       "reviewedAt": null,
       "kind": "article",
-      "cutByKnowdesk": false
+      "cutByKnowdesk": false,
+      "pageKeys": [
+        "page_abee0241bff5"
+      ]
     },
-    "7f49408b-5d5d-4e1b-8fc2-65901b39ceac": {
-      "id": "7f49408b-5d5d-4e1b-8fc2-65901b39ceac",
+    "bf217595-2f94-45d4-ad80-d27442287029": {
+      "id": "bf217595-2f94-45d4-ad80-d27442287029",
+      "title": "Contester une facture",
+      "categoryId": "29e31552-7ada-43ae-ad6a-5e44777e5a2f",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>La contestation est écrite et adressée dans les deux mois. Elle suspend le recouvrement jusqu'à la réponse. Consulter aussi la procédure de médiation.</p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Contester une facture"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "article",
+      "cutByKnowdesk": false,
+      "pageKeys": [
+        "page_b76a00e77879"
+      ]
+    },
+    "c268b040-cf60-4483-a4fa-3feaf934043a": {
+      "id": "c268b040-cf60-4483-a4fa-3feaf934043a",
       "title": "Coupure d'eau programmée",
-      "categoryId": "52a5511f-1660-4e10-8be9-2453a4be3d50",
+      "categoryId": "b443c74a-206f-4296-95d8-453d9c127c16",
       "status": "a_relire",
       "origin": "base_existante",
       "usage": "clients_conseillers",
@@ -529,12 +415,15 @@
       "modifiedByUser": false,
       "reviewedAt": null,
       "kind": "article",
-      "cutByKnowdesk": false
+      "cutByKnowdesk": false,
+      "pageKeys": [
+        "page_20cf1b63feb7"
+      ]
     },
-    "d8a1f54a-cc97-47d4-ad96-a3121af1774e": {
-      "id": "d8a1f54a-cc97-47d4-ad96-a3121af1774e",
+    "8819fbf7-e008-4320-ac1d-0076ae193b49": {
+      "id": "8819fbf7-e008-4320-ac1d-0076ae193b49",
       "title": "Accessibilité",
-      "categoryId": "3a912ce1-61d2-4542-b385-a2157ba7ac89",
+      "categoryId": "89fb8f09-d15f-4a13-82c4-882be8497414",
       "status": "a_relire",
       "origin": "base_existante",
       "usage": "clients_conseillers",
@@ -553,36 +442,15 @@
       "modifiedByUser": false,
       "reviewedAt": null,
       "kind": "article",
-      "cutByKnowdesk": false
+      "cutByKnowdesk": false,
+      "pageKeys": [
+        "page_18bafa9bdbb8"
+      ]
     },
-    "80a37154-7800-4258-9f3c-1c842b35a2c3": {
-      "id": "80a37154-7800-4258-9f3c-1c842b35a2c3",
-      "title": "Accueil téléphonique",
-      "categoryId": "3a912ce1-61d2-4542-b385-a2157ba7ac89",
-      "status": "a_relire",
-      "origin": "base_existante",
-      "usage": "clients_conseillers",
-      "usageOrigin": "knowdesk",
-      "audience": null,
-      "html": "<p>Se présenter, reformuler la demande, vérifier l'identité de l'abonné avant toute information sur son contrat.</p>",
-      "textOrigin": "knowdesk",
-      "covers": null,
-      "questions": [
-        "Accueil téléphonique"
-      ],
-      "emptyReason": null,
-      "sourceDocuments": [],
-      "phrases": [],
-      "phrasesLeft": 0,
-      "modifiedByUser": false,
-      "reviewedAt": null,
-      "kind": "article",
-      "cutByKnowdesk": false
-    },
-    "1a7c70bd-3314-4932-9532-e317aa23097b": {
-      "id": "1a7c70bd-3314-4932-9532-e317aa23097b",
+    "f5e50cee-5237-4d33-83a0-67883fda9165": {
+      "id": "f5e50cee-5237-4d33-83a0-67883fda9165",
       "title": "Fuite après compteur",
-      "categoryId": "52a5511f-1660-4e10-8be9-2453a4be3d50",
+      "categoryId": "b443c74a-206f-4296-95d8-453d9c127c16",
       "status": "a_relire",
       "origin": "base_existante",
       "usage": "clients_conseillers",
@@ -601,36 +469,15 @@
       "modifiedByUser": false,
       "reviewedAt": null,
       "kind": "article",
-      "cutByKnowdesk": false
+      "cutByKnowdesk": false,
+      "pageKeys": [
+        "page_ee44477a8b61"
+      ]
     },
-    "a4255a1f-d735-4e64-b8b5-3a3b38c218e8": {
-      "id": "a4255a1f-d735-4e64-b8b5-3a3b38c218e8",
-      "title": "Difficultés de paiement",
-      "categoryId": "c64e9797-e205-47fe-a02a-a7ad8aac15ca",
-      "status": "a_relire",
-      "origin": "base_existante",
-      "usage": "clients_conseillers",
-      "usageOrigin": "knowdesk",
-      "audience": null,
-      "html": "<p>Un échéancier peut être proposé sur six mois au plus. Le conseiller oriente aussi vers les aides du fonds de solidarité logement.</p>",
-      "textOrigin": "knowdesk",
-      "covers": null,
-      "questions": [
-        "Difficultés de paiement"
-      ],
-      "emptyReason": null,
-      "sourceDocuments": [],
-      "phrases": [],
-      "phrasesLeft": 0,
-      "modifiedByUser": false,
-      "reviewedAt": null,
-      "kind": "article",
-      "cutByKnowdesk": false
-    },
-    "3bc02836-5cbd-4300-a381-f20106006038": {
-      "id": "3bc02836-5cbd-4300-a381-f20106006038",
+    "6fa0a736-8d84-4ba8-a348-0b2524d2bc81": {
+      "id": "6fa0a736-8d84-4ba8-a348-0b2524d2bc81",
       "title": "Changer de titulaire",
-      "categoryId": "302ed14f-a4e6-41d0-a446-db0225bfa558",
+      "categoryId": "1327a7b3-3d7c-4110-949d-9fc02b19621c",
       "status": "a_relire",
       "origin": "base_existante",
       "usage": "clients_conseillers",
@@ -649,22 +496,25 @@
       "modifiedByUser": false,
       "reviewedAt": null,
       "kind": "article",
-      "cutByKnowdesk": false
+      "cutByKnowdesk": false,
+      "pageKeys": [
+        "page_9483c80b93d1"
+      ]
     },
-    "56098fcd-802e-403d-a35a-c2bae20f2473": {
-      "id": "56098fcd-802e-403d-a35a-c2bae20f2473",
-      "title": "Conditions générales",
-      "categoryId": "302ed14f-a4e6-41d0-a446-db0225bfa558",
+    "eff98da6-ce41-4600-8c15-d98166f9a661": {
+      "id": "eff98da6-ce41-4600-8c15-d98166f9a661",
+      "title": "Difficultés de paiement",
+      "categoryId": "29e31552-7ada-43ae-ad6a-5e44777e5a2f",
       "status": "a_relire",
       "origin": "base_existante",
       "usage": "clients_conseillers",
       "usageOrigin": "knowdesk",
       "audience": null,
-      "html": "<p>Les conditions générales s'appliquent à tous les abonnements.</p><p><strong>Durée</strong> : l'abonnement est conclu pour une durée indéterminée.</p><p><strong>Responsabilité</strong> : l'abonné garde le compteur accessible et le protège du gel.</p>",
+      "html": "<p>Un échéancier peut être proposé sur six mois au plus. Le conseiller oriente aussi vers les aides du fonds de solidarité logement.</p>",
       "textOrigin": "knowdesk",
       "covers": null,
       "questions": [
-        "Conditions générales"
+        "Difficultés de paiement"
       ],
       "emptyReason": null,
       "sourceDocuments": [],
@@ -673,12 +523,42 @@
       "modifiedByUser": false,
       "reviewedAt": null,
       "kind": "article",
-      "cutByKnowdesk": false
+      "cutByKnowdesk": false,
+      "pageKeys": [
+        "page_faf4fab54437"
+      ]
     },
-    "486e1d23-b733-4afc-ba48-fe697ca3bb1d": {
-      "id": "486e1d23-b733-4afc-ba48-fe697ca3bb1d",
+    "6dd6cc28-8e8b-4d5d-bb88-86c16f13cfdf": {
+      "id": "6dd6cc28-8e8b-4d5d-bb88-86c16f13cfdf",
+      "title": "Accueil téléphonique",
+      "categoryId": "89fb8f09-d15f-4a13-82c4-882be8497414",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>Se présenter, reformuler la demande, vérifier l'identité de l'abonné avant toute information sur son contrat.</p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Accueil téléphonique"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "article",
+      "cutByKnowdesk": false,
+      "pageKeys": [
+        "page_8e17414b24b6"
+      ]
+    },
+    "d569c0fb-8a1e-460b-b4af-641646e93b0d": {
+      "id": "d569c0fb-8a1e-460b-b4af-641646e93b0d",
       "title": "Facture élevée",
-      "categoryId": "c64e9797-e205-47fe-a02a-a7ad8aac15ca",
+      "categoryId": "29e31552-7ada-43ae-ad6a-5e44777e5a2f",
       "status": "a_relire",
       "origin": "base_existante",
       "usage": "clients_conseillers",
@@ -697,36 +577,15 @@
       "modifiedByUser": false,
       "reviewedAt": null,
       "kind": "article",
-      "cutByKnowdesk": false
+      "cutByKnowdesk": false,
+      "pageKeys": [
+        "page_9d8e6909b751"
+      ]
     },
-    "14758548-31aa-4cb7-9928-8325aacf82d8": {
-      "id": "14758548-31aa-4cb7-9928-8325aacf82d8",
-      "title": "Horaires et contacts",
-      "categoryId": "3a912ce1-61d2-4542-b385-a2157ba7ac89",
-      "status": "a_relire",
-      "origin": "base_existante",
-      "usage": "clients_conseillers",
-      "usageOrigin": "knowdesk",
-      "audience": null,
-      "html": "<p>Le service client répond du lundi au vendredi, de 8 h à 18 h. L'espace client est ouvert à tout moment.</p>",
-      "textOrigin": "knowdesk",
-      "covers": null,
-      "questions": [
-        "Horaires et contacts"
-      ],
-      "emptyReason": null,
-      "sourceDocuments": [],
-      "phrases": [],
-      "phrasesLeft": 0,
-      "modifiedByUser": false,
-      "reviewedAt": null,
-      "kind": "article",
-      "cutByKnowdesk": false
-    },
-    "b2d3936e-165c-42c7-8ff3-76383847a105": {
-      "id": "b2d3936e-165c-42c7-8ff3-76383847a105",
+    "d915f5f6-3744-493c-b9b7-b5bfd22cb2a7": {
+      "id": "d915f5f6-3744-493c-b9b7-b5bfd22cb2a7",
       "title": "Fuite sur la voie publique",
-      "categoryId": "52a5511f-1660-4e10-8be9-2453a4be3d50",
+      "categoryId": "b443c74a-206f-4296-95d8-453d9c127c16",
       "status": "a_relire",
       "origin": "base_existante",
       "usage": "clients_conseillers",
@@ -745,22 +604,25 @@
       "modifiedByUser": false,
       "reviewedAt": null,
       "kind": "article",
-      "cutByKnowdesk": false
+      "cutByKnowdesk": false,
+      "pageKeys": [
+        "page_e79aee32a184"
+      ]
     },
-    "35b1cd09-4d83-4651-b905-8fe8f41dc7ac": {
-      "id": "35b1cd09-4d83-4651-b905-8fe8f41dc7ac",
-      "title": "Questions fréquentes",
-      "categoryId": "3a912ce1-61d2-4542-b385-a2157ba7ac89",
+    "d62e2144-279d-4642-8118-2b4bf638c669": {
+      "id": "d62e2144-279d-4642-8118-2b4bf638c669",
+      "title": "Conditions générales",
+      "categoryId": "1327a7b3-3d7c-4110-949d-9fc02b19621c",
       "status": "a_relire",
       "origin": "base_existante",
       "usage": "clients_conseillers",
       "usageOrigin": "knowdesk",
       "audience": null,
-      "html": "<p>Les réponses ci-dessous peuvent être lues telles quelles à l'abonné.</p>",
+      "html": "<p>Les conditions générales s'appliquent à tous les abonnements.</p><p><strong>Durée</strong> : l'abonnement est conclu pour une durée indéterminée.</p><p><strong>Responsabilité</strong> : l'abonné garde le compteur accessible et le protège du gel.</p>",
       "textOrigin": "knowdesk",
       "covers": null,
       "questions": [
-        "Questions fréquentes"
+        "Conditions générales"
       ],
       "emptyReason": null,
       "sourceDocuments": [],
@@ -769,12 +631,42 @@
       "modifiedByUser": false,
       "reviewedAt": null,
       "kind": "article",
-      "cutByKnowdesk": false
+      "cutByKnowdesk": false,
+      "pageKeys": [
+        "page_3e4c1952ff8f"
+      ]
     },
-    "a6004b27-df5d-4fd1-be7d-44ea7641f5f2": {
-      "id": "a6004b27-df5d-4fd1-be7d-44ea7641f5f2",
+    "7bd5a580-c90c-4069-b9e7-b0b48087aa77": {
+      "id": "7bd5a580-c90c-4069-b9e7-b0b48087aa77",
+      "title": "Horaires et contacts",
+      "categoryId": "89fb8f09-d15f-4a13-82c4-882be8497414",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>Le service client répond du lundi au vendredi, de 8 h à 18 h. L'espace client est ouvert à tout moment.</p><p><img src=\"https://cdn.knowdesk.test/orgs/8e6ca261-a2f5-4e11-91c1-6fdf2cf259b2/onboarding/a60ebb39-d191-4b2a-bb9f-204569ae30da/base-images/c05956b4-bae3-455e-949c-1f7e0d0bce0e/abe3a3ce-294d-4722-9e81-d6021dc4d5c7-img_f27e56bcdf516e31.png\" alt=\"Logo Ondine Eau\"></p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Horaires et contacts"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "article",
+      "cutByKnowdesk": false,
+      "pageKeys": [
+        "page_14c17bfecbaf"
+      ]
+    },
+    "b60c5335-dc6a-4fc1-b1ff-fbf1ac15d03e": {
+      "id": "b60c5335-dc6a-4fc1-b1ff-fbf1ac15d03e",
       "title": "Logement collectif",
-      "categoryId": "302ed14f-a4e6-41d0-a446-db0225bfa558",
+      "categoryId": "1327a7b3-3d7c-4110-949d-9fc02b19621c",
       "status": "a_relire",
       "origin": "base_existante",
       "usage": "clients_conseillers",
@@ -793,18 +685,21 @@
       "modifiedByUser": false,
       "reviewedAt": null,
       "kind": "article",
-      "cutByKnowdesk": false
+      "cutByKnowdesk": false,
+      "pageKeys": [
+        "page_5bfa47fb491c"
+      ]
     },
-    "1739c4b6-bb39-4703-9899-8124fd8f654b": {
-      "id": "1739c4b6-bb39-4703-9899-8124fd8f654b",
+    "a6d5c29a-50d5-4834-88bd-0daf4b0a0c2f": {
+      "id": "a6d5c29a-50d5-4834-88bd-0daf4b0a0c2f",
       "title": "Lire sa facture",
-      "categoryId": "c64e9797-e205-47fe-a02a-a7ad8aac15ca",
+      "categoryId": "29e31552-7ada-43ae-ad6a-5e44777e5a2f",
       "status": "a_relire",
       "origin": "base_existante",
       "usage": "clients_conseillers",
       "usageOrigin": "knowdesk",
       "audience": null,
-      "html": "<p>La facture présente la période, les relevés, le détail par élément et le total.</p><p><img src=\"https://cdn.knowdesk.test/orgs/084d9820-7bd3-4783-8d89-d798406d9692/onboarding/fc639641-6fa8-45fb-a881-eaa7fa7a0c21/base-images/2ecbf6b7-66a3-41f9-a597-77ce89762506/751020b5-5857-47dc-a555-78eb6845b41c-img_3189930546b03bc3.png\" alt=\"Exemple de facture\"></p><p>Les montants par m³ sont ceux des <a href=\"#kd-page-page_43d3dd96be9c\">Tarifs 2026</a>.</p>",
+      "html": "<p>La facture présente la période, les relevés, le détail par élément et le total.</p><p><img src=\"https://cdn.knowdesk.test/orgs/8e6ca261-a2f5-4e11-91c1-6fdf2cf259b2/onboarding/a60ebb39-d191-4b2a-bb9f-204569ae30da/base-images/c05956b4-bae3-455e-949c-1f7e0d0bce0e/3449bfd5-5ffe-45bd-950b-a4f021407e2c-img_22c0bb6a4ef6c07e.png\" alt=\"Exemple de facture\"></p><p>Les montants par m³ sont ceux des <a href=\"#kd-page-page_43d3dd96be9c\">Tarifs 2026</a>.</p>",
       "textOrigin": "knowdesk",
       "covers": null,
       "questions": [
@@ -817,18 +712,21 @@
       "modifiedByUser": false,
       "reviewedAt": null,
       "kind": "article",
-      "cutByKnowdesk": false
+      "cutByKnowdesk": false,
+      "pageKeys": [
+        "page_3787bf89d805"
+      ]
     },
-    "51cf833b-fb37-4493-8a7e-3d3e90940187": {
-      "id": "51cf833b-fb37-4493-8a7e-3d3e90940187",
+    "cb67ae16-1ed3-449f-8d29-f1c3acea9793": {
+      "id": "cb67ae16-1ed3-449f-8d29-f1c3acea9793",
       "title": "Pose d’un compteur",
-      "categoryId": "52a5511f-1660-4e10-8be9-2453a4be3d50",
+      "categoryId": "b443c74a-206f-4296-95d8-453d9c127c16",
       "status": "a_relire",
       "origin": "base_existante",
       "usage": "clients_conseillers",
       "usageOrigin": "knowdesk",
       "audience": null,
-      "html": "<p>La pose d'un compteur neuf est programmée sous 10 jours ouvrés. Le technicien doit accéder au regard.</p><p><img src=\"https://cdn.knowdesk.test/orgs/084d9820-7bd3-4783-8d89-d798406d9692/onboarding/fc639641-6fa8-45fb-a881-eaa7fa7a0c21/base-images/2ecbf6b7-66a3-41f9-a597-77ce89762506/1b590d7d-f678-456e-a833-40cc1ff99433-img_155b219863a6c613.png\" alt=\"Regard de compteur\"></p>",
+      "html": "<p>La pose d'un compteur neuf est programmée sous 10 jours ouvrés. Le technicien doit accéder au regard.</p><p><img src=\"https://cdn.knowdesk.test/orgs/8e6ca261-a2f5-4e11-91c1-6fdf2cf259b2/onboarding/a60ebb39-d191-4b2a-bb9f-204569ae30da/base-images/c05956b4-bae3-455e-949c-1f7e0d0bce0e/7793b727-bb08-451e-bdc6-cb0b9d98a094-img_835137612517c79a.png\" alt=\"Regard de compteur\"></p><p>Plan du réseau du quartier :</p><p></p>",
       "textOrigin": "knowdesk",
       "covers": null,
       "questions": [
@@ -841,12 +739,42 @@
       "modifiedByUser": false,
       "reviewedAt": null,
       "kind": "article",
-      "cutByKnowdesk": false
+      "cutByKnowdesk": false,
+      "pageKeys": [
+        "page_1d9affbcb1fd"
+      ]
     },
-    "8c62f487-cbdd-4b78-916c-047b4ba3efd6": {
-      "id": "8c62f487-cbdd-4b78-916c-047b4ba3efd6",
+    "144669f9-5dc9-4459-b412-10b68c22acf2": {
+      "id": "144669f9-5dc9-4459-b412-10b68c22acf2",
+      "title": "Questions fréquentes",
+      "categoryId": "89fb8f09-d15f-4a13-82c4-882be8497414",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>Les réponses ci-dessous peuvent être lues telles quelles à l'abonné.</p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Questions fréquentes"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "article",
+      "cutByKnowdesk": false,
+      "pageKeys": [
+        "page_10f6a4a92d27"
+      ]
+    },
+    "3887c2e7-a476-4af4-a0ba-e5ff8f3f1631": {
+      "id": "3887c2e7-a476-4af4-a0ba-e5ff8f3f1631",
       "title": "Comment ouvrir un abonnement ?",
-      "categoryId": "3a912ce1-61d2-4542-b385-a2157ba7ac89",
+      "categoryId": "89fb8f09-d15f-4a13-82c4-882be8497414",
       "status": "a_relire",
       "origin": "base_existante",
       "usage": "clients_conseillers",
@@ -865,12 +793,42 @@
       "modifiedByUser": false,
       "reviewedAt": null,
       "kind": "faq",
-      "cutByKnowdesk": false
+      "cutByKnowdesk": false,
+      "pageKeys": [
+        "page_10f6a4a92d27"
+      ]
     },
-    "1ee68a2f-3180-4853-8de6-77a4ee5ba1b2": {
-      "id": "1ee68a2f-3180-4853-8de6-77a4ee5ba1b2",
+    "d7150b08-f2de-47a5-9211-16d11eb776c1": {
+      "id": "d7150b08-f2de-47a5-9211-16d11eb776c1",
+      "title": "Protéger son compteur du gel",
+      "categoryId": "b443c74a-206f-4296-95d8-453d9c127c16",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>Isoler le compteur avec une matière qui ne retient pas l'humidité.</p><div data-type=\"callout\" data-callout=\"info\"><p>💡 Un compteur gelé ne se dégèle jamais à l'eau bouillante : l'abonné appelle le service client.</p></div><p><img src=\"https://cdn.knowdesk.test/orgs/8e6ca261-a2f5-4e11-91c1-6fdf2cf259b2/onboarding/a60ebb39-d191-4b2a-bb9f-204569ae30da/base-images/c05956b4-bae3-455e-949c-1f7e0d0bce0e/b5654942-f845-43d8-896a-c496e2c3f0ff-img_852bd87874771751.png\" alt=\"Compteur isolé\"></p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Protéger son compteur du gel"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "article",
+      "cutByKnowdesk": false,
+      "pageKeys": [
+        "page_99135aa47a05"
+      ]
+    },
+    "7145d88a-ad26-473a-9bd9-5f9bdd3d833f": {
+      "id": "7145d88a-ad26-473a-9bd9-5f9bdd3d833f",
       "title": "Mensualisation",
-      "categoryId": "c64e9797-e205-47fe-a02a-a7ad8aac15ca",
+      "categoryId": "29e31552-7ada-43ae-ad6a-5e44777e5a2f",
       "status": "a_relire",
       "origin": "base_existante",
       "usage": "clients_conseillers",
@@ -889,42 +847,21 @@
       "modifiedByUser": false,
       "reviewedAt": null,
       "kind": "article",
-      "cutByKnowdesk": false
+      "cutByKnowdesk": false,
+      "pageKeys": [
+        "page_5880f9ede947"
+      ]
     },
-    "125b1760-5480-4c96-b64d-ccfeaa6bb642": {
-      "id": "125b1760-5480-4c96-b64d-ccfeaa6bb642",
-      "title": "Protéger son compteur du gel",
-      "categoryId": "52a5511f-1660-4e10-8be9-2453a4be3d50",
-      "status": "a_relire",
-      "origin": "base_existante",
-      "usage": "clients_conseillers",
-      "usageOrigin": "knowdesk",
-      "audience": null,
-      "html": "<p>Isoler le compteur avec une matière qui ne retient pas l'humidité.</p><p><img src=\"https://cdn.knowdesk.test/orgs/084d9820-7bd3-4783-8d89-d798406d9692/onboarding/fc639641-6fa8-45fb-a881-eaa7fa7a0c21/base-images/2ecbf6b7-66a3-41f9-a597-77ce89762506/8277df7b-4d8d-462b-a052-c992bf56c172-img_7a2e75ac685090ec.png\" alt=\"Compteur isolé\"></p>",
-      "textOrigin": "knowdesk",
-      "covers": null,
-      "questions": [
-        "Protéger son compteur du gel"
-      ],
-      "emptyReason": null,
-      "sourceDocuments": [],
-      "phrases": [],
-      "phrasesLeft": 0,
-      "modifiedByUser": false,
-      "reviewedAt": null,
-      "kind": "article",
-      "cutByKnowdesk": false
-    },
-    "b99c931e-3d29-495f-9e85-b76b234fa748": {
-      "id": "b99c931e-3d29-495f-9e85-b76b234fa748",
+    "47e98981-80c1-42d1-9e16-360a654b00b9": {
+      "id": "47e98981-80c1-42d1-9e16-360a654b00b9",
       "title": "Ouvrir un abonnement",
-      "categoryId": "302ed14f-a4e6-41d0-a446-db0225bfa558",
+      "categoryId": "1327a7b3-3d7c-4110-949d-9fc02b19621c",
       "status": "a_relire",
       "origin": "base_existante",
       "usage": "clients_conseillers",
       "usageOrigin": "knowdesk",
       "audience": null,
-      "html": "<p>Un abonnement s'ouvre au nom de l'occupant du logement.</p><p><strong>Pièces à demander :</strong></p><ul><li><p>une pièce justificative de domicile ;</p></li><li><p>le relevé du compteur le jour de l'arrivée ;</p></li><li><p>un RIB en cas de prélèvement.</p></li></ul><p>L'ouverture est faite sous 2 jours ouvrés. Voir aussi <a href=\"#kd-page-page_1d9affbcb1fd\">Pose d'un compteur</a>.</p><p><img src=\"https://cdn.knowdesk.test/orgs/084d9820-7bd3-4783-8d89-d798406d9692/onboarding/fc639641-6fa8-45fb-a881-eaa7fa7a0c21/base-images/2ecbf6b7-66a3-41f9-a597-77ce89762506/65f229a9-2a68-444a-bbac-3e90d6e0874c-img_dbc418ceb2c7d0c0.png\" alt=\"Relevé du compteur\"></p>",
+      "html": "<p>Un abonnement s'ouvre au nom de l'occupant du logement.</p><p><strong>Pièces à demander :</strong></p><ul><li><p>une pièce justificative de domicile ;</p></li><li><p>le relevé du compteur le jour de l'arrivée ;</p></li><li><p>un RIB en cas de prélèvement.</p></li></ul><p>L'ouverture est faite sous 2 jours ouvrés. Voir aussi <a href=\"#kd-page-page_1d9affbcb1fd\">Pose d'un compteur</a>.</p><p><img src=\"https://cdn.knowdesk.test/orgs/8e6ca261-a2f5-4e11-91c1-6fdf2cf259b2/onboarding/a60ebb39-d191-4b2a-bb9f-204569ae30da/base-images/c05956b4-bae3-455e-949c-1f7e0d0bce0e/f163c4a5-e905-4dd1-a663-105f60f69411-img_a68c9fa65fca484d.png\" alt=\"Relevé du compteur\"></p>",
       "textOrigin": "knowdesk",
       "covers": null,
       "questions": [
@@ -937,12 +874,15 @@
       "modifiedByUser": false,
       "reviewedAt": null,
       "kind": "article",
-      "cutByKnowdesk": false
+      "cutByKnowdesk": false,
+      "pageKeys": [
+        "page_ded3ff441233"
+      ]
     },
-    "233b36a9-4fd1-4f8c-bad4-7d7a53239256": {
-      "id": "233b36a9-4fd1-4f8c-bad4-7d7a53239256",
+    "59a46017-0728-4211-a045-70ed77364cb3": {
+      "id": "59a46017-0728-4211-a045-70ed77364cb3",
       "title": "Résilier un abonnement",
-      "categoryId": "302ed14f-a4e6-41d0-a446-db0225bfa558",
+      "categoryId": "1327a7b3-3d7c-4110-949d-9fc02b19621c",
       "status": "a_relire",
       "origin": "base_existante",
       "usage": "clients_conseillers",
@@ -961,60 +901,15 @@
       "modifiedByUser": false,
       "reviewedAt": null,
       "kind": "article",
-      "cutByKnowdesk": false
+      "cutByKnowdesk": false,
+      "pageKeys": [
+        "page_ffda3cf65bd6"
+      ]
     },
-    "48a55fd2-4492-4f34-8178-0ab10e3db82d": {
-      "id": "48a55fd2-4492-4f34-8178-0ab10e3db82d",
-      "title": "Qualité de l'eau",
-      "categoryId": "52a5511f-1660-4e10-8be9-2453a4be3d50",
-      "status": "a_relire",
-      "origin": "base_existante",
-      "usage": "clients_conseillers",
-      "usageOrigin": "knowdesk",
-      "audience": null,
-      "html": "<p>L'eau est contrôlée chaque jour. Un léger goût de chlore est normal et garantit sa qualité.</p>",
-      "textOrigin": "knowdesk",
-      "covers": null,
-      "questions": [
-        "Qualité de l'eau"
-      ],
-      "emptyReason": null,
-      "sourceDocuments": [],
-      "phrases": [],
-      "phrasesLeft": 0,
-      "modifiedByUser": false,
-      "reviewedAt": null,
-      "kind": "article",
-      "cutByKnowdesk": false
-    },
-    "5a056c49-16da-43b7-8d26-ce7ebdaee3f2": {
-      "id": "5a056c49-16da-43b7-8d26-ce7ebdaee3f2",
-      "title": "Moyens de paiement",
-      "categoryId": "c64e9797-e205-47fe-a02a-a7ad8aac15ca",
-      "status": "a_relire",
-      "origin": "base_existante",
-      "usage": "clients_conseillers",
-      "usageOrigin": "knowdesk",
-      "audience": null,
-      "html": "<p>Sont acceptés :</p><ul><li><p>le prélèvement automatique ;</p></li><li><p>la carte bancaire dans l'espace client ;</p></li><li><p>le virement ;</p></li><li><p>le chèque, à l'ordre d'Ondine Eau.</p></li></ul>",
-      "textOrigin": "knowdesk",
-      "covers": null,
-      "questions": [
-        "Moyens de paiement"
-      ],
-      "emptyReason": null,
-      "sourceDocuments": [],
-      "phrases": [],
-      "phrasesLeft": 0,
-      "modifiedByUser": false,
-      "reviewedAt": null,
-      "kind": "article",
-      "cutByKnowdesk": false
-    },
-    "8d5e7b35-cdb3-40c4-8a44-367b88c3cbe7": {
-      "id": "8d5e7b35-cdb3-40c4-8a44-367b88c3cbe7",
+    "1b2ac6c9-cc77-4d2d-91ca-4e198b6b5cb3": {
+      "id": "1b2ac6c9-cc77-4d2d-91ca-4e198b6b5cb3",
       "title": "Quel est le délai d'ouverture ?",
-      "categoryId": "3a912ce1-61d2-4542-b385-a2157ba7ac89",
+      "categoryId": "89fb8f09-d15f-4a13-82c4-882be8497414",
       "status": "a_relire",
       "origin": "base_existante",
       "usage": "clients_conseillers",
@@ -1033,22 +928,25 @@
       "modifiedByUser": false,
       "reviewedAt": null,
       "kind": "faq",
-      "cutByKnowdesk": false
+      "cutByKnowdesk": false,
+      "pageKeys": [
+        "page_10f6a4a92d27"
+      ]
     },
-    "fb4f5924-cb4c-425b-9ed1-150e8e402129": {
-      "id": "fb4f5924-cb4c-425b-9ed1-150e8e402129",
-      "title": "Relever son compteur",
-      "categoryId": "52a5511f-1660-4e10-8be9-2453a4be3d50",
+    "19697e35-1f5e-4061-bddd-6216e3eabe00": {
+      "id": "19697e35-1f5e-4061-bddd-6216e3eabe00",
+      "title": "Qualité de l'eau",
+      "categoryId": "b443c74a-206f-4296-95d8-453d9c127c16",
       "status": "a_relire",
       "origin": "base_existante",
       "usage": "clients_conseillers",
       "usageOrigin": "knowdesk",
       "audience": null,
-      "html": "<p>Le relevé se lit sur les chiffres noirs, en m³. Les chiffres rouges sont ignorés.</p>",
+      "html": "<p>L'eau est contrôlée chaque jour. Un léger goût de chlore est normal et garantit sa qualité.</p>",
       "textOrigin": "knowdesk",
       "covers": null,
       "questions": [
-        "Relever son compteur"
+        "Qualité de l'eau"
       ],
       "emptyReason": null,
       "sourceDocuments": [],
@@ -1057,22 +955,25 @@
       "modifiedByUser": false,
       "reviewedAt": null,
       "kind": "article",
-      "cutByKnowdesk": false
+      "cutByKnowdesk": false,
+      "pageKeys": [
+        "page_9220722c4ae1"
+      ]
     },
-    "20bd8c55-6d18-42bc-8b7e-8235c8facdd4": {
-      "id": "20bd8c55-6d18-42bc-8b7e-8235c8facdd4",
-      "title": "Faut-il être présent à l'ouverture ?",
-      "categoryId": "3a912ce1-61d2-4542-b385-a2157ba7ac89",
+    "d576fbd0-04d7-492e-a69f-2c19adcb9c6d": {
+      "id": "d576fbd0-04d7-492e-a69f-2c19adcb9c6d",
+      "title": "Moyens de paiement",
+      "categoryId": "29e31552-7ada-43ae-ad6a-5e44777e5a2f",
       "status": "a_relire",
       "origin": "base_existante",
       "usage": "clients_conseillers",
       "usageOrigin": "knowdesk",
       "audience": null,
-      "html": "<p>Non, sauf si le compteur est inaccessible ou si un technicien doit le poser.</p>",
+      "html": "<p>Sont acceptés :</p><ul><li><p>le prélèvement automatique ;</p></li><li><p>la carte bancaire dans l'espace client ;</p></li><li><p>le virement ;</p></li><li><p>le chèque, à l'ordre d'Ondine Eau.</p></li></ul>",
       "textOrigin": "knowdesk",
       "covers": null,
       "questions": [
-        "Faut-il être présent à l'ouverture ?"
+        "Moyens de paiement"
       ],
       "emptyReason": null,
       "sourceDocuments": [],
@@ -1080,13 +981,16 @@
       "phrasesLeft": 0,
       "modifiedByUser": false,
       "reviewedAt": null,
-      "kind": "faq",
-      "cutByKnowdesk": false
+      "kind": "article",
+      "cutByKnowdesk": false,
+      "pageKeys": [
+        "page_2d02cbb6d021"
+      ]
     },
-    "c49d6f5f-89ea-46c7-82ff-6c35d9d48020": {
-      "id": "c49d6f5f-89ea-46c7-82ff-6c35d9d48020",
+    "b097c53d-e18e-4afb-a95c-1cf69d716e4e": {
+      "id": "b097c53d-e18e-4afb-a95c-1cf69d716e4e",
       "title": "Tarifs 2026",
-      "categoryId": "c64e9797-e205-47fe-a02a-a7ad8aac15ca",
+      "categoryId": "29e31552-7ada-43ae-ad6a-5e44777e5a2f",
       "status": "a_relire",
       "origin": "base_existante",
       "usage": "clients_conseillers",
@@ -1105,12 +1009,69 @@
       "modifiedByUser": false,
       "reviewedAt": null,
       "kind": "article",
-      "cutByKnowdesk": false
+      "cutByKnowdesk": false,
+      "pageKeys": [
+        "page_43d3dd96be9c"
+      ]
     },
-    "ee806ded-4567-45f9-8bb9-928083abdfe3": {
-      "id": "ee806ded-4567-45f9-8bb9-928083abdfe3",
+    "a38ddc07-2940-43ca-96aa-54e20a504cb8": {
+      "id": "a38ddc07-2940-43ca-96aa-54e20a504cb8",
+      "title": "Relever son compteur",
+      "categoryId": "b443c74a-206f-4296-95d8-453d9c127c16",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>Le relevé se lit sur les chiffres noirs, en m³. Les chiffres rouges sont ignorés.</p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Relever son compteur"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "article",
+      "cutByKnowdesk": false,
+      "pageKeys": [
+        "page_d864e286a3b9"
+      ]
+    },
+    "7a3399fc-722d-47a1-abc2-ded1eeceecc3": {
+      "id": "7a3399fc-722d-47a1-abc2-ded1eeceecc3",
+      "title": "Faut-il être présent à l'ouverture ?",
+      "categoryId": "89fb8f09-d15f-4a13-82c4-882be8497414",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>Non, sauf si le compteur est inaccessible ou si un technicien doit le poser.</p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Faut-il être présent à l'ouverture ?"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "faq",
+      "cutByKnowdesk": false,
+      "pageKeys": [
+        "page_10f6a4a92d27"
+      ]
+    },
+    "6dc2881b-db5b-4072-88e5-97cd9dbb56f8": {
+      "id": "6dc2881b-db5b-4072-88e5-97cd9dbb56f8",
       "title": "Comment résilier mon abonnement ?",
-      "categoryId": "3a912ce1-61d2-4542-b385-a2157ba7ac89",
+      "categoryId": "89fb8f09-d15f-4a13-82c4-882be8497414",
       "status": "a_relire",
       "origin": "base_existante",
       "usage": "clients_conseillers",
@@ -1129,12 +1090,15 @@
       "modifiedByUser": false,
       "reviewedAt": null,
       "kind": "faq",
-      "cutByKnowdesk": false
+      "cutByKnowdesk": false,
+      "pageKeys": [
+        "page_10f6a4a92d27"
+      ]
     },
-    "a1397667-7d98-40db-987c-13e4ae9efcef": {
-      "id": "a1397667-7d98-40db-987c-13e4ae9efcef",
+    "8143d66d-caac-4d5b-9b11-ab7b1a54c0ab": {
+      "id": "8143d66d-caac-4d5b-9b11-ab7b1a54c0ab",
       "title": "Des frais sont-ils dus à la résiliation ?",
-      "categoryId": "3a912ce1-61d2-4542-b385-a2157ba7ac89",
+      "categoryId": "89fb8f09-d15f-4a13-82c4-882be8497414",
       "status": "a_relire",
       "origin": "base_existante",
       "usage": "clients_conseillers",
@@ -1153,12 +1117,15 @@
       "modifiedByUser": false,
       "reviewedAt": null,
       "kind": "faq",
-      "cutByKnowdesk": false
+      "cutByKnowdesk": false,
+      "pageKeys": [
+        "page_10f6a4a92d27"
+      ]
     },
-    "36e2ecf5-7256-45ae-9c00-3ec3cdaaf3cb": {
-      "id": "36e2ecf5-7256-45ae-9c00-3ec3cdaaf3cb",
+    "6ec057dc-7847-4c9c-a583-5fbc8d0c8d01": {
+      "id": "6ec057dc-7847-4c9c-a583-5fbc8d0c8d01",
       "title": "Quand ma facture est-elle émise ?",
-      "categoryId": "3a912ce1-61d2-4542-b385-a2157ba7ac89",
+      "categoryId": "89fb8f09-d15f-4a13-82c4-882be8497414",
       "status": "a_relire",
       "origin": "base_existante",
       "usage": "clients_conseillers",
@@ -1177,12 +1144,15 @@
       "modifiedByUser": false,
       "reviewedAt": null,
       "kind": "faq",
-      "cutByKnowdesk": false
+      "cutByKnowdesk": false,
+      "pageKeys": [
+        "page_10f6a4a92d27"
+      ]
     },
-    "fdd8a630-830c-4358-9898-97feb59cad0a": {
-      "id": "fdd8a630-830c-4358-9898-97feb59cad0a",
+    "97e02af8-7542-4bd5-ab14-ae0242e36e0c": {
+      "id": "97e02af8-7542-4bd5-ab14-ae0242e36e0c",
       "title": "Puis-je être mensualisé ?",
-      "categoryId": "3a912ce1-61d2-4542-b385-a2157ba7ac89",
+      "categoryId": "89fb8f09-d15f-4a13-82c4-882be8497414",
       "status": "a_relire",
       "origin": "base_existante",
       "usage": "clients_conseillers",
@@ -1201,12 +1171,15 @@
       "modifiedByUser": false,
       "reviewedAt": null,
       "kind": "faq",
-      "cutByKnowdesk": false
+      "cutByKnowdesk": false,
+      "pageKeys": [
+        "page_10f6a4a92d27"
+      ]
     },
-    "78da8995-6f46-4c16-b4c9-f54493b94e24": {
-      "id": "78da8995-6f46-4c16-b4c9-f54493b94e24",
+    "4db66aad-91f9-4deb-b0d2-7ddfd2a3098c": {
+      "id": "4db66aad-91f9-4deb-b0d2-7ddfd2a3098c",
       "title": "Quels moyens de paiement sont acceptés ?",
-      "categoryId": "3a912ce1-61d2-4542-b385-a2157ba7ac89",
+      "categoryId": "89fb8f09-d15f-4a13-82c4-882be8497414",
       "status": "a_relire",
       "origin": "base_existante",
       "usage": "clients_conseillers",
@@ -1225,12 +1198,15 @@
       "modifiedByUser": false,
       "reviewedAt": null,
       "kind": "faq",
-      "cutByKnowdesk": false
+      "cutByKnowdesk": false,
+      "pageKeys": [
+        "page_10f6a4a92d27"
+      ]
     },
-    "3e1a8893-cb6f-4d6f-9796-670914383d8d": {
-      "id": "3e1a8893-cb6f-4d6f-9796-670914383d8d",
+    "dbb8f39a-0889-4671-89dc-93a7bbd4ded2": {
+      "id": "dbb8f39a-0889-4671-89dc-93a7bbd4ded2",
       "title": "Que faire en cas de facture élevée ?",
-      "categoryId": "3a912ce1-61d2-4542-b385-a2157ba7ac89",
+      "categoryId": "89fb8f09-d15f-4a13-82c4-882be8497414",
       "status": "a_relire",
       "origin": "base_existante",
       "usage": "clients_conseillers",
@@ -1249,12 +1225,15 @@
       "modifiedByUser": false,
       "reviewedAt": null,
       "kind": "faq",
-      "cutByKnowdesk": false
+      "cutByKnowdesk": false,
+      "pageKeys": [
+        "page_10f6a4a92d27"
+      ]
     },
-    "83c53c0d-454e-40a8-9b85-9d66e36c61be": {
-      "id": "83c53c0d-454e-40a8-9b85-9d66e36c61be",
+    "cc3a6422-e2ed-4363-a551-03b9527e593c": {
+      "id": "cc3a6422-e2ed-4363-a551-03b9527e593c",
       "title": "Comment signaler une fuite ?",
-      "categoryId": "3a912ce1-61d2-4542-b385-a2157ba7ac89",
+      "categoryId": "89fb8f09-d15f-4a13-82c4-882be8497414",
       "status": "a_relire",
       "origin": "base_existante",
       "usage": "clients_conseillers",
@@ -1273,12 +1252,15 @@
       "modifiedByUser": false,
       "reviewedAt": null,
       "kind": "faq",
-      "cutByKnowdesk": false
+      "cutByKnowdesk": false,
+      "pageKeys": [
+        "page_10f6a4a92d27"
+      ]
     },
-    "5e9e985c-1ae8-437a-9e7c-b6e27710cf30": {
-      "id": "5e9e985c-1ae8-437a-9e7c-b6e27710cf30",
+    "6b7efac9-283d-47b4-a5b9-dcf5e0b31733": {
+      "id": "6b7efac9-283d-47b4-a5b9-dcf5e0b31733",
       "title": "Qui répare une fuite après le compteur ?",
-      "categoryId": "3a912ce1-61d2-4542-b385-a2157ba7ac89",
+      "categoryId": "89fb8f09-d15f-4a13-82c4-882be8497414",
       "status": "a_relire",
       "origin": "base_existante",
       "usage": "clients_conseillers",
@@ -1297,12 +1279,15 @@
       "modifiedByUser": false,
       "reviewedAt": null,
       "kind": "faq",
-      "cutByKnowdesk": false
+      "cutByKnowdesk": false,
+      "pageKeys": [
+        "page_10f6a4a92d27"
+      ]
     },
-    "e5e500fa-6385-43ed-9ff8-2f61b94e1c74": {
-      "id": "e5e500fa-6385-43ed-9ff8-2f61b94e1c74",
+    "7c5a7021-3789-4e2f-a6ce-930dd1d836a5": {
+      "id": "7c5a7021-3789-4e2f-a6ce-930dd1d836a5",
       "title": "Mon eau a un goût de chlore, est-ce normal ?",
-      "categoryId": "3a912ce1-61d2-4542-b385-a2157ba7ac89",
+      "categoryId": "89fb8f09-d15f-4a13-82c4-882be8497414",
       "status": "a_relire",
       "origin": "base_existante",
       "usage": "clients_conseillers",
@@ -1321,12 +1306,15 @@
       "modifiedByUser": false,
       "reviewedAt": null,
       "kind": "faq",
-      "cutByKnowdesk": false
+      "cutByKnowdesk": false,
+      "pageKeys": [
+        "page_10f6a4a92d27"
+      ]
     },
-    "601ce3d0-92b4-4abc-ac68-7231c193780c": {
-      "id": "601ce3d0-92b4-4abc-ac68-7231c193780c",
+    "c0d45de2-d4a7-496e-b1b9-e0f98d38737f": {
+      "id": "c0d45de2-d4a7-496e-b1b9-e0f98d38737f",
       "title": "Comment connaître la dureté de l'eau ?",
-      "categoryId": "3a912ce1-61d2-4542-b385-a2157ba7ac89",
+      "categoryId": "89fb8f09-d15f-4a13-82c4-882be8497414",
       "status": "a_relire",
       "origin": "base_existante",
       "usage": "clients_conseillers",
@@ -1345,12 +1333,15 @@
       "modifiedByUser": false,
       "reviewedAt": null,
       "kind": "faq",
-      "cutByKnowdesk": false
+      "cutByKnowdesk": false,
+      "pageKeys": [
+        "page_10f6a4a92d27"
+      ]
     },
-    "4eec1662-b472-45e3-bb81-53c156238b50": {
-      "id": "4eec1662-b472-45e3-bb81-53c156238b50",
+    "262f90b5-3e2c-4c23-8f79-635bd96f14d5": {
+      "id": "262f90b5-3e2c-4c23-8f79-635bd96f14d5",
       "title": "Puis-je contester une facture ?",
-      "categoryId": "3a912ce1-61d2-4542-b385-a2157ba7ac89",
+      "categoryId": "89fb8f09-d15f-4a13-82c4-882be8497414",
       "status": "a_relire",
       "origin": "base_existante",
       "usage": "clients_conseillers",
@@ -1369,12 +1360,15 @@
       "modifiedByUser": false,
       "reviewedAt": null,
       "kind": "faq",
-      "cutByKnowdesk": false
+      "cutByKnowdesk": false,
+      "pageKeys": [
+        "page_10f6a4a92d27"
+      ]
     },
-    "c22e8104-08a1-4d28-8bd8-f4f722610ce0": {
-      "id": "c22e8104-08a1-4d28-8bd8-f4f722610ce0",
+    "f7a1fe07-b6f5-4999-ac65-830121a9fdeb": {
+      "id": "f7a1fe07-b6f5-4999-ac65-830121a9fdeb",
       "title": "Comment joindre le service client ?",
-      "categoryId": "3a912ce1-61d2-4542-b385-a2157ba7ac89",
+      "categoryId": "89fb8f09-d15f-4a13-82c4-882be8497414",
       "status": "a_relire",
       "origin": "base_existante",
       "usage": "clients_conseillers",
@@ -1393,12 +1387,15 @@
       "modifiedByUser": false,
       "reviewedAt": null,
       "kind": "faq",
-      "cutByKnowdesk": false
+      "cutByKnowdesk": false,
+      "pageKeys": [
+        "page_10f6a4a92d27"
+      ]
     },
-    "aa04cef5-e003-4a62-a129-c6b06e8e185e": {
-      "id": "aa04cef5-e003-4a62-a129-c6b06e8e185e",
+    "bdb4e96e-25d8-4572-b3f2-2856ee05241a": {
+      "id": "bdb4e96e-25d8-4572-b3f2-2856ee05241a",
       "title": "Traiter une réclamation",
-      "categoryId": "3a912ce1-61d2-4542-b385-a2157ba7ac89",
+      "categoryId": "89fb8f09-d15f-4a13-82c4-882be8497414",
       "status": "a_relire",
       "origin": "base_existante",
       "usage": "clients_conseillers",
@@ -1417,7 +1414,10 @@
       "modifiedByUser": false,
       "reviewedAt": null,
       "kind": "article",
-      "cutByKnowdesk": false
+      "cutByKnowdesk": false,
+      "pageKeys": [
+        "page_024a201c73fd"
+      ]
     }
   }
 }

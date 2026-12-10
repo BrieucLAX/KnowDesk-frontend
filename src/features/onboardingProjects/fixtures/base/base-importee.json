@@ -1,11 +1,11 @@
 {
   "import": {
-    "id": "0aca88d4-6a5f-4e5b-9e4b-2604df8a6c25",
+    "id": "0cc8ef39-ec1b-4770-8077-a3bec0afb598",
     "filename": "ondine-eau-notion.zip",
     "status": "succeeded",
     "errorCode": null,
-    "createdAt": "2026-12-10T12:21:42.935Z",
-    "finishedAt": "2026-12-10T12:21:42.940Z",
+    "createdAt": "2026-12-10T14:09:59.916Z",
+    "finishedAt": "2026-12-10T14:09:59.921Z",
     "summary": {
       "pages": 30,
       "images": 5,
@@ -15,8 +15,33 @@
           "reason": "format"
         }
       ],
-      "emptyPages": 1
+      "emptyPages": 1,
+      "indexPages": [
+        {
+          "title": "Abonnement et contrat",
+          "text": "Tout ce qui concerne l'ouverture, la vie et la fin d'un abonnement."
+        },
+        {
+          "title": "Facturation et paiement",
+          "text": "Les tarifs, la facture et le paiement."
+        },
+        {
+          "title": "Interventions et compteur",
+          "text": "Les interventions sur le réseau et le compteur."
+        },
+        {
+          "title": "Service client",
+          "text": "Accueil, horaires et réclamations."
+        }
+      ],
+      "attached": [],
+      "imagesNotKept": [
+        {
+          "target": "https://images.ondine-eau.example/plan-reseau.png",
+          "page": "Pose d’un compteur"
+        }
+      ]
     }
   },
-  "planId": "5aa71214-86e8-42ac-9cd8-b484ec777015"
+  "planId": "68f6b1c8-7efd-406f-9bed-a9d0d9a1efc5"
 }

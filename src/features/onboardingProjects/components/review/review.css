@@ -181,3 +181,13 @@
 
 /* KD-20 : une image d'une base importée, gardée par KnowDesk. */
 .rv-img { display: block; max-width: 100%; height: auto; margin: 8px 0; border-radius: var(--radius-sm); }
+
+/* KD-20 (retours du 10/12, point 5) : un lien se distingue du texte (style lien du design system). */
+.rv-text a, .rv-link { color: var(--brand-600); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.rv-text a:hover { color: var(--brand-700); }
+.rv-text a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: var(--radius-sm); }
+/* KD-20 : l'encadré d'un article (encadré Notion importé), comme dans l'article publié. */
+.rv-callout { padding: 12px 16px; border-left: 4px solid var(--info); border-radius: var(--radius-sm); background: var(--surface-raised); display: flex; flex-direction: column; gap: 6px; }
+.rv-callout[data-callout="success"] { border-left-color: var(--success); }
+.rv-callout[data-callout="warning"] { border-left-color: var(--warning); }
+.rv-callout[data-callout="danger"] { border-left-color: var(--danger); }

@@ -19,7 +19,7 @@ import { ALL_AUDIENCES, ARTICLE_HAS_ANSWERS, TITLE_REQUIRED } from '../../lib/pl
 import { unplacedAnswersTitle } from '../../lib/build';
 import {
   articleTag, categoryOf, EMPTY_TEXT_REQUIRED, firstArticle, isEmptyHtml, LEFT_EMPTY_NOTICE, NO_SOURCE_NOTICE, progressLabel,
-  REOPEN_NOTICE, REVIEW_NOT_FOUND, REVIEW_POLL_MS, REVIEW_UNAVAILABLE, REVIEW_UNAVAILABLE_MESSAGE, REVIEW_WOULD_BE_ERASED, sourcePlace, sourcesLine, statusBadge, USAGE_HELP,
+  REOPEN_NOTICE, REOPEN_NOTICE_IMPORTED, REVIEW_NOT_FOUND, REVIEW_POLL_MS, REVIEW_UNAVAILABLE, REVIEW_UNAVAILABLE_MESSAGE, REVIEW_WOULD_BE_ERASED, sourcePlace, sourcesLine, statusBadge, USAGE_HELP,
   USAGE_LABEL, WRITE_PLACEHOLDER, writtenBy, importedMention, ADDED_EMPTY_NOTICE,
   type ArticleUsage, type ReviewArticle, type ReviewPhrase, type ReviewState,
 } from '../../lib/review';
@@ -95,7 +95,7 @@ export function ReviewView({ projectId, planId, fallback, knowledgeEnabled = fal
   const published = publication !== null && publication !== 'unavailable' && publication.creation?.status === 'succeeded' && publication.summary !== null
     ? publication.summary : null;
   useEffect(() => {
-    onHead?.(published ? { title: FIN_TITLE, lead: finLead(published.total - (published.faqs ?? 0)) } : null);
+    onHead?.(published ? { title: FIN_TITLE, lead: finLead(published.total) } : null);
   }, [onHead, published]);
   useEffect(() => () => onHead?.(null), [onHead]);
 
@@ -258,6 +258,7 @@ export function ReviewView({ projectId, planId, fallback, knowledgeEnabled = fal
             <ArticlePane
               key={article.id} article={article} review={review} categoryName={categoryOf(review, article.id)?.name ?? ''}
               projectId={projectId} planId={planId} busy={busy} run={run} onGoToDocuments={onGoToDocuments}
+              onOpenArticle={id => { setSelected(id); setAdding(false); }}
             />
           ) : (
             <p className="rv-muted">Aucun article à relire.</p>
@@ -280,7 +281,7 @@ export function ReviewView({ projectId, planId, fallback, knowledgeEnabled = fal
         // Consigne du porteur : toujours confirmer, même sans travail à effacer (pas une suppression : pas de rouge).
         <ConfirmDialog
           title="Revenir au plan ?"
-          description={REOPEN_NOTICE}
+          description={review.imported ? REOPEN_NOTICE_IMPORTED : REOPEN_NOTICE}
           confirmLabel="Revenir au plan"
           cancelLabel="Annuler"
           variant="primary"
@@ -316,9 +317,11 @@ interface PaneProps {
   busy:         boolean;
   run:          Run;
   onGoToDocuments?: () => void;
+  /** KD-20 : un lien vers une autre page de la base importée ouvre son article. */
+  onOpenArticle?: (articleId: string) => void;
 }
 
-function ArticlePane({ article: a, review, categoryName, projectId, planId, busy, run, onGoToDocuments }: PaneProps) {
+function ArticlePane({ article: a, review, categoryName, projectId, planId, busy, run, onGoToDocuments, onOpenArticle }: PaneProps) {
   const toast = useToast();
   const [editing, setEditing] = useState(false);
   const [panel, setPanel] = useState<'usage' | 'move' | null>(null);
@@ -408,6 +411,10 @@ function ArticlePane({ article: a, review, categoryName, projectId, planId, busy
         <>
           <ArticleText
             html={a.html} phrases={a.phrases}
+            onPageLink={review.imported ? key => {
+              const target = Object.values(review.articles).find(x => x.id !== a.id && (x.pageKeys ?? []).includes(key));
+              if (target) onOpenArticle?.(target.id);
+            } : undefined}
             renderPhrase={p => <PhraseBubble phrase={p} busy={busy} projectId={projectId} planId={planId} run={run} />}
           />
           {stray.map(p => (
@@ -507,7 +514,8 @@ function EditArticle({ article, busy, onSave, onCancel }: { article: ReviewArtic
   return (
     <div className="rv-editor">
       <span id={labelId} className="sr-only">Texte de l'article</span>
-      <RichTextEditor value={html} onChange={v => { setHtml(v); setError(null); }} toolbar="review" labelledBy={labelId} />
+      {/* KD-20 : une question de FAQ n'a pas d'encadré « Réservé aux conseillers ». */}
+      <RichTextEditor value={html} onChange={v => { setHtml(v); setError(null); }} toolbar={article.kind === 'faq' ? 'faq' : 'review'} labelledBy={labelId} />
       {error && <p className="field-error" role="alert">{error}</p>}
       <div className="rv-row rv-row--end">
         <Button variant="ghost" size="md" onClick={onCancel}>Annuler</Button>
@@ -532,7 +540,7 @@ function WriteArticle({ article, busy, onSave, onGoToDocuments }: { article: Rev
       </div>
       <div className="rv-editor">
         <span id={labelId} className="sr-only">Texte de l'article</span>
-        <RichTextEditor value={html} onChange={v => { setHtml(v); setError(null); }} toolbar="review" labelledBy={labelId} placeholder={WRITE_PLACEHOLDER} />
+        <RichTextEditor value={html} onChange={v => { setHtml(v); setError(null); }} toolbar={article.kind === 'faq' ? 'faq' : 'review'} labelledBy={labelId} placeholder={WRITE_PLACEHOLDER} />
         {error && <p className="field-error" role="alert">{error}</p>}
       </div>
       <div className="rv-row rv-row--between">
@@ -647,8 +655,10 @@ function AddArticle({ review, busy, defaultCategory, onAdd, onCancel }: {
       <Input id={`${base}-titre`} label="Titre, formulé comme la question du client" value={title} maxLength={200} autoFocus
         placeholder="Par exemple : Comment résilier mon contrat ?" error={error ?? undefined}
         onChange={e => { setTitle(e.target.value); setError(null); }} />
-      <TextArea id={`${base}-couvrir`} label="Ce que l'article doit couvrir (facultatif)" value={covers} maxLength={2000}
-        onChange={e => setCovers(e.target.value)} />
+      {!review.imported && (
+        <TextArea id={`${base}-couvrir`} label="Ce que l'article doit couvrir (facultatif)" value={covers} maxLength={2000}
+          onChange={e => setCovers(e.target.value)} />
+      )}
       <div className="rv-grid">
         <div className="field">
           <label htmlFor={`${base}-cat`} className="field-label">Catégorie</label>
@@ -664,10 +674,12 @@ function AddArticle({ review, busy, defaultCategory, onAdd, onCancel }: {
           </Select>
         </div>
       </div>
-      <p className="rv-small rv-muted">Nous cherchons les passages de vos documents qui y répondent, puis nous rédigeons cet article. Cela prend quelques secondes.</p>
+      <p className="rv-small rv-muted">{review.imported
+        ? 'L\'article est créé vide : vous rédigerez son texte ici.'
+        : 'Nous cherchons les passages de vos documents qui y répondent, puis nous rédigeons cet article. Cela prend quelques secondes.'}</p>
       <div className="rv-row rv-row--end">
         <Button type="button" variant="ghost" size="md" onClick={onCancel}>Annuler</Button>
-        <Button type="submit" variant="primary" size="md" loading={busy}>Ajouter et rédiger</Button>
+        <Button type="submit" variant="primary" size="md" loading={busy}>{review.imported ? 'Ajouter l\'article' : 'Ajouter et rédiger'}</Button>
       </div>
     </form>
   );

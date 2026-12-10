@@ -24,6 +24,8 @@ export interface FaqListItem {
 
 export interface FaqDetail extends FaqListItem {
   answer:            string;
+  /** KD-20 : 'html' pour une FAQ importée d'une base existante (mise en forme, liens, images) ; absent ou 'text' sinon. */
+  answer_format?:    'text' | 'html';
   created_by:        string | null;
   created_at:        string;
 }

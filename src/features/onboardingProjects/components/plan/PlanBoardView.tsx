@@ -16,7 +16,7 @@ import { cn } from '../../../../shared/lib/cn';
 import { onboardingApi } from '../../api/onboardingApi';
 import { TextArea } from '../TextArea';
 import {
-  ALL_AUDIENCES, ARTICLE_HAS_ANSWERS, articleCountLabel, audienceLabel, BOARD_POLL_MS, boardBusy, boardLead,
+  ALL_AUDIENCES, ARTICLE_HAS_ANSWERS, articleCountLabel, audienceLabel, categoryCountLabel, BOARD_POLL_MS, boardBusy, boardLead,
   discardedLabel, documentTitle, plainExcerpt, sourcesLine, suggestionMeta, summaryLabel, titlesByFilename, TITLE_REQUIRED,
   type BoardArticle, type BoardCategory, type PlanBoard,
 } from '../../lib/planBoard';
@@ -302,7 +302,7 @@ function CategorySection({ category: c, ctx }: { category: BoardCategory; ctx: C
               {!c.isNew && c.modifiedByUser && <ByYouBadge modified />}
             </h2>
             <span className="pb-cat__tools">
-              <span className="pb-count">{articleCountLabel(c.articleCount)}</span>
+              <span className="pb-count">{categoryCountLabel(c)}</span>
               {editable && (
                 <button type="button" className="pb-icon-btn" aria-label={`Renommer la catégorie « ${c.name} »`} onClick={() => setRenaming(true)}>
                   <Pencil size={18} aria-hidden="true" />
