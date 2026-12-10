@@ -156,7 +156,7 @@ describe('US 2 (KD-22) : importer une base en Markdown', () => {
     expect(screen.getByText('1 page vide n\'a pas été reprise.')).toBeInTheDocument();
     fireEvent.click(screen.getAllByRole('button', { name: 'Voir la liste' })[0]);
     expect(within(screen.getByRole('list', { name: 'Fichiers ignorés' })).getByText(/Grille tarifaire 2026\.pdf/)).toBeInTheDocument();
-    // Retours du 10/12 : pages de sommaire non reprises, image d'un autre site non reprise, chacune avec sa liste.
+    // Retours du 10/12 : pages non reprises (sommaires, page de questions réduite à son introduction), image d'un autre site non reprise, chacune avec sa liste.
     expect(screen.getByText(/5 pages non reprises/)).toBeInTheDocument();
     fireEvent.click(within(screen.getByText(/5 pages non reprises/).closest('p')!).getByRole('button', { name: 'Voir la liste' }));
     expect(within(screen.getByRole('list', { name: 'Pages non reprises' })).getByText(/Les tarifs, la facture et le paiement\./)).toBeInTheDocument();
