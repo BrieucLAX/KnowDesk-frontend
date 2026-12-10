@@ -1,11 +1,11 @@
 {
   "import": {
-    "id": "e467cd67-fa4d-4472-ab9e-eee90599f1fa",
+    "id": "0cc8ef39-ec1b-4770-8077-a3bec0afb598",
     "filename": "ondine-eau-notion.zip",
     "status": "succeeded",
     "errorCode": null,
-    "createdAt": "2026-12-10T13:55:27.570Z",
-    "finishedAt": "2026-12-10T13:55:27.574Z",
+    "createdAt": "2026-12-10T14:09:59.916Z",
+    "finishedAt": "2026-12-10T14:09:59.921Z",
     "summary": {
       "pages": 30,
       "images": 5,
@@ -17,10 +17,22 @@
       ],
       "emptyPages": 1,
       "indexPages": [
-        "Abonnement et contrat",
-        "Facturation et paiement",
-        "Interventions et compteur",
-        "Service client"
+        {
+          "title": "Abonnement et contrat",
+          "text": "Tout ce qui concerne l'ouverture, la vie et la fin d'un abonnement."
+        },
+        {
+          "title": "Facturation et paiement",
+          "text": "Les tarifs, la facture et le paiement."
+        },
+        {
+          "title": "Interventions et compteur",
+          "text": "Les interventions sur le réseau et le compteur."
+        },
+        {
+          "title": "Service client",
+          "text": "Accueil, horaires et réclamations."
+        }
       ],
       "attached": [],
       "imagesNotKept": [
@@ -31,5 +43,5 @@
       ]
     }
   },
-  "planId": "4bea62c3-4fd8-439b-91ca-78c10014fc15"
+  "planId": "68f6b1c8-7efd-406f-9bed-a9d0d9a1efc5"
 }

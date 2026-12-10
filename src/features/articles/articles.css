@@ -170,9 +170,10 @@
   margin: 24px 0 10px; letter-spacing: -0.02em;
 }
 .article-content p   { margin-bottom: 14px; }
-/* KD-20 (retours du 10/12, point 5) : un lien se distingue du texte (style lien du design system). */
-.article-content a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
-.article-content a:hover { text-decoration-thickness: 2px; }
+/* KD-20 (retours du 10/12, point 5) : un lien sans classe (texte importé, publié depuis l'onboarding)
+   prend le style des liens d'article du design system (`.article-link--external`, editor.css). */
+.article-content a:not([class]) { color: var(--brand-600); text-decoration: underline; text-underline-offset: 2px; }
+.article-content a:not([class]):hover { color: var(--brand-700); }
 .article-content ul, .article-content ol {
   padding-left: 20px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 6px;
 }

@@ -514,7 +514,8 @@ function EditArticle({ article, busy, onSave, onCancel }: { article: ReviewArtic
   return (
     <div className="rv-editor">
       <span id={labelId} className="sr-only">Texte de l'article</span>
-      <RichTextEditor value={html} onChange={v => { setHtml(v); setError(null); }} toolbar="review" labelledBy={labelId} />
+      {/* KD-20 : une question de FAQ n'a pas d'encadré « Réservé aux conseillers ». */}
+      <RichTextEditor value={html} onChange={v => { setHtml(v); setError(null); }} toolbar={article.kind === 'faq' ? 'faq' : 'review'} labelledBy={labelId} />
       {error && <p className="field-error" role="alert">{error}</p>}
       <div className="rv-row rv-row--end">
         <Button variant="ghost" size="md" onClick={onCancel}>Annuler</Button>
@@ -539,7 +540,7 @@ function WriteArticle({ article, busy, onSave, onGoToDocuments }: { article: Rev
       </div>
       <div className="rv-editor">
         <span id={labelId} className="sr-only">Texte de l'article</span>
-        <RichTextEditor value={html} onChange={v => { setHtml(v); setError(null); }} toolbar="review" labelledBy={labelId} placeholder={WRITE_PLACEHOLDER} />
+        <RichTextEditor value={html} onChange={v => { setHtml(v); setError(null); }} toolbar={article.kind === 'faq' ? 'faq' : 'review'} labelledBy={labelId} placeholder={WRITE_PLACEHOLDER} />
         {error && <p className="field-error" role="alert">{error}</p>}
       </div>
       <div className="rv-row rv-row--between">

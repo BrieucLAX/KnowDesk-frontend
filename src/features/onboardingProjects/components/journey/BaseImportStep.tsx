@@ -167,7 +167,9 @@ export function BaseImportStep({ projectId, onContinue }: BaseImportStepProps) {
           {empty && <p className="obp-muted">{empty}</p>}
           {(summary.indexPages?.length ?? 0) > 0 && (
             <SummaryList label={indexPagesLine(summary.indexPages!.length)} listLabel="Pages de sommaire non reprises">
-              {summary.indexPages!.map(t => <li key={t}>{t}</li>)}
+              {summary.indexPages!.map(p => (
+                <li key={p.title}><strong>{p.title}</strong>{p.text && <span className="obp-muted"> · « {p.text} »</span>}</li>
+              ))}
             </SummaryList>
           )}
           {(summary.attached?.length ?? 0) > 0 && (

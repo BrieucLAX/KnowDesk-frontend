@@ -15,7 +15,7 @@ export interface BaseImportSummary {
   ignored:    Array<{ path: string; reason: IgnoredReason }>;
   emptyPages: number;
   /** Retours du 10/12 : les pages qui ne font que lister leurs pages (pas d'article). Absent : back d'avant. */
-  indexPages?:    string[];
+  indexPages?:    Array<{ title: string; text: string }>;
   /** Q2 : les passages sans place, rattachés à l'article précédent (article, début du passage). */
   attached?:      Array<{ article: string; excerpt: string }>;
   /** Les images non reprises (autre site injoignable ou refusé…), et leur page. */

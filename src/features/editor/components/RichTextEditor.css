@@ -278,4 +278,4 @@
 }
 
 /* KD-20 (retours du 10/12, point 5) : un lien se distingue du texte, aussi pendant la saisie. */
-.rte__content a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
+.rte__content a:not([class]) { color: var(--brand-600); text-decoration: underline; text-underline-offset: 2px; }
