@@ -1,0 +1,1423 @@
+{
+  "planId": "b26fb78a-0862-46cf-a258-d609f989ad33",
+  "buildId": null,
+  "imported": true,
+  "summary": {
+    "reviewed": 0,
+    "total": 44
+  },
+  "publication": {
+    "notReviewed": 44,
+    "toComplete": 0,
+    "reviewed": 0,
+    "writing": 0,
+    "total": 44,
+    "published": false
+  },
+  "writing": false,
+  "audiences": [],
+  "categories": [
+    {
+      "id": "302ed14f-a4e6-41d0-a446-db0225bfa558",
+      "name": "Abonnement et contrat",
+      "position": 0,
+      "reviewed": 0,
+      "total": 7,
+      "articles": [
+        {
+          "id": "0a455aee-32c6-47de-9e86-091973f4355f",
+          "title": "Abonnement et contrat",
+          "status": "a_relire",
+          "phrasesLeft": 0,
+          "kind": "article"
+        },
+        {
+          "id": "46a12963-c4d0-4e5b-94ea-96ca0d91a2ed",
+          "title": "Abonnement pour un professionnel",
+          "status": "a_relire",
+          "phrasesLeft": 0,
+          "kind": "article"
+        },
+        {
+          "id": "3bc02836-5cbd-4300-a381-f20106006038",
+          "title": "Changer de titulaire",
+          "status": "a_relire",
+          "phrasesLeft": 0,
+          "kind": "article"
+        },
+        {
+          "id": "56098fcd-802e-403d-a35a-c2bae20f2473",
+          "title": "Conditions générales",
+          "status": "a_relire",
+          "phrasesLeft": 0,
+          "kind": "article"
+        },
+        {
+          "id": "a6004b27-df5d-4fd1-be7d-44ea7641f5f2",
+          "title": "Logement collectif",
+          "status": "a_relire",
+          "phrasesLeft": 0,
+          "kind": "article"
+        },
+        {
+          "id": "b99c931e-3d29-495f-9e85-b76b234fa748",
+          "title": "Ouvrir un abonnement",
+          "status": "a_relire",
+          "phrasesLeft": 0,
+          "kind": "article"
+        },
+        {
+          "id": "233b36a9-4fd1-4f8c-bad4-7d7a53239256",
+          "title": "Résilier un abonnement",
+          "status": "a_relire",
+          "phrasesLeft": 0,
+          "kind": "article"
+        }
+      ]
+    },
+    {
+      "id": "c64e9797-e205-47fe-a02a-a7ad8aac15ca",
+      "name": "Facturation et paiement",
+      "position": 1,
+      "reviewed": 0,
+      "total": 8,
+      "articles": [
+        {
+          "id": "dfd0afef-08e7-4e68-a8dc-9c9b5895d649",
+          "title": "Facturation et paiement",
+          "status": "a_relire",
+          "phrasesLeft": 0,
+          "kind": "article"
+        },
+        {
+          "id": "068311f2-a195-4426-bfe1-bbbe3c60f4e2",
+          "title": "Contester une facture",
+          "status": "a_relire",
+          "phrasesLeft": 0,
+          "kind": "article"
+        },
+        {
+          "id": "a4255a1f-d735-4e64-b8b5-3a3b38c218e8",
+          "title": "Difficultés de paiement",
+          "status": "a_relire",
+          "phrasesLeft": 0,
+          "kind": "article"
+        },
+        {
+          "id": "486e1d23-b733-4afc-ba48-fe697ca3bb1d",
+          "title": "Facture élevée",
+          "status": "a_relire",
+          "phrasesLeft": 0,
+          "kind": "article"
+        },
+        {
+          "id": "1739c4b6-bb39-4703-9899-8124fd8f654b",
+          "title": "Lire sa facture",
+          "status": "a_relire",
+          "phrasesLeft": 0,
+          "kind": "article"
+        },
+        {
+          "id": "1ee68a2f-3180-4853-8de6-77a4ee5ba1b2",
+          "title": "Mensualisation",
+          "status": "a_relire",
+          "phrasesLeft": 0,
+          "kind": "article"
+        },
+        {
+          "id": "5a056c49-16da-43b7-8d26-ce7ebdaee3f2",
+          "title": "Moyens de paiement",
+          "status": "a_relire",
+          "phrasesLeft": 0,
+          "kind": "article"
+        },
+        {
+          "id": "c49d6f5f-89ea-46c7-82ff-6c35d9d48020",
+          "title": "Tarifs 2026",
+          "status": "a_relire",
+          "phrasesLeft": 0,
+          "kind": "article"
+        }
+      ]
+    },
+    {
+      "id": "52a5511f-1660-4e10-8be9-2453a4be3d50",
+      "name": "Interventions et compteur",
+      "position": 2,
+      "reviewed": 0,
+      "total": 8,
+      "articles": [
+        {
+          "id": "bded1ff5-70b6-4a6d-97fe-c668b4403e9c",
+          "title": "Interventions et compteur",
+          "status": "a_relire",
+          "phrasesLeft": 0,
+          "kind": "article"
+        },
+        {
+          "id": "7f49408b-5d5d-4e1b-8fc2-65901b39ceac",
+          "title": "Coupure d'eau programmée",
+          "status": "a_relire",
+          "phrasesLeft": 0,
+          "kind": "article"
+        },
+        {
+          "id": "1a7c70bd-3314-4932-9532-e317aa23097b",
+          "title": "Fuite après compteur",
+          "status": "a_relire",
+          "phrasesLeft": 0,
+          "kind": "article"
+        },
+        {
+          "id": "b2d3936e-165c-42c7-8ff3-76383847a105",
+          "title": "Fuite sur la voie publique",
+          "status": "a_relire",
+          "phrasesLeft": 0,
+          "kind": "article"
+        },
+        {
+          "id": "51cf833b-fb37-4493-8a7e-3d3e90940187",
+          "title": "Pose d’un compteur",
+          "status": "a_relire",
+          "phrasesLeft": 0,
+          "kind": "article"
+        },
+        {
+          "id": "125b1760-5480-4c96-b64d-ccfeaa6bb642",
+          "title": "Protéger son compteur du gel",
+          "status": "a_relire",
+          "phrasesLeft": 0,
+          "kind": "article"
+        },
+        {
+          "id": "48a55fd2-4492-4f34-8178-0ab10e3db82d",
+          "title": "Qualité de l'eau",
+          "status": "a_relire",
+          "phrasesLeft": 0,
+          "kind": "article"
+        },
+        {
+          "id": "fb4f5924-cb4c-425b-9ed1-150e8e402129",
+          "title": "Relever son compteur",
+          "status": "a_relire",
+          "phrasesLeft": 0,
+          "kind": "article"
+        }
+      ]
+    },
+    {
+      "id": "3a912ce1-61d2-4542-b385-a2157ba7ac89",
+      "name": "Service client",
+      "position": 3,
+      "reviewed": 0,
+      "total": 21,
+      "articles": [
+        {
+          "id": "c8ac8d31-b01d-4b11-94de-9820de9e9f99",
+          "title": "Service client",
+          "status": "a_relire",
+          "phrasesLeft": 0,
+          "kind": "article"
+        },
+        {
+          "id": "d8a1f54a-cc97-47d4-ad96-a3121af1774e",
+          "title": "Accessibilité",
+          "status": "a_relire",
+          "phrasesLeft": 0,
+          "kind": "article"
+        },
+        {
+          "id": "80a37154-7800-4258-9f3c-1c842b35a2c3",
+          "title": "Accueil téléphonique",
+          "status": "a_relire",
+          "phrasesLeft": 0,
+          "kind": "article"
+        },
+        {
+          "id": "14758548-31aa-4cb7-9928-8325aacf82d8",
+          "title": "Horaires et contacts",
+          "status": "a_relire",
+          "phrasesLeft": 0,
+          "kind": "article"
+        },
+        {
+          "id": "35b1cd09-4d83-4651-b905-8fe8f41dc7ac",
+          "title": "Questions fréquentes",
+          "status": "a_relire",
+          "phrasesLeft": 0,
+          "kind": "article"
+        },
+        {
+          "id": "8c62f487-cbdd-4b78-916c-047b4ba3efd6",
+          "title": "Comment ouvrir un abonnement ?",
+          "status": "a_relire",
+          "phrasesLeft": 0,
+          "kind": "faq"
+        },
+        {
+          "id": "8d5e7b35-cdb3-40c4-8a44-367b88c3cbe7",
+          "title": "Quel est le délai d'ouverture ?",
+          "status": "a_relire",
+          "phrasesLeft": 0,
+          "kind": "faq"
+        },
+        {
+          "id": "20bd8c55-6d18-42bc-8b7e-8235c8facdd4",
+          "title": "Faut-il être présent à l'ouverture ?",
+          "status": "a_relire",
+          "phrasesLeft": 0,
+          "kind": "faq"
+        },
+        {
+          "id": "ee806ded-4567-45f9-8bb9-928083abdfe3",
+          "title": "Comment résilier mon abonnement ?",
+          "status": "a_relire",
+          "phrasesLeft": 0,
+          "kind": "faq"
+        },
+        {
+          "id": "a1397667-7d98-40db-987c-13e4ae9efcef",
+          "title": "Des frais sont-ils dus à la résiliation ?",
+          "status": "a_relire",
+          "phrasesLeft": 0,
+          "kind": "faq"
+        },
+        {
+          "id": "36e2ecf5-7256-45ae-9c00-3ec3cdaaf3cb",
+          "title": "Quand ma facture est-elle émise ?",
+          "status": "a_relire",
+          "phrasesLeft": 0,
+          "kind": "faq"
+        },
+        {
+          "id": "fdd8a630-830c-4358-9898-97feb59cad0a",
+          "title": "Puis-je être mensualisé ?",
+          "status": "a_relire",
+          "phrasesLeft": 0,
+          "kind": "faq"
+        },
+        {
+          "id": "78da8995-6f46-4c16-b4c9-f54493b94e24",
+          "title": "Quels moyens de paiement sont acceptés ?",
+          "status": "a_relire",
+          "phrasesLeft": 0,
+          "kind": "faq"
+        },
+        {
+          "id": "3e1a8893-cb6f-4d6f-9796-670914383d8d",
+          "title": "Que faire en cas de facture élevée ?",
+          "status": "a_relire",
+          "phrasesLeft": 0,
+          "kind": "faq"
+        },
+        {
+          "id": "83c53c0d-454e-40a8-9b85-9d66e36c61be",
+          "title": "Comment signaler une fuite ?",
+          "status": "a_relire",
+          "phrasesLeft": 0,
+          "kind": "faq"
+        },
+        {
+          "id": "5e9e985c-1ae8-437a-9e7c-b6e27710cf30",
+          "title": "Qui répare une fuite après le compteur ?",
+          "status": "a_relire",
+          "phrasesLeft": 0,
+          "kind": "faq"
+        },
+        {
+          "id": "e5e500fa-6385-43ed-9ff8-2f61b94e1c74",
+          "title": "Mon eau a un goût de chlore, est-ce normal ?",
+          "status": "a_relire",
+          "phrasesLeft": 0,
+          "kind": "faq"
+        },
+        {
+          "id": "601ce3d0-92b4-4abc-ac68-7231c193780c",
+          "title": "Comment connaître la dureté de l'eau ?",
+          "status": "a_relire",
+          "phrasesLeft": 0,
+          "kind": "faq"
+        },
+        {
+          "id": "4eec1662-b472-45e3-bb81-53c156238b50",
+          "title": "Puis-je contester une facture ?",
+          "status": "a_relire",
+          "phrasesLeft": 0,
+          "kind": "faq"
+        },
+        {
+          "id": "c22e8104-08a1-4d28-8bd8-f4f722610ce0",
+          "title": "Comment joindre le service client ?",
+          "status": "a_relire",
+          "phrasesLeft": 0,
+          "kind": "faq"
+        },
+        {
+          "id": "aa04cef5-e003-4a62-a129-c6b06e8e185e",
+          "title": "Traiter une réclamation",
+          "status": "a_relire",
+          "phrasesLeft": 0,
+          "kind": "article"
+        }
+      ]
+    }
+  ],
+  "articles": {
+    "bded1ff5-70b6-4a6d-97fe-c668b4403e9c": {
+      "id": "bded1ff5-70b6-4a6d-97fe-c668b4403e9c",
+      "title": "Interventions et compteur",
+      "categoryId": "52a5511f-1660-4e10-8be9-2453a4be3d50",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>Les interventions sur le réseau et le compteur.</p><ul><li><p><a href=\"#kd-page-page_1d9affbcb1fd\">Pose d’un compteur</a></p></li><li><p><a href=\"#kd-page-page_d864e286a3b9\">Relever son compteur</a></p></li><li><p><a href=\"#kd-page-page_ee44477a8b61\">Fuite après compteur</a></p></li><li><p><a href=\"#kd-page-page_e79aee32a184\">Fuite sur la voie publique</a></p></li><li><p><a href=\"#kd-page-page_20cf1b63feb7\">Coupure d'eau programmée</a></p></li><li><p><a href=\"#kd-page-page_99135aa47a05\">Protéger son compteur du gel</a></p></li><li><p><a href=\"#kd-page-page_9220722c4ae1\">Qualité de l'eau</a></p></li></ul>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Interventions et compteur"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "article",
+      "cutByKnowdesk": false
+    },
+    "0a455aee-32c6-47de-9e86-091973f4355f": {
+      "id": "0a455aee-32c6-47de-9e86-091973f4355f",
+      "title": "Abonnement et contrat",
+      "categoryId": "302ed14f-a4e6-41d0-a446-db0225bfa558",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>Tout ce qui concerne l'ouverture, la vie et la fin d'un abonnement.</p><ul><li><p><a href=\"#kd-page-page_ded3ff441233\">Ouvrir un abonnement</a></p></li><li><p><a href=\"#kd-page-page_ffda3cf65bd6\">Résilier un abonnement</a></p></li><li><p><a href=\"#kd-page-page_9483c80b93d1\">Changer de titulaire</a></p></li><li><p><a href=\"#kd-page-page_abee0241bff5\">Abonnement pour un professionnel</a></p></li><li><p><a href=\"#kd-page-page_3e4c1952ff8f\">Conditions générales</a></p></li><li><p><a href=\"#kd-page-page_5bfa47fb491c\">Logement collectif</a></p></li><li><p><a href=\"#kd-page-page_942fac1a61ae\">Notes de l'équipe</a></p></li></ul>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Abonnement et contrat"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "article",
+      "cutByKnowdesk": false
+    },
+    "c8ac8d31-b01d-4b11-94de-9820de9e9f99": {
+      "id": "c8ac8d31-b01d-4b11-94de-9820de9e9f99",
+      "title": "Service client",
+      "categoryId": "3a912ce1-61d2-4542-b385-a2157ba7ac89",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>Accueil, horaires et réclamations.</p><ul><li><p><a href=\"#kd-page-page_10f6a4a92d27\">Questions fréquentes</a></p></li><li><p><a href=\"#kd-page-page_14c17bfecbaf\">Horaires et contacts</a></p></li><li><p><a href=\"#kd-page-page_024a201c73fd\">Traiter une réclamation</a></p></li><li><p><a href=\"#kd-page-page_18bafa9bdbb8\">Accessibilité</a></p></li><li><p><a href=\"#kd-page-page_8e17414b24b6\">Accueil téléphonique</a></p></li></ul><p><img src=\"https://cdn.knowdesk.test/orgs/084d9820-7bd3-4783-8d89-d798406d9692/onboarding/fc639641-6fa8-45fb-a881-eaa7fa7a0c21/base-images/2ecbf6b7-66a3-41f9-a597-77ce89762506/61b5ed02-a919-4fa8-a789-9de2e82f4ff5-img_16c34edc1083d22a.png\" alt=\"Logo\"></p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Service client"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "article",
+      "cutByKnowdesk": false
+    },
+    "dfd0afef-08e7-4e68-a8dc-9c9b5895d649": {
+      "id": "dfd0afef-08e7-4e68-a8dc-9c9b5895d649",
+      "title": "Facturation et paiement",
+      "categoryId": "c64e9797-e205-47fe-a02a-a7ad8aac15ca",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>Les tarifs, la facture et le paiement.</p><ul><li><p><a href=\"#kd-page-page_43d3dd96be9c\">Tarifs 2026</a></p></li><li><p><a href=\"#kd-page-page_3787bf89d805\">Lire sa facture</a></p></li><li><p><a href=\"#kd-page-page_5880f9ede947\">Mensualisation</a></p></li><li><p><a href=\"#kd-page-page_2d02cbb6d021\">Moyens de paiement</a></p></li><li><p><a href=\"#kd-page-page_faf4fab54437\">Difficultés de paiement</a></p></li><li><p><a href=\"#kd-page-page_9d8e6909b751\">Facture élevée</a></p></li><li><p><a href=\"#kd-page-page_b76a00e77879\">Contester une facture</a></p></li></ul>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Facturation et paiement"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "article",
+      "cutByKnowdesk": false
+    },
+    "068311f2-a195-4426-bfe1-bbbe3c60f4e2": {
+      "id": "068311f2-a195-4426-bfe1-bbbe3c60f4e2",
+      "title": "Contester une facture",
+      "categoryId": "c64e9797-e205-47fe-a02a-a7ad8aac15ca",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>La contestation est écrite et adressée dans les deux mois. Elle suspend le recouvrement jusqu'à la réponse. Consulter aussi la procédure de médiation.</p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Contester une facture"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "article",
+      "cutByKnowdesk": false
+    },
+    "46a12963-c4d0-4e5b-94ea-96ca0d91a2ed": {
+      "id": "46a12963-c4d0-4e5b-94ea-96ca0d91a2ed",
+      "title": "Abonnement pour un professionnel",
+      "categoryId": "302ed14f-a4e6-41d0-a446-db0225bfa558",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>Un professionnel fournit son numéro SIRET. Les conditions sont celles des <a href=\"#kd-page-page_3e4c1952ff8f\">Conditions générales</a>, sauf pour les volumes supérieurs à 6 000 m³ par an, traités par un interlocuteur dédié.</p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Abonnement pour un professionnel"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "article",
+      "cutByKnowdesk": false
+    },
+    "7f49408b-5d5d-4e1b-8fc2-65901b39ceac": {
+      "id": "7f49408b-5d5d-4e1b-8fc2-65901b39ceac",
+      "title": "Coupure d'eau programmée",
+      "categoryId": "52a5511f-1660-4e10-8be9-2453a4be3d50",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>Les coupures programmées sont annoncées 48 heures à l'avance par affichage et par message aux abonnés concernés.</p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Coupure d'eau programmée"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "article",
+      "cutByKnowdesk": false
+    },
+    "d8a1f54a-cc97-47d4-ad96-a3121af1774e": {
+      "id": "d8a1f54a-cc97-47d4-ad96-a3121af1774e",
+      "title": "Accessibilité",
+      "categoryId": "3a912ce1-61d2-4542-b385-a2157ba7ac89",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>Un abonné sourd ou malentendant peut joindre le service client par messagerie écrite depuis l'espace client, aux mêmes horaires.</p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Accessibilité"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "article",
+      "cutByKnowdesk": false
+    },
+    "80a37154-7800-4258-9f3c-1c842b35a2c3": {
+      "id": "80a37154-7800-4258-9f3c-1c842b35a2c3",
+      "title": "Accueil téléphonique",
+      "categoryId": "3a912ce1-61d2-4542-b385-a2157ba7ac89",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>Se présenter, reformuler la demande, vérifier l'identité de l'abonné avant toute information sur son contrat.</p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Accueil téléphonique"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "article",
+      "cutByKnowdesk": false
+    },
+    "1a7c70bd-3314-4932-9532-e317aa23097b": {
+      "id": "1a7c70bd-3314-4932-9532-e317aa23097b",
+      "title": "Fuite après compteur",
+      "categoryId": "52a5511f-1660-4e10-8be9-2453a4be3d50",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>Une fuite après compteur relève de la partie privée. Sur justificatif de réparation, l'abonné peut obtenir un écrêtement de sa facture.</p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Fuite après compteur"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "article",
+      "cutByKnowdesk": false
+    },
+    "a4255a1f-d735-4e64-b8b5-3a3b38c218e8": {
+      "id": "a4255a1f-d735-4e64-b8b5-3a3b38c218e8",
+      "title": "Difficultés de paiement",
+      "categoryId": "c64e9797-e205-47fe-a02a-a7ad8aac15ca",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>Un échéancier peut être proposé sur six mois au plus. Le conseiller oriente aussi vers les aides du fonds de solidarité logement.</p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Difficultés de paiement"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "article",
+      "cutByKnowdesk": false
+    },
+    "3bc02836-5cbd-4300-a381-f20106006038": {
+      "id": "3bc02836-5cbd-4300-a381-f20106006038",
+      "title": "Changer de titulaire",
+      "categoryId": "302ed14f-a4e6-41d0-a446-db0225bfa558",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>Le changement de titulaire se fait sans interruption de service. Le nouvel occupant fournit sa pièce de domicile et le relevé du jour.</p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Changer de titulaire"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "article",
+      "cutByKnowdesk": false
+    },
+    "56098fcd-802e-403d-a35a-c2bae20f2473": {
+      "id": "56098fcd-802e-403d-a35a-c2bae20f2473",
+      "title": "Conditions générales",
+      "categoryId": "302ed14f-a4e6-41d0-a446-db0225bfa558",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>Les conditions générales s'appliquent à tous les abonnements.</p><p><strong>Durée</strong> : l'abonnement est conclu pour une durée indéterminée.</p><p><strong>Responsabilité</strong> : l'abonné garde le compteur accessible et le protège du gel.</p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Conditions générales"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "article",
+      "cutByKnowdesk": false
+    },
+    "486e1d23-b733-4afc-ba48-fe697ca3bb1d": {
+      "id": "486e1d23-b733-4afc-ba48-fe697ca3bb1d",
+      "title": "Facture élevée",
+      "categoryId": "c64e9797-e205-47fe-a02a-a7ad8aac15ca",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>Avant toute vérification, demander à l'abonné de relever son compteur deux soirs de suite sans puiser d'eau : un écart indique une fuite. Voir <a href=\"#kd-page-page_ee44477a8b61\">Fuite après compteur</a>.</p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Facture élevée"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "article",
+      "cutByKnowdesk": false
+    },
+    "14758548-31aa-4cb7-9928-8325aacf82d8": {
+      "id": "14758548-31aa-4cb7-9928-8325aacf82d8",
+      "title": "Horaires et contacts",
+      "categoryId": "3a912ce1-61d2-4542-b385-a2157ba7ac89",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>Le service client répond du lundi au vendredi, de 8 h à 18 h. L'espace client est ouvert à tout moment.</p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Horaires et contacts"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "article",
+      "cutByKnowdesk": false
+    },
+    "b2d3936e-165c-42c7-8ff3-76383847a105": {
+      "id": "b2d3936e-165c-42c7-8ff3-76383847a105",
+      "title": "Fuite sur la voie publique",
+      "categoryId": "52a5511f-1660-4e10-8be9-2453a4be3d50",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>Une fuite sur la voie publique est signalée par téléphone, à tout moment. Elle est traitée en priorité, dans les 4 heures.</p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Fuite sur la voie publique"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "article",
+      "cutByKnowdesk": false
+    },
+    "35b1cd09-4d83-4651-b905-8fe8f41dc7ac": {
+      "id": "35b1cd09-4d83-4651-b905-8fe8f41dc7ac",
+      "title": "Questions fréquentes",
+      "categoryId": "3a912ce1-61d2-4542-b385-a2157ba7ac89",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>Les réponses ci-dessous peuvent être lues telles quelles à l'abonné.</p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Questions fréquentes"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "article",
+      "cutByKnowdesk": false
+    },
+    "a6004b27-df5d-4fd1-be7d-44ea7641f5f2": {
+      "id": "a6004b27-df5d-4fd1-be7d-44ea7641f5f2",
+      "title": "Logement collectif",
+      "categoryId": "302ed14f-a4e6-41d0-a446-db0225bfa558",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>Dans un immeuble, chaque logement peut avoir son compteur individuel. À défaut, le syndic reçoit une facture unique pour l'immeuble.</p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Logement collectif"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "article",
+      "cutByKnowdesk": false
+    },
+    "1739c4b6-bb39-4703-9899-8124fd8f654b": {
+      "id": "1739c4b6-bb39-4703-9899-8124fd8f654b",
+      "title": "Lire sa facture",
+      "categoryId": "c64e9797-e205-47fe-a02a-a7ad8aac15ca",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>La facture présente la période, les relevés, le détail par élément et le total.</p><p><img src=\"https://cdn.knowdesk.test/orgs/084d9820-7bd3-4783-8d89-d798406d9692/onboarding/fc639641-6fa8-45fb-a881-eaa7fa7a0c21/base-images/2ecbf6b7-66a3-41f9-a597-77ce89762506/751020b5-5857-47dc-a555-78eb6845b41c-img_3189930546b03bc3.png\" alt=\"Exemple de facture\"></p><p>Les montants par m³ sont ceux des <a href=\"#kd-page-page_43d3dd96be9c\">Tarifs 2026</a>.</p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Lire sa facture"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "article",
+      "cutByKnowdesk": false
+    },
+    "51cf833b-fb37-4493-8a7e-3d3e90940187": {
+      "id": "51cf833b-fb37-4493-8a7e-3d3e90940187",
+      "title": "Pose d’un compteur",
+      "categoryId": "52a5511f-1660-4e10-8be9-2453a4be3d50",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>La pose d'un compteur neuf est programmée sous 10 jours ouvrés. Le technicien doit accéder au regard.</p><p><img src=\"https://cdn.knowdesk.test/orgs/084d9820-7bd3-4783-8d89-d798406d9692/onboarding/fc639641-6fa8-45fb-a881-eaa7fa7a0c21/base-images/2ecbf6b7-66a3-41f9-a597-77ce89762506/1b590d7d-f678-456e-a833-40cc1ff99433-img_155b219863a6c613.png\" alt=\"Regard de compteur\"></p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Pose d’un compteur"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "article",
+      "cutByKnowdesk": false
+    },
+    "8c62f487-cbdd-4b78-916c-047b4ba3efd6": {
+      "id": "8c62f487-cbdd-4b78-916c-047b4ba3efd6",
+      "title": "Comment ouvrir un abonnement ?",
+      "categoryId": "3a912ce1-61d2-4542-b385-a2157ba7ac89",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>Depuis l'espace client ou par téléphone, avec le relevé du compteur et une pièce justificative de domicile.</p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Comment ouvrir un abonnement ?"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "faq",
+      "cutByKnowdesk": false
+    },
+    "1ee68a2f-3180-4853-8de6-77a4ee5ba1b2": {
+      "id": "1ee68a2f-3180-4853-8de6-77a4ee5ba1b2",
+      "title": "Mensualisation",
+      "categoryId": "c64e9797-e205-47fe-a02a-a7ad8aac15ca",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>La mensualisation répartit le montant annuel estimé sur dix mois. Une facture de régularisation est émise en fin d'année.</p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Mensualisation"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "article",
+      "cutByKnowdesk": false
+    },
+    "125b1760-5480-4c96-b64d-ccfeaa6bb642": {
+      "id": "125b1760-5480-4c96-b64d-ccfeaa6bb642",
+      "title": "Protéger son compteur du gel",
+      "categoryId": "52a5511f-1660-4e10-8be9-2453a4be3d50",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>Isoler le compteur avec une matière qui ne retient pas l'humidité.</p><p><img src=\"https://cdn.knowdesk.test/orgs/084d9820-7bd3-4783-8d89-d798406d9692/onboarding/fc639641-6fa8-45fb-a881-eaa7fa7a0c21/base-images/2ecbf6b7-66a3-41f9-a597-77ce89762506/8277df7b-4d8d-462b-a052-c992bf56c172-img_7a2e75ac685090ec.png\" alt=\"Compteur isolé\"></p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Protéger son compteur du gel"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "article",
+      "cutByKnowdesk": false
+    },
+    "b99c931e-3d29-495f-9e85-b76b234fa748": {
+      "id": "b99c931e-3d29-495f-9e85-b76b234fa748",
+      "title": "Ouvrir un abonnement",
+      "categoryId": "302ed14f-a4e6-41d0-a446-db0225bfa558",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>Un abonnement s'ouvre au nom de l'occupant du logement.</p><p><strong>Pièces à demander :</strong></p><ul><li><p>une pièce justificative de domicile ;</p></li><li><p>le relevé du compteur le jour de l'arrivée ;</p></li><li><p>un RIB en cas de prélèvement.</p></li></ul><p>L'ouverture est faite sous 2 jours ouvrés. Voir aussi <a href=\"#kd-page-page_1d9affbcb1fd\">Pose d'un compteur</a>.</p><p><img src=\"https://cdn.knowdesk.test/orgs/084d9820-7bd3-4783-8d89-d798406d9692/onboarding/fc639641-6fa8-45fb-a881-eaa7fa7a0c21/base-images/2ecbf6b7-66a3-41f9-a597-77ce89762506/65f229a9-2a68-444a-bbac-3e90d6e0874c-img_dbc418ceb2c7d0c0.png\" alt=\"Relevé du compteur\"></p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Ouvrir un abonnement"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "article",
+      "cutByKnowdesk": false
+    },
+    "233b36a9-4fd1-4f8c-bad4-7d7a53239256": {
+      "id": "233b36a9-4fd1-4f8c-bad4-7d7a53239256",
+      "title": "Résilier un abonnement",
+      "categoryId": "302ed14f-a4e6-41d0-a446-db0225bfa558",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>La résiliation est demandée par l'abonné au plus tard le jour de son départ.</p><ol><li><p>Noter le relevé du compteur.</p></li><li><p>Indiquer la nouvelle adresse pour la facture de clôture.</p></li><li><p>Confirmer la date de départ.</p></li></ol><p><em>Aucun frais de résiliation n'est facturé.</em></p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Résilier un abonnement"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "article",
+      "cutByKnowdesk": false
+    },
+    "48a55fd2-4492-4f34-8178-0ab10e3db82d": {
+      "id": "48a55fd2-4492-4f34-8178-0ab10e3db82d",
+      "title": "Qualité de l'eau",
+      "categoryId": "52a5511f-1660-4e10-8be9-2453a4be3d50",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>L'eau est contrôlée chaque jour. Un léger goût de chlore est normal et garantit sa qualité.</p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Qualité de l'eau"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "article",
+      "cutByKnowdesk": false
+    },
+    "5a056c49-16da-43b7-8d26-ce7ebdaee3f2": {
+      "id": "5a056c49-16da-43b7-8d26-ce7ebdaee3f2",
+      "title": "Moyens de paiement",
+      "categoryId": "c64e9797-e205-47fe-a02a-a7ad8aac15ca",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>Sont acceptés :</p><ul><li><p>le prélèvement automatique ;</p></li><li><p>la carte bancaire dans l'espace client ;</p></li><li><p>le virement ;</p></li><li><p>le chèque, à l'ordre d'Ondine Eau.</p></li></ul>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Moyens de paiement"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "article",
+      "cutByKnowdesk": false
+    },
+    "8d5e7b35-cdb3-40c4-8a44-367b88c3cbe7": {
+      "id": "8d5e7b35-cdb3-40c4-8a44-367b88c3cbe7",
+      "title": "Quel est le délai d'ouverture ?",
+      "categoryId": "3a912ce1-61d2-4542-b385-a2157ba7ac89",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>L'abonnement est ouvert sous 2 jours ouvrés lorsque le compteur est déjà posé.</p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Quel est le délai d'ouverture ?"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "faq",
+      "cutByKnowdesk": false
+    },
+    "fb4f5924-cb4c-425b-9ed1-150e8e402129": {
+      "id": "fb4f5924-cb4c-425b-9ed1-150e8e402129",
+      "title": "Relever son compteur",
+      "categoryId": "52a5511f-1660-4e10-8be9-2453a4be3d50",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>Le relevé se lit sur les chiffres noirs, en m³. Les chiffres rouges sont ignorés.</p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Relever son compteur"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "article",
+      "cutByKnowdesk": false
+    },
+    "20bd8c55-6d18-42bc-8b7e-8235c8facdd4": {
+      "id": "20bd8c55-6d18-42bc-8b7e-8235c8facdd4",
+      "title": "Faut-il être présent à l'ouverture ?",
+      "categoryId": "3a912ce1-61d2-4542-b385-a2157ba7ac89",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>Non, sauf si le compteur est inaccessible ou si un technicien doit le poser.</p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Faut-il être présent à l'ouverture ?"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "faq",
+      "cutByKnowdesk": false
+    },
+    "c49d6f5f-89ea-46c7-82ff-6c35d9d48020": {
+      "id": "c49d6f5f-89ea-46c7-82ff-6c35d9d48020",
+      "title": "Tarifs 2026",
+      "categoryId": "c64e9797-e205-47fe-a02a-a7ad8aac15ca",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>Les tarifs s'appliquent aux consommations à partir du 1er janvier 2026.</p><table><tbody><tr><th><p>Élément</p></th><th><p>Montant</p></th></tr><tr><td><p>Abonnement annuel</p></td><td><p>48,00 €</p></td></tr><tr><td><p>Prix du m³ d'eau</p></td><td><p>2,15 €</p></td></tr><tr><td><p>Assainissement par m³</p></td><td><p>1,90 €</p></td></tr></tbody></table><p>Les montants sont exprimés TTC.</p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Tarifs 2026"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "article",
+      "cutByKnowdesk": false
+    },
+    "ee806ded-4567-45f9-8bb9-928083abdfe3": {
+      "id": "ee806ded-4567-45f9-8bb9-928083abdfe3",
+      "title": "Comment résilier mon abonnement ?",
+      "categoryId": "3a912ce1-61d2-4542-b385-a2157ba7ac89",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>Par courrier, par téléphone ou depuis l'espace client, au plus tard le jour du départ.</p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Comment résilier mon abonnement ?"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "faq",
+      "cutByKnowdesk": false
+    },
+    "a1397667-7d98-40db-987c-13e4ae9efcef": {
+      "id": "a1397667-7d98-40db-987c-13e4ae9efcef",
+      "title": "Des frais sont-ils dus à la résiliation ?",
+      "categoryId": "3a912ce1-61d2-4542-b385-a2157ba7ac89",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>Aucun frais n'est facturé ; seule la consommation jusqu'au relevé de départ est due.</p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Des frais sont-ils dus à la résiliation ?"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "faq",
+      "cutByKnowdesk": false
+    },
+    "36e2ecf5-7256-45ae-9c00-3ec3cdaaf3cb": {
+      "id": "36e2ecf5-7256-45ae-9c00-3ec3cdaaf3cb",
+      "title": "Quand ma facture est-elle émise ?",
+      "categoryId": "3a912ce1-61d2-4542-b385-a2157ba7ac89",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>Deux fois par an, en mars et en septembre, sur la base d'un relevé réel ou estimé.</p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Quand ma facture est-elle émise ?"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "faq",
+      "cutByKnowdesk": false
+    },
+    "fdd8a630-830c-4358-9898-97feb59cad0a": {
+      "id": "fdd8a630-830c-4358-9898-97feb59cad0a",
+      "title": "Puis-je être mensualisé ?",
+      "categoryId": "3a912ce1-61d2-4542-b385-a2157ba7ac89",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>Oui, la mensualisation se demande à tout moment ; elle démarre le mois suivant.</p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Puis-je être mensualisé ?"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "faq",
+      "cutByKnowdesk": false
+    },
+    "78da8995-6f46-4c16-b4c9-f54493b94e24": {
+      "id": "78da8995-6f46-4c16-b4c9-f54493b94e24",
+      "title": "Quels moyens de paiement sont acceptés ?",
+      "categoryId": "3a912ce1-61d2-4542-b385-a2157ba7ac89",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>Le prélèvement, la carte bancaire en ligne, le virement et le chèque.</p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Quels moyens de paiement sont acceptés ?"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "faq",
+      "cutByKnowdesk": false
+    },
+    "3e1a8893-cb6f-4d6f-9796-670914383d8d": {
+      "id": "3e1a8893-cb6f-4d6f-9796-670914383d8d",
+      "title": "Que faire en cas de facture élevée ?",
+      "categoryId": "3a912ce1-61d2-4542-b385-a2157ba7ac89",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>Relever le compteur, vérifier l'absence de fuite, puis demander une vérification.</p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Que faire en cas de facture élevée ?"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "faq",
+      "cutByKnowdesk": false
+    },
+    "83c53c0d-454e-40a8-9b85-9d66e36c61be": {
+      "id": "83c53c0d-454e-40a8-9b85-9d66e36c61be",
+      "title": "Comment signaler une fuite ?",
+      "categoryId": "3a912ce1-61d2-4542-b385-a2157ba7ac89",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>Par téléphone, à tout moment : une fuite sur la voie publique est traitée en priorité.</p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Comment signaler une fuite ?"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "faq",
+      "cutByKnowdesk": false
+    },
+    "5e9e985c-1ae8-437a-9e7c-b6e27710cf30": {
+      "id": "5e9e985c-1ae8-437a-9e7c-b6e27710cf30",
+      "title": "Qui répare une fuite après le compteur ?",
+      "categoryId": "3a912ce1-61d2-4542-b385-a2157ba7ac89",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>La partie privée, après le compteur, relève du propriétaire ou de l'occupant.</p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Qui répare une fuite après le compteur ?"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "faq",
+      "cutByKnowdesk": false
+    },
+    "e5e500fa-6385-43ed-9ff8-2f61b94e1c74": {
+      "id": "e5e500fa-6385-43ed-9ff8-2f61b94e1c74",
+      "title": "Mon eau a un goût de chlore, est-ce normal ?",
+      "categoryId": "3a912ce1-61d2-4542-b385-a2157ba7ac89",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>Oui, un léger goût de chlore garantit la qualité ; le laisser s'évaporer au frais.</p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Mon eau a un goût de chlore, est-ce normal ?"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "faq",
+      "cutByKnowdesk": false
+    },
+    "601ce3d0-92b4-4abc-ac68-7231c193780c": {
+      "id": "601ce3d0-92b4-4abc-ac68-7231c193780c",
+      "title": "Comment connaître la dureté de l'eau ?",
+      "categoryId": "3a912ce1-61d2-4542-b385-a2157ba7ac89",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>Elle figure sur la page <em>Qualité de l'eau</em> de l'espace client, par commune.</p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Comment connaître la dureté de l'eau ?"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "faq",
+      "cutByKnowdesk": false
+    },
+    "4eec1662-b472-45e3-bb81-53c156238b50": {
+      "id": "4eec1662-b472-45e3-bb81-53c156238b50",
+      "title": "Puis-je contester une facture ?",
+      "categoryId": "3a912ce1-61d2-4542-b385-a2157ba7ac89",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>Oui, par écrit dans les deux mois ; la demande suspend le recouvrement.</p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Puis-je contester une facture ?"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "faq",
+      "cutByKnowdesk": false
+    },
+    "c22e8104-08a1-4d28-8bd8-f4f722610ce0": {
+      "id": "c22e8104-08a1-4d28-8bd8-f4f722610ce0",
+      "title": "Comment joindre le service client ?",
+      "categoryId": "3a912ce1-61d2-4542-b385-a2157ba7ac89",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>Du lundi au vendredi de 8 h à 18 h par téléphone, ou à tout moment par l'espace client.</p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Comment joindre le service client ?"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "faq",
+      "cutByKnowdesk": false
+    },
+    "aa04cef5-e003-4a62-a129-c6b06e8e185e": {
+      "id": "aa04cef5-e003-4a62-a129-c6b06e8e185e",
+      "title": "Traiter une réclamation",
+      "categoryId": "3a912ce1-61d2-4542-b385-a2157ba7ac89",
+      "status": "a_relire",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>Toute réclamation écrite reçoit une réponse sous 15 jours. Le conseiller enregistre la demande, en accuse réception et indique le délai.</p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Traiter une réclamation"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": null,
+      "kind": "article",
+      "cutByKnowdesk": false
+    }
+  }
+}

@@ -151,6 +151,11 @@ export function PublishedScreen({ projectId, summary, knowledgeEnabled, onOpenKn
           <div className="rv-fin__chips">
             {summaryChips(summary).map(c => <span key={c.key} className={cn('rv-chip', `rv-chip--${c.tone}`)}>{c.label}</span>)}
           </div>
+          {summary.faqs ? (
+            <span className="rv-small rv-muted">
+              {summary.faqs > 1 ? `${summary.faqs} questions rejoignent` : '1 question rejoint'} votre FAQ ; elles seront publiées à l'ouverture de la base.
+            </span>
+          ) : null}
         </div>
       </section>
 

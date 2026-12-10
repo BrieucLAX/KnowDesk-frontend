@@ -20,7 +20,7 @@ import { unplacedAnswersTitle } from '../../lib/build';
 import {
   articleTag, categoryOf, EMPTY_TEXT_REQUIRED, firstArticle, isEmptyHtml, LEFT_EMPTY_NOTICE, NO_SOURCE_NOTICE, progressLabel,
   REOPEN_NOTICE, REVIEW_NOT_FOUND, REVIEW_POLL_MS, REVIEW_UNAVAILABLE, REVIEW_UNAVAILABLE_MESSAGE, REVIEW_WOULD_BE_ERASED, sourcePlace, sourcesLine, statusBadge, USAGE_HELP,
-  USAGE_LABEL, WRITE_PLACEHOLDER, writtenBy,
+  USAGE_LABEL, WRITE_PLACEHOLDER, writtenBy, importedMention, ADDED_EMPTY_NOTICE,
   type ArticleUsage, type ReviewArticle, type ReviewPhrase, type ReviewState,
 } from '../../lib/review';
 import { TextArea } from '../TextArea';
@@ -95,7 +95,7 @@ export function ReviewView({ projectId, planId, fallback, knowledgeEnabled = fal
   const published = publication !== null && publication !== 'unavailable' && publication.creation?.status === 'succeeded' && publication.summary !== null
     ? publication.summary : null;
   useEffect(() => {
-    onHead?.(published ? { title: FIN_TITLE, lead: finLead(published.total) } : null);
+    onHead?.(published ? { title: FIN_TITLE, lead: finLead(published.total - (published.faqs ?? 0)) } : null);
   }, [onHead, published]);
   useEffect(() => () => onHead?.(null), [onHead]);
 
@@ -162,6 +162,18 @@ export function ReviewView({ projectId, planId, fallback, knowledgeEnabled = fal
   const shownId = selected !== null && review.articles[selected] ? selected : firstArticle(review);
   const article = shownId ? review.articles[shownId] ?? null : null;
   const currentCat = shownId ? categoryOf(review, shownId) : null;
+  // KD-20 : les FAQ d'une base importée se relisent dans une section « FAQ » de la liste.
+  const isFaq = (item: { kind?: string }) => review.imported === true && item.kind === 'faq';
+  const faqItems = review.categories.flatMap(c => c.articles.filter(isFaq));
+  const sections = [
+    ...review.categories.map(c => {
+      const items = c.articles.filter(item => !isFaq(item));
+      return { key: c.id, name: c.name, articles: items, total: items.length, reviewed: items.filter(i => i.status === 'relu').length };
+    }).filter(c => c.total > 0 || !review.imported),
+    ...(faqItems.length > 0 ? [{
+      key: 'faq', name: 'FAQ', articles: faqItems, total: faqItems.length, reviewed: faqItems.filter(i => i.status === 'relu').length,
+    }] : []),
+  ];
   const { reviewed, total } = review.summary;
   const unplaced = review.unplacedAnswers ?? [];
 
@@ -192,10 +204,10 @@ export function ReviewView({ projectId, planId, fallback, knowledgeEnabled = fal
       <div className="rv-layout">
         <aside className="rv-list" aria-label="Articles">
           {/* Catégories toujours ouvertes, sans repli (retours du test du 29/11). */}
-          {review.categories.map(c => {
-            const headId = `rv-cat-${c.id}`;
+          {sections.map(c => {
+            const headId = `rv-cat-${c.key}`;
             return (
-              <div key={c.id} className="rv-cat" role="group" aria-labelledby={headId}>
+              <div key={c.key} className="rv-cat" role="group" aria-labelledby={headId}>
                 <h3 id={headId} className="rv-cat__head">
                   <span className="rv-cat__name">{c.name}</span>
                   <span className="rv-cat__meta">
@@ -312,7 +324,7 @@ function ArticlePane({ article: a, review, categoryName, projectId, planId, busy
   const [panel, setPanel] = useState<'usage' | 'move' | null>(null);
   const [removing, setRemoving] = useState<{ message: string | null } | null>(null);
   const titleId = useId();
-  const mention = writtenBy(a);
+  const mention = review.imported ? importedMention(a) : writtenBy(a);
   const toWrite = a.status === 'a_rediger' && a.html === '';
   const writing = a.status === 'en_redaction';
   const sources = sourcesLine(a);
@@ -367,7 +379,7 @@ function ArticlePane({ article: a, review, categoryName, projectId, planId, busy
       </div>
 
       {panel === 'usage' && (
-        <UsagePanel article={a} audiences={review.audiences} busy={busy} onClose={() => setPanel(null)}
+        <UsagePanel article={a} audiences={review.audiences} free={review.imported === true} busy={busy} onClose={() => setPanel(null)}
           onSave={(body, onError) => run(() => onboardingApi.updateReviewArticle(projectId, planId, a.id, body), onError)} />
       )}
       {panel === 'move' && (
@@ -514,7 +526,7 @@ function WriteArticle({ article, busy, onSave, onGoToDocuments }: { article: Rev
       <div className="rv-notice">
         <Info size={20} aria-hidden="true" className="rv-notice__icon" />
         <div className="rv-notice__text">
-          <span>{NO_SOURCE_NOTICE}</span>
+          <span>{article.emptyReason === 'added_by_user' ? ADDED_EMPTY_NOTICE : NO_SOURCE_NOTICE}</span>
           {article.covers && <span className="rv-small"><strong>Cet article doit couvrir :</strong> {article.covers}</span>}
         </div>
       </div>
@@ -539,12 +551,17 @@ function WriteArticle({ article, busy, onSave, onGoToDocuments }: { article: Rev
 
 // ── Panneaux sur place ────────────────────────────────────────
 
-function UsagePanel({ article, audiences, busy, onSave, onClose }: {
+const NEW_TAG = '__nouvelle__';
+
+function UsagePanel({ article, audiences, free = false, busy, onSave, onClose }: {
   article: ReviewArticle; audiences: string[]; busy: boolean; onClose: () => void;
+  /** KD-20 : le public est une étiquette de l'organisation, existante ou nouvelle. */
+  free?: boolean;
   onSave: (body: { audience?: string | null; usage?: ArticleUsage }, onError: (err: unknown) => void) => Promise<boolean>;
 }) {
   const base = useId();
   const [audience, setAudience] = useState(article.audience ?? '');
+  const [creating, setCreating] = useState(false);
   const [usage, setUsage] = useState<ArticleUsage>(article.usage);
   const [error, setError] = useState<string | null>(null);
   const first = useRef<HTMLSelectElement>(null);
@@ -560,11 +577,17 @@ function UsagePanel({ article, audiences, busy, onSave, onClose }: {
     <div className="rv-panel" role="dialog" aria-label="Public et usage de l'article">
       <div className="field">
         <label htmlFor={`${base}-p`} className="field-label">Public</label>
-        <Select id={`${base}-p`} ref={first} block value={audience} onChange={e => { setAudience(e.target.value); setError(null); }}>
+        <Select id={`${base}-p`} ref={first} block value={creating ? NEW_TAG : audience}
+          onChange={e => { setError(null); if (e.target.value === NEW_TAG) { setCreating(true); setAudience(''); } else { setCreating(false); setAudience(e.target.value); } }}>
           <option value="">{ALL_AUDIENCES}</option>
           {audiences.map(p => <option key={p} value={p}>{p}</option>)}
+          {free && <option value={NEW_TAG}>Nouvelle étiquette…</option>}
         </Select>
       </div>
+      {creating && (
+        <Input id={`${base}-n`} label="Nom de la nouvelle étiquette" value={audience} maxLength={80} autoFocus
+          onChange={e => { setAudience(e.target.value); setError(null); }} />
+      )}
       <div className="field">
         <label htmlFor={`${base}-u`} className="field-label">Usage</label>
         <Select id={`${base}-u`} block value={usage} onChange={e => { setUsage(e.target.value as ArticleUsage); setError(null); }}>

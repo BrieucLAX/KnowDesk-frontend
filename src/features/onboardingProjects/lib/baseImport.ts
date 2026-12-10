@@ -1,0 +1,77 @@
+/**
+ * KD-20, parcours 1 « Intégrer ma base existante » (US 2, KD-22) : l'import d'une base en
+ * Markdown, tel que le back le rend (`GET …/projects/:id/base`). Rien n'est calculé ici que les
+ * libellés.
+ */
+
+export type BaseImportStatus = 'queued' | 'running' | 'succeeded' | 'failed';
+
+/** `format` : pas un fichier Markdown ni une image ; `unused_image` : image qu'aucune page n'affiche ; `unreadable` : illisible. */
+export type IgnoredReason = 'format' | 'unused_image' | 'unreadable';
+
+export interface BaseImportSummary {
+  pages:      number;
+  images:     number;
+  ignored:    Array<{ path: string; reason: IgnoredReason }>;
+  emptyPages: number;
+}
+
+export interface BaseImport {
+  id:         string;
+  filename:   string;
+  status:     BaseImportStatus;
+  errorCode:  string | null;
+  createdAt:  string;
+  finishedAt: string | null;
+  summary:    BaseImportSummary | null;
+}
+
+export interface BaseImportState {
+  /** null : aucune base importée dans ce projet. */
+  import: BaseImport | null;
+  /** Le plan repris de la base, une fois l'import réussi. */
+  planId: string | null;
+}
+
+export const BASE_POLL_MS = 3000;
+export const BASE_IMPORT_UNAVAILABLE = 'BASE_IMPORT_UNAVAILABLE';
+export const JOURNEY_RESET_REQUIRED = 'JOURNEY_RESET_REQUIRED';
+
+/** Les formats acceptés, pour le sélecteur de fichier et le message de refus. */
+export const BASE_ACCEPT = '.md,.markdown,.zip';
+export const BASE_FORMATS_TEXT = 'Un fichier Markdown (.md) ou une archive .zip de fichiers .md, comme un export Notion.';
+export const BASE_FORMAT_REFUSED = 'Ce format n\'est pas accepté à cette étape. Déposez un fichier .md ou une archive .zip de fichiers .md.';
+
+/** Un seul fichier, .md ou .zip : sinon le message à afficher. Le back vérifie de même. */
+export function checkBaseFile(files: readonly File[]): string | null {
+  if (files.length === 0) return null;
+  if (files.length > 1) return 'Déposez un seul fichier : un .md, ou une archive .zip qui contient toute votre base.';
+  return /\.(md|markdown|zip)$/i.test(files[0].name) ? null : BASE_FORMAT_REFUSED;
+}
+
+const n = (count: number, one: string, many: string) => `${count} ${count > 1 ? many : one}`;
+
+/** « N pages importées · N images · N fichiers ignorés » (KD-22). */
+export function baseSummaryLine(s: BaseImportSummary): string {
+  return [
+    n(s.pages, 'page importée', 'pages importées'),
+    n(s.images, 'image', 'images'),
+    n(s.ignored.length, 'fichier ignoré', 'fichiers ignorés'),
+  ].join(' · ');
+}
+
+export const IGNORED_REASON_LABEL: Readonly<Record<IgnoredReason, string>> = {
+  format:       'format non repris',
+  unused_image: 'image affichée par aucune page',
+  unreadable:   'fichier illisible',
+};
+
+/** Les pages vides ne deviennent pas des articles : on le dit. */
+export function emptyPagesLine(count: number): string | null {
+  if (count === 0) return null;
+  return count > 1 ? `${count} pages vides n'ont pas été reprises.` : '1 page vide n\'a pas été reprise.';
+}
+
+/** Message d'un import en échec : le back ne rend qu'un code, jamais le contenu. */
+export const IMPORT_FAILED_MESSAGE = 'L\'import n\'a pas abouti. Déposez de nouveau votre fichier ; si le problème persiste, '
+  + 'contactez votre interlocuteur KnowDesk.';

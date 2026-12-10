@@ -97,6 +97,8 @@ type View =
 /** Suffixe d'URL de chaque étape d'un projet d'onboarding (parcours cible, lot 1 « Socle »). */
 const ONBOARDING_TAB_PATHS: Record<ProjectTab, string> = {
   documents: '/documents', cadrage: '/cadrage', audit: '/audit', plan: '/plan', relecture: '/relecture',
+  // KD-20, parcours 1 : `/base` reste l'ancienne adresse de l'étape en cours.
+  base: '/base-existante', publication: '/publication',
 };
 
 /** Maps URL pathname to a View. Returns null for unmapped paths. */
@@ -131,11 +133,12 @@ function pathToView(pathname: string, fallbackFrom: Screen): View | null {
   if (validatedMatch) return { screen: 'onboarding-project', projectId: validatedMatch[1], tab: 'relecture', validationId: validatedMatch[2] };
   // Sans suffixe : l'étape en cours. Anciennes adresses : `analyse` ouvre l'étape 3 (l'attente de
   // l'analyse), `base` l'étape en cours (le plan ou la relecture).
-  const onboardingMatch = pathname.match(/^\/onboarding\/projects\/([^/]+)(?:\/(documents|cadrage|analyse|audit|base|plan|relecture))?$/);
+  const onboardingMatch = pathname.match(/^\/onboarding\/projects\/([^/]+)(?:\/(documents|cadrage|analyse|audit|base|base-existante|plan|relecture|publication))?$/);
   if (onboardingMatch) {
     const suffix = onboardingMatch[2];
     const tab: ProjectTab | null = suffix === 'analyse' ? 'audit'
       : suffix === undefined || suffix === 'base' ? null
+      : suffix === 'base-existante' ? 'base'
       : suffix as ProjectTab;
     return { screen: 'onboarding-project', projectId: onboardingMatch[1], tab };
   }

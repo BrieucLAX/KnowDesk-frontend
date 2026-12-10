@@ -1,0 +1,23 @@
+{
+  "id": "620d09c0-666a-4e5e-9fb8-a48bba86b80e",
+  "name": "Base Ondine",
+  "createdAt": "2026-12-10T12:21:42.551Z",
+  "updatedAt": "2026-12-10T12:21:42.551Z",
+  "documentsCount": 0,
+  "totalBytes": 0,
+  "limits": {
+    "maxFileBytes": 52428800,
+    "maxDocumentsPerProject": 50,
+    "maxProjectBytes": 314572800,
+    "maxFilesPerUpload": 10,
+    "maxTextChars": 450000
+  },
+  "textChars": 0,
+  "unmeasuredDocuments": 0,
+  "cadrageVersion": null,
+  "status": "documents",
+  "currentStep": 1,
+  "completedSteps": 0,
+  "publishedAt": null,
+  "journey": null
+}

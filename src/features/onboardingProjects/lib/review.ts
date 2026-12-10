@@ -60,6 +60,9 @@ export interface ReviewArticle {
   covers:          string | null;
   questions:       string[];
   emptyReason:     string | null;
+  /** KD-20, base importée : article ou FAQ ; « Découpé par KnowDesk ». */
+  kind?:           'article' | 'faq';
+  cutByKnowdesk?:  boolean;
   sourceDocuments: ReviewDocument[];
   phrases:         ReviewPhrase[];
   phrasesLeft:     number;
@@ -67,7 +70,11 @@ export interface ReviewArticle {
   reviewedAt:      string | null;
 }
 
-export interface ReviewArticleItem { id: string; title: string; status: ReviewStatus; phrasesLeft: number }
+export interface ReviewArticleItem {
+  id: string; title: string; status: ReviewStatus; phrasesLeft: number;
+  /** KD-20 : une FAQ d'une base importée, relue dans la section « FAQ ». */
+  kind?: 'article' | 'faq';
+}
 
 export interface ReviewCategory {
   id:       string;
@@ -80,8 +87,10 @@ export interface ReviewCategory {
 
 export interface ReviewState {
   planId:     string;
-  /** La dernière rédaction complète : celle de « Créer la base de connaissance ». */
-  buildId:    string;
+  /** La dernière rédaction complète : celle de « Créer la base de connaissance » ; null pour une base importée. */
+  buildId:    string | null;
+  /** KD-20 : une base importée, relue sans phrase à vérifier ; publics = étiquettes de l'organisation. */
+  imported?:  boolean;
   summary:    { reviewed: number; total: number };
   /** Vrai tant qu'un article ajouté se rédige : l'écran relit la relecture. */
   writing:    boolean;
@@ -107,6 +116,7 @@ export const USAGE_LABEL: Readonly<Record<ArticleUsage, string>> = {
 export const USAGE_HELP = 'Un article réservé aux conseillers ne sera jamais montré aux clients.';
 export const ADVISORS_TITLE = 'Réservé aux conseillers';
 export const EMPTY_TEXT_REQUIRED = 'Rédigez le texte de l\'article avant de l\'enregistrer.';
+export const ADDED_EMPTY_NOTICE = 'Cet article a été ajouté vide : rédigez son texte.';
 export const NO_SOURCE_NOTICE = 'Aucun passage de vos documents ne répond à cette question. Rédigez la réponse vous-même, ou ajoutez un document qui en parle.';
 export const LEFT_EMPTY_NOTICE = 'S\'il reste vide, l\'article sera publié comme « À compléter » et signalé aux relecteurs.';
 export const REOPEN_NOTICE = 'Le plan redeviendra modifiable. Quand vous le validerez de nouveau, tous les articles seront rédigés à nouveau.';
@@ -152,6 +162,16 @@ export const sourcePlace = (s: ReviewSource) =>
  * ses sources ; « · modifié par vous » s'il a été retouché. null : texte écrit par l'utilisateur
  * seul (article à rédiger), ou pas encore de texte.
  */
+/**
+ * KD-20 : la mention prune d'un article d'une base importée : « Repris de votre base », ou
+ * « Découpé par KnowDesk » si l'IA a fait la découpe ; rien pour un article ajouté par vous.
+ */
+export function importedMention(a: Pick<ReviewArticle, 'origin' | 'cutByKnowdesk' | 'modifiedByUser'>): string | null {
+  if (a.origin === 'utilisateur') return null;
+  const base = a.cutByKnowdesk ? 'Découpé par KnowDesk' : 'Repris de votre base';
+  return a.modifiedByUser ? `${base} · modifié par vous` : base;
+}
+
 export function writtenBy(a: Pick<ReviewArticle, 'sourceDocuments' | 'modifiedByUser' | 'html' | 'status'>): string | null {
   const n = a.sourceDocuments.length;
   if (n === 0 || a.html === '' || a.status === 'en_redaction') return null;

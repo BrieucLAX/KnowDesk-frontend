@@ -30,7 +30,15 @@ export interface OnboardingProjectSummary {
   /** Étapes terminées, 0 à 5 (5 une fois la base publiée). */
   completedSteps?: number | null;
   publishedAt?:    string | null;
+  /**
+   * KD-20 : le parcours du projet. `base` : intégrer une base existante (parcours 1) ;
+   * `documents` : créer la base à partir des documents (parcours 2, celui de tous les projets
+   * d'avant) ; null : pas encore choisi. Absent (back d'avant) : parcours 2.
+   */
+  journey?:        Journey | null;
 }
+
+export type Journey = 'base' | 'documents' | 'base_documents';
 
 export interface OnboardingProject extends OnboardingProjectSummary {
   limits:         OnboardingLimits;
