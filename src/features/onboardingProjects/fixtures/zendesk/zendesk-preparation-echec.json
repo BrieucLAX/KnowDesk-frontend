@@ -1,0 +1,29 @@
+{
+  "import": {
+    "id": "4b30d9bc-472f-4aee-baad-9ce9e062f29d",
+    "filename": "Zendesk · ondine.zendesk.com",
+    "status": "failed",
+    "errorCode": "import_not_supported",
+    "createdAt": "2026-12-10T17:20:14.321Z",
+    "finishedAt": "2026-12-10T17:20:14.329Z",
+    "summary": null,
+    "source": "zendesk",
+    "message": "Les articles ont bien été lus dans Zendesk, mais leur préparation n'a pas abouti à cause d'un problème de notre côté. Relancez l'import en ressaisissant la clé secrète du client OAuth ; si le problème persiste, contactez votre interlocuteur KnowDesk."
+  },
+  "planId": null,
+  "zendesk": {
+    "id": "4b30d9bc-472f-4aee-baad-9ce9e062f29d",
+    "status": "done",
+    "errorCode": null,
+    "subdomain": "ondine",
+    "locale": "fr",
+    "createdAt": "2026-12-10T17:20:14.284Z",
+    "message": null,
+    "counts": {
+      "categories": 3,
+      "sections": 8,
+      "articles": 31
+    },
+    "filesNotKept": []
+  }
+}

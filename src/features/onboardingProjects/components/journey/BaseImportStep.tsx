@@ -12,7 +12,7 @@ import { cn } from '../../../../shared/lib/cn';
 import { onboardingApi } from '../../api/onboardingApi';
 import {
   BASE_ACCEPT, BASE_FORMATS_TEXT, BASE_IMPORT_UNAVAILABLE, BASE_POLL_MS, baseSummaryLine, checkBaseFile, emptyPagesLine,
-  attachedLine, filesNotKeptLine, IGNORED_REASON_LABEL, imagesNotKeptLine, IMPORT_FAILED_MESSAGE, indexPagesLine, PAGE_TOO_LARGE_MESSAGE, type BaseImportState,
+  attachedLine, filesNotKeptLine, IGNORED_REASON_LABEL, imagesNotKeptLine, IMPORT_FAILED_MESSAGE, indexPagesLine, PAGE_TOO_LARGE_MESSAGE, ZENDESK_IMPORT_FAILED_MESSAGE, type BaseImportState,
 } from '../../lib/baseImport';
 import { useStatusSignal } from '../../lib/steps';
 import type { OnboardingNotice } from '../../types';
@@ -144,9 +144,12 @@ export function BaseImportStep({ projectId, onContinue }: BaseImportStepProps) {
 
   return (
     <>
-      {current?.status === 'failed' && !(zendesk?.status === 'failed') && (
+      {current?.status === 'failed' && !(zendesk?.status === 'failed') && (current.source === 'zendesk' ? (
+        // KD-27 : un import Zendesk ne parle jamais de fichier ; il dit de relancer l'import.
+        <p className="obp-alert" role="alert">L'import depuis Zendesk n'a pas abouti. {current.message ?? ZENDESK_IMPORT_FAILED_MESSAGE}</p>
+      ) : (
         <p className="obp-alert" role="alert">{current.errorCode === 'page_too_large' ? PAGE_TOO_LARGE_MESSAGE : IMPORT_FAILED_MESSAGE}</p>
-      )}
+      ))}
       {zendesk?.status === 'failed' && (
         <p className="obp-alert" role="alert">L'import depuis Zendesk n'a pas abouti. {zendesk.message}</p>
       )}
