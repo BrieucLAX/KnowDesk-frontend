@@ -1,0 +1,15 @@
+{
+  "import": null,
+  "planId": null,
+  "zendesk": {
+    "id": "942ebc1d-eacc-47f5-81a0-06fc39a4be98",
+    "status": "queued",
+    "errorCode": null,
+    "subdomain": "ondine",
+    "locale": "fr",
+    "createdAt": "2026-12-10T15:41:13.969Z",
+    "message": null,
+    "counts": null,
+    "filesNotKept": []
+  }
+}
