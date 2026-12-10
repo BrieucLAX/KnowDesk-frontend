@@ -85,9 +85,14 @@ export const IMPORT_FAILED_MESSAGE = 'L\'import n\'a pas abouti. Déposez de nou
 /** Une page plus longue que ce qu'un article garde (`page_too_large`). */
 export const PAGE_TOO_LARGE_MESSAGE = 'Une page de votre base est trop longue pour devenir un article. Découpez-la en plusieurs pages, puis déposez de nouveau votre base.';
 
-/** « N pages de sommaire non reprises » : les pages qui ne font que lister leurs pages. */
+/**
+ * « N pages non reprises » : les pages de sommaire (elles ne font que lister leurs pages) et les
+ * pages de questions réduites à leur phrase d'introduction (leurs questions sont dans la FAQ).
+ */
 export const indexPagesLine = (count: number) =>
-  count > 1 ? `${count} pages de sommaire non reprises (elles ne font que lister leurs pages)` : '1 page de sommaire non reprise (elle ne fait que lister ses pages)';
+  count > 1
+    ? `${count} pages non reprises : elles ne font que lister leurs pages ou présenter leurs questions`
+    : '1 page non reprise : elle ne fait que lister ses pages ou présenter ses questions';
 /** Q2 : « N passages rattachés à l'article précédent ». */
 export const attachedLine = (count: number) =>
   count > 1 ? `${count} passages rattachés à l'article précédent` : '1 passage rattaché à l\'article précédent';

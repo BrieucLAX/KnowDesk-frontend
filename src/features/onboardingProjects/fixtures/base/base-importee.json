@@ -1,11 +1,11 @@
 {
   "import": {
-    "id": "0cc8ef39-ec1b-4770-8077-a3bec0afb598",
+    "id": "7e3dd6f5-a43d-4c43-a777-a39fa2bee320",
     "filename": "ondine-eau-notion.zip",
     "status": "succeeded",
     "errorCode": null,
-    "createdAt": "2026-12-10T14:09:59.916Z",
-    "finishedAt": "2026-12-10T14:09:59.921Z",
+    "createdAt": "2026-12-10T14:47:17.348Z",
+    "finishedAt": "2026-12-10T14:47:17.353Z",
     "summary": {
       "pages": 30,
       "images": 5,
@@ -32,6 +32,10 @@
         {
           "title": "Service client",
           "text": "Accueil, horaires et réclamations."
+        },
+        {
+          "title": "Questions fréquentes",
+          "text": "Les réponses ci-dessous peuvent être lues telles quelles à l'abonné."
         }
       ],
       "attached": [],
@@ -43,5 +47,5 @@
       ]
     }
   },
-  "planId": "68f6b1c8-7efd-406f-9bed-a9d0d9a1efc5"
+  "planId": "8d4713f1-5149-4301-82dd-c409638422f4"
 }

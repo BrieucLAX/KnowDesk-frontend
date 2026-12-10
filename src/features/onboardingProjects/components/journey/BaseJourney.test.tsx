@@ -157,9 +157,10 @@ describe('US 2 (KD-22) : importer une base en Markdown', () => {
     fireEvent.click(screen.getAllByRole('button', { name: 'Voir la liste' })[0]);
     expect(within(screen.getByRole('list', { name: 'Fichiers ignorés' })).getByText(/Grille tarifaire 2026\.pdf/)).toBeInTheDocument();
     // Retours du 10/12 : pages de sommaire non reprises, image d'un autre site non reprise, chacune avec sa liste.
-    expect(screen.getByText(/4 pages de sommaire non reprises/)).toBeInTheDocument();
-    fireEvent.click(within(screen.getByText(/4 pages de sommaire non reprises/).closest('p')!).getByRole('button', { name: 'Voir la liste' }));
-    expect(within(screen.getByRole('list', { name: 'Pages de sommaire non reprises' })).getByText(/Les tarifs, la facture et le paiement\./)).toBeInTheDocument();
+    expect(screen.getByText(/5 pages non reprises/)).toBeInTheDocument();
+    fireEvent.click(within(screen.getByText(/5 pages non reprises/).closest('p')!).getByRole('button', { name: 'Voir la liste' }));
+    expect(within(screen.getByRole('list', { name: 'Pages non reprises' })).getByText(/Les tarifs, la facture et le paiement\./)).toBeInTheDocument();
+    expect(within(screen.getByRole('list', { name: 'Pages non reprises' })).getByText(/Les réponses ci-dessous peuvent être lues telles quelles/)).toBeInTheDocument();
     expect(screen.getByText(/1 image non reprise/)).toBeInTheDocument();
     fireEvent.click(within(screen.getByText(/1 image non reprise/).closest('p')!).getByRole('button', { name: 'Voir la liste' }));
     expect(within(screen.getByRole('list', { name: 'Images non reprises' })).getByText(/plan-reseau\.png/)).toBeInTheDocument();
@@ -233,12 +234,12 @@ describe('retours du porteur du 10/12', () => {
     api.getPlanBoard.mockResolvedValue(clone<PlanBoard>(PLAN));
     const onLead = vi.fn();
     render(<PlanBoardView projectId="p1" planId={PLAN.planId} onLead={onLead} onValidated={() => {}} onOpenArticles={() => {}} />);
-    expect(await screen.findByText('25 articles pour tous les publics · 15 questions')).toBeInTheDocument();
+    expect(await screen.findByText('24 articles pour tous les publics · 15 questions')).toBeInTheDocument();
     await waitFor(() => expect(onLead).toHaveBeenCalledWith(
-      '25 articles et 15 questions répartis en 4 catégories, repris de votre base. '
+      '24 articles et 15 questions répartis en 4 catégories, repris de votre base. '
       + 'Renommez, déplacez ou fusionnez-les si besoin, puis validez le plan pour passer à la relecture.',
     ));
-    expect(screen.getByRole('region', { name: /Service client/ })).toHaveTextContent('5 articles · 15 questions');
+    expect(screen.getByRole('region', { name: /Service client/ })).toHaveTextContent('4 articles · 15 questions');
     expect(document.body.textContent).not.toMatch(/rédig/i);
   });
 
@@ -247,8 +248,8 @@ describe('retours du porteur du 10/12', () => {
     api.getPublication.mockResolvedValue({ ...clone<PublicationState>(PUBLISHED), creation: null, summary: null,
       launch: { allowed: true, code: null, message: null } } as unknown as PublicationState);
     render(<ReviewView projectId="p1" planId={REVIEW.planId} fallback={null} onGoToClarify={() => {}} onOpenPlan={() => {}} />);
-    expect(await screen.findByText('0 article relu sur 25 · 0 question relue sur 15')).toBeInTheDocument();
-    expect(screen.getByText(/25 articles non relus seront signalés/)).toBeInTheDocument();
+    expect(await screen.findByText('0 article relu sur 24 · 0 question relue sur 15')).toBeInTheDocument();
+    expect(screen.getByText(/24 articles non relus seront signalés/)).toBeInTheDocument();
     const list = screen.getByRole('complementary', { name: 'Articles' });
     fireEvent.click(within(list).getByRole('button', { name: /^Lire sa facture/ }));
     const link = await screen.findByRole('link', { name: 'Tarifs 2026' });
@@ -295,6 +296,6 @@ describe('US 5 et 6 (KD-25, KD-26) : relecture et publication', () => {
     const onHead = vi.fn();
     render(<ReviewView projectId="p1" planId={REVIEW.planId} fallback={null} onGoToClarify={() => {}} onOpenPlan={() => {}} onHead={onHead} />);
     expect(await screen.findByText(/15 questions rejoignent votre FAQ/)).toBeInTheDocument();
-    await waitFor(() => expect(onHead).toHaveBeenCalledWith(expect.objectContaining({ lead: expect.stringContaining('25 articles') })));
+    await waitFor(() => expect(onHead).toHaveBeenCalledWith(expect.objectContaining({ lead: expect.stringContaining('24 articles') })));
   });
 });
