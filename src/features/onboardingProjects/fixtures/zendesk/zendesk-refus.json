@@ -2,6 +2,6 @@
   "data": null,
   "error": {
     "code": "ZENDESK_AUTH",
-    "message": "Zendesk a refusé la connexion : vérifiez l'adresse e-mail de l'agent et le jeton d'API."
+    "message": "Zendesk a refusé la connexion : vérifiez l'identifiant et la clé secrète du client OAuth."
   }
 }
