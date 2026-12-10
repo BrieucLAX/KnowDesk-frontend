@@ -1,12 +1,12 @@
 {
-  "planId": "1abda679-e2a1-4380-bcea-e8d7040980e4",
+  "planId": "0822dd62-00cd-4c7f-bb5f-8cb1e42f7a73",
   "buildId": null,
   "signals": {
-    "notReviewed": 25,
+    "notReviewed": 24,
     "toComplete": 0,
     "reviewed": 0,
     "writing": 0,
-    "total": 25
+    "total": 24
   },
   "launch": {
     "allowed": false,
@@ -14,26 +14,26 @@
     "message": "Votre base est déjà publiée pour relecture."
   },
   "creation": {
-    "creationId": "1f39733f-10f9-4128-8ead-4d85c14d3291",
+    "creationId": "814be3c0-5731-454d-8224-8945e04e293c",
     "status": "succeeded",
     "progress": {
       "faqs": 15,
       "images": 5,
-      "articles": 25,
+      "articles": 24,
       "synonyms": 0,
       "categories": 4,
       "synonymsExisting": 0
     },
     "errorCode": null,
-    "createdAt": "2026-12-10T14:10:00.609Z",
-    "startedAt": "2026-12-10T14:10:00.613Z",
-    "finishedAt": "2026-12-10T14:10:00.696Z"
+    "createdAt": "2026-12-10T14:47:17.876Z",
+    "startedAt": "2026-12-10T14:47:17.882Z",
+    "finishedAt": "2026-12-10T14:47:17.979Z"
   },
   "summary": {
     "reviewed": 0,
-    "notReviewed": 25,
+    "notReviewed": 24,
     "toComplete": 0,
-    "total": 25,
+    "total": 24,
     "replaced": 0,
     "faqs": 15,
     "tagsSkipped": false
