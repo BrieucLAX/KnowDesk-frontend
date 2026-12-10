@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect } from 'react';
-import { Building, FileText, List, PenLine, Scale, type LucideIcon } from 'lucide-react';
+import { Building, Database, FileText, List, PenLine, Scale, Send, type LucideIcon } from 'lucide-react';
 import type { StepState } from '../../../shared/components/ui/Stepper';
-import type { OnboardingProject, ProjectStatus } from '../types';
+import type { Journey, OnboardingProject, ProjectStatus } from '../types';
 
 /**
  * Les cinq étapes du parcours (US.md, règle transverse 1 ; lot 1 « Socle »). L'analyse n'est pas
@@ -10,7 +10,7 @@ import type { OnboardingProject, ProjectStatus } from '../types';
  * → 3 ; « Nouvelle base » partagé entre 4 (le plan, ou la préparation de la correction) et 5 (la
  * rédaction, la relecture et la création de la base).
  */
-export type ProjectStep = 'documents' | 'cadrage' | 'audit' | 'plan' | 'relecture';
+export type ProjectStep = 'documents' | 'cadrage' | 'audit' | 'plan' | 'relecture' | 'base' | 'publication';
 
 interface StepDef {
   id:    ProjectStep;
@@ -51,25 +51,59 @@ export const STEPS: readonly StepDef[] = [
     towards: 'la relecture' },
 ];
 
-export const stepOf = (id: ProjectStep): StepDef => STEPS.find(s => s.id === id)!;
-export const nextStep = (id: ProjectStep): StepDef | null => STEPS[STEPS.findIndex(s => s.id === id) + 1] ?? null;
+/**
+ * KD-20, parcours 1 « Intégrer ma base existante » (US 1, KD-21) : Base existante → Plan →
+ * Relecture → Publication. Aucune rédaction : la base est reprise telle quelle.
+ */
+export const BASE_STEPS: readonly StepDef[] = [
+  { id: 'base', label: 'Base existante', icon: Database, title: 'Votre base existante',
+    lead: 'Déposez l\'export de votre base actuelle : un fichier Markdown, ou l\'archive .zip d\'un export Notion. '
+      + 'Elle est reprise telle quelle, découpée en articles et en FAQ.',
+    towards: 'la base existante' },
+  { id: 'plan', label: 'Plan', icon: List, title: 'Le plan de votre base',
+    lead: 'Le plan reprend la structure de votre base. Renommez, déplacez, fusionnez ou séparez des articles si besoin, '
+      + 'puis validez-le : vos articles passent en relecture tels quels.',
+    towards: 'le plan' },
+  { id: 'relecture', label: 'Relecture', icon: PenLine, title: 'Relisez vos articles',
+    lead: 'Vos articles sont repris mot pour mot. Relisez-les, ajustez leur public et leur usage, rédigez ceux que vous avez ajoutés.',
+    towards: 'la relecture' },
+  { id: 'publication', label: 'Publication', icon: Send, title: 'Publiez votre base',
+    lead: 'Publiez votre base pour relecture : vos équipes la lisent et la commentent avant que vous l\'ouvriez.',
+    towards: 'la publication' },
+];
+
+/** Le parcours d'un projet : sans parcours (back d'avant KD-20), le parcours 2, celui de tous les projets d'avant. */
+export const journeyOf = (project: Pick<OnboardingProject, 'journey'>): Journey | null =>
+  project.journey === undefined ? 'documents' : project.journey;
+
+/** Les étapes du parcours ; parcours 2 (et 3, masqué) : les cinq étapes, inchangées. */
+export const stepsOf = (journey: Journey | null): readonly StepDef[] => (journey === 'base' ? BASE_STEPS : STEPS);
+
+export const stepOf = (id: ProjectStep, journey: Journey | null = 'documents'): StepDef =>
+  stepsOf(journey).find(s => s.id === id) ?? stepsOf(journey)[0];
+export const nextStep = (id: ProjectStep, journey: Journey | null = 'documents'): StepDef | null => {
+  const steps = stepsOf(journey);
+  const i = steps.findIndex(s => s.id === id);
+  return i < 0 ? null : steps[i + 1] ?? null;
+};
 
 /** Étape en cours lue dans le statut du projet ; sans statut (back d'avant la migration 65), l'étape 1. */
-export function currentStepOf(project: Pick<OnboardingProject, 'currentStep'>): ProjectStep {
-  return STEPS[(project.currentStep ?? 1) - 1]?.id ?? 'documents';
+export function currentStepOf(project: Pick<OnboardingProject, 'currentStep' | 'journey'>): ProjectStep {
+  const steps = stepsOf(journeyOf(project));
+  return steps[(project.currentStep ?? 1) - 1]?.id ?? steps[0].id;
 }
 
 /**
  * Statut de chaque étape, lu dans le statut du projet renvoyé par le back (`completedSteps`,
  * `currentStep`), jamais déduit par le front : terminée, en cours, à venir.
  */
-export function stepStates(project: Pick<OnboardingProject, 'currentStep' | 'completedSteps'>): Record<ProjectStep, StepState> {
+export function stepStates(project: Pick<OnboardingProject, 'currentStep' | 'completedSteps' | 'journey'>): Partial<Record<ProjectStep, StepState>> {
   const current = project.currentStep ?? 1;
   const completed = project.completedSteps ?? 0;
-  return Object.fromEntries(STEPS.map((s, i) => {
+  return Object.fromEntries(stepsOf(journeyOf(project)).map((s, i) => {
     const n = i + 1;
     return [s.id, n <= completed ? 'done' : n === current ? 'current' : 'upcoming'];
-  })) as Record<ProjectStep, StepState>;
+  })) as Partial<Record<ProjectStep, StepState>>;
 }
 
 /** Les statuts où un travail tourne (analyse, rédaction) : la page relit le projet en attendant. */

@@ -3,7 +3,7 @@ import type { QuestionAnswer, QuestionsState } from '../lib/questions';
 import type { InvitationsResult, PublicationState, ReviewerInvitation } from '../lib/publication';
 import type { ContextSectionKey, ContextSheet, DocumentRule, OfferInput } from '../lib/context';
 import type {
-  AnalysisQuota, DocumentPatch, DocumentTypeDef, ImportSummary,
+  AnalysisQuota, DocumentPatch, DocumentTypeDef, ImportSummary, Journey,
   OnboardingAnalysis, OnboardingDocument, OnboardingNotice, OnboardingProject, OnboardingProjectSummary,
 } from '../types';
 import type { AuditResponse } from '../lib/audit';
@@ -17,6 +17,7 @@ import type { OnboardingPlan, PlanComment, PlanContent, PlanQuota } from '../lib
 import type { BuildComment, BuildContent, BuildsMeta, OnboardingBuild } from '../lib/build';
 import type { PlanEditOp, PlanEditsState } from '../lib/planEdits';
 import type { PlanBoard } from '../lib/planBoard';
+import type { BaseImportState } from '../lib/baseImport';
 import type { ReviewArticle, ReviewState } from '../lib/review';
 import type { KnowledgeBaseCreation, KnowledgeBasePreview, LatestKnowledgeBaseCreation,
   BuildKnowledgeBaseCreation, BuildKnowledgeBasePreview, BuildKnowledgeBaseState } from '../lib/knowledgeBase';
@@ -42,6 +43,20 @@ export const onboardingApi = {
    * doublons écartés, illisibles, membres d'archive ignorés. Un fichier de premier niveau d'un
    * format non accepté fait refuser l'envoi (415 UNSUPPORTED_FORMAT), comme un plafond dépassé.
    */
+  // ── KD-20, parcours 1 « Intégrer ma base existante » ──
+  /** Choisir le parcours ; 409 JOURNEY_RESET_REQUIRED sans `reset` quand une base est déjà importée. */
+  setJourney: (projectId: string, journey: Journey, reset = false) =>
+    apiClient.patch<{ journey: Journey }>(`${BASE}/projects/${projectId}/journey`, reset ? { journey, reset: true } : { journey }),
+  /** La base importée (null : rien encore) et son plan. 503 BASE_IMPORT_UNAVAILABLE avant la migration 74. */
+  getBaseImport: (projectId: string) =>
+    apiClient.get<BaseImportState>(`${BASE}/projects/${projectId}/base`),
+  /** Un .md ou un .zip de .md ; 415 BASE_FORMAT, 403 NOTICE_NOT_ACCEPTED, 409 IMPORT_IN_PROGRESS / PLAN_VALIDATED. */
+  uploadBase: (projectId: string, file: File) => {
+    const form = new FormData();
+    form.append('file', file, file.name);
+    return apiClient.postForm<BaseImportState>(`${BASE}/projects/${projectId}/base`, form);
+  },
+
   uploadDocuments: (projectId: string, files: File[]) => {
     const form = new FormData();
     for (const f of files) form.append('files', f, f.name);
@@ -171,8 +186,9 @@ export const onboardingApi = {
   /** Fusionner avec un article : `intoArticleId` reste. */
   mergeBoardArticle: (projectId: string, planId: string, articleId: string, intoArticleId: string) =>
     apiClient.post<PlanBoard>(`${BASE}/projects/${projectId}/plans/${planId}/board/articles/${articleId}/merge`, { intoArticleId }),
-  splitBoardArticle: (projectId: string, planId: string, articleId: string) =>
-    apiClient.post<PlanBoard>(`${BASE}/projects/${projectId}/plans/${planId}/board/articles/${articleId}/split`, {}),
+  /** KD-20 : un article importé se sépare à un intertitre (`heading`, son rang dans `headings`). */
+  splitBoardArticle: (projectId: string, planId: string, articleId: string, heading?: number) =>
+    apiClient.post<PlanBoard>(`${BASE}/projects/${projectId}/plans/${planId}/board/articles/${articleId}/split`, heading === undefined ? {} : { heading }),
   /** 409 ARTICLE_HAS_ANSWERS sans `confirm` quand l'article porte une réponse de l'étape 3. */
   deleteBoardArticle: (projectId: string, planId: string, articleId: string, confirm = false) =>
     apiClient.delete<PlanBoard>(`${BASE}/projects/${projectId}/plans/${planId}/board/articles/${articleId}${confirm ? '?confirm=1' : ''}`),
@@ -187,8 +203,9 @@ export const onboardingApi = {
   acceptBoardSuggestion: (projectId: string, planId: string, categoryId: string, suggestionId: string) =>
     apiClient.post<PlanBoard>(`${BASE}/projects/${projectId}/plans/${planId}/board/categories/${categoryId}/suggestions/${suggestionId}/accept`, {}),
   /** « Valider le plan et rédiger les articles » (US 4.5) : 202, la rédaction lancée. */
+  /** KD-20 : un plan importé se valide sans rédaction (`build` null, la relecture est prête). */
   validatePlan: (projectId: string, planId: string) =>
-    apiClient.post<{ build: OnboardingBuild }>(`${BASE}/projects/${projectId}/plans/${planId}/validate`, {}),
+    apiClient.post<{ build: OnboardingBuild | null }>(`${BASE}/projects/${projectId}/plans/${planId}/validate`, {}),
 
   // ── Relecture (lot 5a, US 5.1 à 5.5) : chaque écriture rend la relecture entière ──
   /** 404 REVIEW_NOT_FOUND sans relecture (rédaction 0.3.0 ou avant, plan rouvert) ; 503 REVIEW_UNAVAILABLE avant la migration 70. */

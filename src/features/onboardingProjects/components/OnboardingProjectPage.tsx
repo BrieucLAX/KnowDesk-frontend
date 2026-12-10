@@ -21,10 +21,13 @@ import '../onboardingProjects.css';
 import { useAuthStore, selectOrganization, selectUserRole } from '../../../store/authStore';
 import { hasModule } from '../../../shared/lib/modules';
 import { CurrentUserContext } from './base/AuthorName';
-import { ArrowRight, Pencil } from 'lucide-react';
+import { ArrowRight, Pencil, Shuffle } from 'lucide-react';
+import { JourneyChoice, JOURNEY_LEAD, JOURNEY_TITLE } from './journey/JourneyChoice';
+import { BaseImportStep } from './journey/BaseImportStep';
+import { ImportedBaseView } from './journey/ImportedBaseView';
 import { ANALYSIS_POLL_MS } from '../lib/analysisStatus';
 import {
-  currentStepOf, nextStep, ProjectRefreshContext, RUNNING_STATUSES, stepOf, stepStates, STEPS, type ProjectStep,
+  currentStepOf, journeyOf, nextStep, ProjectRefreshContext, RUNNING_STATUSES, stepOf, stepsOf, stepStates, type ProjectStep,
 } from '../lib/steps';
 
 export type ProjectTab = ProjectStep;
@@ -51,6 +54,17 @@ interface OnboardingProjectPageProps {
  * du projet renvoyé par le back ; une seule action principale par écran, dans la barre d'action,
  * qui mène à l'étape suivante. Le même parcours vaut quel que soit le mode de l'audit.
  */
+/**
+ * « Changer de parcours » (KD-21) : dans le parcours 1 tant que la base n'est pas publiée ; dans le
+ * parcours 2 seulement à l'étape Documents, pour qu'un projet en cours ou publié ne soit jamais
+ * effacé d'un clic. Jamais avec un back d'avant KD-20 (pas de `journey`).
+ */
+export function canChangeJourney(project: OnboardingProject): boolean {
+  if (project.journey === undefined) return false;
+  if (project.journey === 'base') return project.status !== 'publie';
+  return (project.status ?? 'documents') === 'documents';
+}
+
 export function OnboardingProjectPage({
   projectId, tab: requested, validationId = null, knowledgeBase = false, onTabChange, onOpenValidation, onOpenKnowledgeBase, onOpenKnowledge, onBack,
 }: OnboardingProjectPageProps) {
@@ -68,6 +82,8 @@ export function OnboardingProjectPage({
   const [finHead, setFinHead] = useState<{ title: string; lead: string } | null>(null);
   /** Lot 3 (US 3.4) : « Modifier quand même » déjà confirmé ; l'étape 2 ne le redemande pas. */
   const [rulesConfirmed, setRulesConfirmed] = useState(false);
+  /** KD-20 (US 1) : « Changer de parcours » rouvre le choix ; un projet sans parcours l'affiche d'office. */
+  const [choosing, setChoosing] = useState(false);
   const currentUserId = useAuthStore(s => s.session?.user.id ?? null);
   const isAdmin = useAuthStore(selectUserRole) === 'admin';
   const organization = useAuthStore(selectOrganization);
@@ -110,10 +126,16 @@ export function OnboardingProjectPage({
 
   const back = { label: 'Mes projets', onClick: () => leave(onBack) };
   const eyebrow = `${organization?.name ?? project?.name ?? ''} · Base de connaissance`;
-  // Sans étape demandée, l'étape en cours du projet ; l'URL suit.
-  const tab: ProjectTab = requested ?? (project ? currentStepOf(project) : 'documents');
-  useEffect(() => { if (requested === null && project) onTabChange(currentStepOf(project)); }, [requested, project, onTabChange]);
-  const step = stepOf(tab);
+  // Sans étape demandée (ou une étape d'un autre parcours), l'étape en cours du projet ; l'URL suit.
+  const journey = project ? journeyOf(project) : 'documents';
+  const steps = stepsOf(journey);
+  const tab: ProjectTab = requested !== null && (!project || steps.some(s => s.id === requested))
+    ? requested : (project ? currentStepOf(project) : 'documents');
+  useEffect(() => {
+    if (!project || journeyOf(project) === null) return;
+    if (requested === null || !stepsOf(journeyOf(project)).some(s => s.id === requested)) onTabChange(currentStepOf(project));
+  }, [requested, project, onTabChange]);
+  const step = stepOf(tab, journey);
 
   if (missing) {
     return <div className="obp-page"><ParcoursHeader back={back} title="Projet introuvable" /></div>;
@@ -170,8 +192,28 @@ export function OnboardingProjectPage({
     );
   }
 
+  // KD-20 (US 1) : le choix du parcours, premier écran d'un nouveau projet.
+  if (journey === null || choosing) {
+    return (
+      <div className="obp-page">
+        <ParcoursHeader back={back} eyebrow={eyebrow} title={JOURNEY_TITLE} lead={JOURNEY_LEAD} />
+        <ActionBarHost fallback={null}>
+          <JourneyChoice
+            projectId={projectId} current={journey}
+            onCancel={journey === null ? undefined : () => setChoosing(false)}
+            onChosen={async (chosen, changed) => {
+              setChoosing(false);
+              if (changed) await reload();
+              onTabChange(changed ? stepsOf(chosen)[0].id : currentStepOf(project));
+            }}
+          />
+        </ActionBarHost>
+      </div>
+    );
+  }
+
   const states = stepStates(project);
-  const next = nextStep(tab);
+  const next = nextStep(tab, journey);
   const goTo = (id: ProjectTab) => { if (id !== tab) leave(() => onTabChange(id)); };
   // Une étape sans action principale à ce moment-là mène à l'étape suivante.
   const fallback = next && {
@@ -192,11 +234,11 @@ export function OnboardingProjectPage({
   return (
     <div className="obp-page">
       <div className="obp-parcours-top">
-        <ParcoursHeader back={back} eyebrow={eyebrow} title={tab === 'relecture' && finHead ? finHead.title : step.title}
+        <ParcoursHeader back={back} eyebrow={eyebrow} title={(tab === 'relecture' || tab === 'publication') && finHead ? finHead.title : step.title}
           lead={tab === 'cadrage' ? contextLead(project.documentsCount) : tab === 'audit' && questionsLead ? questionsLead
-            : tab === 'plan' && planLead ? planLead : tab === 'relecture' && finHead ? finHead.lead : step.lead} overlap />
+            : tab === 'plan' && planLead ? planLead : (tab === 'relecture' || tab === 'publication') && finHead ? finHead.lead : step.lead} overlap />
         <Stepper
-          items={STEPS.map(s => ({ id: s.id, label: s.label, icon: s.icon, state: states[s.id] }))}
+          items={steps.map(s => ({ id: s.id, label: s.label, icon: s.icon, state: states[s.id] ?? 'upcoming' }))}
           value={tab}
           onSelect={goTo}
           ariaLabel="Étapes du projet"
@@ -205,12 +247,28 @@ export function OnboardingProjectPage({
           <Button variant="ghost" size="sm" onClick={() => setRenaming(true)}>
             <Pencil size={16} aria-hidden="true" />Renommer le projet
           </Button>
+          {canChangeJourney(project) && (
+            <Button variant="ghost" size="sm" onClick={() => setChoosing(true)}>
+              <Shuffle size={16} aria-hidden="true" />Changer de parcours
+            </Button>
+          )}
         </div>
       </div>
       <CurrentUserContext.Provider value={currentUserId}>
       <ProjectRefreshContext.Provider value={reload}>
       <ActionBarHost fallback={fallback || null}>
       <div className="obp-tab" id="obp-step-panel" aria-label={step.label} role="region">
+        {journey === 'base' && tab === 'base' && <BaseImportStep projectId={projectId} onContinue={() => goTo('plan')} />}
+        {journey === 'base' && tab !== 'base' && (
+          <ImportedBaseView
+            projectId={projectId} view={tab === 'plan' ? 'plan' : 'articles'}
+            knowledgeEnabled={knowledgeEnabled} onOpenKnowledge={onOpenKnowledge}
+            onOpenPlan={() => onTabChange('plan')} onOpenArticles={() => onTabChange('relecture')} onGoToBase={() => onTabChange('base')}
+            onValidated={async () => { await reload(); onTabChange('relecture'); }}
+            onLead={tab === 'plan' ? setPlanLead : undefined} onHead={tab === 'plan' ? undefined : setFinHead}
+          />
+        )}
+        {journey !== 'base' && <>
         {tab === 'documents' && <DocumentsTab project={project} onChanged={reload} onContinue={() => goTo('cadrage')} />}
         {tab === 'cadrage' && (
           <ContextTab
@@ -234,6 +292,7 @@ export function OnboardingProjectPage({
         ))}
         {tab === 'plan' && <BaseTab {...baseProps} view="plan" onLead={setPlanLead} />}
         {tab === 'relecture' && <BaseTab {...baseProps} view="articles" onHead={setFinHead} />}
+        </>}
       </div>
       </ActionBarHost>
       </ProjectRefreshContext.Provider>

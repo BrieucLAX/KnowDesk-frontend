@@ -24,5 +24,8 @@
   },
   "suggestions": {
     "accepted": ["0.1.0"]
+  },
+  "imports": {
+    "accepted": ["0.1.0"]
   }
 }

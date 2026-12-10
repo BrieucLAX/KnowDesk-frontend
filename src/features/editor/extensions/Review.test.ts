@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { Editor } from '@tiptap/core';
 import { reviewEditorExtensions } from './Review';
 import { reviews } from '../../onboardingProjects/fixtures';
+import IMPORTED from '../../onboardingProjects/fixtures/base/relecture-base-importee.json';
 
 /**
  * Relecture (lot 5a) : l'éditeur garde l'encadré conseillers et les phrases à vérifier tels quels.
@@ -36,5 +37,15 @@ describe('Éditeur de la relecture : encadré conseillers et phrases à vérifie
   it('une marque garde son identifiant, à côté du gras et d\'un lien', () => {
     const html = '<p><mark data-phrase-id="a"><strong>Deux</strong> passages</mark> et <a href="https://exemple.fr">un lien</a>.</p>';
     expect(roundTrip(html)).toBe(html);
+  });
+
+  it('KD-20 : les images d\'une base importée restent dans le texte modifié', () => {
+    const withImages = Object.values(IMPORTED.articles).map(a => a.html).filter(h => h.includes('<img'));
+    expect(withImages.length).toBeGreaterThan(0);
+    for (const html of withImages) {
+      const srcs = [...html.matchAll(/<img src="([^"]+)"/g)].map(m => m[1]);
+      const out = roundTrip(html);
+      for (const src of srcs) expect(out).toContain(`src="${src}"`);
+    }
   });
 });

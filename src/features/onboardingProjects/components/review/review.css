@@ -178,3 +178,6 @@
 .rv-fin__step-n { font-size: 13px; font-weight: 700; color: var(--primary); }
 .rv-fin__step-title { font-weight: 600; }
 @media (max-width: 720px) { .rv-fin__steps { grid-template-columns: 1fr; } .rv-fin__card { padding: var(--space-6); } }
+
+/* KD-20 : une image d'une base importée, gardée par KnowDesk. */
+.rv-img { display: block; max-width: 100%; height: auto; margin: 8px 0; border-radius: var(--radius-sm); }

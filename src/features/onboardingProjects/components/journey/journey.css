@@ -1,0 +1,40 @@
+/* KD-20, US 1 : le choix du parcours (pétrole = choix de l'utilisateur). */
+.jc-cards {
+  display: grid; gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+.jc-card {
+  position: relative;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+  padding: 20px 24px;
+  text-align: left;
+  background: var(--neutral-0);
+  border: 1px solid var(--line); border-radius: var(--radius-lg);
+  cursor: pointer;
+  font: inherit; color: var(--ink);
+}
+.jc-card:hover { border-color: var(--brand-300); }
+.jc-card:focus-visible { outline: 2px solid var(--brand-600); outline-offset: 2px; }
+.jc-card--on { border-color: var(--brand-600); box-shadow: 0 0 0 1px var(--brand-600); background: var(--brand-50); }
+.jc-card__icon { color: var(--brand-600); }
+.jc-card__title { font-size: 16px; font-weight: 600; color: var(--neutral-900); }
+.jc-card__text { font-size: 14px; color: var(--neutral-700); line-height: 1.5; }
+.jc-card__check {
+  position: absolute; top: 16px; right: 16px;
+  display: inline-flex; padding: 4px;
+  border-radius: 999px; background: var(--brand-600); color: var(--neutral-0);
+}
+
+/* KD-20, US 2 : l'étape « Base existante ». */
+.bi-summary {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 16px 20px; margin-bottom: 16px;
+  background: var(--neutral-0);
+  border: 1px solid var(--line); border-radius: var(--radius-lg);
+}
+.bi-summary__title { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 16px; font-weight: 600; color: var(--neutral-900); }
+.bi-summary__icon { color: var(--brand-600); flex-shrink: 0; }
+.bi-summary__line { margin: 0; font-size: 14px; color: var(--ink); }
+.bi-ignored { margin: 0; padding-left: 20px; font-size: 13px; }
+.bi-ignored__path { word-break: break-all; }
+.bi-dropzone--small { padding-block: 16px; }

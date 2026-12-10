@@ -1,0 +1,7 @@
+{
+  "data": null,
+  "error": {
+    "code": "JOURNEY_RESET_REQUIRED",
+    "message": "Changer de parcours ? Ce que vous avez importé sera effacé."
+  }
+}

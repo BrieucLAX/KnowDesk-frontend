@@ -37,6 +37,12 @@ export interface BoardArticle {
   /** Réponses de l'étape 3 que porte cet article seul : la suppression prévient. */
   answersCount:   number;
   canSplit:       boolean;
+  /** KD-20, plan d'une base importée : article ou FAQ, découpe, intertitres où séparer, texte vide, début du texte. */
+  kind?:          'article' | 'faq';
+  cutByKnowdesk?: boolean;
+  headings?:      Array<{ index: number; title: string }>;
+  empty?:         boolean;
+  excerpt?:       string;
 }
 
 export interface BoardSuggestion {
@@ -74,6 +80,8 @@ export interface DiscardedPassage {
 export interface PlanBoard {
   planId:       string;
   generation:   number;
+  /** KD-20 : le plan d'une base importée (« Plan repris de votre base · modifiable »). */
+  imported?:    boolean;
   reviewStatus: 'propose' | 'valide';
   editable:     boolean;
   audiences:    string[];

@@ -7,7 +7,7 @@ import { Skeleton } from '../../../../shared/components/ui/Skeleton';
 import { ConfirmDialog } from '../../../../shared/components/ui/ConfirmDialog';
 import { ActionMenu, type ActionMenuItem } from '../../../../shared/components/ui/ActionMenu';
 import { ActionBarContent } from '../../../../shared/components/ui/ActionBar';
-import { ByYouBadge, KnowDeskBlock, KnowDeskMention } from '../../../../shared/components/ui/Origin';
+import { ByYouBadge, KnowDeskBadge, KnowDeskBlock, KnowDeskMention } from '../../../../shared/components/ui/Origin';
 import { useToast } from '../../../../shared/lib/useToast';
 import { usePolling } from '../../../../shared/lib/usePolling';
 import { getErrorMessage } from '../../../../shared/lib/apiErrors';
@@ -36,7 +36,7 @@ interface PlanBoardViewProps {
 type Work = () => Promise<PlanBoard>;
 
 /** Ce que l'écran garde le temps d'une action sur un article : un panneau sur place à la fois. */
-type Panel = { articleId: string; kind: 'rename' | 'move' | 'merge' | 'audience' };
+type Panel = { articleId: string; kind: 'rename' | 'move' | 'merge' | 'audience' | 'split' };
 
 /**
  * Étape 4 « Le plan de votre base » (lot 4, US 4.1 à 4.5, maquette Plan.dc.html), sur un plan
@@ -103,8 +103,12 @@ export function PlanBoardView({ projectId, planId, onLead, onValidated, onOpenAr
   if (board === null) return <><Skeleton className="obp-skeleton-block" /><ActionBarContent hidden /></>;
 
   const editable = board.editable;
-  const categories = board.categories;
-  const discarded = discardedLabel(board.discarded.count);
+  const imported = board.imported === true;
+  // KD-20 : les FAQ d'une base importée se rangent dans une section à part.
+  const isFaq = (a: BoardArticle) => imported && a.kind === 'faq';
+  const categories = board.categories.map(c => ({ ...c, articles: c.articles.filter(a => !isFaq(a)) }));
+  const faqGroups = board.categories.map(c => ({ ...c, articles: c.articles.filter(isFaq) })).filter(c => c.articles.length > 0);
+  const discarded = imported ? null : discardedLabel(board.discarded.count);
 
   const remove = async (article: BoardArticle, confirm: boolean) => {
     setBusy(true);
@@ -152,7 +156,7 @@ export function PlanBoardView({ projectId, planId, onLead, onValidated, onOpenAr
 
   return (
     <div className="pb">
-      <KnowDeskMention>Plan préparé par KnowDesk à partir de vos documents · modifiable</KnowDeskMention>
+      <KnowDeskMention>{imported ? 'Plan repris de votre base · modifiable' : 'Plan préparé par KnowDesk à partir de vos documents · modifiable'}</KnowDeskMention>
 
       {discarded && (
         <section className="pb-discarded" aria-label="Passages non repris">
@@ -196,18 +200,40 @@ export function PlanBoardView({ projectId, planId, onLead, onValidated, onOpenAr
       {/* Toutes les catégories ouvertes, sans repli (retours du test du 29/11). */}
       {categories.map(c => <CategorySection key={c.id} category={c} ctx={ctx} />)}
 
+      {faqGroups.length > 0 && (
+        <section className="pb-faq" aria-labelledby="pb-faq-title">
+          <h2 className="pb-faq__title" id="pb-faq-title">FAQ</h2>
+          <p className="pb-muted">Les questions et réponses de votre base, reprises une à une : elles rejoindront votre FAQ.</p>
+          {faqGroups.map(c => (
+            <div key={c.id} className="pb-faq__group">
+              <h3 className="pb-faq__cat">{c.name}</h3>
+              <ul className="pb-articles">
+                {c.articles.map((a, i) => <ArticleRow key={a.id} article={a} category={c} index={i} ctx={ctx} />)}
+              </ul>
+            </div>
+          ))}
+        </section>
+      )}
+
       {editable ? (
         <ActionBarContent note={board.launch.allowed
-          ? 'La rédaction prend quelques minutes. Vous pourrez encore ajouter ou supprimer des articles ensuite.'
+          ? (imported
+            ? 'Aucune rédaction : vos articles sont repris tels quels. Vous pourrez encore ajouter ou supprimer des articles ensuite.'
+            : 'La rédaction prend quelques minutes. Vous pourrez encore ajouter ou supprimer des articles ensuite.')
           : <span role="status">{board.launch.message}</span>}
         >
           <Button variant="primary" size="md" loading={validating} disabled={!board.launch.allowed || busy} onClick={() => { void validate(); }}>
-            Valider le plan et rédiger les articles
+            {imported ? 'Valider le plan et passer à la relecture' : 'Valider le plan et rédiger les articles'}
           </Button>
         </ActionBarContent>
       ) : (
-        <ActionBarContent note={board.reviewStatus === 'valide' ? 'Le plan est validé : la rédaction des articles est lancée.' : board.launch.message}>
-          {board.reviewStatus === 'valide' && <Button variant="primary" size="md" onClick={onOpenArticles}>Voir la rédaction</Button>}
+        <ActionBarContent note={board.reviewStatus === 'valide'
+          ? (imported ? 'Le plan est validé : vos articles sont prêts à relire.' : 'Le plan est validé : la rédaction des articles est lancée.')
+          : board.launch.message}
+        >
+          {board.reviewStatus === 'valide' && (
+            <Button variant="primary" size="md" onClick={onOpenArticles}>{imported ? 'Voir la relecture' : 'Voir la rédaction'}</Button>
+          )}
         </ActionBarContent>
       )}
 
@@ -290,7 +316,9 @@ function CategorySection({ category: c, ctx }: { category: BoardCategory; ctx: C
       {c.articles.length === 0 && (
         <p className="pb-cat__empty">
           {c.isNew
-            ? 'Cette catégorie est vide. Glissez-y des articles existants, ajoutez-en, ou laissez KnowDesk vous en suggérer.'
+            ? (ctx.board.imported
+              ? 'Cette catégorie est vide. Glissez-y des articles existants, ou ajoutez-en.'
+              : 'Cette catégorie est vide. Glissez-y des articles existants, ajoutez-en, ou laissez KnowDesk vous en suggérer.')
             : 'Cette catégorie ne contient plus d\'article.'}
         </p>
       )}
@@ -332,7 +360,7 @@ function CategorySection({ category: c, ctx }: { category: BoardCategory; ctx: C
 
       {adding && (
         <AddArticleForm
-          audiences={ctx.board.audiences} busy={busy}
+          audiences={ctx.board.audiences} busy={busy} imported={ctx.board.imported === true}
           onCancel={() => setAdding(false)}
           onAdd={async body => {
             if (await run(() => onboardingApi.addBoardArticle(projectId, planId, { categoryId: c.id, ...body }))) setAdding(false);
@@ -345,7 +373,7 @@ function CategorySection({ category: c, ctx }: { category: BoardCategory; ctx: C
           {!adding && (
             <button type="button" className="pb-link-btn" onClick={() => setAdding(true)}>+ Ajouter un article</button>
           )}
-          {c.isNew && suggestions?.status !== 'en_cours' && (
+          {c.isNew && !ctx.board.imported && suggestions?.status !== 'en_cours' && (
             <button type="button" className="pb-link-btn" disabled={busy}
               onClick={() => { void run(() => onboardingApi.suggestBoardArticles(projectId, planId, c.id)); }}
             >
@@ -364,7 +392,10 @@ function ArticleRow({ article: a, category, index, ctx }: { article: BoardArticl
   const [expanded, setExpanded] = useState(false);
   const { projectId, planId, board, editable, busy, run, panel, setPanel } = ctx;
   const shown = panel?.articleId === a.id ? panel.kind : null;
-  const line = sourcesLine(a);
+  const imported = board.imported === true;
+  const line = imported
+    ? (a.empty ? { text: 'À rédiger', tone: 'warning' as const } : { text: '', tone: 'muted' as const })
+    : sourcesLine(a);
   const close = () => setPanel(null);
   const panelId = useId();
 
@@ -375,8 +406,11 @@ function ArticleRow({ article: a, category, index, ctx }: { article: BoardArticl
       label: 'Fusionner avec un article…', onClick: () => setPanel({ articleId: a.id, kind: 'merge' }),
       hidden: board.categories.reduce((n, c) => n + c.articles.length, 0) < 2,
     },
-    { label: 'Séparer en deux articles', onClick: () => { void run(() => onboardingApi.splitBoardArticle(projectId, planId, a.id)); }, hidden: !a.canSplit },
-    { label: 'Changer le public', onClick: () => setPanel({ articleId: a.id, kind: 'audience' }) },
+    {
+      label: 'Séparer en deux articles', hidden: !a.canSplit,
+      onClick: () => (imported ? setPanel({ articleId: a.id, kind: 'split' }) : void run(() => onboardingApi.splitBoardArticle(projectId, planId, a.id))),
+    },
+    { label: 'Changer le public', onClick: () => setPanel({ articleId: a.id, kind: 'audience' }), hidden: imported && board.audiences.length === 0 },
     { type: 'separator' },
     { label: 'Supprimer l\'article', variant: 'danger', onClick: () => ctx.onRemove(a) },
   ];
@@ -404,7 +438,8 @@ function ArticleRow({ article: a, category, index, ctx }: { article: BoardArticl
               <span className="badge badge--secondary">{audienceLabel(a.audience)}</span>
               {a.origin === 'utilisateur' && <ByYouBadge />}
               {a.origin === 'knowdesk' && a.modifiedByUser && <ByYouBadge modified />}
-              <span className={cn(line.tone === 'warning' && 'badge badge--warning', line.tone === 'danger' && 'pb-danger')}>{line.text}</span>
+              {imported && a.cutByKnowdesk && <KnowDeskBadge>Découpé par KnowDesk</KnowDeskBadge>}
+              {line.text && <span className={cn(line.tone === 'warning' && 'badge badge--warning', line.tone === 'danger' && 'pb-danger')}>{line.text}</span>}
             </span>
           </span>
         </button>
@@ -435,6 +470,14 @@ function ArticleRow({ article: a, category, index, ctx }: { article: BoardArticl
           onSubmit={async into => { if (await run(() => onboardingApi.mergeBoardArticle(projectId, planId, a.id, into))) close(); }}
         />
       )}
+      {shown === 'split' && (
+        <ChoicePanel
+          label="Séparer à l'intertitre" submit="Séparer" busy={busy} onCancel={close}
+          help="La suite du texte, à partir de cet intertitre, devient un nouvel article qui porte son nom."
+          options={(a.headings ?? []).map(h => ({ value: String(h.index), label: h.title }))}
+          onSubmit={async value => { if (await run(() => onboardingApi.splitBoardArticle(projectId, planId, a.id, Number(value)))) close(); }}
+        />
+      )}
       {shown === 'audience' && (
         <ChoicePanel
           label="Public de l'article" submit="Enregistrer" busy={busy} onCancel={close}
@@ -444,7 +487,15 @@ function ArticleRow({ article: a, category, index, ctx }: { article: BoardArticl
         />
       )}
 
-      {expanded && (
+      {expanded && imported && (
+        <div className="pb-article__detail" id={panelId}>
+          <div className="pb-col">
+            <span className="pb-col__title">{a.kind === 'faq' ? 'Réponse' : 'Début du texte'}</span>
+            <p className="pb-muted">{a.empty ? 'Article vide : vous le rédigerez à la relecture.' : a.excerpt}</p>
+          </div>
+        </div>
+      )}
+      {expanded && !imported && (
         <div className="pb-article__detail" id={panelId}>
           <div className="pb-col">
             <span className="pb-col__title">Cet article répondra à</span>
@@ -559,8 +610,8 @@ function CategoryForm({ busy, onCreate, onCancel }: { busy: boolean; onCreate: (
   );
 }
 
-function AddArticleForm({ audiences, busy, onAdd, onCancel }: {
-  audiences: string[]; busy: boolean;
+function AddArticleForm({ audiences, busy, onAdd, onCancel, imported = false }: {
+  audiences: string[]; busy: boolean; imported?: boolean;
   onAdd: (body: { title: string; covers: string | null; audience: string | null }) => void | Promise<void>;
   onCancel: () => void;
 }) {
@@ -579,16 +630,20 @@ function AddArticleForm({ audiences, busy, onAdd, onCancel }: {
       <Input id={`${base}-titre`} label="Titre, formulé comme la question du client" value={title} maxLength={200} autoFocus
         placeholder="Par exemple : Comment résilier mon contrat ?" error={error ?? undefined}
         onChange={e => { setTitle(e.target.value); setError(null); }} />
-      <TextArea id={`${base}-couvrir`} label="Ce que l'article doit couvrir (facultatif)" value={covers} maxLength={2000}
-        placeholder="Par exemple : délais, frais, démarches en ligne" onChange={e => setCovers(e.target.value)} />
-      <div className="field">
+      {!imported && (
+        <TextArea id={`${base}-couvrir`} label="Ce que l'article doit couvrir (facultatif)" value={covers} maxLength={2000}
+          placeholder="Par exemple : délais, frais, démarches en ligne" onChange={e => setCovers(e.target.value)} />
+      )}
+      {audiences.length > 0 && <div className="field">
         <label htmlFor={`${base}-public`} className="field-label">Public</label>
         <Select id={`${base}-public`} size="lg" value={audience} onChange={e => setAudience(e.target.value)}>
           <option value="">{ALL_AUDIENCES}</option>
           {audiences.map(p => <option key={p} value={p}>{p}</option>)}
         </Select>
-      </div>
-      <p className="pb-muted">Nous cherchons ensuite les passages de vos documents qui répondent à cette question. L'article sera rédigé avec les autres.</p>
+      </div>}
+      <p className="pb-muted">{imported
+        ? 'L\'article est créé vide : vous le rédigerez à la relecture.'
+        : 'Nous cherchons ensuite les passages de vos documents qui répondent à cette question. L\'article sera rédigé avec les autres.'}</p>
       <div className="pb-form__actions">
         <Button type="button" variant="ghost" size="md" onClick={onCancel}>Annuler</Button>
         <Button type="submit" variant="primary" size="md" loading={busy}>Ajouter l'article</Button>

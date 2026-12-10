@@ -1,0 +1,22 @@
+{
+  "import": {
+    "id": "0aca88d4-6a5f-4e5b-9e4b-2604df8a6c25",
+    "filename": "ondine-eau-notion.zip",
+    "status": "succeeded",
+    "errorCode": null,
+    "createdAt": "2026-12-10T12:21:42.935Z",
+    "finishedAt": "2026-12-10T12:21:42.940Z",
+    "summary": {
+      "pages": 30,
+      "images": 5,
+      "ignored": [
+        {
+          "path": "Export Ondine Eau/Facturation et paiement d903e87e1f336b424eff06ef9ce2bf32/Grille tarifaire 2026.pdf",
+          "reason": "format"
+        }
+      ],
+      "emptyPages": 1
+    }
+  },
+  "planId": "5aa71214-86e8-42ac-9cd8-b484ec777015"
+}

@@ -46,6 +46,11 @@ export function ArticleText({ html, phrases, renderPhrase }: ArticleTextProps) {
       if (!phrase) return <React.Fragment key={key}>{children}</React.Fragment>;
       return <mark key={key} className="rv-verify" data-phrase-id={phrase.id}>{children}</mark>;
     }
+    if (tag === 'img') {
+      // KD-20 : une image d'une base importée, gardée par KnowDesk (adresse https seulement).
+      const src = el.getAttribute('src') ?? '';
+      return /^https:\/\//i.test(src) ? <img key={key} src={src} alt={el.getAttribute('alt') ?? ''} className="rv-img" /> : null;
+    }
     if (tag === 'a') {
       const href = el.getAttribute('href') ?? '';
       if (!SAFE_HREF.test(href)) return <React.Fragment key={key}>{children}</React.Fragment>;
