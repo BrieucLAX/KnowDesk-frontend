@@ -32,6 +32,8 @@ export interface BaseImport {
   createdAt:  string;
   finishedAt: string | null;
   summary:    BaseImportSummary | null;
+  /** KD-27 : pour un import Zendesk en échec, le message du back (quoi faire, sans parler de fichier). */
+  message?:   string | null;
 }
 
 /** KD-27 : la récupération d'un centre d'aide Zendesk (en cours, en échec, ou celle de l'import courant). */
@@ -109,6 +111,10 @@ export function emptyPagesLine(count: number): string | null {
 
 /** Message d'un import en échec : le back ne rend qu'un code, jamais le contenu. */
 export const IMPORT_FAILED_MESSAGE = 'L\'import n\'a pas abouti. Déposez de nouveau votre fichier ; si le problème persiste, '
+  + 'contactez votre interlocuteur KnowDesk.';
+
+/** KD-27 : un import Zendesk en échec, si le back ne donne pas son message (back d'avant). */
+export const ZENDESK_IMPORT_FAILED_MESSAGE = 'Relancez l\'import en ressaisissant la clé secrète du client OAuth ; si le problème persiste, '
   + 'contactez votre interlocuteur KnowDesk.';
 
 /** Une page plus longue que ce qu'un article garde (`page_too_large`). */

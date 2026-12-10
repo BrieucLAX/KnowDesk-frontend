@@ -1,11 +1,11 @@
 {
   "import": {
-    "id": "edf69a01-608b-4763-9d48-2d887177c5c6",
+    "id": "8d9b9bff-5b5a-45d6-9223-2b66e7ec6962",
     "filename": "Zendesk · ondine.zendesk.com",
     "status": "succeeded",
     "errorCode": null,
-    "createdAt": "2026-12-10T16:30:29.387Z",
-    "finishedAt": "2026-12-10T16:30:29.408Z",
+    "createdAt": "2026-12-10T17:20:14.593Z",
+    "finishedAt": "2026-12-10T17:20:14.603Z",
     "summary": {
       "pages": 31,
       "images": 2,
@@ -20,16 +20,17 @@
       "attached": [],
       "imagesNotKept": []
     },
-    "source": "zendesk"
+    "source": "zendesk",
+    "message": null
   },
-  "planId": "af10d1fb-4c13-4fde-b69e-4b5db5b0ab63",
+  "planId": "f88c0a7f-4458-4f21-9695-31a9feac4a3c",
   "zendesk": {
-    "id": "edf69a01-608b-4763-9d48-2d887177c5c6",
+    "id": "8d9b9bff-5b5a-45d6-9223-2b66e7ec6962",
     "status": "done",
     "errorCode": null,
     "subdomain": "ondine",
     "locale": "fr",
-    "createdAt": "2026-12-10T16:30:29.359Z",
+    "createdAt": "2026-12-10T17:20:14.553Z",
     "message": null,
     "counts": {
       "categories": 3,

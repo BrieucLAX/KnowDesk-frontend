@@ -2,12 +2,12 @@
   "import": null,
   "planId": null,
   "zendesk": {
-    "id": "77ab6e44-ad0b-421c-81f1-bd7dc7c38c00",
+    "id": "a6f518d8-dfd5-4098-a217-9f66cd9fda31",
     "status": "failed",
     "errorCode": "zendesk_auth",
     "subdomain": "ondine",
     "locale": "fr",
-    "createdAt": "2026-12-10T16:30:28.777Z",
+    "createdAt": "2026-12-10T17:20:13.207Z",
     "message": "Zendesk a refusé la connexion : vérifiez l'identifiant et la clé secrète du client OAuth.",
     "counts": null,
     "filesNotKept": []

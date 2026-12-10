@@ -16,6 +16,7 @@ import REFUSED from '../../fixtures/zendesk/zendesk-refus.json';
 import FORBIDDEN from '../../fixtures/zendesk/zendesk-refus-droits.json';
 import STARTED from '../../fixtures/zendesk/zendesk-demarre.json';
 import FAILED from '../../fixtures/zendesk/zendesk-echec.json';
+import PREPARATION_FAILED from '../../fixtures/zendesk/zendesk-preparation-echec.json';
 import IMPORTED from '../../fixtures/zendesk/zendesk-importee.json';
 
 /**
@@ -88,6 +89,18 @@ describe('KD-27 : importer depuis Zendesk', () => {
     api.getBaseImport.mockResolvedValue(clone<BaseImportState>(FAILED));
     render(<BaseImportStep projectId="p1" onContinue={() => {}} />);
     expect(await screen.findByRole('alert')).toHaveTextContent('L\'import depuis Zendesk n\'a pas abouti. Zendesk a refusé la connexion : vérifiez l\'identifiant et la clé secrète du client OAuth.');
+    fireEvent.click(screen.getByRole('radio', { name: 'Importer depuis Zendesk' }));
+    expect(screen.getByRole('button', { name: 'Se connecter' })).toBeInTheDocument();
+  });
+
+  it('test réel du 10/12 : préparation en échec après la lecture : message propre à Zendesk, jamais « fichier », le formulaire pour relancer', async () => {
+    api.getBaseImport.mockResolvedValue(clone<BaseImportState>(PREPARATION_FAILED));
+    render(<BaseImportStep projectId="p1" onContinue={() => {}} />);
+    const alert = await screen.findByRole('alert');
+    expect(alert).toHaveTextContent('L\'import depuis Zendesk n\'a pas abouti. Les articles ont bien été lus dans Zendesk');
+    expect(alert).toHaveTextContent('Relancez l\'import en ressaisissant la clé secrète du client OAuth');
+    expect(alert.textContent).not.toMatch(/fichier/i);
+    expect(screen.queryByText(/Déposez de nouveau votre fichier/)).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('radio', { name: 'Importer depuis Zendesk' }));
     expect(screen.getByRole('button', { name: 'Se connecter' })).toBeInTheDocument();
   });
