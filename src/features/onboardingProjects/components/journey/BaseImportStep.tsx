@@ -12,7 +12,7 @@ import { cn } from '../../../../shared/lib/cn';
 import { onboardingApi } from '../../api/onboardingApi';
 import {
   BASE_ACCEPT, BASE_FORMATS_TEXT, BASE_IMPORT_UNAVAILABLE, BASE_POLL_MS, baseSummaryLine, checkBaseFile, emptyPagesLine,
-  IGNORED_REASON_LABEL, IMPORT_FAILED_MESSAGE, PAGE_TOO_LARGE_MESSAGE, type BaseImportState,
+  attachedLine, IGNORED_REASON_LABEL, imagesNotKeptLine, IMPORT_FAILED_MESSAGE, indexPagesLine, PAGE_TOO_LARGE_MESSAGE, type BaseImportState,
 } from '../../lib/baseImport';
 import { useStatusSignal } from '../../lib/steps';
 import type { OnboardingNotice } from '../../types';
@@ -165,6 +165,24 @@ export function BaseImportStep({ projectId, onContinue }: BaseImportStepProps) {
             </ul>
           )}
           {empty && <p className="obp-muted">{empty}</p>}
+          {(summary.indexPages?.length ?? 0) > 0 && (
+            <SummaryList label={indexPagesLine(summary.indexPages!.length)} listLabel="Pages de sommaire non reprises">
+              {summary.indexPages!.map(t => <li key={t}>{t}</li>)}
+            </SummaryList>
+          )}
+          {(summary.attached?.length ?? 0) > 0 && (
+            <SummaryList label={attachedLine(summary.attached!.length)} listLabel="Passages rattachés à l'article précédent">
+              {summary.attached!.map((p, i) => <li key={i}><strong>{p.article}</strong> <span className="obp-muted">· « {p.excerpt} »</span></li>)}
+            </SummaryList>
+          )}
+          {(summary.imagesNotKept?.length ?? 0) > 0 && (
+            <SummaryList label={imagesNotKeptLine(summary.imagesNotKept!.length)} listLabel="Images non reprises"
+              help="Elles n'apparaissent pas dans les articles : ajoutez-les à la relecture si elles sont utiles.">
+              {summary.imagesNotKept!.map(i => (
+                <li key={`${i.page}-${i.target}`}><strong>{i.page}</strong> <span className="obp-muted bi-ignored__path">· {i.target}</span></li>
+              ))}
+            </SummaryList>
+          )}
         </section>
       )}
 
@@ -189,5 +207,26 @@ export function BaseImportStep({ projectId, onContinue }: BaseImportStepProps) {
         />
       )}
     </>
+  );
+}
+
+/** Une ligne de la synthèse, dépliable en sa liste (même présentation que les fichiers ignorés). */
+function SummaryList({ label, listLabel, help, children }: { label: string; listLabel: string; help?: string; children: React.ReactNode }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="bi-line">
+      <p className="bi-summary__line">
+        {label}.{' '}
+        <button type="button" className="obp-link" aria-expanded={open} onClick={() => setOpen(v => !v)}>
+          {open ? 'Masquer la liste' : 'Voir la liste'}
+        </button>
+      </p>
+      {open && (
+        <>
+          {help && <p className="obp-muted">{help}</p>}
+          <ul className="bi-ignored" aria-label={listLabel}>{children}</ul>
+        </>
+      )}
+    </div>
   );
 }

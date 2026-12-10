@@ -1,14 +1,15 @@
 {
-  "planId": "f933ee0d-5f70-424d-80ff-f5271287be3e",
+  "planId": "6a9e7916-b5bb-4d52-8e17-2bf25243a945",
   "generation": 1,
   "imported": true,
   "reviewStatus": "propose",
   "editable": true,
   "audiences": [],
   "summary": {
-    "total": 44,
-    "allAudiences": 44,
-    "byAudience": []
+    "total": 25,
+    "allAudiences": 25,
+    "byAudience": [],
+    "faqs": 15
   },
   "discarded": {
     "count": 0,
@@ -16,40 +17,18 @@
   },
   "categories": [
     {
-      "id": "bea7f780-0b60-495d-9a70-a0edb76bbe28",
+      "id": "08f1ce62-eac6-4832-9dd1-e2fdcc1c75b0",
       "name": "Abonnement et contrat",
       "position": 0,
       "origin": "knowdesk",
       "isNew": false,
       "modifiedByUser": false,
-      "articleCount": 7,
+      "articleCount": 6,
+      "faqCount": 0,
       "suggestions": null,
       "articles": [
         {
-          "id": "0884efe1-d912-4ab9-8bc3-2f16b10e6b91",
-          "title": "Abonnement et contrat",
-          "audience": null,
-          "questions": [
-            "Abonnement et contrat"
-          ],
-          "covers": null,
-          "origin": "knowdesk",
-          "originDetail": "base_existante",
-          "modifiedByUser": false,
-          "sourcesStatus": null,
-          "passagesCount": 0,
-          "documentsCount": 0,
-          "documents": [],
-          "answersCount": 0,
-          "canSplit": false,
-          "kind": "article",
-          "cutByKnowdesk": false,
-          "headings": [],
-          "empty": false,
-          "excerpt": "Tout ce qui concerne l'ouverture, la vie et la fin d'un abonnement. - [Ouvrir un abonnement](Abonnement%20et%20contrat%201bdd068dfc036569b021ea10bbface98/Ouvrir%20un%20abonnement%203b2e87c5745161e680d4b210572d4aa8.md) - [Résilier un abonnem"
-        },
-        {
-          "id": "5de1b038-8c12-49c2-8da2-2e66226a63eb",
+          "id": "09f2107a-6744-4788-b688-c4ab6b1ca379",
           "title": "Abonnement pour un professionnel",
           "audience": null,
           "questions": [
@@ -72,7 +51,7 @@
           "excerpt": "Un professionnel fournit son numéro SIRET. Les conditions sont celles des [Conditions générales](Conditions%20générales%20d12077abc2360292de242d37286f7496.md), sauf pour les volumes supérieurs à 6 000 m³ par an, traités par un interlocuteur"
         },
         {
-          "id": "b248a2e0-0774-4d54-bcfc-90d781f6b4f9",
+          "id": "6558a877-d3c8-4949-9017-dddd7d89ea98",
           "title": "Changer de titulaire",
           "audience": null,
           "questions": [
@@ -95,7 +74,7 @@
           "excerpt": "Le changement de titulaire se fait sans interruption de service. Le nouvel occupant fournit sa pièce de domicile et le relevé du jour."
         },
         {
-          "id": "4e3916b7-c54b-4f80-b3b1-df1013991cc9",
+          "id": "724ec07f-733b-41a2-9c71-c7c428c6aa66",
           "title": "Conditions générales",
           "audience": null,
           "questions": [
@@ -118,7 +97,7 @@
           "excerpt": "Les conditions générales s'appliquent à tous les abonnements. **Durée** : l'abonnement est conclu pour une durée indéterminée. **Responsabilité** : l'abonné garde le compteur accessible et le protège du gel."
         },
         {
-          "id": "0aba1a40-6842-43a4-a02c-90879d7bc3df",
+          "id": "bfc757d2-ba22-40e6-9e53-cc305a3967aa",
           "title": "Logement collectif",
           "audience": null,
           "questions": [
@@ -141,7 +120,7 @@
           "excerpt": "Dans un immeuble, chaque logement peut avoir son compteur individuel. À défaut, le syndic reçoit une facture unique pour l'immeuble."
         },
         {
-          "id": "f25b4872-1902-4e47-a91c-ca9e9e353f03",
+          "id": "43b27cf9-8f5b-47a8-83ba-f11e177130d7",
           "title": "Ouvrir un abonnement",
           "audience": null,
           "questions": [
@@ -164,7 +143,7 @@
           "excerpt": "Un abonnement s'ouvre au nom de l'occupant du logement. **Pièces à demander :** - une pièce justificative de domicile ; - le relevé du compteur le jour de l'arrivée ; - un RIB en cas de prélèvement. L'ouverture est faite sous 2 jours ouvrés"
         },
         {
-          "id": "89dd4d8f-6712-4389-8048-83a514ac3dfe",
+          "id": "495b3aaf-ad12-4a3b-b574-8b6a6b8bc616",
           "title": "Résilier un abonnement",
           "audience": null,
           "questions": [
@@ -189,40 +168,18 @@
       ]
     },
     {
-      "id": "db4a8929-b251-400e-970f-b6e3a66c4a1c",
+      "id": "8384260d-2634-4f6b-945e-f616799b02c8",
       "name": "Facturation et paiement",
       "position": 1,
       "origin": "knowdesk",
       "isNew": false,
       "modifiedByUser": false,
-      "articleCount": 8,
+      "articleCount": 7,
+      "faqCount": 0,
       "suggestions": null,
       "articles": [
         {
-          "id": "3829023f-74ae-42a0-93c2-14eeb981acec",
-          "title": "Facturation et paiement",
-          "audience": null,
-          "questions": [
-            "Facturation et paiement"
-          ],
-          "covers": null,
-          "origin": "knowdesk",
-          "originDetail": "base_existante",
-          "modifiedByUser": false,
-          "sourcesStatus": null,
-          "passagesCount": 0,
-          "documentsCount": 0,
-          "documents": [],
-          "answersCount": 0,
-          "canSplit": false,
-          "kind": "article",
-          "cutByKnowdesk": false,
-          "headings": [],
-          "empty": false,
-          "excerpt": "Les tarifs, la facture et le paiement. - [Tarifs 2026](Facturation%20et%20paiement%20d903e87e1f336b424eff06ef9ce2bf32/Tarifs%202026%20875b33b4c306416485d75cc71e3d789a.md) - [Lire sa facture](Facturation%20et%20paiement%20d903e87e1f336b424ef"
-        },
-        {
-          "id": "b1835c43-913e-4927-94ac-ae66b8003978",
+          "id": "97fc0b21-4dea-4050-a9db-0ada709f1c15",
           "title": "Contester une facture",
           "audience": null,
           "questions": [
@@ -245,7 +202,7 @@
           "excerpt": "La contestation est écrite et adressée dans les deux mois. Elle suspend le recouvrement jusqu'à la réponse. Consulter aussi [la procédure de médiation](Mediation%20ffffffffffffffffffffffffffffffff.md)."
         },
         {
-          "id": "cb37c794-99d8-4933-ac6e-91ccdaff3b41",
+          "id": "6547e15a-4551-4840-8db5-51ffb92a1c51",
           "title": "Difficultés de paiement",
           "audience": null,
           "questions": [
@@ -268,7 +225,7 @@
           "excerpt": "Un échéancier peut être proposé sur six mois au plus. Le conseiller oriente aussi vers les aides du fonds de solidarité logement."
         },
         {
-          "id": "258626ea-23c8-4ad6-bb6a-2f990525de9f",
+          "id": "6de4ee66-2378-49f4-b629-9cbed63bd8fc",
           "title": "Facture élevée",
           "audience": null,
           "questions": [
@@ -291,7 +248,7 @@
           "excerpt": "Avant toute vérification, demander à l'abonné de relever son compteur deux soirs de suite sans puiser d'eau : un écart indique une fuite. Voir [Fuite après compteur](../Interventions%20et%20compteur%2028c0442aba73075b6ef24d0708b74a1a/Fuite%"
         },
         {
-          "id": "4e57dbc0-3578-4f19-9087-9d4594ff04d6",
+          "id": "57bbc1a4-2db0-4413-9785-30f098ee310c",
           "title": "Lire sa facture",
           "audience": null,
           "questions": [
@@ -314,7 +271,7 @@
           "excerpt": "La facture présente la période, les relevés, le détail par élément et le total. ![Exemple de facture](facture-exemple.png) Les montants par m³ sont ceux des [Tarifs 2026](Tarifs%202026%20875b33b4c306416485d75cc71e3d789a.md)."
         },
         {
-          "id": "147acfe6-e2da-42c9-852c-eca68f9f1ec5",
+          "id": "7c9d099d-1a63-445d-a451-8f7eeb59446d",
           "title": "Mensualisation",
           "audience": null,
           "questions": [
@@ -337,7 +294,7 @@
           "excerpt": "La mensualisation répartit le montant annuel estimé sur dix mois. Une facture de régularisation est émise en fin d'année."
         },
         {
-          "id": "279ab0e7-8812-4e59-8536-3c302ee2f058",
+          "id": "fd63b407-1eb6-4995-bfb4-7515fae9c60e",
           "title": "Moyens de paiement",
           "audience": null,
           "questions": [
@@ -360,7 +317,7 @@
           "excerpt": "Sont acceptés : - le prélèvement automatique ; - la carte bancaire dans l'espace client ; - le virement ; - le chèque, à l'ordre d'Ondine Eau."
         },
         {
-          "id": "ca5f4510-8866-463d-ad66-3ad1f6cae957",
+          "id": "8a7e764f-1547-4b1c-b108-f4515ee3dd51",
           "title": "Tarifs 2026",
           "audience": null,
           "questions": [
@@ -385,40 +342,18 @@
       ]
     },
     {
-      "id": "9390584a-0102-45bd-aa70-b9e28cb0a627",
+      "id": "e1f44d4b-ed98-43bd-8380-07eb0373d2dc",
       "name": "Interventions et compteur",
       "position": 2,
       "origin": "knowdesk",
       "isNew": false,
       "modifiedByUser": false,
-      "articleCount": 8,
+      "articleCount": 7,
+      "faqCount": 0,
       "suggestions": null,
       "articles": [
         {
-          "id": "26759a80-f0fb-4125-b00d-6393f7ed655f",
-          "title": "Interventions et compteur",
-          "audience": null,
-          "questions": [
-            "Interventions et compteur"
-          ],
-          "covers": null,
-          "origin": "knowdesk",
-          "originDetail": "base_existante",
-          "modifiedByUser": false,
-          "sourcesStatus": null,
-          "passagesCount": 0,
-          "documentsCount": 0,
-          "documents": [],
-          "answersCount": 0,
-          "canSplit": false,
-          "kind": "article",
-          "cutByKnowdesk": false,
-          "headings": [],
-          "empty": false,
-          "excerpt": "Les interventions sur le réseau et le compteur. - [Pose d’un compteur](Interventions%20et%20compteur%2028c0442aba73075b6ef24d0708b74a1a/Pose%20d’un%20compteur%20b2f979abf2d5b119387aefa9716805d6.md) - [Relever son compteur](Interventions%20e"
-        },
-        {
-          "id": "ac90c8c5-1441-4183-b90f-e0c9fd6dea5e",
+          "id": "6faf85d5-545e-48df-a5da-26014af00357",
           "title": "Coupure d'eau programmée",
           "audience": null,
           "questions": [
@@ -441,7 +376,7 @@
           "excerpt": "Les coupures programmées sont annoncées 48 heures à l'avance par affichage et par message aux abonnés concernés."
         },
         {
-          "id": "29743b70-0274-48f3-aa51-1bb140e54457",
+          "id": "2c7d7dfd-3a32-4dc3-b832-de7c33c54c04",
           "title": "Fuite après compteur",
           "audience": null,
           "questions": [
@@ -464,7 +399,7 @@
           "excerpt": "Une fuite après compteur relève de la partie privée. Sur justificatif de réparation, l'abonné peut obtenir un écrêtement de sa facture."
         },
         {
-          "id": "a3c2509f-3bed-45d7-bf6e-117be57f031a",
+          "id": "65f1c7ab-ecf3-4e84-8e0c-519a8f9acaba",
           "title": "Fuite sur la voie publique",
           "audience": null,
           "questions": [
@@ -487,7 +422,7 @@
           "excerpt": "Une fuite sur la voie publique est signalée par téléphone, à tout moment. Elle est traitée en priorité, dans les 4 heures."
         },
         {
-          "id": "44155fee-9334-4280-a40e-5e182451ddaf",
+          "id": "40def5a4-66c5-4f38-b637-9d6ab48a465b",
           "title": "Pose d’un compteur",
           "audience": null,
           "questions": [
@@ -507,10 +442,10 @@
           "cutByKnowdesk": false,
           "headings": [],
           "empty": false,
-          "excerpt": "La pose d'un compteur neuf est programmée sous 10 jours ouvrés. Le technicien doit accéder au regard. ![Regard de compteur](regard.png)"
+          "excerpt": "La pose d'un compteur neuf est programmée sous 10 jours ouvrés. Le technicien doit accéder au regard. ![Regard de compteur](regard.png) Plan du réseau du quartier : ![Plan du réseau](https://images.ondine-eau.example/plan-reseau.png)"
         },
         {
-          "id": "cf2f9d2f-98b6-4ab7-82b9-2a045ebc0c1a",
+          "id": "d0f5ab3d-77e7-437f-a76b-ad1fbe7718df",
           "title": "Protéger son compteur du gel",
           "audience": null,
           "questions": [
@@ -530,10 +465,10 @@
           "cutByKnowdesk": false,
           "headings": [],
           "empty": false,
-          "excerpt": "Isoler le compteur avec une matière qui ne retient pas l'humidité. ![Compteur isolé](gel.png)"
+          "excerpt": "Isoler le compteur avec une matière qui ne retient pas l'humidité. <aside> 💡 Un compteur gelé ne se dégèle jamais à l'eau bouillante : l'abonné appelle le service client. </aside> ![Compteur isolé](gel.png)"
         },
         {
-          "id": "47fce00f-fa90-43c5-a733-ebef59dccede",
+          "id": "01192cde-0bf1-4f46-a195-f19ceb5ac7ee",
           "title": "Qualité de l'eau",
           "audience": null,
           "questions": [
@@ -556,7 +491,7 @@
           "excerpt": "L'eau est contrôlée chaque jour. Un léger goût de chlore est normal et garantit sa qualité."
         },
         {
-          "id": "7ec700e2-f5d7-4593-aad0-e9f7a0322069",
+          "id": "0dd3eefc-c1fc-4e89-8723-4ec16ce12929",
           "title": "Relever son compteur",
           "audience": null,
           "questions": [
@@ -581,40 +516,18 @@
       ]
     },
     {
-      "id": "35835d1a-0758-42fa-854a-016b417983ab",
+      "id": "9b76444d-c0f2-48b4-b442-9126d0ed46e7",
       "name": "Service client",
       "position": 3,
       "origin": "knowdesk",
       "isNew": false,
       "modifiedByUser": false,
-      "articleCount": 21,
+      "articleCount": 5,
+      "faqCount": 15,
       "suggestions": null,
       "articles": [
         {
-          "id": "53b244c4-c015-4b86-852c-9344970eda7a",
-          "title": "Service client",
-          "audience": null,
-          "questions": [
-            "Service client"
-          ],
-          "covers": null,
-          "origin": "knowdesk",
-          "originDetail": "base_existante",
-          "modifiedByUser": false,
-          "sourcesStatus": null,
-          "passagesCount": 0,
-          "documentsCount": 0,
-          "documents": [],
-          "answersCount": 0,
-          "canSplit": false,
-          "kind": "article",
-          "cutByKnowdesk": false,
-          "headings": [],
-          "empty": false,
-          "excerpt": "Accueil, horaires et réclamations. - [Questions fréquentes](Service%20client%208ac0fe0436139eae7f618955641cd8c3/Questions%20fréquentes%205b6a9abe3ca9c7c4ce05febfdeb125a6.md) - [Horaires et contacts](Service%20client%208ac0fe0436139eae7f6189"
-        },
-        {
-          "id": "39d4e0fe-4455-47fb-ab7f-522226abd13d",
+          "id": "ab68f431-597a-48b1-a161-7b6e304aa413",
           "title": "Accessibilité",
           "audience": null,
           "questions": [
@@ -637,7 +550,7 @@
           "excerpt": "Un abonné sourd ou malentendant peut joindre le service client par messagerie écrite depuis l'espace client, aux mêmes horaires."
         },
         {
-          "id": "ec11552f-61fc-4cf8-824a-5d4f1928168e",
+          "id": "4446e1c8-5365-4240-b2f1-7ee16a77bc0a",
           "title": "Accueil téléphonique",
           "audience": null,
           "questions": [
@@ -660,7 +573,7 @@
           "excerpt": "Se présenter, reformuler la demande, vérifier l'identité de l'abonné avant toute information sur son contrat."
         },
         {
-          "id": "ddc24fbb-8a44-4d4e-bd4d-c327e6d6d5e4",
+          "id": "0a39a51e-d90e-41fb-8f4a-0d459fa21fdb",
           "title": "Horaires et contacts",
           "audience": null,
           "questions": [
@@ -680,10 +593,10 @@
           "cutByKnowdesk": false,
           "headings": [],
           "empty": false,
-          "excerpt": "Le service client répond du lundi au vendredi, de 8 h à 18 h. L'espace client est ouvert à tout moment."
+          "excerpt": "Le service client répond du lundi au vendredi, de 8 h à 18 h. L'espace client est ouvert à tout moment. ![Logo Ondine Eau](logo-ondine.png)"
         },
         {
-          "id": "fe12f9a6-0d59-44b0-a6fa-82387f0ebb7d",
+          "id": "a5fb2f3f-0557-4aca-9a3e-977c8fb456b2",
           "title": "Questions fréquentes",
           "audience": null,
           "questions": [
@@ -706,7 +619,7 @@
           "excerpt": "Les réponses ci-dessous peuvent être lues telles quelles à l'abonné."
         },
         {
-          "id": "1ea0ca3e-facf-4d92-8b6b-64748cfb81be",
+          "id": "f7f76351-2eb1-46d9-8e61-873be49a14f2",
           "title": "Comment ouvrir un abonnement ?",
           "audience": null,
           "questions": [
@@ -729,7 +642,7 @@
           "excerpt": "Depuis l'espace client ou par téléphone, avec le relevé du compteur et une pièce justificative de domicile."
         },
         {
-          "id": "e609e819-e0f6-4486-a9d8-e07f0fc1fae3",
+          "id": "8aeb0a0f-4c8b-42ba-8d00-e0096ea67f21",
           "title": "Quel est le délai d'ouverture ?",
           "audience": null,
           "questions": [
@@ -752,7 +665,7 @@
           "excerpt": "L'abonnement est ouvert sous 2 jours ouvrés lorsque le compteur est déjà posé."
         },
         {
-          "id": "94ff59ad-779f-4bdc-a0cd-cde136418d28",
+          "id": "d8081c48-09af-4949-9e70-259a3be264f1",
           "title": "Faut-il être présent à l'ouverture ?",
           "audience": null,
           "questions": [
@@ -775,7 +688,7 @@
           "excerpt": "Non, sauf si le compteur est inaccessible ou si un technicien doit le poser."
         },
         {
-          "id": "3945ebab-767a-4b3d-b444-22a9ce5efcf9",
+          "id": "09ed64c9-a81b-4e57-b1e4-138ec8f3fd09",
           "title": "Comment résilier mon abonnement ?",
           "audience": null,
           "questions": [
@@ -798,7 +711,7 @@
           "excerpt": "Par courrier, par téléphone ou depuis l'espace client, au plus tard le jour du départ."
         },
         {
-          "id": "e2d4f9a8-7516-480c-8878-3a19f03db347",
+          "id": "26758dc3-efb4-4e6e-b123-e769530fad1e",
           "title": "Des frais sont-ils dus à la résiliation ?",
           "audience": null,
           "questions": [
@@ -821,7 +734,7 @@
           "excerpt": "Aucun frais n'est facturé ; seule la consommation jusqu'au relevé de départ est due."
         },
         {
-          "id": "bba08657-2370-4cdc-b724-e76e62956c98",
+          "id": "50ceae7b-57d8-466f-84c6-a6871ae4c3ec",
           "title": "Quand ma facture est-elle émise ?",
           "audience": null,
           "questions": [
@@ -844,7 +757,7 @@
           "excerpt": "Deux fois par an, en mars et en septembre, sur la base d'un relevé réel ou estimé."
         },
         {
-          "id": "310af7f8-79f9-4d71-8b5c-76e09a0d254a",
+          "id": "acdf6e94-3f70-41a9-87d1-64201220f73f",
           "title": "Puis-je être mensualisé ?",
           "audience": null,
           "questions": [
@@ -867,7 +780,7 @@
           "excerpt": "Oui, la mensualisation se demande à tout moment ; elle démarre le mois suivant."
         },
         {
-          "id": "730d42b4-4474-4778-9577-faf99e8fca79",
+          "id": "63a43ded-a21d-42c0-aa6b-74b574dae188",
           "title": "Quels moyens de paiement sont acceptés ?",
           "audience": null,
           "questions": [
@@ -890,7 +803,7 @@
           "excerpt": "Le prélèvement, la carte bancaire en ligne, le virement et le chèque."
         },
         {
-          "id": "7759d3fb-6081-44dc-872b-b02b38a80957",
+          "id": "e8106777-7c1f-4034-b4b4-d235d64f485f",
           "title": "Que faire en cas de facture élevée ?",
           "audience": null,
           "questions": [
@@ -913,7 +826,7 @@
           "excerpt": "Relever le compteur, vérifier l'absence de fuite, puis demander une vérification."
         },
         {
-          "id": "ab2b11f6-742f-49a4-8785-0fcffe36a698",
+          "id": "5af834bd-4685-47d4-8a6c-925436798633",
           "title": "Comment signaler une fuite ?",
           "audience": null,
           "questions": [
@@ -936,7 +849,7 @@
           "excerpt": "Par téléphone, à tout moment : une fuite sur la voie publique est traitée en priorité."
         },
         {
-          "id": "6def2c34-afb8-40cf-98db-6e085af92886",
+          "id": "ae021fe9-d55f-4f65-a94a-104df7f552b7",
           "title": "Qui répare une fuite après le compteur ?",
           "audience": null,
           "questions": [
@@ -959,7 +872,7 @@
           "excerpt": "La partie privée, après le compteur, relève du propriétaire ou de l'occupant."
         },
         {
-          "id": "7b135c2c-9ec5-47f9-9c58-477dc92cc85a",
+          "id": "8d2d4f08-63c0-421b-8f77-32f246716f2b",
           "title": "Mon eau a un goût de chlore, est-ce normal ?",
           "audience": null,
           "questions": [
@@ -982,7 +895,7 @@
           "excerpt": "Oui, un léger goût de chlore garantit la qualité ; le laisser s'évaporer au frais."
         },
         {
-          "id": "1cf66fb1-8673-4c74-83fb-302e865cca9c",
+          "id": "b986ff4d-951d-4485-8327-507d5226fd0b",
           "title": "Comment connaître la dureté de l'eau ?",
           "audience": null,
           "questions": [
@@ -1005,7 +918,7 @@
           "excerpt": "Elle figure sur la page *Qualité de l'eau* de l'espace client, par commune."
         },
         {
-          "id": "c8361ac0-30ac-480c-8114-b9b33de27762",
+          "id": "dc15c348-8a86-41ac-b85d-c69387cc672a",
           "title": "Puis-je contester une facture ?",
           "audience": null,
           "questions": [
@@ -1028,7 +941,7 @@
           "excerpt": "Oui, par écrit dans les deux mois ; la demande suspend le recouvrement."
         },
         {
-          "id": "39071621-dd65-43f9-b05b-9d0cb6628891",
+          "id": "47479d07-4f9f-4d9d-96ed-46389d437724",
           "title": "Comment joindre le service client ?",
           "audience": null,
           "questions": [
@@ -1051,7 +964,7 @@
           "excerpt": "Du lundi au vendredi de 8 h à 18 h par téléphone, ou à tout moment par l'espace client."
         },
         {
-          "id": "706ecb15-7ced-47ec-8167-a6678166c845",
+          "id": "e0b1d4d6-6042-489b-a022-47488588873a",
           "title": "Traiter une réclamation",
           "audience": null,
           "questions": [

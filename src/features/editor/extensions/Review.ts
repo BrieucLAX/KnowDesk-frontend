@@ -2,6 +2,7 @@ import { Mark, Node, mergeAttributes, type Extensions } from '@tiptap/core';
 import { StarterKit } from '@tiptap/starter-kit';
 import { Link } from '@tiptap/extension-link';
 import { Image } from '@tiptap/extension-image';
+import { Callout } from './Callout';
 import { Placeholder } from '@tiptap/extension-placeholder';
 import { Table } from '@tiptap/extension-table';
 import { TableRow } from '@tiptap/extension-table-row';
@@ -112,6 +113,9 @@ export function reviewEditorExtensions(placeholder?: string): Extensions {
     // KD-20 : les images d'une base importée restent dans le texte quand on le modifie ; aucun
     // bouton pour en ajouter (le back ne garde que celles déjà dans l'article).
     Image.configure({ inline: false, HTMLAttributes: { class: null } }),
+    // KD-20 : l'encadré d'une base importée (encadré Notion) reste un encadré quand on modifie le
+    // texte ; aucun bouton pour en ajouter (le back ne le garde que pour une base importée).
+    Callout,
     Table.configure({ resizable: false }),
     TableRow,
     TableHeader,

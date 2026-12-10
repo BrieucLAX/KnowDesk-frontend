@@ -20,15 +20,21 @@ const TAGS: Readonly<Record<string, string>> = {
 };
 const SAFE_HREF = /^(https?:|mailto:)/i;
 const isAdvisors = (el: Element) => el.tagName.toLowerCase() === 'div' && el.getAttribute('data-type') === 'conseillers';
+const isCallout = (el: Element) => el.tagName.toLowerCase() === 'div' && el.getAttribute('data-type') === 'callout';
+const CALLOUTS = new Set(['info', 'success', 'warning', 'danger']);
+/** KD-20 : un lien vers une autre page d'une base importée (`#kd-page-<clé>`). */
+const PAGE_HREF = /^#kd-page-([A-Za-z0-9_]{1,64})$/;
 
 interface ArticleTextProps {
   html:         string;
   phrases:      readonly ReviewPhrase[];
   /** La bulle d'une phrase à vérifier, sous son bloc ; null pour rien. */
   renderPhrase: (phrase: ReviewPhrase) => React.ReactNode;
+  /** KD-20 : un lien vers une autre page de la base importée (sa clé) ; sans lui, le lien reste un texte stylé. */
+  onPageLink?:  (pageKey: string) => void;
 }
 
-export function ArticleText({ html, phrases, renderPhrase }: ArticleTextProps) {
+export function ArticleText({ html, phrases, renderPhrase, onPageLink }: ArticleTextProps) {
   const nodes = useMemo(() => Array.from(new DOMParser().parseFromString(html, 'text/html').body.childNodes), [html]);
   const pending = new Map(phrases.filter(p => p.status === 'a_verifier').map(p => [p.id, p]));
 
@@ -50,6 +56,17 @@ export function ArticleText({ html, phrases, renderPhrase }: ArticleTextProps) {
       // KD-20 : une image d'une base importée, gardée par KnowDesk (adresse https seulement).
       const src = el.getAttribute('src') ?? '';
       return /^https:\/\//i.test(src) ? <img key={key} src={src} alt={el.getAttribute('alt') ?? ''} className="rv-img" /> : null;
+    }
+    if (isCallout(el)) {
+      // KD-20 : l'encadré d'un article (un encadré Notion importé), comme dans l'article publié.
+      const variant = el.getAttribute('data-callout') ?? 'info';
+      return <div key={key} className="rv-callout" data-callout={CALLOUTS.has(variant) ? variant : 'info'}>{blocks(Array.from(el.childNodes))}</div>;
+    }
+    if (tag === 'a' && PAGE_HREF.test(el.getAttribute('href') ?? '')) {
+      const pageKey = PAGE_HREF.exec(el.getAttribute('href') ?? '')![1];
+      return onPageLink
+        ? <a key={key} href={`#kd-page-${pageKey}`} className="rv-link" onClick={e => { e.preventDefault(); onPageLink(pageKey); }}>{children}</a>
+        : <span key={key} className="rv-link">{children}</span>;
     }
     if (tag === 'a') {
       const href = el.getAttribute('href') ?? '';

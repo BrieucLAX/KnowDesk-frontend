@@ -154,8 +154,13 @@ describe('US 2 (KD-22) : importer une base en Markdown', () => {
     render(<BaseImportStep projectId="p1" onContinue={onContinue} />);
     expect(await screen.findByText(/30 pages importées · 5 images · 1 fichier ignoré/)).toBeInTheDocument();
     expect(screen.getByText('1 page vide n\'a pas été reprise.')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Voir la liste' }));
+    fireEvent.click(screen.getAllByRole('button', { name: 'Voir la liste' })[0]);
     expect(within(screen.getByRole('list', { name: 'Fichiers ignorés' })).getByText(/Grille tarifaire 2026\.pdf/)).toBeInTheDocument();
+    // Retours du 10/12 : pages de sommaire non reprises, image d'un autre site non reprise, chacune avec sa liste.
+    expect(screen.getByText(/4 pages de sommaire non reprises/)).toBeInTheDocument();
+    expect(screen.getByText(/1 image non reprise/)).toBeInTheDocument();
+    fireEvent.click(within(screen.getByText(/1 image non reprise/).closest('p')!).getByRole('button', { name: 'Voir la liste' }));
+    expect(within(screen.getByRole('list', { name: 'Images non reprises' })).getByText(/plan-reseau\.png/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /Continuer vers le plan/ }));
     expect(onContinue).toHaveBeenCalled();
   });
@@ -221,6 +226,38 @@ describe('US 4 (KD-24) : le plan repris de la base', () => {
   });
 });
 
+describe('retours du porteur du 10/12', () => {
+  it('point 1 et 4 : le plan compte articles et questions à part, et ne parle pas de rédaction', async () => {
+    api.getPlanBoard.mockResolvedValue(clone<PlanBoard>(PLAN));
+    const onLead = vi.fn();
+    render(<PlanBoardView projectId="p1" planId={PLAN.planId} onLead={onLead} onValidated={() => {}} onOpenArticles={() => {}} />);
+    expect(await screen.findByText('25 articles pour tous les publics · 15 questions')).toBeInTheDocument();
+    await waitFor(() => expect(onLead).toHaveBeenCalledWith(
+      '25 articles et 15 questions répartis en 4 catégories, repris de votre base. '
+      + 'Renommez, déplacez ou fusionnez-les si besoin, puis validez le plan pour passer à la relecture.',
+    ));
+    expect(screen.getByRole('region', { name: /Service client/ })).toHaveTextContent('5 articles · 15 questions');
+    expect(document.body.textContent).not.toMatch(/rédig/i);
+  });
+
+  it('point 1 et 5 : la relecture compte à part ; un lien vers une autre page se voit et ouvre son article ; l\'encadré se voit', async () => {
+    api.getReview.mockResolvedValue(clone<ReviewState>(REVIEW));
+    api.getPublication.mockResolvedValue({ ...clone<PublicationState>(PUBLISHED), creation: null, summary: null,
+      launch: { allowed: true, code: null, message: null } } as unknown as PublicationState);
+    render(<ReviewView projectId="p1" planId={REVIEW.planId} fallback={null} onGoToClarify={() => {}} onOpenPlan={() => {}} />);
+    expect(await screen.findByText('0 article relu sur 25 · 0 question relue sur 15')).toBeInTheDocument();
+    expect(screen.getByText(/25 articles non relus seront signalés/)).toBeInTheDocument();
+    const list = screen.getByRole('complementary', { name: 'Articles' });
+    fireEvent.click(within(list).getByRole('button', { name: /^Lire sa facture/ }));
+    const link = await screen.findByRole('link', { name: 'Tarifs 2026' });
+    expect(link).toHaveClass('rv-link');
+    fireEvent.click(link);
+    expect(await screen.findByRole('heading', { level: 2, name: 'Tarifs 2026' })).toBeInTheDocument();
+    fireEvent.click(within(list).getByRole('button', { name: /^Protéger son compteur du gel/ }));
+    await waitFor(() => expect(document.querySelector('.rv-callout')).toHaveTextContent('Un compteur gelé ne se dégèle jamais'));
+  });
+});
+
 describe('US 5 et 6 (KD-25, KD-26) : relecture et publication', () => {
   it('relecture : « Repris de votre base », images, aucune phrase à vérifier ; FAQ dans sa section', async () => {
     api.getReview.mockResolvedValue(clone<ReviewState>(REVIEW));
@@ -256,6 +293,6 @@ describe('US 5 et 6 (KD-25, KD-26) : relecture et publication', () => {
     const onHead = vi.fn();
     render(<ReviewView projectId="p1" planId={REVIEW.planId} fallback={null} onGoToClarify={() => {}} onOpenPlan={() => {}} onHead={onHead} />);
     expect(await screen.findByText(/15 questions rejoignent votre FAQ/)).toBeInTheDocument();
-    await waitFor(() => expect(onHead).toHaveBeenCalledWith(expect.objectContaining({ lead: expect.stringContaining('29 articles') })));
+    await waitFor(() => expect(onHead).toHaveBeenCalledWith(expect.objectContaining({ lead: expect.stringContaining('25 articles') })));
   });
 });

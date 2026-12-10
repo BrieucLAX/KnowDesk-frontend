@@ -70,7 +70,8 @@ interface RichTextEditorProps {
    * `review` : l'éditeur de la relecture (lot 5a), barre réduite à gras, italique, liste, lien et, depuis le lot 5b, « Réservé aux conseillers » ;
    * il garde l'encadré « Réservé aux conseillers » et les phrases à vérifier (`extensions/Review.ts`).
    */
-  toolbar?: 'full' | 'review';
+  /** `faq` (KD-20) : la réponse en HTML d'une FAQ importée ; l'éditeur de la relecture, sans « Réservé aux conseillers ». */
+  toolbar?: 'full' | 'review' | 'faq';
 }
 
 /**
@@ -92,7 +93,7 @@ export function RichTextEditor({
   value, onChange, placeholder, readOnly, labelledBy, onViewArticle,
   articleId, onBeforeImageUpload, imageUploadPath, toolbar = 'full',
 }: RichTextEditorProps) {
-  const review = toolbar === 'review';
+  const review = toolbar === 'review' || toolbar === 'faq';
   const [showLinkModal, setShowLinkModal] = useState(false);
   // Drapeau pour ne pas pousser onChange en boucle quand le parent updatera value.
   const isInternalUpdate = useRef(false);
@@ -270,7 +271,7 @@ export function RichTextEditor({
   return (
     <>
       <div className="rte">
-        {!readOnly && review && <ReviewToolbar editor={editor} onLinkClick={() => setShowLinkModal(true)} />}
+        {!readOnly && review && <ReviewToolbar editor={editor} onLinkClick={() => setShowLinkModal(true)} advisors={toolbar === 'review'} />}
         {!readOnly && !review && (
           <Toolbar
             editor={editor}
@@ -401,7 +402,7 @@ function Toolbar({ editor, onLinkClick, onImageClick, hasImage }: {
 }
 
 /** Barre de la relecture (décision du porteur, lot 5a) : gras, italique, liste à puces, lien. */
-function ReviewToolbar({ editor, onLinkClick }: { editor: Editor; onLinkClick: () => void }) {
+function ReviewToolbar({ editor, onLinkClick, advisors = true }: { editor: Editor; onLinkClick: () => void; advisors?: boolean }) {
   return (
     <div className="rte__toolbar" role="toolbar" aria-label="Mise en forme">
       <ToolGroup>
@@ -409,7 +410,7 @@ function ReviewToolbar({ editor, onLinkClick }: { editor: Editor; onLinkClick: (
         <ToolBtn label="Italique"      active={editor.isActive('italic')}     onClick={() => editor.chain().focus().toggleItalic().run()}><em>I</em></ToolBtn>
         <ToolBtn label="Liste à puces" active={editor.isActive('bulletList')} onClick={() => editor.chain().focus().toggleBulletList().run()}><List size={16} /></ToolBtn>
         <ToolBtn label="Lien"          active={editor.isActive('link')}       onClick={onLinkClick}><LinkIcon size={16} /></ToolBtn>
-        <ToolBtn label="Réservé aux conseillers" active={editor.isActive('advisorsPart')} onClick={() => editor.chain().focus().toggleAdvisorsPart().run()}><Lock size={16} /></ToolBtn>
+        {advisors && <ToolBtn label="Réservé aux conseillers" active={editor.isActive('advisorsPart')} onClick={() => editor.chain().focus().toggleAdvisorsPart().run()}><Lock size={16} /></ToolBtn>}
       </ToolGroup>
     </div>
   );

@@ -14,7 +14,7 @@ export interface PublicationSignals {
 
 export interface PublicationSummary {
   reviewed: number; notReviewed: number; toComplete: number; total: number; replaced: number; tagsSkipped: boolean;
-  /** KD-20, base importée : les questions de FAQ publiées avec la base (comprises dans `total`). */
+  /** KD-20, base importée : les questions de FAQ publiées avec la base, comptées à part (`total` : les articles). */
   faqs?: number;
 }
 

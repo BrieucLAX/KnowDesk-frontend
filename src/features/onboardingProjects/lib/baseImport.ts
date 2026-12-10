@@ -14,6 +14,12 @@ export interface BaseImportSummary {
   images:     number;
   ignored:    Array<{ path: string; reason: IgnoredReason }>;
   emptyPages: number;
+  /** Retours du 10/12 : les pages qui ne font que lister leurs pages (pas d'article). Absent : back d'avant. */
+  indexPages?:    string[];
+  /** Q2 : les passages sans place, rattachés à l'article précédent (article, début du passage). */
+  attached?:      Array<{ article: string; excerpt: string }>;
+  /** Les images non reprises (autre site injoignable ou refusé…), et leur page. */
+  imagesNotKept?: Array<{ target: string; page: string }>;
 }
 
 export interface BaseImport {
@@ -78,3 +84,12 @@ export const IMPORT_FAILED_MESSAGE = 'L\'import n\'a pas abouti. Déposez de nou
 
 /** Une page plus longue que ce qu'un article garde (`page_too_large`). */
 export const PAGE_TOO_LARGE_MESSAGE = 'Une page de votre base est trop longue pour devenir un article. Découpez-la en plusieurs pages, puis déposez de nouveau votre base.';
+
+/** « N pages de sommaire non reprises » : les pages qui ne font que lister leurs pages. */
+export const indexPagesLine = (count: number) =>
+  count > 1 ? `${count} pages de sommaire non reprises (elles ne font que lister leurs pages)` : '1 page de sommaire non reprise (elle ne fait que lister ses pages)';
+/** Q2 : « N passages rattachés à l'article précédent ». */
+export const attachedLine = (count: number) =>
+  count > 1 ? `${count} passages rattachés à l'article précédent` : '1 passage rattaché à l\'article précédent';
+/** « N images non reprises ». */
+export const imagesNotKeptLine = (count: number) => (count > 1 ? `${count} images non reprises` : '1 image non reprise');

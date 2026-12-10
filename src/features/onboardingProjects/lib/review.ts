@@ -63,6 +63,8 @@ export interface ReviewArticle {
   /** KD-20, base importée : article ou FAQ ; « Découpé par KnowDesk ». */
   kind?:           'article' | 'faq';
   cutByKnowdesk?:  boolean;
+  /** KD-20 : les pages de la base reprises par l'article (un lien `#kd-page-<clé>` y mène). */
+  pageKeys?:       string[];
   sourceDocuments: ReviewDocument[];
   phrases:         ReviewPhrase[];
   phrasesLeft:     number;
@@ -91,7 +93,8 @@ export interface ReviewState {
   buildId:    string | null;
   /** KD-20 : une base importée, relue sans phrase à vérifier ; publics = étiquettes de l'organisation. */
   imported?:  boolean;
-  summary:    { reviewed: number; total: number };
+  /** `total` : les articles ; `faqs` (base importée) : les questions de FAQ, relues à part. */
+  summary:    { reviewed: number; total: number; faqs?: { reviewed: number; total: number } };
   /** Vrai tant qu'un article ajouté se rédige : l'écran relit la relecture. */
   writing:    boolean;
   audiences:  string[];
@@ -119,6 +122,8 @@ export const EMPTY_TEXT_REQUIRED = 'Rédigez le texte de l\'article avant de l\'
 export const ADDED_EMPTY_NOTICE = 'Cet article a été ajouté vide : rédigez son texte.';
 export const NO_SOURCE_NOTICE = 'Aucun passage de vos documents ne répond à cette question. Rédigez la réponse vous-même, ou ajoutez un document qui en parle.';
 export const LEFT_EMPTY_NOTICE = 'S\'il reste vide, l\'article sera publié comme « À compléter » et signalé aux relecteurs.';
+/** KD-20 : une base importée n'est jamais rédigée ; ses articles repassent en relecture tels quels. */
+export const REOPEN_NOTICE_IMPORTED = 'Le plan redeviendra modifiable. Quand vous le validerez de nouveau, vos articles repasseront en relecture tels qu\'ils sont dans le plan.';
 export const REOPEN_NOTICE = 'Le plan redeviendra modifiable. Quand vous le validerez de nouveau, tous les articles seront rédigés à nouveau.';
 export const WRITE_PLACEHOLDER = 'Rédigez ici la réponse que les conseillers donneront au client.';
 
@@ -126,7 +131,8 @@ const plural = (n: number, one: string, many: string) => `${n} ${n > 1 ? many : 
 
 /** « 26 articles relus sur 34 » (US 5.1). */
 export const progressLabel = (s: ReviewState['summary']) =>
-  `${plural(s.reviewed, 'article relu', 'articles relus')} sur ${s.total}`;
+  `${plural(s.reviewed, 'article relu', 'articles relus')} sur ${s.total}`
+  + (s.faqs ? ` · ${plural(s.faqs.reviewed, 'question relue', 'questions relues')} sur ${s.faqs.total}` : '');
 
 export type BadgeTone = 'warning' | 'info' | 'success' | 'outline';
 

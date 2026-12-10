@@ -64,6 +64,8 @@ export interface BoardCategory {
   isNew:          boolean;
   modifiedByUser: boolean;
   articleCount:   number;
+  /** KD-20 (retours du 10/12) : les questions de FAQ de la catégorie, comptées à part. */
+  faqCount?:      number;
   suggestions:    null | { status: 'en_cours' | 'pret' | 'echec'; items: BoardSuggestion[] };
   articles:       BoardArticle[];
 }
@@ -85,7 +87,8 @@ export interface PlanBoard {
   reviewStatus: 'propose' | 'valide';
   editable:     boolean;
   audiences:    string[];
-  summary:      { total: number; allAudiences: number; byAudience: Array<{ audience: string; count: number }> };
+  /** `total` : les articles ; `faqs` (base importée) : les questions de FAQ, à part. */
+  summary:      { total: number; allAudiences: number; byAudience: Array<{ audience: string; count: number }>; faqs?: number };
   discarded:    { count: number; passages: DiscardedPassage[] };
   categories:   BoardCategory[];
   launch:       { allowed: boolean; message: string | null };
@@ -103,7 +106,15 @@ export const articleCountLabel = (n: number) => plural(n, 'article', 'articles')
 /** « 17 articles pour tous les publics · 11 pour Particuliers · 5 pour Professionnels » : un segment par public. */
 export function summaryLabel(board: Pick<PlanBoard, 'summary'>): string {
   const head = `${articleCountLabel(board.summary.allAudiences)} pour tous les publics`;
-  return [head, ...board.summary.byAudience.map(s => `${s.count} pour ${s.audience}`)].join(' · ');
+  const faqs = board.summary.faqs ? [questionCountLabel(board.summary.faqs)] : [];
+  return [head, ...board.summary.byAudience.map(s => `${s.count} pour ${s.audience}`), ...faqs].join(' · ');
+}
+
+export const questionCountLabel = (n: number) => plural(n, 'question', 'questions');
+
+/** Le nombre d'une catégorie : ses articles, puis ses questions de FAQ s'il y en a (KD-20). */
+export function categoryCountLabel(c: Pick<BoardCategory, 'articleCount' | 'faqCount'>): string {
+  return c.faqCount ? `${articleCountLabel(c.articleCount)} · ${questionCountLabel(c.faqCount)}` : articleCountLabel(c.articleCount);
 }
 
 /** La seule ligne sur ce que KnowDesk a écarté (US 4.1). null : rien d'écarté. */
@@ -115,8 +126,16 @@ export function discardedLabel(count: number): string | null {
 }
 
 /** L'en-tête de l'étape : « 33 articles répartis en 8 catégories. Renommez… ». */
-export function boardLead(board: Pick<PlanBoard, 'summary' | 'categories'>): string {
+export function boardLead(board: Pick<PlanBoard, 'summary' | 'categories' | 'imported'>): string {
   const n = board.categories.length;
+  if (board.imported) {
+    // KD-20 (retours du 10/12, point 4) : aucune rédaction dans le parcours 1.
+    const counted = board.summary.faqs
+      ? `${articleCountLabel(board.summary.total)} et ${questionCountLabel(board.summary.faqs)}`
+      : articleCountLabel(board.summary.total);
+    return `${counted} répartis en ${plural(n, 'catégorie', 'catégories')}, repris de votre base. `
+      + 'Renommez, déplacez ou fusionnez-les si besoin, puis validez le plan pour passer à la relecture.';
+  }
   return `${articleCountLabel(board.summary.total)} répartis en ${plural(n, 'catégorie', 'catégories')}. `
     + 'Renommez, déplacez, fusionnez ou ajoutez des articles jusqu\'à ce que le plan vous convienne, puis validez-le : '
     + 'nous rédigeons ensuite les articles.';

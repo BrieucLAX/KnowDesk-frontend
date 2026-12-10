@@ -276,3 +276,6 @@
 .rte__content mark[data-phrase-id] {
   background: var(--warning-soft); color: inherit; border-bottom: 2px solid var(--warning); padding: 0 1px;
 }
+
+/* KD-20 (retours du 10/12, point 5) : un lien se distingue du texte, aussi pendant la saisie. */
+.rte__content a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }

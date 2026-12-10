@@ -1,11 +1,11 @@
 {
   "import": {
-    "id": "0aca88d4-6a5f-4e5b-9e4b-2604df8a6c25",
+    "id": "e467cd67-fa4d-4472-ab9e-eee90599f1fa",
     "filename": "ondine-eau-notion.zip",
     "status": "succeeded",
     "errorCode": null,
-    "createdAt": "2026-12-10T12:21:42.935Z",
-    "finishedAt": "2026-12-10T12:21:42.940Z",
+    "createdAt": "2026-12-10T13:55:27.570Z",
+    "finishedAt": "2026-12-10T13:55:27.574Z",
     "summary": {
       "pages": 30,
       "images": 5,
@@ -15,8 +15,21 @@
           "reason": "format"
         }
       ],
-      "emptyPages": 1
+      "emptyPages": 1,
+      "indexPages": [
+        "Abonnement et contrat",
+        "Facturation et paiement",
+        "Interventions et compteur",
+        "Service client"
+      ],
+      "attached": [],
+      "imagesNotKept": [
+        {
+          "target": "https://images.ondine-eau.example/plan-reseau.png",
+          "page": "Pose d’un compteur"
+        }
+      ]
     }
   },
-  "planId": "5aa71214-86e8-42ac-9cd8-b484ec777015"
+  "planId": "4bea62c3-4fd8-439b-91ca-78c10014fc15"
 }

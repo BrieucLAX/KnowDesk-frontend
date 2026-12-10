@@ -170,6 +170,9 @@
   margin: 24px 0 10px; letter-spacing: -0.02em;
 }
 .article-content p   { margin-bottom: 14px; }
+/* KD-20 (retours du 10/12, point 5) : un lien se distingue du texte (style lien du design system). */
+.article-content a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
+.article-content a:hover { text-decoration-thickness: 2px; }
 .article-content ul, .article-content ol {
   padding-left: 20px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 6px;
 }

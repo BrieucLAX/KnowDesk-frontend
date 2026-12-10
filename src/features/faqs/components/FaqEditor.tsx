@@ -14,6 +14,7 @@ import { useToast }     from '../../../shared/lib/useToast';
 import { cn }           from '../../../shared/lib/cn';
 import type { FaqVisibility } from '../types';
 import { ArrowLeft } from 'lucide-react';
+import { RichTextEditor } from '../../editor/components/RichTextEditor';
 import { Alert } from '../../../shared/components/ui/Alert';
 import { useAuthStore } from '../../../store/authStore';
 import { hasModule } from '../../../shared/lib/modules';
@@ -90,6 +91,7 @@ export function FaqEditor({ faqId, initialQuestion, onSaved, onCancel }: FaqEdit
 
   const isValid = question.trim().length > 0 && answer.trim().length > 0;
   const canPublish = isValid;
+  const htmlAnswer = faq?.answer_format === 'html';
   const answerCharCount = answer.length;
   const answerOverSoft  = answerCharCount > ANSWER_SOFT;
 
@@ -199,23 +201,30 @@ export function FaqEditor({ faqId, initialQuestion, onSaved, onCancel }: FaqEdit
         />
 
         <div className="field">
-          <label htmlFor="faq-answer" className="field-label">
+          <label htmlFor="faq-answer" id="faq-answer-label" className="field-label">
             Réponse
             <span className="field-required" aria-hidden="true"> *</span>
           </label>
-          <textarea
-            id="faq-answer"
-            className={cn('field-input', 'faq-editor__textarea', answerOverSoft && 'faq-editor__textarea--warning')}
-            rows={6}
-            maxLength={ANSWER_MAX}
-            placeholder="Donnez la réponse la plus directe possible. Visez 1 à 3 phrases."
-            value={answer}
-            onChange={e => setAnswer(e.target.value)}
-          />
-          <p className={cn('field-helper', answerOverSoft && 'field-helper--warning')}>
-            {answerCharCount} / {ANSWER_MAX} caractères
-            {answerOverSoft && ` — au-delà de ${ANSWER_SOFT} caractères, envisagez plutôt un article complet`}
-          </p>
+          {htmlAnswer ? (
+            // KD-20 : la réponse d'une FAQ importée garde sa mise en forme, ses liens et ses images.
+            <RichTextEditor value={answer} onChange={setAnswer} toolbar="faq" labelledBy="faq-answer-label" />
+          ) : (
+            <>
+              <textarea
+                id="faq-answer"
+                className={cn('field-input', 'faq-editor__textarea', answerOverSoft && 'faq-editor__textarea--warning')}
+                rows={6}
+                maxLength={ANSWER_MAX}
+                placeholder="Donnez la réponse la plus directe possible. Visez 1 à 3 phrases."
+                value={answer}
+                onChange={e => setAnswer(e.target.value)}
+              />
+              <p className={cn('field-helper', answerOverSoft && 'field-helper--warning')}>
+                {answerCharCount} / {ANSWER_MAX} caractères
+                {answerOverSoft && ` — au-delà de ${ANSWER_SOFT} caractères, envisagez plutôt un article complet`}
+              </p>
+            </>
+          )}
         </div>
 
         <div className="field">
