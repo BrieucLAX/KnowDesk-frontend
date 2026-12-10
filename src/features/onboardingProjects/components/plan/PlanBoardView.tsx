@@ -410,7 +410,7 @@ function ArticleRow({ article: a, category, index, ctx }: { article: BoardArticl
       label: 'Séparer en deux articles', hidden: !a.canSplit,
       onClick: () => (imported ? setPanel({ articleId: a.id, kind: 'split' }) : void run(() => onboardingApi.splitBoardArticle(projectId, planId, a.id))),
     },
-    { label: 'Changer le public', onClick: () => setPanel({ articleId: a.id, kind: 'audience' }), hidden: board.audiences.length === 0 },
+    { label: 'Changer le public', onClick: () => setPanel({ articleId: a.id, kind: 'audience' }), hidden: imported && board.audiences.length === 0 },
     { type: 'separator' },
     { label: 'Supprimer l\'article', variant: 'danger', onClick: () => ctx.onRemove(a) },
   ];

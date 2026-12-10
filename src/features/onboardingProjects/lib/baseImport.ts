@@ -75,3 +75,6 @@ export function emptyPagesLine(count: number): string | null {
 /** Message d'un import en échec : le back ne rend qu'un code, jamais le contenu. */
 export const IMPORT_FAILED_MESSAGE = 'L\'import n\'a pas abouti. Déposez de nouveau votre fichier ; si le problème persiste, '
   + 'contactez votre interlocuteur KnowDesk.';
+
+/** Une page plus longue que ce qu'un article garde (`page_too_large`). */
+export const PAGE_TOO_LARGE_MESSAGE = 'Une page de votre base est trop longue pour devenir un article. Découpez-la en plusieurs pages, puis déposez de nouveau votre base.';

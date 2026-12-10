@@ -25,7 +25,7 @@ import { ApiError } from '../../../../shared/lib/apiClient';
 import { useAuthStore } from '../../../../store/authStore';
 import { mockViewportWidth } from '../../../../test/matchMedia';
 import type { AuthSession } from '../../../auth/types';
-import { OnboardingProjectPage, type ProjectTab } from '../OnboardingProjectPage';
+import { canChangeJourney, OnboardingProjectPage, type ProjectTab } from '../OnboardingProjectPage';
 import { BaseImportStep } from './BaseImportStep';
 import { PlanBoardView } from '../plan/PlanBoardView';
 import { ReviewView } from '../review/ReviewView';
@@ -102,6 +102,16 @@ describe('US 1 (KD-21) : choisir son parcours', () => {
       expect.stringContaining('Base existante'), expect.stringContaining('Plan'),
       expect.stringContaining('Relecture'), expect.stringContaining('Publication'),
     ]);
+  });
+
+  it('« Changer de parcours » : jamais sur un projet du parcours 2 déjà avancé, ni sur une base publiée', async () => {
+    renderPage({ ...NEW_PROJECT, journey: 'documents', status: 'questions', currentStep: 3, completedSteps: 2 }, 'documents');
+    await screen.findByRole('navigation', { name: 'Étapes du projet' });
+    expect(screen.queryByRole('button', { name: 'Changer de parcours' })).not.toBeInTheDocument();
+    expect(canChangeJourney({ ...BASE_PROJECT, status: 'publie' } as OnboardingProject)).toBe(false);
+    expect(canChangeJourney({ ...BASE_PROJECT, status: 'relecture' } as OnboardingProject)).toBe(true);
+    expect(canChangeJourney({ ...BASE_PROJECT, journey: 'documents', status: 'documents' } as OnboardingProject)).toBe(true);
+    expect(canChangeJourney({ ...BASE_PROJECT, journey: undefined } as OnboardingProject)).toBe(false);
   });
 
   it('projet existant : parcours 2, ses cinq étapes, sans choix à faire', async () => {

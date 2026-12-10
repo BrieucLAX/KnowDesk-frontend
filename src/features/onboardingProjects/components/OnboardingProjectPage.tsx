@@ -54,6 +54,17 @@ interface OnboardingProjectPageProps {
  * du projet renvoyé par le back ; une seule action principale par écran, dans la barre d'action,
  * qui mène à l'étape suivante. Le même parcours vaut quel que soit le mode de l'audit.
  */
+/**
+ * « Changer de parcours » (KD-21) : dans le parcours 1 tant que la base n'est pas publiée ; dans le
+ * parcours 2 seulement à l'étape Documents, pour qu'un projet en cours ou publié ne soit jamais
+ * effacé d'un clic. Jamais avec un back d'avant KD-20 (pas de `journey`).
+ */
+export function canChangeJourney(project: OnboardingProject): boolean {
+  if (project.journey === undefined) return false;
+  if (project.journey === 'base') return project.status !== 'publie';
+  return (project.status ?? 'documents') === 'documents';
+}
+
 export function OnboardingProjectPage({
   projectId, tab: requested, validationId = null, knowledgeBase = false, onTabChange, onOpenValidation, onOpenKnowledgeBase, onOpenKnowledge, onBack,
 }: OnboardingProjectPageProps) {
@@ -236,7 +247,7 @@ export function OnboardingProjectPage({
           <Button variant="ghost" size="sm" onClick={() => setRenaming(true)}>
             <Pencil size={16} aria-hidden="true" />Renommer le projet
           </Button>
-          {project.journey !== undefined && (
+          {canChangeJourney(project) && (
             <Button variant="ghost" size="sm" onClick={() => setChoosing(true)}>
               <Shuffle size={16} aria-hidden="true" />Changer de parcours
             </Button>

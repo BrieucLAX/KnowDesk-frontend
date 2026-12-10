@@ -1,6 +1,7 @@
 import { Mark, Node, mergeAttributes, type Extensions } from '@tiptap/core';
 import { StarterKit } from '@tiptap/starter-kit';
 import { Link } from '@tiptap/extension-link';
+import { Image } from '@tiptap/extension-image';
 import { Placeholder } from '@tiptap/extension-placeholder';
 import { Table } from '@tiptap/extension-table';
 import { TableRow } from '@tiptap/extension-table-row';
@@ -108,6 +109,9 @@ export function reviewEditorExtensions(placeholder?: string): Extensions {
       trailingNode: false,
     }),
     Link.configure({ openOnClick: false, autolink: true, HTMLAttributes: { target: null, rel: null, class: null } }),
+    // KD-20 : les images d'une base importée restent dans le texte quand on le modifie ; aucun
+    // bouton pour en ajouter (le back ne garde que celles déjà dans l'article).
+    Image.configure({ inline: false, HTMLAttributes: { class: null } }),
     Table.configure({ resizable: false }),
     TableRow,
     TableHeader,

@@ -12,7 +12,7 @@ import { cn } from '../../../../shared/lib/cn';
 import { onboardingApi } from '../../api/onboardingApi';
 import {
   BASE_ACCEPT, BASE_FORMATS_TEXT, BASE_IMPORT_UNAVAILABLE, BASE_POLL_MS, baseSummaryLine, checkBaseFile, emptyPagesLine,
-  IGNORED_REASON_LABEL, IMPORT_FAILED_MESSAGE, type BaseImportState,
+  IGNORED_REASON_LABEL, IMPORT_FAILED_MESSAGE, PAGE_TOO_LARGE_MESSAGE, type BaseImportState,
 } from '../../lib/baseImport';
 import { useStatusSignal } from '../../lib/steps';
 import type { OnboardingNotice } from '../../types';
@@ -136,7 +136,9 @@ export function BaseImportStep({ projectId, onContinue }: BaseImportStepProps) {
 
   return (
     <>
-      {current?.status === 'failed' && <p className="obp-alert" role="alert">{IMPORT_FAILED_MESSAGE}</p>}
+      {current?.status === 'failed' && (
+        <p className="obp-alert" role="alert">{current.errorCode === 'page_too_large' ? PAGE_TOO_LARGE_MESSAGE : IMPORT_FAILED_MESSAGE}</p>
+      )}
 
       {summary && (
         <section className="bi-summary" aria-labelledby="bi-summary-title">
