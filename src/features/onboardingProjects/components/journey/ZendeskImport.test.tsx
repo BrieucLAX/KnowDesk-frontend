@@ -13,6 +13,7 @@ import type { BaseImportState, ZendeskPreview } from '../../lib/baseImport';
 import PREVIEW from '../../fixtures/zendesk/zendesk-apercu.json';
 import PREVIEW_EN from '../../fixtures/zendesk/zendesk-apercu-en.json';
 import REFUSED from '../../fixtures/zendesk/zendesk-refus.json';
+import FORBIDDEN from '../../fixtures/zendesk/zendesk-refus-droits.json';
 import STARTED from '../../fixtures/zendesk/zendesk-demarre.json';
 import FAILED from '../../fixtures/zendesk/zendesk-echec.json';
 import IMPORTED from '../../fixtures/zendesk/zendesk-importee.json';
@@ -35,46 +36,58 @@ async function openZendesk() {
   render(<BaseImportStep projectId="p1" onContinue={() => {}} />);
   fireEvent.click(await screen.findByRole('radio', { name: 'Importer depuis Zendesk' }));
   fireEvent.change(screen.getByLabelText('Sous-domaine Zendesk'), { target: { value: 'ondine' } });
-  fireEvent.change(screen.getByLabelText('Adresse e-mail de l\'agent'), { target: { value: 'agent@ondine.test' } });
-  fireEvent.change(screen.getByLabelText('Jeton d\'API'), { target: { value: 'jeton-secret' } });
+  fireEvent.change(screen.getByLabelText('Identifiant du client OAuth'), { target: { value: 'knowdesk_import' } });
+  fireEvent.change(screen.getByLabelText('Clé secrète'), { target: { value: 'cle-secrete-0123456789' } });
 }
 
 describe('KD-27 : importer depuis Zendesk', () => {
-  it('connexion valide : l\'aperçu, la langue, puis l\'import ; le jeton n\'est jamais réaffiché', async () => {
+  it('connexion valide : l\'aperçu, la langue, puis l\'import ; la clé secrète n\'est jamais réaffichée', async () => {
     api.previewZendesk.mockResolvedValueOnce(clone<ZendeskPreview>(PREVIEW)).mockResolvedValueOnce(clone<ZendeskPreview>(PREVIEW_EN))
       .mockResolvedValueOnce(clone<ZendeskPreview>(PREVIEW));
     api.startZendesk.mockResolvedValue(clone<BaseImportState>(STARTED));
     await openZendesk();
-    expect(screen.getByLabelText('Jeton d\'API')).toHaveAttribute('type', 'password');
-    expect(screen.getByText('Comment créer un jeton d\'API ?')).toBeInTheDocument();
+    expect(screen.getByLabelText('Clé secrète')).toHaveAttribute('type', 'password');
+    expect(screen.getByText('Comment créer le client OAuth dans Zendesk ?')).toBeInTheDocument();
+    expect(screen.getByText(/« Type de client » : choisissez « Confidentiel »/)).toBeInTheDocument();
+    expect(screen.getByText(/cochez seulement « Lecture » du Help Center \(hc:read\)/)).toBeInTheDocument();
+    expect(screen.queryByText(/jeton d'API/i)).not.toBeInTheDocument();
+    expect(screen.queryByLabelText(/e-mail/i)).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Se connecter' }));
     expect(await screen.findByText('3 catégories · 8 sections · 31 articles')).toBeInTheDocument();
     expect(screen.getByText(/3 brouillons ne seront pas importés, ni les articles archivés\./)).toBeInTheDocument();
-    expect(api.previewZendesk).toHaveBeenCalledWith('p1', { subdomain: 'ondine', email: 'agent@ondine.test', token: 'jeton-secret' });
+    expect(api.previewZendesk).toHaveBeenCalledWith('p1', { subdomain: 'ondine', clientId: 'knowdesk_import', clientSecret: 'cle-secrete-0123456789' });
     // Deux langues : le choix refait l'aperçu.
     fireEvent.change(screen.getByLabelText('Langue à importer'), { target: { value: 'en-us' } });
     expect(await screen.findByText('3 catégories · 8 sections · 5 articles')).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText('Langue à importer'), { target: { value: 'fr' } });
     expect(await screen.findByText('3 catégories · 8 sections · 31 articles')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Importer les 31 articles' }));
-    await waitFor(() => expect(api.startZendesk).toHaveBeenCalledWith('p1', { subdomain: 'ondine', email: 'agent@ondine.test', token: 'jeton-secret', locale: 'fr' }));
+    await waitFor(() => expect(api.startZendesk).toHaveBeenCalledWith('p1',
+      { subdomain: 'ondine', clientId: 'knowdesk_import', clientSecret: 'cle-secrete-0123456789', locale: 'fr' }));
     expect(await screen.findByRole('status')).toHaveTextContent('Import depuis « ondine.zendesk.com » en cours');
-    expect(screen.queryByDisplayValue('jeton-secret')).not.toBeInTheDocument();
+    expect(screen.queryByDisplayValue('cle-secrete-0123456789')).not.toBeInTheDocument();
   });
 
-  it('jeton invalide : le message du back, rien n\'est importé', async () => {
+  it('clé secrète refusée : le message du back, rien n\'est importé', async () => {
     api.previewZendesk.mockRejectedValue(new ApiError(REFUSED.error.code, REFUSED.error.message, 422));
     await openZendesk();
     fireEvent.click(screen.getByRole('button', { name: 'Se connecter' }));
-    expect(await screen.findByRole('alert')).toHaveTextContent('Zendesk a refusé la connexion : vérifiez l\'adresse e-mail de l\'agent et le jeton d\'API.');
+    expect(await screen.findByRole('alert')).toHaveTextContent('Zendesk a refusé la connexion : vérifiez l\'identifiant et la clé secrète du client OAuth.');
     expect(screen.queryByRole('button', { name: /Importer les/ })).not.toBeInTheDocument();
     expect(api.startZendesk).not.toHaveBeenCalled();
+  });
+
+  it('client sans le droit de lire le centre d\'aide : le message dit quelle autorisation donner', async () => {
+    api.previewZendesk.mockRejectedValue(new ApiError(FORBIDDEN.error.code, FORBIDDEN.error.message, 422));
+    await openZendesk();
+    fireEvent.click(screen.getByRole('button', { name: 'Se connecter' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('« Lecture du Help Center » (hc:read)');
   });
 
   it('import en échec : le message de la récupération, une nouvelle tentative possible', async () => {
     api.getBaseImport.mockResolvedValue(clone<BaseImportState>(FAILED));
     render(<BaseImportStep projectId="p1" onContinue={() => {}} />);
-    expect(await screen.findByRole('alert')).toHaveTextContent('L\'import depuis Zendesk n\'a pas abouti. Zendesk a refusé la connexion');
+    expect(await screen.findByRole('alert')).toHaveTextContent('L\'import depuis Zendesk n\'a pas abouti. Zendesk a refusé la connexion : vérifiez l\'identifiant et la clé secrète du client OAuth.');
     fireEvent.click(screen.getByRole('radio', { name: 'Importer depuis Zendesk' }));
     expect(screen.getByRole('button', { name: 'Se connecter' })).toBeInTheDocument();
   });

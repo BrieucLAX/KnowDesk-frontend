@@ -56,7 +56,8 @@ export interface ZendeskPreview {
   counts:    { categories: number; sections: number; articles: number; drafts: number };
 }
 
-export interface ZendeskCredentialsInput { subdomain: string; email: string; token: string; locale?: string }
+/** KD-27 (décision du porteur du 10/12) : un client OAuth « Confidentiel » du centre d'aide, plus de jeton d'API. */
+export interface ZendeskCredentialsInput { subdomain: string; clientId: string; clientSecret: string; locale?: string }
 
 export interface BaseImportState {
   /** null : aucune base importée dans ce projet. */

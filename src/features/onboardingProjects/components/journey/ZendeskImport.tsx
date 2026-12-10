@@ -16,25 +16,26 @@ interface ZendeskImportProps {
 }
 
 /**
- * « Importer depuis Zendesk » (KD-20 lot 2, US 7, KD-27) : sous-domaine, adresse de l'agent, jeton
- * d'API, puis « Se connecter » montre l'aperçu (catégories, sections, articles publiés, langue) ;
- * « Importer » lance l'import. Le jeton n'est gardé que dans ce formulaire, jamais réaffiché, et
- * oublié dès que l'import part.
+ * « Importer depuis Zendesk » (KD-20 lot 2, US 7, KD-27) : sous-domaine, identifiant et clé secrète
+ * d'un client OAuth que l'administrateur Zendesk crée pour l'occasion (décision du porteur du
+ * 10/12 : Zendesk ne délivre plus de jeton d'API), puis « Se connecter » montre l'aperçu
+ * (catégories, sections, articles publiés, langue) ; « Importer » lance l'import. La clé secrète
+ * n'est gardée que dans ce formulaire, jamais réaffichée, et oubliée dès que l'import part.
  */
 export function ZendeskImport({ projectId, replacing, onStarted, onConfirmReplace }: ZendeskImportProps) {
   const base = useId();
   const [subdomain, setSubdomain] = useState('');
-  const [email, setEmail] = useState('');
-  const [token, setToken] = useState('');
+  const [clientId, setClientId] = useState('');
+  const [secret, setSecret] = useState('');
   const [preview, setPreview] = useState<ZendeskPreview | null>(null);
   const [busy, setBusy] = useState<'connect' | 'import' | null>(null);
   const [error, setError] = useState('');
 
-  const filled = subdomain.trim() !== '' && email.trim() !== '' && token.trim() !== '';
-  const creds = () => ({ subdomain: subdomain.trim(), email: email.trim(), token: token.trim() });
+  const filled = subdomain.trim() !== '' && clientId.trim() !== '' && secret.trim() !== '';
+  const creds = () => ({ subdomain: subdomain.trim(), clientId: clientId.trim(), clientSecret: secret.trim() });
 
   const connect = async (locale?: string) => {
-    if (!filled) { setError('Renseignez le sous-domaine, l\'adresse e-mail de l\'agent et le jeton d\'API.'); return; }
+    if (!filled) { setError('Renseignez le sous-domaine, l\'identifiant et la clé secrète du client OAuth.'); return; }
     setBusy('connect');
     setError('');
     try {
@@ -53,8 +54,8 @@ export function ZendeskImport({ projectId, replacing, onStarted, onConfirmReplac
     setError('');
     try {
       const state = await onboardingApi.startZendesk(projectId, { ...creds(), locale: preview.locale });
-      // Le jeton n'a plus rien à faire ici : il est gardé chiffré par KnowDesk jusqu'à la fin de l'import.
-      setToken('');
+      // La clé secrète n'a plus rien à faire ici : KnowDesk la garde chiffrée jusqu'à la fin de l'import.
+      setSecret('');
       setPreview(null);
       onStarted(state);
     } catch (err) {
@@ -77,20 +78,25 @@ export function ZendeskImport({ projectId, replacing, onStarted, onConfirmReplac
       <form className="zd__form" onSubmit={e => { e.preventDefault(); void connect(); }}>
         <Input id={`${base}-sub`} label="Sous-domaine Zendesk" placeholder="monentreprise" value={subdomain} onChange={edit(setSubdomain)}
           helperText="La partie avant « .zendesk.com » dans l'adresse de votre Zendesk." autoComplete="off" />
-        <Input id={`${base}-email`} label="Adresse e-mail de l'agent" type="email" value={email} onChange={edit(setEmail)}
-          helperText="L'agent à qui appartient le jeton." autoComplete="off" />
-        <Input id={`${base}-token`} label="Jeton d'API" type="password" value={token} onChange={edit(setToken)} autoComplete="new-password"
-          helperText="Gardé chiffré le temps de l'import, puis effacé. Il n'est jamais réaffiché." />
+        <Input id={`${base}-client`} label="Identifiant du client OAuth" value={clientId} onChange={edit(setClientId)}
+          helperText="Le champ « Identifiant » du client OAuth, dans Zendesk." autoComplete="off" />
+        <Input id={`${base}-secret`} label="Clé secrète" type="password" value={secret} onChange={edit(setSecret)} autoComplete="new-password"
+          helperText="Gardée chiffrée le temps de l'import, puis effacée. Elle n'est jamais réaffichée." />
         <details className="zd__help">
-          <summary>Comment créer un jeton d'API ?</summary>
+          <summary>Comment créer le client OAuth dans Zendesk ?</summary>
+          <p className="obp-muted">À faire par un administrateur de Zendesk, connecté avec son propre compte : KnowDesk lira le centre d'aide en son nom.</p>
           <ol>
-            <li>Dans Zendesk, ouvrez le Centre d'administration, puis « Applications et intégrations » › « API » › « Jetons d'API ».</li>
-            <li>Si l'accès par jeton est désactivé, activez-le dans les paramètres de l'API Zendesk.</li>
-            <li>Cliquez sur « Ajouter un jeton d'API », donnez-lui un nom (par exemple « Import KnowDesk »), copiez-le et collez-le ici.</li>
+            <li>Ouvrez le Centre d'administration (l'icône en forme d'engrenage), puis « Applications et intégrations » › « API » › « Clients OAuth ».</li>
+            <li>Cliquez sur « Ajouter un client OAuth ».</li>
+            <li>« Nom » : par exemple « KnowDesk — import ». « Identifiant » se remplit tout seul : copiez-le dans le champ ci-dessus.</li>
+            <li>« Type de client » : choisissez « Confidentiel ».</li>
+            <li>« URL de redirection » : rien à mettre ; si Zendesk en exige une, indiquez https://app.knowdesk.fr.</li>
+            <li>Autorisations (portées) : cochez seulement « Lecture » du Help Center (hc:read). KnowDesk ne modifie rien.</li>
+            <li>Cliquez sur « Enregistrer » : la « Clé secrète » s'affiche en entier une seule fois. Copiez-la tout de suite dans le champ ci-dessus.</li>
           </ol>
           <p className="obp-muted">
-            Zendesk donne au jeton les droits de l'agent qui le crée : choisissez un agent qui voit le centre d'aide. KnowDesk ne fait
-            que lire. Une fois l'import terminé, vous pouvez supprimer le jeton dans Zendesk.
+            Le centre d'aide (Guide) doit être activé dans votre Zendesk. Une fois l'import terminé, vous pouvez supprimer ce client OAuth
+            dans Zendesk : KnowDesk n'en a plus besoin.
           </p>
         </details>
         <div className="zd__row">

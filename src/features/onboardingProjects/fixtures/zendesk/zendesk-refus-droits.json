@@ -1,0 +1,7 @@
+{
+  "data": null,
+  "error": {
+    "code": "ZENDESK_FORBIDDEN",
+    "message": "Le client OAuth n'a pas le droit de lire le centre d'aide : dans Zendesk, donnez-lui l'autorisation « Lecture du Help Center » (hc:read)."
+  }
+}
