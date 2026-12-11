@@ -56,7 +56,10 @@ export function QuestionCard({ question: q, readOnly, saving, onAnswer, onPrevio
   }, [textAnswer]);
   const saved = textAnswer !== '' && text.trim() === textAnswer;
 
-  const selected = q.answer?.kind === 'value' ? q.answer.valueId : null;
+  // Les choix s'excluent (retours du porteur du 11/12) : « Autre réponse » ouvert, aucune valeur
+  // n'est montrée sélectionnée ; la valeur enregistrée le reste jusqu'à ce qu'un texte la remplace.
+  const savedValue = q.answer?.kind === 'value' ? q.values.find(v => v.id === q.answer!.valueId) ?? null : null;
+  const selected = other ? null : savedValue?.id ?? null;
   const rule = ruleLine(q);
   const titleId = `q-titre-${q.id}`;
 
@@ -89,6 +92,11 @@ export function QuestionCard({ question: q, readOnly, saving, onAnswer, onPrevio
           question={q.question} example={q.example ?? null} open={other} onChoose={() => setOther(true)}
           text={text} onText={setText} disabled={readOnly || saving}
         >
+          {savedValue && (
+            <p className="obp-qs-other__pending" role="note">
+              Votre réponse précédente, « {savedValue.label} », reste enregistrée tant que vous n'enregistrez pas ce texte.
+            </p>
+          )}
           <div className="obp-qs-other__actions">
             {saved && (
               <span className="obp-qs-other__saved" role="status">
