@@ -135,6 +135,8 @@ export interface UpdatesState {
     addedToBase: number; discarded: number; untreated: number;
     /** Articles de la base (sans les questions de FAQ) dont la mise à jour n'est pas acceptée. */
     keptArticles?: number;
+    /** Mises à jour d'articles acceptées, sans les questions de FAQ (« N articles mis à jour »). */
+    acceptedArticles?: number;
     faqs?: number;
   };
   categories:     Array<{ id: string; name: string }>;
@@ -194,7 +196,8 @@ export function writtenFrom(documents: readonly string[]): string {
  * Le bandeau avant publication (KD-31) : « N articles mis à jour, N nouveaux articles, N mises à
  * jour non traitées (non appliquées). »
  */
-export function publicationBanner(s: NonNullable<UpdatesState['summary']>): string {
+export function publicationBanner(summary: NonNullable<UpdatesState['summary']>): string {
+  const s = withArticles(summary);
   const untreated = s.untreated;
   return [
     n(s.accepted, 'article mis à jour', 'articles mis à jour'),
@@ -204,13 +207,19 @@ export function publicationBanner(s: NonNullable<UpdatesState['summary']>): stri
 }
 
 /** Les pastilles du bilan de fin (parcours 3) : ce qui est signalé aux relecteurs. */
-export function updatesChips(s: NonNullable<UpdatesState['summary']>) {
+export function updatesChips(summary: NonNullable<UpdatesState['summary']>) {
+  const s = withArticles(summary);
   return [
     { key: 'accepted', tone: 'warning' as const, label: `${n(s.accepted, 'article mis à jour', 'articles mis à jour')} · ${s.accepted > 1 ? 'signalés' : 'signalé'}` },
     { key: 'added', tone: 'warning' as const, label: `${n(s.addedToBase, 'nouvel article', 'nouveaux articles')} · ${s.addedToBase > 1 ? 'signalés' : 'signalé'}` },
     // Point 4 : les articles de la base sans leurs questions de FAQ (dites à part par l'écran de fin).
     { key: 'unchanged', tone: 'success' as const, label: `${n(s.keptArticles ?? s.unchanged + s.refused + s.untreated, 'article repris tel quel', 'articles repris tels quels')}` },
   ].filter((c, i) => i === 2 || (i === 0 ? s.accepted : s.addedToBase) > 0);
+}
+
+/** Les mises à jour d'articles acceptées, sans les questions de FAQ (back d'avant : toutes). */
+export function withArticles<T extends NonNullable<UpdatesState['summary']>>(s: T): T {
+  return { ...s, accepted: s.acceptedArticles ?? s.accepted };
 }
 
 export const UPDATES_STAGE: Record<string, string> = {

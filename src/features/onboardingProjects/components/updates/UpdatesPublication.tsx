@@ -7,7 +7,7 @@ import { useToast } from '../../../../shared/lib/useToast';
 import { getErrorMessage } from '../../../../shared/lib/apiErrors';
 import { onboardingApi } from '../../api/onboardingApi';
 import { FIN_TITLE, finLead, type PublicationState } from '../../lib/publication';
-import { isReady, publicationBanner, updatesChips, type UpdatesState } from '../../lib/updates';
+import { isReady, publicationBanner, updatesChips, withArticles, type UpdatesState } from '../../lib/updates';
 import { PublicationBar, PublishedScreen } from '../review/Publication';
 import '../review/review.css';
 import './updates.css';
@@ -71,7 +71,7 @@ export function UpdatesPublication({ projectId, knowledgeEnabled, onOpenKnowledg
       </>
     );
   }
-  const s = updates.summary;
+  const s = withArticles(updates.summary);
   return (
     <>
       <section className="up-recap" aria-labelledby="up-recap-title">

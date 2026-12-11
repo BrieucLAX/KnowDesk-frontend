@@ -68,7 +68,7 @@ export function DocumentItem({ document: d, types, onUpdate, onRemove, onReclass
   const line = dateLine(d);
 
   return (
-    <li className="obp-doc-item" id={`obp-doc-${d.id}`} aria-label={name}>
+    <li className="obp-doc-item" id={`obp-doc-${d.id}`} aria-label={name} tabIndex={-1}>
       <div className="obp-doc-item__main">
         <span className="obp-doc-item__title">
           {name}
@@ -161,12 +161,16 @@ export function DocumentItem({ document: d, types, onUpdate, onRemove, onReclass
 
       {/* KD-32 : un document qui ressemble à une base, au parcours 2 : orienté vers le parcours 3. */}
       {d.baseHint === 'propose' && onChangeJourney && (
-        <Alert tone="info" className="obp-doc-item__base-hint">
+        <Alert tone="info" role="note" className="obp-doc-item__base-hint">
           <p className="obp-doc-item__base-hint-text">{BASE_HINT_TEXT}</p>
           <span className="obp-doc-item__base-hint-actions">
             <Button variant="secondary" size="sm" disabled={busy} onClick={onChangeJourney}>Changer de parcours</Button>
-            <Button variant="ghost" size="sm" loading={busy} aria-label={`Garder ce parcours : ${name} reste dans « Communications aux clients »`}
-              onClick={() => void send({ baseHint: 'ferme' })}>Garder ce parcours</Button>
+            <Button variant="ghost" size="sm" loading={busy} aria-label={`Garder ce parcours pour ${name}`}
+              onClick={e => {
+                // Le bandeau disparaît avec ce bouton : le focus revient à la ligne du document.
+                const row = e.currentTarget.closest('li');
+                void send({ baseHint: 'ferme' }, () => row?.focus());
+              }}>Garder ce parcours</Button>
           </span>
         </Alert>
       )}

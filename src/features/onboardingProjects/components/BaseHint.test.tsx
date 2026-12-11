@@ -61,6 +61,8 @@ describe('KD-32 : une base déposée au parcours 2', () => {
     fireEvent.click(within(item).getByRole('button', { name: /Garder ce parcours/ }));
     await waitFor(() => expect(onboardingApi.updateDocument).toHaveBeenCalledWith('p1', faq.id, { baseHint: 'ferme' }));
     await waitFor(() => expect(screen.queryByText(BASE_HINT_TEXT)).toBeNull());
+    // Le focus revient à la ligne du document, pas au corps de la page.
+    expect(document.activeElement).toBe(screen.getByRole('listitem', { name: /FAQ abonnés/ }));
     expect((within(screen.getByRole('listitem', { name: /FAQ abonnés/ })).getByRole('combobox', { name: 'Type de document' }) as HTMLSelectElement).value)
       .toBe('communications_clients');
   });
