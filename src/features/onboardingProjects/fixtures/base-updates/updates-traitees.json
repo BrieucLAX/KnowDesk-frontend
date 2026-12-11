@@ -1,0 +1,546 @@
+{
+  "run": {
+    "id": "ae738f72-49b6-49d4-ab2d-ad9c11e99efc",
+    "status": "succeeded",
+    "stage": "checks",
+    "done": 1,
+    "total": 1,
+    "errorCode": null,
+    "message": null,
+    "createdAt": "2026-12-11T11:50:12.636Z",
+    "finishedAt": "2026-12-11T11:50:12.731Z"
+  },
+  "launch": {
+    "allowed": true
+  },
+  "planId": "f7b76593-ea62-4309-946f-e919bd627b6f",
+  "published": false,
+  "answersChanged": false,
+  "staleAnalysis": false,
+  "progress": {
+    "treated": 2,
+    "total": 6
+  },
+  "summary": {
+    "modified": 4,
+    "added": 2,
+    "unchanged": 35,
+    "accepted": 1,
+    "refused": 1,
+    "addedToBase": 0,
+    "discarded": 0,
+    "untreated": 4
+  },
+  "categories": [
+    {
+      "id": "7444e126-47cb-4ab4-bae7-a81607b98045",
+      "name": "Abonnement et contrat"
+    },
+    {
+      "id": "8382035e-3038-4a97-859a-4a78ebaeee2d",
+      "name": "Facturation et paiement"
+    },
+    {
+      "id": "727d958a-7c90-43b8-8e15-4a40fb86b9db",
+      "name": "Interventions et compteur"
+    },
+    {
+      "id": "531063f1-af2a-4f1d-9029-1858557edac2",
+      "name": "Service client"
+    }
+  ],
+  "modified": [
+    {
+      "id": "cff99ba0-8eab-4c1d-bc9a-f3b58a22f90a",
+      "reviewArticleId": "997ca1b9-f847-4917-9fec-b945a4bae790",
+      "title": "Difficultés de paiement",
+      "category": "Facturation et paiement",
+      "kind": "article",
+      "status": "acceptee",
+      "modifiedByUser": true,
+      "originalHtml": "<p>Un échéancier peut être proposé sur six mois au plus. Le conseiller oriente aussi vers les aides du fonds de solidarité logement.</p>",
+      "proposedHtml": "<p>Un échéancier peut être proposé sur six mois au plus.</p><p>Des frais de relance de 7 € sont appliqués.</p>",
+      "editableHtml": "<p>Un échéancier peut être proposé sur six mois au plus.</p><p>Des frais de relance de 7 € sont appliqués.</p>",
+      "changes": [
+        {
+          "id": "add_blk_1",
+          "kind": "ajoute",
+          "before": null,
+          "after": "Une facture impayée à son échéance entraîne l'application de frais de relance de 7 €.",
+          "reserved": false,
+          "applied": true,
+          "reason": null,
+          "answer": {
+            "questionId": "1ec992b1-5120-472f-89e0-f235a4ce4795",
+            "title": "Frais de relance",
+            "settled": false
+          },
+          "sources": [
+            {
+              "documentName": "Lettre d'information février 2027.docx",
+              "location": "Lettre d'information aux abonnés",
+              "fromBase": false,
+              "excerpt": "Une facture impayée à son échéance fait l'objet d'une relance par courrier : des frais de relance de 7 € sont appliqués."
+            }
+          ]
+        }
+      ],
+      "usage": "clients_conseillers",
+      "audience": null,
+      "answers": [
+        {
+          "questionId": "1ec992b1-5120-472f-89e0-f235a4ce4795",
+          "title": "Frais de relance",
+          "settled": false
+        }
+      ]
+    },
+    {
+      "id": "baffb515-757b-463e-8ba6-d23c1b643f0b",
+      "reviewArticleId": "409bda47-98f3-4e35-ba51-47f72d6a6631",
+      "title": "Moyens de paiement",
+      "category": "Facturation et paiement",
+      "kind": "article",
+      "status": "refusee",
+      "modifiedByUser": false,
+      "originalHtml": "<p>Sont acceptés :</p><ul><li><p>le prélèvement automatique ;</p></li><li><p>la carte bancaire dans l'espace client ;</p></li><li><p>le virement ;</p></li><li><p>le chèque, à l'ordre d'Ondine Eau.</p></li></ul>",
+      "proposedHtml": "<p>Sont acceptés :</p><ul><li><p>le prélèvement automatique ;</p></li><li><p>la carte bancaire dans l'espace client ;</p></li><li><p>le virement ;</p></li><li><p>le chèque, à l'ordre d'Ondine Eau.</p></li></ul><p><mark data-change=\"add_blk_2\">Le prélèvement automatique est un moyen de paiement proposé pour éviter les oublis.</mark></p>",
+      "editableHtml": "<p>Sont acceptés :</p><ul><li><p>le prélèvement automatique ;</p></li><li><p>la carte bancaire dans l'espace client ;</p></li><li><p>le virement ;</p></li><li><p>le chèque, à l'ordre d'Ondine Eau.</p></li></ul><p>Le prélèvement automatique est un moyen de paiement proposé pour éviter les oublis.</p>",
+      "changes": [
+        {
+          "id": "add_blk_2",
+          "kind": "ajoute",
+          "before": null,
+          "after": "Le prélèvement automatique est un moyen de paiement proposé pour éviter les oublis.",
+          "reserved": false,
+          "applied": true,
+          "reason": null,
+          "answer": null,
+          "sources": [
+            {
+              "documentName": "Courrier abonnés janvier 2027.docx",
+              "location": "Courrier aux abonnés",
+              "fromBase": false,
+              "excerpt": "Pour éviter tout oubli, pensez au prélèvement automatique."
+            }
+          ]
+        }
+      ],
+      "usage": "clients_conseillers",
+      "audience": null,
+      "answers": []
+    },
+    {
+      "id": "9df2ee10-38c5-4d61-84e4-b43e713c9697",
+      "reviewArticleId": "1c7400fa-b8fe-498d-974f-eb8f3248f273",
+      "title": "Tarifs 2026",
+      "category": "Facturation et paiement",
+      "kind": "article",
+      "status": "a_traiter",
+      "modifiedByUser": false,
+      "originalHtml": "<p>Les tarifs s'appliquent aux consommations à partir du 1er janvier 2026.</p><table><tbody><tr><th><p>Élément</p></th><th><p>Montant</p></th></tr><tr><td><p>Abonnement annuel</p></td><td><p>48,00 €</p></td></tr><tr><td><p>Prix du m³ d'eau</p></td><td><p>2,15 €</p></td></tr><tr><td><p>Assainissement par m³</p></td><td><p>1,90 €</p></td></tr></tbody></table><p>Les montants sont exprimés TTC.</p>",
+      "proposedHtml": "<p>Les tarifs s'appliquent aux consommations à partir du 1er janvier 2026.</p><table><tbody><tr><th><p>Élément</p></th><th><p>Montant</p></th></tr><tr><td><p>Abonnement annuel</p></td><td><p>48,00 €<mark data-change=\"chg_1\">, puis 52,00 € à partir du 1er janvier 2027</mark></p></td></tr><tr><td><p>Prix du m³ d'eau</p></td><td><p>2,15 €<mark data-change=\"chg_2\">, puis 2,30 € à partir du 1er janvier 2027</mark></p></td></tr><tr><td><p>Assainissement par m³</p></td><td><p>1,90 €</p></td></tr></tbody></table><p>Les montants sont exprimés TTC.</p>",
+      "editableHtml": "<p>Les tarifs s'appliquent aux consommations à partir du 1er janvier 2026.</p><table><tbody><tr><th><p>Élément</p></th><th><p>Montant</p></th></tr><tr><td><p>Abonnement annuel</p></td><td><p>48,00 €, puis 52,00 € à partir du 1er janvier 2027</p></td></tr><tr><td><p>Prix du m³ d'eau</p></td><td><p>2,15 €, puis 2,30 € à partir du 1er janvier 2027</p></td></tr><tr><td><p>Assainissement par m³</p></td><td><p>1,90 €</p></td></tr></tbody></table><p>Les montants sont exprimés TTC.</p>",
+      "changes": [
+        {
+          "id": "chg_1",
+          "kind": "modifie",
+          "before": "Abonnement annuel · 48,00 €",
+          "after": "Abonnement annuel · 48,00 €, puis 52,00 € à partir du 1er janvier 2027",
+          "reserved": false,
+          "applied": true,
+          "reason": null,
+          "answer": {
+            "questionId": "08f38db6-1167-467f-afcc-898995e29c86",
+            "title": "Prix de l'abonnement annuel",
+            "settled": true
+          },
+          "sources": [
+            {
+              "documentName": "article « Tarifs 2026 » de votre base",
+              "location": null,
+              "fromBase": true,
+              "excerpt": "| Abonnement annuel | 48,00 € |"
+            },
+            {
+              "documentName": "Grille tarifaire 2027.docx",
+              "location": "Grille tarifaire 2027",
+              "fromBase": false,
+              "excerpt": "| Abonnement annuel | 52,00 € |"
+            }
+          ]
+        },
+        {
+          "id": "chg_2",
+          "kind": "modifie",
+          "before": "Prix du m³ d'eau · 2,15 €",
+          "after": "Prix du m³ d'eau · 2,15 €, puis 2,30 € à partir du 1er janvier 2027",
+          "reserved": false,
+          "applied": true,
+          "reason": null,
+          "answer": {
+            "questionId": "96e85b6f-23e7-4c03-84e2-431a1d9e5e8d",
+            "title": "Prix du mètre cube d'eau",
+            "settled": true
+          },
+          "sources": [
+            {
+              "documentName": "article « Tarifs 2026 » de votre base",
+              "location": null,
+              "fromBase": true,
+              "excerpt": "| Prix du m³ d'eau | 2,15 € |"
+            },
+            {
+              "documentName": "Grille tarifaire 2027.docx",
+              "location": "Grille tarifaire 2027",
+              "fromBase": false,
+              "excerpt": "| Prix du m³ d'eau | 2,30 € |"
+            }
+          ]
+        }
+      ],
+      "usage": "clients_conseillers",
+      "audience": null,
+      "answers": [
+        {
+          "questionId": "08f38db6-1167-467f-afcc-898995e29c86",
+          "title": "Prix de l'abonnement annuel",
+          "settled": true
+        },
+        {
+          "questionId": "96e85b6f-23e7-4c03-84e2-431a1d9e5e8d",
+          "title": "Prix du mètre cube d'eau",
+          "settled": true
+        }
+      ]
+    },
+    {
+      "id": "a80b6276-7202-4151-b0a8-16dcab46822d",
+      "reviewArticleId": "5d5137a2-0ebb-4583-a34b-fe302476ff7b",
+      "title": "Traiter une réclamation",
+      "category": "Service client",
+      "kind": "article",
+      "status": "a_traiter",
+      "modifiedByUser": false,
+      "originalHtml": "<p>Toute réclamation écrite reçoit une réponse sous <mark data-change=\"chg_3\">15</mark> jours. Le conseiller enregistre la demande, en accuse réception et indique le délai.</p>",
+      "proposedHtml": "<p>Toute réclamation écrite reçoit une réponse sous <mark data-change=\"chg_3\">10</mark> jours. Le conseiller enregistre la demande, en accuse réception et indique le délai.</p><div data-type=\"conseillers\"><p><mark data-change=\"add_blk_3\">Lorsqu'une réclamation nécessite une intervention sur place, le conseiller informe l'abonné du rendez-vous qui lui est proposé.</mark></p></div>",
+      "editableHtml": "<p>Toute réclamation écrite reçoit une réponse sous 10 jours. Le conseiller enregistre la demande, en accuse réception et indique le délai.</p><div data-type=\"conseillers\"><p>Lorsqu'une réclamation nécessite une intervention sur place, le conseiller informe l'abonné du rendez-vous qui lui est proposé.</p></div>",
+      "changes": [
+        {
+          "id": "chg_3",
+          "kind": "modifie",
+          "before": "Toute réclamation écrite reçoit une réponse sous 15 jours. Le conseiller enregistre la demande, en accuse réception et indique le délai.",
+          "after": "Toute réclamation écrite reçoit une réponse sous 10 jours. Le conseiller enregistre la demande, en accuse réception et indique le délai.",
+          "reserved": false,
+          "applied": true,
+          "reason": null,
+          "answer": {
+            "questionId": "5678a409-7507-4422-95d2-600d625e759a",
+            "title": "Délai de réponse à une réclamation écrite",
+            "settled": true
+          },
+          "sources": [
+            {
+              "documentName": "article « Traiter une réclamation » de votre base",
+              "location": null,
+              "fromBase": true,
+              "excerpt": "Toute réclamation écrite reçoit une réponse sous 15 jours. Le conseiller enregistre la demande, en accuse réception et indique le délai."
+            },
+            {
+              "documentName": "Procédure réclamations.docx",
+              "location": "Procédure interne : traiter une réclamation",
+              "fromBase": false,
+              "excerpt": "Toute réclamation écrite reçoit une réponse sous 10 jours."
+            }
+          ]
+        },
+        {
+          "id": "add_blk_3",
+          "kind": "ajoute",
+          "before": null,
+          "after": "Lorsqu'une réclamation nécessite une intervention sur place, le conseiller informe l'abonné du rendez-vous qui lui est proposé.",
+          "reserved": true,
+          "applied": true,
+          "reason": null,
+          "answer": {
+            "questionId": "5678a409-7507-4422-95d2-600d625e759a",
+            "title": "Délai de réponse à une réclamation écrite",
+            "settled": true
+          },
+          "sources": [
+            {
+              "documentName": "Procédure réclamations.docx",
+              "location": "Procédure interne : traiter une réclamation",
+              "fromBase": false,
+              "excerpt": "Si la réponse demande une intervention sur place, le conseiller prévient l'abonné du rendez-vous proposé."
+            }
+          ]
+        }
+      ],
+      "usage": "clients_conseillers",
+      "audience": null,
+      "answers": [
+        {
+          "questionId": "5678a409-7507-4422-95d2-600d625e759a",
+          "title": "Délai de réponse à une réclamation écrite",
+          "settled": true
+        }
+      ]
+    }
+  ],
+  "added": [
+    {
+      "id": "914f95c4-83ed-487a-a5ee-82d705bc3d0f",
+      "reviewArticleId": "0b77f07e-6ee6-45ef-96c9-17de6a23866b",
+      "title": "Offre Ondine Sérénité",
+      "status": "a_traiter",
+      "proposedCategory": "Abonnement et contrat",
+      "categoryId": "7444e126-47cb-4ab4-bae7-a81607b98045",
+      "html": "<p>L'offre Ondine Sérénité est une assistance de dépannage de plomberie dans le logement, disponible 24 heures sur 24. Elle est proposée à partir du 1er mars 2027. Le tarif de l'offre est de 3,50 € par mois, en plus de l'abonnement en cours.</p><h2>Souscription et résiliation</h2><p>La souscription à l'offre Ondine Sérénité se fait depuis l'espace client ou par téléphone. L'offre peut être résiliée à tout moment.</p><h2>Couverture</h2><p>L'offre Ondine Sérénité couvre jusqu'à deux déplacements d'un plombier par an.</p>",
+      "usage": "conseillers",
+      "audience": null,
+      "documents": [
+        "Note interne offre Sérénité.docx"
+      ],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "answers": [],
+      "modifiedByUser": false
+    },
+    {
+      "id": "d6998414-2172-4193-b2f7-7988ddac9b32",
+      "reviewArticleId": "96415580-275c-4795-beeb-01396da3e36e",
+      "title": "Délai de remboursement d'un trop-perçu",
+      "status": "a_traiter",
+      "proposedCategory": "Nouveaux articles",
+      "categoryId": "c4c7d371-30b9-4ea8-a804-e7d872b01987",
+      "html": "<p>15 jours pour le moment, puis 30 jours à compter du 1er janvier 2027</p>",
+      "usage": "conseillers",
+      "audience": null,
+      "documents": [],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "answers": [
+        {
+          "questionId": "d960e1fb-dcf7-41fd-8555-286fad1a4f1b",
+          "title": "Délai de remboursement d'un trop-perçu",
+          "settled": false
+        }
+      ],
+      "modifiedByUser": false
+    }
+  ],
+  "unchanged": [
+    {
+      "reviewArticleId": "156fc797-83f3-4b97-922d-48630b81588b",
+      "title": "Accessibilité",
+      "category": "Service client",
+      "kind": "article"
+    },
+    {
+      "reviewArticleId": "a1a6fc34-3590-41ff-82c9-84d6bbf1926d",
+      "title": "Contester une facture",
+      "category": "Facturation et paiement",
+      "kind": "article"
+    },
+    {
+      "reviewArticleId": "6fab7506-5561-4acc-bce6-4ab8cd3d3234",
+      "title": "Abonnement pour un professionnel",
+      "category": "Abonnement et contrat",
+      "kind": "article"
+    },
+    {
+      "reviewArticleId": "d56abca8-42d2-4148-acb0-82085086ee15",
+      "title": "Coupure d'eau programmée",
+      "category": "Interventions et compteur",
+      "kind": "article"
+    },
+    {
+      "reviewArticleId": "614180e8-589e-436c-a0ce-fb22e13bd3ec",
+      "title": "Fuite après compteur",
+      "category": "Interventions et compteur",
+      "kind": "article"
+    },
+    {
+      "reviewArticleId": "3a9e5e92-c8ae-4df1-b395-fc7a0d5a0a90",
+      "title": "Accueil téléphonique",
+      "category": "Service client",
+      "kind": "article"
+    },
+    {
+      "reviewArticleId": "401c6f90-6ee5-4db1-a00c-7c50a5f7e4d5",
+      "title": "Changer de titulaire",
+      "category": "Abonnement et contrat",
+      "kind": "article"
+    },
+    {
+      "reviewArticleId": "8e6196ae-d608-41a3-ad54-c0ae83787153",
+      "title": "Conditions générales",
+      "category": "Abonnement et contrat",
+      "kind": "article"
+    },
+    {
+      "reviewArticleId": "b100c8df-0c30-4aee-92f9-257dadf7dedf",
+      "title": "Horaires et contacts",
+      "category": "Service client",
+      "kind": "article"
+    },
+    {
+      "reviewArticleId": "645c07f1-1d35-4347-887f-57da778c4d63",
+      "title": "Fuite sur la voie publique",
+      "category": "Interventions et compteur",
+      "kind": "article"
+    },
+    {
+      "reviewArticleId": "37fa9540-f537-43a6-a302-e171dec1f831",
+      "title": "Facture élevée",
+      "category": "Facturation et paiement",
+      "kind": "article"
+    },
+    {
+      "reviewArticleId": "5a93e396-24a0-4c8a-99aa-416257ac07a3",
+      "title": "Logement collectif",
+      "category": "Abonnement et contrat",
+      "kind": "article"
+    },
+    {
+      "reviewArticleId": "45ad250d-6836-47b9-9463-d98561a78e2c",
+      "title": "Lire sa facture",
+      "category": "Facturation et paiement",
+      "kind": "article"
+    },
+    {
+      "reviewArticleId": "cd8a2996-2216-4e54-8e11-9b20f22a777d",
+      "title": "Pose d’un compteur",
+      "category": "Interventions et compteur",
+      "kind": "article"
+    },
+    {
+      "reviewArticleId": "19a268ac-7c7d-4f9b-9d9d-67b0d69292e5",
+      "title": "Comment ouvrir un abonnement ?",
+      "category": "Service client",
+      "kind": "faq"
+    },
+    {
+      "reviewArticleId": "2f2610c4-024e-46ee-bf8f-4f198e4577fc",
+      "title": "Ouvrir un abonnement",
+      "category": "Abonnement et contrat",
+      "kind": "article"
+    },
+    {
+      "reviewArticleId": "0c8aba11-4fcd-4816-a1d4-4648999b0e1c",
+      "title": "Mensualisation",
+      "category": "Facturation et paiement",
+      "kind": "article"
+    },
+    {
+      "reviewArticleId": "8e9085e2-c510-4732-961c-71906b6a9d87",
+      "title": "Quel est le délai d'ouverture ?",
+      "category": "Service client",
+      "kind": "faq"
+    },
+    {
+      "reviewArticleId": "a7468168-8b06-43c7-b613-2600f6e7fb49",
+      "title": "Protéger son compteur du gel",
+      "category": "Interventions et compteur",
+      "kind": "article"
+    },
+    {
+      "reviewArticleId": "9f299504-429d-4146-888a-84e63e64bd64",
+      "title": "Qualité de l'eau",
+      "category": "Interventions et compteur",
+      "kind": "article"
+    },
+    {
+      "reviewArticleId": "d2442a24-013f-4ba9-8bc6-b10697d8490c",
+      "title": "Résilier un abonnement",
+      "category": "Abonnement et contrat",
+      "kind": "article"
+    },
+    {
+      "reviewArticleId": "c4dfef3e-3878-41a6-8b14-1dafc3daafd3",
+      "title": "Faut-il être présent à l'ouverture ?",
+      "category": "Service client",
+      "kind": "faq"
+    },
+    {
+      "reviewArticleId": "ee64d5bc-7e28-4b8c-b1c7-27fd73c33f6e",
+      "title": "Comment résilier mon abonnement ?",
+      "category": "Service client",
+      "kind": "faq"
+    },
+    {
+      "reviewArticleId": "6f2f1e1e-8a4d-4827-ad2d-e3651a5e574b",
+      "title": "Relever son compteur",
+      "category": "Interventions et compteur",
+      "kind": "article"
+    },
+    {
+      "reviewArticleId": "4266f424-09b2-4bd8-bd70-7812b09efdd3",
+      "title": "Des frais sont-ils dus à la résiliation ?",
+      "category": "Service client",
+      "kind": "faq"
+    },
+    {
+      "reviewArticleId": "32714516-fb08-416f-84d9-b81e5b6aa234",
+      "title": "Quand ma facture est-elle émise ?",
+      "category": "Service client",
+      "kind": "faq"
+    },
+    {
+      "reviewArticleId": "743228be-103a-41fb-8bc2-1d7ab60bcb11",
+      "title": "Puis-je être mensualisé ?",
+      "category": "Service client",
+      "kind": "faq"
+    },
+    {
+      "reviewArticleId": "c5da7820-57cd-4aec-a9a4-eaa4ed8ab2dc",
+      "title": "Quels moyens de paiement sont acceptés ?",
+      "category": "Service client",
+      "kind": "faq"
+    },
+    {
+      "reviewArticleId": "e655dd6e-332e-4775-96de-e989f63b5ba3",
+      "title": "Que faire en cas de facture élevée ?",
+      "category": "Service client",
+      "kind": "faq"
+    },
+    {
+      "reviewArticleId": "54fc08a8-9bab-473d-8c4d-d641ab005208",
+      "title": "Comment signaler une fuite ?",
+      "category": "Service client",
+      "kind": "faq"
+    },
+    {
+      "reviewArticleId": "24caf091-158a-4d89-a605-1870c9591071",
+      "title": "Qui répare une fuite après le compteur ?",
+      "category": "Service client",
+      "kind": "faq"
+    },
+    {
+      "reviewArticleId": "e00797a4-caae-4191-a4e4-3c9e6b432b0b",
+      "title": "Mon eau a un goût de chlore, est-ce normal ?",
+      "category": "Service client",
+      "kind": "faq"
+    },
+    {
+      "reviewArticleId": "f7c56083-3d1a-4747-9d5a-156fc1dc02d5",
+      "title": "Comment connaître la dureté de l'eau ?",
+      "category": "Service client",
+      "kind": "faq"
+    },
+    {
+      "reviewArticleId": "5220ea87-c2ba-456b-bc58-95cb0b55b088",
+      "title": "Puis-je contester une facture ?",
+      "category": "Service client",
+      "kind": "faq"
+    },
+    {
+      "reviewArticleId": "42d621cc-3c9b-4aa0-8e07-c334d9caf4c4",
+      "title": "Comment joindre le service client ?",
+      "category": "Service client",
+      "kind": "faq"
+    }
+  ],
+  "answersLeft": []
+}

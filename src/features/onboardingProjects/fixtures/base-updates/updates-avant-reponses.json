@@ -1,0 +1,21 @@
+{
+  "run": null,
+  "launch": {
+    "allowed": false,
+    "code": "CARDS_PENDING",
+    "message": "2 questions obligatoires attendent votre réponse avant les mises à jour."
+  },
+  "planId": "2d268bd5-54ad-4ad5-be8b-6f14da865f87",
+  "published": false,
+  "answersChanged": false,
+  "progress": {
+    "treated": 0,
+    "total": 0
+  },
+  "summary": null,
+  "categories": [],
+  "modified": [],
+  "added": [],
+  "unchanged": [],
+  "answersLeft": []
+}

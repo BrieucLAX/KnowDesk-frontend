@@ -38,6 +38,8 @@ interface AuditTabProps {
   onLead?:        (lead: string | null) => void;
   /** Lot 3 : « Modifier mes règles », confirmé s'il y avait des réponses (US 3.4). */
   onModifyRules?: () => void;
+  /** KD-20 lot 3b : « Passer aux mises à jour » (parcours 3). */
+  onOpenUpdates?: () => void;
 }
 
 type Loaded =
@@ -55,7 +57,7 @@ type Loaded =
  * 0.8.0 (lecture globale) montre ses cartes ; un audit 0.6.0 ou 0.7.0, ses
  * questions, comme avant.
  */
-export function AuditTab({ project, onGoToAnalysis, onOpenBase, onOpenReview, openCardId, onLead, onModifyRules }: AuditTabProps) {
+export function AuditTab({ project, onGoToAnalysis, onOpenBase, onOpenReview, openCardId, onLead, onModifyRules, onOpenUpdates }: AuditTabProps) {
   const toast = useToast();
   // KD-20, lot 3a (parcours 3) : après les questions, les mises à jour de la base (lot 3b).
   const baseJourney = project.journey === 'base_documents';
@@ -167,7 +169,7 @@ export function AuditTab({ project, onGoToAnalysis, onOpenBase, onOpenReview, op
           onLead={onLead}
           onModifyRules={onModifyRules ?? onGoToAnalysis}
           nextStepLabel={baseJourney ? 'aux mises à jour' : undefined}
-          planAction={requiredLeft => baseJourney ? <UpdatesSoon /> : (isLatest && onOpenBase && arbitration.state.status === 'ready' ? (
+          planAction={requiredLeft => baseJourney ? <UpdatesEntry requiredLeft={requiredLeft} onOpen={onOpenUpdates} /> : (isLatest && onOpenBase && arbitration.state.status === 'ready' ? (
             <CorrectionEntry
               projectId={project.id}
               analysisId={current.id}
@@ -320,12 +322,20 @@ function ArbitrationEntry({ audit, arbitration, onStart }: {
 }
 
 /** Parcours 3 (KD-29) : « Passer aux mises à jour », présent mais inactif jusqu'au lot 3b. */
-export function UpdatesSoon() {
+/**
+ * KD-20 lot 3b (parcours 3) : « Passer aux mises à jour », grisé tant qu'une question obligatoire
+ * attend sa réponse (le back refuse aussi la préparation, avec le même nombre).
+ */
+export function UpdatesEntry({ requiredLeft, onOpen }: { requiredLeft: number; onOpen?: () => void }) {
+  const blocked = requiredLeft > 0;
   return (
-    <ActionBarContent note="Bientôt disponible">
-      <Button variant="primary" size="md" disabled>
+    <ActionBarContent note={blocked ? requiredQuestionsNote(requiredLeft) : undefined}>
+      <Button variant="primary" size="md" disabled={blocked || !onOpen} onClick={onOpen}>
         Passer aux mises à jour<ArrowRight size={16} aria-hidden="true" />
       </Button>
     </ActionBarContent>
   );
 }
+
+const requiredQuestionsNote = (n: number) =>
+  `${n} ${n > 1 ? 'questions obligatoires attendent' : 'question obligatoire attend'} votre réponse avant les mises à jour.`;

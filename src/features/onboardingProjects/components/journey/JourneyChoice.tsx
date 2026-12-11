@@ -11,7 +11,7 @@ import { onboardingApi } from '../../api/onboardingApi';
 import { JOURNEY_RESET_REQUIRED } from '../../lib/baseImport';
 import type { Journey } from '../../types';
 import { useAuthStore, selectOrganization } from '../../../../store/authStore';
-import { BASE_DOCUMENTS_MODULE, hasModule, type ModuleName } from '../../../../shared/lib/modules';
+import { BASE_DOCUMENTS_MODULE, hasModule, JOURNEY_3_BEHIND_MODULE, type ModuleName } from '../../../../shared/lib/modules';
 import './journey.css';
 
 interface JourneyCard {
@@ -19,7 +19,7 @@ interface JourneyCard {
   title: string;
   text:  string;
   icon:  LucideIcon;
-  /** KD-20, lot 3a : la carte 3 n'est visible qu'avec ce module (retiré à la livraison du lot 3b). */
+  /** KD-20 : la carte 3 n'est visible qu'avec ce module tant que `JOURNEY_3_BEHIND_MODULE` vaut true. */
   module?: ModuleName;
 }
 
@@ -73,7 +73,7 @@ export function JourneyChoice({ projectId, current, onChosen, onCancel }: Journe
   };
 
   const organization = useAuthStore(selectOrganization);
-  const cards = JOURNEY_CARDS.filter(c => !c.module || hasModule(organization, c.module));
+  const cards = JOURNEY_CARDS.filter(c => !c.module || (c.module === BASE_DOCUMENTS_MODULE && !JOURNEY_3_BEHIND_MODULE) || hasModule(organization, c.module));
   return (
     <div className="jc">
       <div className="jc-cards" role="radiogroup" aria-label="Votre parcours">

@@ -1,5 +1,6 @@
 import { apiClient } from '../../../shared/lib/apiClient';
 import type { QuestionAnswer, QuestionsState } from '../lib/questions';
+import type { UpdatesState } from '../lib/updates';
 import type { InvitationsResult, PublicationState, ReviewerInvitation } from '../lib/publication';
 import type { ContextSectionKey, ContextSheet, DocumentRule, OfferInput } from '../lib/context';
 import type {
@@ -244,6 +245,25 @@ export const onboardingApi = {
   /** « Revenir au plan » : la planche rouverte ; 409 REVIEW_WOULD_BE_ERASED sans `resetReview` s'il y a du travail. */
   reopenPlan: (projectId: string, planId: string, resetReview = false) =>
     apiClient.post<PlanBoard>(`${BASE}/projects/${projectId}/plans/${planId}/reopen`, resetReview ? { resetReview: true } : {}),
+
+  // ── Mises à jour du parcours 3 (KD-20 lot 3b, KD-30) : chaque écriture rend l'état entier ──
+  /** La préparation, les mises à jour article par article, la progression ; 503 UPDATES_UNAVAILABLE avant la migration 77. */
+  getUpdates: (projectId: string) => apiClient.get<UpdatesState>(`${BASE}/projects/${projectId}/updates`),
+  /** « Préparer les mises à jour » (202) ; 409 UPDATES_WOULD_BE_ERASED sans `reset` si des mises à jour sont traitées. */
+  prepareUpdates: (projectId: string, reset = false) =>
+    apiClient.post<UpdatesState>(`${BASE}/projects/${projectId}/updates`, reset ? { reset: true } : {}),
+  acceptUpdate: (projectId: string, updateId: string) => apiClient.post<UpdatesState>(`${BASE}/projects/${projectId}/updates/${updateId}/accept`, {}),
+  refuseUpdate: (projectId: string, updateId: string) => apiClient.post<UpdatesState>(`${BASE}/projects/${projectId}/updates/${updateId}/refuse`, {}),
+  /** Revenir sur une décision : la mise à jour redevient à traiter. */
+  undoUpdate: (projectId: string, updateId: string) => apiClient.post<UpdatesState>(`${BASE}/projects/${projectId}/updates/${updateId}/undo`, {}),
+  /** « Modifier » : le texte proposé modifié, accepté. */
+  saveUpdateText: (projectId: string, updateId: string, html: string) =>
+    apiClient.put<UpdatesState>(`${BASE}/projects/${projectId}/updates/${updateId}/text`, { html }),
+  /** « Ajouter à la base » un nouvel article, dans la catégorie choisie. */
+  addNewArticle: (projectId: string, updateId: string, categoryId: string) =>
+    apiClient.post<UpdatesState>(`${BASE}/projects/${projectId}/updates/${updateId}/add`, { categoryId }),
+  /** « Écarter » un nouvel article. */
+  discardNewArticle: (projectId: string, updateId: string) => apiClient.post<UpdatesState>(`${BASE}/projects/${projectId}/updates/${updateId}/discard`, {}),
 
   // ── Publication pour relecture (lot 5b, US 6.1 et 6.2) ──
   /** Le bandeau, le lancement, la dernière publication et son bilan ; 503 PUBLICATION_UNAVAILABLE avant la migration 71. */

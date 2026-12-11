@@ -1,0 +1,16 @@
+{
+  "planId": "3446ce19-93f2-4477-b2e0-45504a173b9a",
+  "buildId": null,
+  "signals": {
+    "notReviewed": 3,
+    "toComplete": 0,
+    "reviewed": 22,
+    "writing": 0,
+    "total": 25
+  },
+  "launch": {
+    "allowed": true
+  },
+  "creation": null,
+  "summary": null
+}

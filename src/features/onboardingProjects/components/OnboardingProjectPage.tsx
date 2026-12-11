@@ -26,6 +26,8 @@ import { ArrowRight, Pencil, Shuffle } from 'lucide-react';
 import { JourneyChoice, JOURNEY_LEAD, JOURNEY_TITLE } from './journey/JourneyChoice';
 import { BaseImportStep } from './journey/BaseImportStep';
 import { ImportedBaseView } from './journey/ImportedBaseView';
+import { UpdatesStep } from './updates/UpdatesStep';
+import { UpdatesPublication } from './updates/UpdatesPublication';
 import { ANALYSIS_POLL_MS } from '../lib/analysisStatus';
 import {
   COMING_STEPS, currentStepOf, journeyOf, nextStep, ProjectRefreshContext, RUNNING_STATUSES, stepOf, stepsOf, stepStates, type ProjectStep,
@@ -276,6 +278,12 @@ export function OnboardingProjectPage({
           <BaseImportStep projectId={projectId} journey="base_documents" onContinue={() => goTo('documents')} />
         )}
         {journey === 'base_documents' && COMING_STEPS.has(tab) && <ComingStep />}
+        {/* KD-20, lot 3b : les mises à jour, article par article, puis la publication. */}
+        {journey === 'base_documents' && tab === 'mises_a_jour' && <UpdatesStep projectId={projectId} onContinue={() => goTo('publication')} />}
+        {journey === 'base_documents' && tab === 'publication' && (
+          <UpdatesPublication projectId={projectId} knowledgeEnabled={knowledgeEnabled} onOpenKnowledge={onOpenKnowledge}
+            onGoToUpdates={() => goTo('mises_a_jour')} onHead={setFinHead} />
+        )}
         {journey !== 'base' && <>
         {tab === 'documents' && (
           <DocumentsTab
@@ -305,6 +313,17 @@ export function OnboardingProjectPage({
             openCardId={clarifyCard}
             onLead={setQuestionsLead}
             onModifyRules={() => { setRulesConfirmed(true); onTabChange('cadrage'); }}
+            onOpenUpdates={journey === 'base_documents' ? async () => {
+              // « Passer aux mises à jour » : la préparation part si elle n'est pas faite.
+              try {
+                const state = await onboardingApi.getUpdates(projectId);
+                if (!state.run && state.launch.allowed) await onboardingApi.prepareUpdates(projectId);
+              } catch (err) {
+                toast.error(err instanceof Error ? err.message : 'La préparation des mises à jour n\'a pas pu partir.');
+              }
+              await reload();
+              onTabChange('mises_a_jour');
+            } : undefined}
           />
         ))}
         {tab === 'plan' && <BaseTab {...baseProps} view="plan" onLead={setPlanLead} />}
@@ -328,7 +347,7 @@ export function OnboardingProjectPage({
   );
 }
 
-/** Parcours 3 : « Mises à jour » et « Publication » arrivent au lot 3b. */
+/** Une étape à venir d'un parcours (aucune depuis le lot 3b). */
 function ComingStep() {
   return (
     <>

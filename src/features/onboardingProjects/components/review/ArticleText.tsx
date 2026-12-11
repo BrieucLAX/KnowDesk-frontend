@@ -32,9 +32,14 @@ interface ArticleTextProps {
   renderPhrase: (phrase: ReviewPhrase) => React.ReactNode;
   /** KD-20 : un lien vers une autre page de la base importée (sa clé) ; sans lui, le lien reste un texte stylé. */
   onPageLink?:  (pageKey: string) => void;
+  /**
+   * KD-20 lot 3b : les marques d'un changement (`<mark data-change>`), surlignées comme le texte
+   * retiré (`old`) ou ajouté (`new`) ; sans lui, leur texte seul.
+   */
+  changeTone?:  'old' | 'new';
 }
 
-export function ArticleText({ html, phrases, renderPhrase, onPageLink }: ArticleTextProps) {
+export function ArticleText({ html, phrases, renderPhrase, onPageLink, changeTone }: ArticleTextProps) {
   const nodes = useMemo(() => Array.from(new DOMParser().parseFromString(html, 'text/html').body.childNodes), [html]);
   const pending = new Map(phrases.filter(p => p.status === 'a_verifier').map(p => [p.id, p]));
 
@@ -46,6 +51,11 @@ export function ArticleText({ html, phrases, renderPhrase, onPageLink }: Article
     const children = Array.from(el.childNodes).map((c, i) => inline(c, i));
     if (isAdvisors(el)) {
       return <InternalCard key={key} className="rv-advisors" title={ADVISORS_TITLE}>{blocks(Array.from(el.childNodes))}</InternalCard>;
+    }
+    if (tag === 'mark' && el.hasAttribute('data-change')) {
+      return changeTone
+        ? <mark key={key} className={`rv-change rv-change--${changeTone}`} data-change={el.getAttribute('data-change') ?? ''}>{children}</mark>
+        : <React.Fragment key={key}>{children}</React.Fragment>;
     }
     if (tag === 'mark') {
       const phrase = pending.get(el.getAttribute('data-phrase-id') ?? '');
