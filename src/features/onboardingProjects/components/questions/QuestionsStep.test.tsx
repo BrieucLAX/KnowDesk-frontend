@@ -232,6 +232,32 @@ describe('US 3.2 : répondre à une question', () => {
     expect(other.getAttribute('aria-pressed')).toBe('false');
   });
 
+  it('valeur puis autre réponse : les choix s\'excluent, le texte enregistré remplace la valeur (retours du porteur du 11/12)', async () => {
+    const q = byTitle(STATE, 'Délai de réponse à une réclamation');
+    const text = '15 jours actuellement, puis 10 jours à compter du 1er janvier 2027';
+    vi.mocked(onboardingApi.answerQuestion)
+      .mockResolvedValueOnce(answered(STATE, q.id, { kind: 'value', valueId: 'g1' }))
+      .mockResolvedValueOnce(answered(STATE, q.id, { kind: 'text', text }));
+    await show();
+    const card = await screen.findByRole('article', { name: q.title });
+    const value = () => within(card).getByRole('button', { name: /10 jours.*Procedure_reclamations/ });
+    const other = within(card).getByRole('button', { name: 'Autre réponse, ou réponses différentes selon les cas' });
+    fireEvent.click(value());
+    await waitFor(() => expect(value().getAttribute('aria-pressed')).toBe('true'));
+    fireEvent.click(other);
+    expect(other.getAttribute('aria-pressed')).toBe('true');
+    expect(value().getAttribute('aria-pressed')).toBe('false');
+    expect(within(card).queryAllByRole('button', { pressed: true })).toEqual([other]);
+    expect(within(card).getByRole('note').textContent).toBe('Votre réponse précédente, « 10 jours », reste enregistrée tant que vous n\'enregistrez pas ce texte.');
+    fireEvent.change(within(card).getByRole('textbox', { name: q.question }), { target: { value: text } });
+    fireEvent.click(within(card).getByRole('button', { name: 'Enregistrer la réponse' }));
+    await waitFor(() => expect(onboardingApi.answerQuestion).toHaveBeenLastCalledWith('p1', STATE.analysisId, q.id, { answer: { kind: 'text', text }, applyToSameRule: false }));
+    expect(await within(card).findByRole('status')).toHaveProperty('textContent', 'Réponse enregistrée');
+    expect(value().getAttribute('aria-pressed')).toBe('false');
+    expect(within(card).queryByRole('note')).toBeNull();
+    expect(other.getAttribute('aria-pressed')).toBe('true');
+  });
+
   it('réponse texte enregistrée : elle reste affichée et modifiable, une modification se réenregistre', async () => {
     const q = byTitle(STATE, 'Délai de réponse à une réclamation');
     const first = 'Écrite : 10 jours. Téléphone : 15 jours.';

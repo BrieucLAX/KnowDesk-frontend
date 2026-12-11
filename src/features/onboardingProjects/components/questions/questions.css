@@ -119,6 +119,7 @@
 .obp-qs-other__panel { display: flex; flex-direction: column; gap: 8px; padding: 16px 20px; background: var(--surface); border-radius: 12px; }
 .obp-qs-other__label { font-size: 15px; font-weight: 600; color: var(--ink); }
 .obp-qs-other__help { margin: 0; font-size: 13px; color: var(--ink-muted); }
+.obp-qs-other__pending { margin: 0; font-size: 13px; color: var(--ink-muted); }
 .obp-qs-other__field {
   width: 100%; min-height: 84px; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 8px;
   font: inherit; font-size: 14px; color: var(--ink); background: var(--surface-raised); resize: vertical;
