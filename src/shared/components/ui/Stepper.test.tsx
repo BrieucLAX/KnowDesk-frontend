@@ -3,6 +3,7 @@ import { describe, it, expect, vi, afterEach } from 'vitest';
 import { render, screen, fireEvent, within } from '@testing-library/react';
 import { FileText, List, Scale } from 'lucide-react';
 import { mockViewportWidth } from '../../../test/matchMedia';
+import { readSources } from '../../../test/readSources';
 import { Stepper } from './Stepper';
 
 const items = [
@@ -28,7 +29,7 @@ describe('Stepper', () => {
     expect(buttons.filter(b => b.hasAttribute('aria-current'))).toHaveLength(1);
   });
 
-  it('terminée (coche, vert), en cours (pétrole), à venir (gris) ; l\'étape affichée est soulignée, quel que soit son statut', () => {
+  it('terminée (coche, vert), en cours (contour), à venir (gris) ; l\'étape affichée est mise en avant, quel que soit son statut', () => {
     restore = mockViewportWidth(1440);
     const { container } = render(<Stepper items={items} value="c" onSelect={() => {}} ariaLabel="Étapes" />);
     const steps = container.querySelectorAll('li');
@@ -40,6 +41,18 @@ describe('Stepper', () => {
     expect(steps[2]).not.toHaveClass('parcours-stepper__step--current');
     expect(steps[2]).toHaveClass('parcours-stepper__step--shown');
     expect(steps[1]).not.toHaveClass('parcours-stepper__step--shown');
+  });
+
+  it('retours du 11/12, point 10 : la mise en avant suit l\'écran affiché, jamais l\'étape en cours du projet', () => {
+    restore = mockViewportWidth(1440);
+    const css = Object.values(readSources(n => n === 'Stepper.css'))[0] ?? '';
+    // Le rond pétrole plein n'est donné qu'à l'étape affichée.
+    expect(css).toMatch(/\.parcours-stepper__step--shown \.parcours-stepper__dot[^{]*\{[^}]*background: var\(--primary\)/);
+    expect(css).not.toMatch(/\.parcours-stepper__step--current \.parcours-stepper__dot[^{]*\{[^}]*background: var\(--primary\)/);
+    const { container } = render(<Stepper items={items} value="a" onSelect={() => {}} ariaLabel="Étapes" />);
+    const shown = container.querySelectorAll('.parcours-stepper__step--shown');
+    expect(shown).toHaveLength(1);
+    expect(shown[0]).toHaveTextContent('Documents');
   });
 
   it('chaque étape s\'ouvre au clic, dans n\'importe quel ordre', () => {

@@ -68,9 +68,6 @@ export function UpdatesPublication({ projectId, knowledgeEnabled, onOpenKnowledg
       <>
         <PublishedScreen projectId={projectId} summary={publication.summary} chips={updatesChips(updates.summary)}
           knowledgeEnabled={knowledgeEnabled} onOpenKnowledge={onOpenKnowledge} />
-        <ActionBarContent>
-          {knowledgeEnabled && onOpenKnowledge && <Button variant="primary" size="md" onClick={onOpenKnowledge}>Aller à ma base</Button>}
-        </ActionBarContent>
       </>
     );
   }

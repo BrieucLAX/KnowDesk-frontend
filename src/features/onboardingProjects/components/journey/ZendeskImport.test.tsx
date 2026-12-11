@@ -116,4 +116,20 @@ describe('KD-27 : importer depuis Zendesk', () => {
     fireEvent.click(screen.getByRole('button', { name: /Continuer vers le plan/ }));
     expect(onContinue).toHaveBeenCalled();
   });
+
+  it('retours du 11/12, point 9 : l\'import réussi, le formulaire Zendesk vide ne reste pas sous la synthèse', async () => {
+    api.previewZendesk.mockResolvedValue(clone<ZendeskPreview>(PREVIEW));
+    api.startZendesk.mockResolvedValue(clone<BaseImportState>(STARTED));
+    // Pendant l'import, l'état se relit ; il finit réussi.
+    api.getBaseImport.mockResolvedValueOnce({ import: null, planId: null, zendesk: null } as BaseImportState)
+      .mockResolvedValue(clone<BaseImportState>(IMPORTED));
+    await openZendesk();
+    fireEvent.click(screen.getByRole('button', { name: 'Se connecter' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Importer les 31 articles' }));
+    expect(await screen.findByText(/31 articles importés/, undefined, { timeout: 5000 })).toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByLabelText('Sous-domaine Zendesk')).toBeNull());
+    expect(screen.queryByLabelText('Clé secrète')).toBeNull();
+    // « Importer depuis Zendesk » reste proposé, sans formulaire tant qu'on ne le choisit pas.
+    expect(screen.getByRole('radio', { name: 'Importer depuis Zendesk' })).toHaveAttribute('aria-checked', 'false');
+  }, 10000);
 });

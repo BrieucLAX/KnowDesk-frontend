@@ -20,7 +20,7 @@ import { KnowledgeBaseCreationView } from './knowledgeBase/KnowledgeBaseCreation
 import type { OnboardingProject } from '../types';
 import '../onboardingProjects.css';
 import { useAuthStore, selectOrganization, selectUserRole } from '../../../store/authStore';
-import { hasModule } from '../../../shared/lib/modules';
+import { BASE_DOCUMENTS_MODULE, hasModule, JOURNEY_3_BEHIND_MODULE } from '../../../shared/lib/modules';
 import { CurrentUserContext } from './base/AuthorName';
 import { ArrowRight, Pencil, Shuffle } from 'lucide-react';
 import { JourneyChoice, JOURNEY_LEAD, JOURNEY_TITLE } from './journey/JourneyChoice';
@@ -93,6 +93,7 @@ export function OnboardingProjectPage({
   const isAdmin = useAuthStore(selectUserRole) === 'admin';
   const organization = useAuthStore(selectOrganization);
   const knowledgeEnabled = hasModule(organization, 'knowledge');
+  const journey3Offered = !JOURNEY_3_BEHIND_MODULE || hasModule(organization, BASE_DOCUMENTS_MODULE);
   useEffect(() => { if (requested !== 'audit') setClarifyCard(undefined); }, [requested]);
 
   // La fiche s'enregistre au fil de l'eau (lot 2b) : rien à confirmer avant de quitter une étape.
@@ -288,6 +289,9 @@ export function OnboardingProjectPage({
         {tab === 'documents' && (
           <DocumentsTab
             project={project} onChanged={reload} onContinue={() => goTo('cadrage')}
+            // KD-32 : le bandeau d'un document qui ressemble à une base rouvre le choix du parcours,
+            // seulement si le parcours 3 est proposé à l'organisation.
+            onChangeJourney={journey3Offered ? () => setChoosing(true) : undefined}
             onPublishAsIs={journey === 'base_documents' ? async () => {
               await onboardingApi.setJourney(projectId, 'base', false);
               await reload();

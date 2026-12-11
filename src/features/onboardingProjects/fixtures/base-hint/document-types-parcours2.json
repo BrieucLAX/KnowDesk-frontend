@@ -1,0 +1,41 @@
+{
+  "data": [
+    {
+      "key": "conditions_contrats",
+      "name": "Conditions générales et contrats",
+      "rank": 1,
+      "internalRule": "plus_recent"
+    },
+    {
+      "key": "tarifs",
+      "name": "Tarifs",
+      "rank": 2,
+      "internalRule": "plus_recent"
+    },
+    {
+      "key": "descriptions_offres",
+      "name": "Descriptions d'offres",
+      "rank": 3,
+      "internalRule": "plus_recent"
+    },
+    {
+      "key": "procedures_internes",
+      "name": "Procédures internes",
+      "rank": 4,
+      "internalRule": "plus_recent"
+    },
+    {
+      "key": "supports_formation",
+      "name": "Supports de formation",
+      "rank": 5,
+      "internalRule": "plus_recent"
+    },
+    {
+      "key": "communications_clients",
+      "name": "Communications aux clients",
+      "rank": 6,
+      "internalRule": "plus_recent"
+    }
+  ],
+  "error": null
+}

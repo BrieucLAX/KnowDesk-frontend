@@ -19,7 +19,7 @@ import { ALL_AUDIENCES } from '../../lib/planBoard';
 import { USAGE_LABEL, type ReviewPhrase } from '../../lib/review';
 import {
   answerLine, answersLeftText, CHANGE_LABEL, NOT_APPLIED, isPreparing, isReady, MODIFICATION_STATUS, NEW_ARTICLE_STATUS, progressLabel, sourceCaption,
-  stageLabel, UPDATES_POLL_MS, writtenFrom,
+  stageLabel, unchangedCount, unchangedGroups, UPDATES_POLL_MS, writtenFrom,
   type ModifiedArticle, type NewArticle, type UnchangedArticle, type UpdateChange, type UpdatePhrase, type UpdatesState,
 } from '../../lib/updates';
 import { ArticleText } from '../review/ArticleText';
@@ -185,10 +185,18 @@ export function UpdatesStep({ projectId, onContinue }: UpdatesStepProps) {
             ))}
           </ListBlock>
           {/* Règle du 29/11 : rien n'est caché derrière un repliage. */}
-          <ListBlock title="Articles inchangés" count={state.unchanged.length} empty="Tous vos articles sont mis à jour.">
-            {state.unchanged.map(u => (
-              <Item key={u.reviewArticleId} title={u.title} current={shown?.kind === 'unchanged' && shown.id === u.reviewArticleId}
-                onClick={() => setSelected({ kind: 'unchanged', id: u.reviewArticleId })} />
+          {/* Point 6 du 11/12 : rangés par catégorie, la FAQ à part, comme à la relecture. */}
+          <ListBlock title="Articles inchangés" count={state.unchanged.length} meta={unchangedCount(state.unchanged)} empty="Tous vos articles sont mis à jour.">
+            {unchangedGroups(state.unchanged, state.categories).map(g => (
+              <li key={g.key} className="up-group">
+                <h4 className="up-group__name">{g.name}<span className="rv-cat__meta">{g.items.length}</span></h4>
+                <ul className="rv-cat__items">
+                  {g.items.map(u => (
+                    <Item key={u.reviewArticleId} title={u.title} current={shown?.kind === 'unchanged' && shown.id === u.reviewArticleId}
+                      onClick={() => setSelected({ kind: 'unchanged', id: u.reviewArticleId })} />
+                  ))}
+                </ul>
+              </li>
             ))}
           </ListBlock>
         </aside>
@@ -229,13 +237,13 @@ const newBadge = (a: NewArticle) => ({
   label: NEW_ARTICLE_STATUS[a.status], tone: a.status === 'a_traiter' ? 'warning' : a.status === 'ajoutee' ? 'success' : 'outline',
 });
 
-function ListBlock({ title, count, empty, children }: { title: string; count: number; empty: string; children: React.ReactNode }) {
+function ListBlock({ title, count, meta, empty, children }: { title: string; count: number; meta?: string; empty: string; children: React.ReactNode }) {
   const id = useId();
   return (
     <div className="rv-cat" role="group" aria-labelledby={id}>
       <h3 id={id} className="rv-cat__head">
         <span className="rv-cat__name">{title}</span>
-        <span className="rv-cat__meta">{count}</span>
+        <span className="rv-cat__meta">{meta ?? count}</span>
       </h3>
       <ul className="rv-cat__items">{count === 0 ? <li className="rv-muted rv-small">{empty}</li> : children}</ul>
     </div>

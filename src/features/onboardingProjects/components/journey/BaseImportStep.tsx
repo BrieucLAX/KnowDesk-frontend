@@ -75,6 +75,13 @@ export function BaseImportStep({ projectId, onContinue, journey = 'base' }: Base
   const fetching = zendesk !== null && (zendesk.status === 'queued' || zendesk.status === 'running');
   const running = fetching || (current !== null && (current.status === 'queued' || current.status === 'running'));
   usePolling(load, BASE_POLL_MS, running);
+  // Retours du 11/12, point 9 : une fois l'import réussi, le formulaire Zendesk vide ne reste pas
+  // affiché sous la synthèse ; la zone de dépôt revient, « Importer depuis Zendesk » reste proposé.
+  const wasRunning = useRef(false);
+  useEffect(() => {
+    if (wasRunning.current && !running && current?.status === 'succeeded') setSource('file');
+    wasRunning.current = running;
+  }, [running, current?.status]);
   // Import réussi : le projet passe à l'étape « Plan » ; la page relit le statut.
   useStatusSignal(state === null ? undefined : current?.status ?? null);
 

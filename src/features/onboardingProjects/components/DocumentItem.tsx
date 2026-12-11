@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { CalendarDays, RotateCcw, Trash2 } from 'lucide-react';
+import { Alert } from '../../../shared/components/ui/Alert';
 import { Button } from '../../../shared/components/ui/Button';
 import { Select } from '../../../shared/components/ui/Select';
 import { Badge } from '../../../shared/components/ui/StatusBadge';
-import { dateLine, displayName, isPending, USAGE_LABEL } from '../lib/documents';
+import { BASE_HINT_TEXT, dateLine, displayName, isPending, USAGE_LABEL } from '../lib/documents';
 import type { DocumentPatch, DocumentTypeDef, DocumentTypeKey, DocumentUsage, OnboardingDocument } from '../types';
 
 interface DocumentItemProps {
@@ -14,6 +15,11 @@ interface DocumentItemProps {
   onRemove: () => void;
   /** Relance le classement d'un document en échec ; rejette en cas d'échec (le message est déjà affiché). */
   onReclassify?: () => Promise<void>;
+  /**
+   * KD-32 : « Changer de parcours » depuis le bandeau d'un document qui ressemble à une base
+   * (parcours 2) ; absent : aucun bandeau (parcours 3 non proposé à l'organisation).
+   */
+  onChangeJourney?: () => void;
 }
 
 const removeTitle = (d: OnboardingDocument) => d.locked ? 'Utilisé par une analyse : il ne peut plus être retiré.' : undefined;
@@ -35,7 +41,7 @@ export function RemoveButton({ document: d, onRemove }: Pick<DocumentItemProps, 
  * « Confirmer le type », ligne de date et sélecteur sur place, menus Usage et Type de document.
  * Pendant son classement, seuls le nom et « Classement en cours… » s'affichent.
  */
-export function DocumentItem({ document: d, types, onUpdate, onRemove, onReclassify }: DocumentItemProps) {
+export function DocumentItem({ document: d, types, onUpdate, onRemove, onReclassify, onChangeJourney }: DocumentItemProps) {
   const [editingDate, setEditingDate] = useState(false);
   const [draftDate,   setDraftDate]   = useState('');
   const [busy,        setBusy]        = useState(false);
@@ -152,6 +158,18 @@ export function DocumentItem({ document: d, types, onUpdate, onRemove, onReclass
         )}
         <RemoveButton document={d} onRemove={onRemove} />
       </div>
+
+      {/* KD-32 : un document qui ressemble à une base, au parcours 2 : orienté vers le parcours 3. */}
+      {d.baseHint === 'propose' && onChangeJourney && (
+        <Alert tone="info" className="obp-doc-item__base-hint">
+          <p className="obp-doc-item__base-hint-text">{BASE_HINT_TEXT}</p>
+          <span className="obp-doc-item__base-hint-actions">
+            <Button variant="secondary" size="sm" disabled={busy} onClick={onChangeJourney}>Changer de parcours</Button>
+            <Button variant="ghost" size="sm" loading={busy} aria-label={`Garder ce parcours : ${name} reste dans « Communications aux clients »`}
+              onClick={() => void send({ baseHint: 'ferme' })}>Garder ce parcours</Button>
+          </span>
+        </Alert>
+      )}
     </li>
   );
 }

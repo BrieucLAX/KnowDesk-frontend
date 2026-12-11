@@ -982,3 +982,8 @@ p.obp-kb__blockers { padding-left: 14px; }
 .obp-build-origin { margin: 6px 0 10px; }
 .obp-build-origin__said { margin: 0 0 4px; color: var(--neutral-700); font-style: italic; }
 .obp-build-duplicates li { margin: 6px 0; }
+
+/* KD-32 : le bandeau d'un document qui ressemble à une base, au parcours 2. */
+.obp-doc-item__base-hint { flex-basis: 100%; margin-top: var(--space-2); }
+.obp-doc-item__base-hint-text { margin: 0 0 var(--space-2); }
+.obp-doc-item__base-hint-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
