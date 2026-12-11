@@ -7,7 +7,7 @@ vi.mock('../../api/onboardingApi', () => ({
     getProject: vi.fn(), renameProject: vi.fn(), setJourney: vi.fn(), getBaseImport: vi.fn(), uploadBase: vi.fn(),
     getNotice: vi.fn(), acceptNotice: vi.fn(),
     listDocuments: vi.fn(), listDocumentTypes: vi.fn(), uploadDocuments: vi.fn(), deleteDocument: vi.fn(), updateDocument: vi.fn(),
-    reclassifyDocument: vi.fn(),
+    reclassifyDocument: vi.fn(), getUpdates: vi.fn(), prepareUpdates: vi.fn(), getPublication: vi.fn(),
   },
 }));
 
@@ -17,7 +17,8 @@ import { mockViewportWidth } from '../../../../test/matchMedia';
 import { ActionBarHost } from '../../../../shared/components/ui/ActionBar';
 import type { AuthSession } from '../../../auth/types';
 import { OnboardingProjectPage, type ProjectTab } from '../OnboardingProjectPage';
-import { UpdatesSoon } from '../audit/AuditTab';
+import { UpdatesEntry } from '../audit/AuditTab';
+import UPDATES_READY from '../../fixtures/base-updates/updates-pretes.json';
 import { SettledSheet } from '../questions/SettledQuestion';
 import { decisionReminder, ruleApplied, valueSource, type Question } from '../../lib/questions';
 import type { OnboardingDocument, OnboardingProject } from '../../types';
@@ -135,9 +136,11 @@ describe('KD-28 : la base, puis les documents', () => {
     expect(screen.getByRole('button', { name: /Continuer vers le contexte métier/ })).toBeDisabled();
   });
 
-  it('Mises à jour et Publication : « Bientôt disponible »', async () => {
-    renderPage({ ...AT_DOCUMENTS, status: 'questions', currentStep: 4, completedSteps: 3 }, 'mises_a_jour');
-    expect(await screen.findByRole('region', { name: 'Bientôt disponible' })).toBeInTheDocument();
+  it('KD-30 : l\'étape « Mises à jour » remplace « Bientôt disponible »', async () => {
+    api.getUpdates.mockResolvedValue(clone(UPDATES_READY));
+    renderPage({ ...AT_DOCUMENTS, status: 'relecture', currentStep: 5, completedSteps: 4 }, 'mises_a_jour');
+    expect(await screen.findByRole('complementary', { name: 'Mises à jour' })).toBeInTheDocument();
+    expect(screen.queryByText('Bientôt disponible')).not.toBeInTheDocument();
   });
 });
 
@@ -168,9 +171,15 @@ describe('KD-29 : les questions entre la base et les documents (audit réel « O
     expect(document.body.textContent).not.toMatch(/Votre réponse du/);
   });
 
-  it('« Passer aux mises à jour » est présent mais inactif, « Bientôt disponible »', () => {
-    render(<ActionBarHost><UpdatesSoon /></ActionBarHost>);
+  it('KD-30 : « Passer aux mises à jour » est actif une fois les questions obligatoires répondues', () => {
+    const onOpen = vi.fn();
+    const { unmount } = render(<ActionBarHost><UpdatesEntry requiredLeft={2} onOpen={onOpen} /></ActionBarHost>);
     expect(screen.getByRole('button', { name: /Passer aux mises à jour/ })).toBeDisabled();
-    expect(screen.getByText('Bientôt disponible')).toBeInTheDocument();
+    expect(screen.getByText('2 questions obligatoires attendent votre réponse avant les mises à jour.')).toBeInTheDocument();
+    unmount();
+    render(<ActionBarHost><UpdatesEntry requiredLeft={0} onOpen={onOpen} /></ActionBarHost>);
+    fireEvent.click(screen.getByRole('button', { name: /Passer aux mises à jour/ }));
+    expect(onOpen).toHaveBeenCalled();
+    expect(screen.queryByText('Bientôt disponible')).not.toBeInTheDocument();
   });
 });

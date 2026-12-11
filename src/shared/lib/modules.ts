@@ -43,6 +43,12 @@ export const MCP_MODULE = 'mcp' as const;
  * parcours visible. Retiré à la livraison du lot 3b.
  */
 export const BASE_DOCUMENTS_MODULE = 'parcours3' as const;
+/**
+ * KD-20 : la carte 3 du choix du parcours n'est visible qu'avec le module `parcours3` tant que le
+ * porteur ne l'a pas validé. La montrer à toutes les organisations : `false` (et la même constante
+ * du back, `JOURNEY_3_BEHIND_MODULE`).
+ */
+export const JOURNEY_3_BEHIND_MODULE = true;
 
 /**
  * Modules dérivés (séquence 1 du masquage, 2026-11-15), donnés par le back à toute organisation

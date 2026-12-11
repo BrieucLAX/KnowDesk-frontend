@@ -27,5 +27,8 @@
   },
   "imports": {
     "accepted": ["0.1.0"]
+  },
+  "updates": {
+    "accepted": ["0.1.0"]
   }
 }

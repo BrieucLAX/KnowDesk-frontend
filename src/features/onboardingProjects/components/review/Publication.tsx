@@ -23,6 +23,8 @@ interface BarProps {
   onState:   (s: PublicationState) => void;
   /** La hauteur du bandeau collé en bas (px), mesurée : l'écran réserve autant de place sous son contenu. */
   onHeight?: (px: number) => void;
+  /** KD-20 lot 3b : la phrase du bandeau du parcours 3 (« N articles mis à jour, … »), à la place de celle de la relecture. */
+  text?:     string;
 }
 
 /**
@@ -31,7 +33,7 @@ interface BarProps {
  * message du back (article en rédaction, plan rouvert…). Pendant la publication, l'état se relit ;
  * en échec, « Reprendre la publication » reprend la même publication, sans doublon.
  */
-export function PublicationBar({ projectId, planId, signals, state, onState, onHeight }: BarProps) {
+export function PublicationBar({ projectId, planId, signals, state, onState, onHeight, text: given }: BarProps) {
   const toast = useToast();
   const refreshProject = useContext(ProjectRefreshContext);
   const [busy, setBusy] = useState(false);
@@ -74,7 +76,7 @@ export function PublicationBar({ projectId, planId, signals, state, onState, onH
   // message du back prend la place de la phrase.
   const text = failed
     ? 'Reprenez-la : ce qui a déjà été publié ne sera pas publié deux fois.'
-    : blocked && state.launch.message ? state.launch.message : bannerText(signals);
+    : blocked && state.launch.message ? state.launch.message : given ?? bannerText(signals);
   return (
     <ActionBarContent
       note={(
@@ -94,6 +96,8 @@ export function PublicationBar({ projectId, planId, signals, state, onState, onH
 interface FinProps {
   projectId: string;
   summary:   PublicationSummary;
+  /** KD-20 lot 3b : les pastilles du bilan du parcours 3 (ce qui est signalé), à la place de celles de la relecture. */
+  chips?:    Array<{ key: string; tone: 'success' | 'warning'; label: string }>;
   knowledgeEnabled: boolean;
   onOpenKnowledge?: () => void;
 }
@@ -103,7 +107,7 @@ interface FinProps {
  * de relecture à copier, « Et ensuite ? », et « Aller à ma base ». Le titre et la phrase sont ceux
  * de l'en-tête de la page (`FIN_TITLE`, `finLead`).
  */
-export function PublishedScreen({ projectId, summary, knowledgeEnabled, onOpenKnowledge }: FinProps) {
+export function PublishedScreen({ projectId, summary, chips, knowledgeEnabled, onOpenKnowledge }: FinProps) {
   const toast = useToast();
   const emailsId = useId();
   const linkId = useId();
@@ -147,9 +151,9 @@ export function PublishedScreen({ projectId, summary, knowledgeEnabled, onOpenKn
       <section className="rv-fin__card rv-fin__summary" aria-label="Bilan de la relecture">
         <span className="rv-fin__check" aria-hidden="true"><Check size={24} /></span>
         <div className="rv-fin__summary-body">
-          <span className="rv-fin__summary-title">Bilan de votre relecture</span>
+          <span className="rv-fin__summary-title">{chips ? 'Bilan de vos mises à jour' : 'Bilan de votre relecture'}</span>
           <div className="rv-fin__chips">
-            {summaryChips(summary).map(c => <span key={c.key} className={cn('rv-chip', `rv-chip--${c.tone}`)}>{c.label}</span>)}
+            {(chips ?? summaryChips(summary)).map(c => <span key={c.key} className={cn('rv-chip', `rv-chip--${c.tone}`)}>{c.label}</span>)}
           </div>
           {summary.faqs ? (
             <span className="rv-small rv-muted">

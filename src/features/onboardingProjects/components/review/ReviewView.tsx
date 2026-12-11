@@ -561,8 +561,8 @@ function WriteArticle({ article, busy, onSave, onGoToDocuments }: { article: Rev
 
 const NEW_TAG = '__nouvelle__';
 
-function UsagePanel({ article, audiences, free = false, busy, onSave, onClose }: {
-  article: ReviewArticle; audiences: string[]; busy: boolean; onClose: () => void;
+export function UsagePanel({ article, audiences, free = false, busy, onSave, onClose }: {
+  article: Pick<ReviewArticle, 'audience' | 'usage'>; audiences: string[]; busy: boolean; onClose: () => void;
   /** KD-20 : le public est une étiquette de l'organisation, existante ou nouvelle. */
   free?: boolean;
   onSave: (body: { audience?: string | null; usage?: ArticleUsage }, onError: (err: unknown) => void) => Promise<boolean>;

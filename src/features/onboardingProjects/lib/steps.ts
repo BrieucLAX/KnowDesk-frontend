@@ -92,7 +92,7 @@ export const BASE_DOCUMENTS_STEPS: readonly StepDef[] = [
   { id: 'audit', label: 'Questions', icon: Scale, title: 'Questions',
     lead: 'Répondez aux questions que l\'analyse a relevées entre votre base et vos documents.', towards: 'les questions' },
   { id: 'mises_a_jour', label: 'Mises à jour', icon: RefreshCw, title: 'Les mises à jour de votre base',
-    lead: 'KnowDesk vous proposera les mises à jour de votre base tirées de vos documents et de vos réponses.',
+    lead: 'Article par article, ce que vos documents et vos réponses changent dans votre base : acceptez, refusez ou modifiez chaque mise à jour.',
     towards: 'les mises à jour' },
   { id: 'publication', label: 'Publication', icon: Send, title: 'Publiez votre base',
     lead: 'Publiez votre base mise à jour pour relecture.', towards: 'la publication' },
@@ -106,8 +106,8 @@ export const journeyOf = (project: Pick<OnboardingProject, 'journey'>): Journey 
 export const stepsOf = (journey: Journey | null): readonly StepDef[] =>
   journey === 'base' ? BASE_STEPS : journey === 'base_documents' ? BASE_DOCUMENTS_STEPS : STEPS;
 
-/** Les étapes du parcours 3 qui arrivent au lot 3b. */
-export const COMING_STEPS: ReadonlySet<ProjectStep> = new Set(['mises_a_jour', 'publication']);
+/** Les étapes à venir d'un parcours (aucune depuis le lot 3b du parcours 3). */
+export const COMING_STEPS: ReadonlySet<ProjectStep> = new Set();
 
 export const stepOf = (id: ProjectStep, journey: Journey | null = 'documents'): StepDef =>
   stepsOf(journey).find(s => s.id === id) ?? stepsOf(journey)[0];

@@ -1,0 +1,41 @@
+{
+  "planId": "7cf53c99-bc66-4728-b687-3112f68e91d0",
+  "buildId": null,
+  "signals": {
+    "notReviewed": 3,
+    "toComplete": 0,
+    "reviewed": 22,
+    "writing": 0,
+    "total": 25
+  },
+  "launch": {
+    "allowed": false,
+    "code": "ALREADY_PUBLISHED",
+    "message": "Votre base est déjà publiée pour relecture."
+  },
+  "creation": {
+    "creationId": "25365a47-291f-4a9d-b257-3f49d5ab38a4",
+    "status": "succeeded",
+    "progress": {
+      "faqs": 15,
+      "images": 5,
+      "articles": 25,
+      "synonyms": 0,
+      "categories": 4,
+      "synonymsExisting": 0
+    },
+    "errorCode": null,
+    "createdAt": "2026-12-11T11:32:14.330Z",
+    "startedAt": "2026-12-11T11:32:14.335Z",
+    "finishedAt": "2026-12-11T11:32:14.443Z"
+  },
+  "summary": {
+    "reviewed": 22,
+    "notReviewed": 3,
+    "toComplete": 0,
+    "total": 25,
+    "replaced": 0,
+    "faqs": 15,
+    "tagsSkipped": false
+  }
+}
