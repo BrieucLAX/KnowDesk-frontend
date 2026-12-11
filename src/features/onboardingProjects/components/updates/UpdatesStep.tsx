@@ -18,7 +18,7 @@ import { ProjectRefreshContext } from '../../lib/steps';
 import { ALL_AUDIENCES } from '../../lib/planBoard';
 import { USAGE_LABEL, type ReviewPhrase } from '../../lib/review';
 import {
-  answerLine, answersLeftText, CHANGE_LABEL, isPreparing, isReady, MODIFICATION_STATUS, NEW_ARTICLE_STATUS, progressLabel, sourceCaption,
+  answerLine, answersLeftText, CHANGE_LABEL, NOT_APPLIED, isPreparing, isReady, MODIFICATION_STATUS, NEW_ARTICLE_STATUS, progressLabel, sourceCaption,
   stageLabel, UPDATES_POLL_MS, writtenFrom,
   type ModifiedArticle, type NewArticle, type UnchangedArticle, type UpdateChange, type UpdatePhrase, type UpdatesState,
 } from '../../lib/updates';
@@ -159,7 +159,9 @@ export function UpdatesStep({ projectId, onContinue }: UpdatesStepProps) {
 
       {state.answersChanged && !state.published && (
         <Alert tone="warning" className="up-changed">
-          Vos réponses à l'étape Questions ont changé depuis la préparation de ces mises à jour.{' '}
+          {state.staleAnalysis
+            ? 'Votre analyse a été relancée depuis la préparation de ces mises à jour : préparez-les de nouveau avant de publier.'
+            : 'Vos réponses à l\'étape Questions ont changé depuis la préparation de ces mises à jour.'}{' '}
           <button type="button" className="rv-link" disabled={busy} onClick={() => { void prepare(false); }}>Préparer de nouveau les mises à jour</button>
         </Alert>
       )}
@@ -255,6 +257,9 @@ function Item({ title, current, badge, onClick }: { title: string; current: bool
 
 interface PaneProps<T> { article: T; state: UpdatesState; projectId: string; busy: boolean; run: Run }
 
+/** Base publiée : les mises à jour se lisent, elles ne se traitent plus. */
+const PUBLISHED_NOTE = 'Votre base est publiée : ces mises à jour ne se modifient plus.';
+
 function articleTag(a: Pick<ModifiedArticle, 'audience' | 'usage'>) {
   return `${a.audience ?? ALL_AUDIENCES} · ${USAGE_LABEL[a.usage]}`;
 }
@@ -341,7 +346,8 @@ function ModifiedPane({ article: a, state, projectId, busy, run }: PaneProps<Mod
         </ol>
       </section>
 
-      {!editing && (
+      {!editing && state.published && <p className="rv-small rv-muted">{PUBLISHED_NOTE}</p>}
+      {!editing && !state.published && (
         <div className="rv-article__foot up-actions">
           {treated ? (
             <button type="button" className="rv-link" disabled={busy} onClick={() => { void run(() => onboardingApi.undoUpdate(projectId, a.id)); }}>
@@ -376,7 +382,7 @@ function ChangeItem({ change: c }: { change: UpdateChange }) {
       </div>
       {c.before && c.kind !== 'ajoute' && <p className="up-change__line"><span className="up-change__label">Avant :</span> <del>{c.before}</del></p>}
       {c.after && <p className="up-change__line"><span className="up-change__label">{c.kind === 'ajoute' ? 'Ajouté :' : 'Après :'}</span> {c.after}</p>}
-      {!c.applied && <p className="up-change__warning" role="note">Cette ligne n'a pas été retrouvée telle quelle dans l'article : ce changement n'est pas appliqué au texte proposé.</p>}
+      {!c.applied && <p className="up-change__warning" role="note">{NOT_APPLIED[c.reason ?? 'not_found']}</p>}
       <div className="up-change__source">
         {c.answer && (
           <span className="up-change__answer">
@@ -438,7 +444,8 @@ function NewPane({ article: a, state, projectId, busy, run }: PaneProps<NewArtic
       )}
       {a.documents.length > 0 && <p className="rv-sources">Sources : {a.documents.join(', ')}</p>}
 
-      <div className="rv-article__foot up-actions">
+      {state.published && <p className="rv-small rv-muted">{PUBLISHED_NOTE}</p>}
+      {!state.published && <div className="rv-article__foot up-actions">
         {treated ? (
           <button type="button" className="rv-link" disabled={busy} onClick={() => { void run(() => onboardingApi.undoUpdate(projectId, a.id)); }}>
             Revenir sur ma décision
@@ -459,7 +466,7 @@ function NewPane({ article: a, state, projectId, busy, run }: PaneProps<NewArtic
             </Button>
           </div>
         )}
-      </div>
+      </div>}
     </article>
   );
 }

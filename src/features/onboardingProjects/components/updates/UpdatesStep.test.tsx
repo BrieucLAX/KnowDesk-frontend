@@ -194,6 +194,29 @@ describe('KD-30 : un nouvel article proposé', () => {
   });
 });
 
+describe('relecture indépendante', () => {
+  it('base publiée : les mises à jour se lisent, sans bouton pour les traiter', async () => {
+    const state = clone<UpdatesState>(BEFORE_PUBLICATION);
+    state.published = true;
+    renderStep(state);
+    await screen.findByRole('complementary', { name: 'Mises à jour' });
+    open('Tarifs 2026');
+    expect(screen.getByText('Votre base est publiée : ces mises à jour ne se modifient plus.')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Accepter' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Refuser' })).not.toBeInTheDocument();
+    open('Délai de remboursement d\'un trop-perçu');
+    expect(screen.queryByRole('button', { name: 'Ajouter à la base' })).not.toBeInTheDocument();
+  });
+
+  it('analyse relancée : il faut préparer de nouveau les mises à jour', async () => {
+    const state = clone<UpdatesState>(READY);
+    state.answersChanged = true;
+    state.staleAnalysis = true;
+    renderStep(state);
+    expect(await screen.findByText(/Votre analyse a été relancée depuis la préparation de ces mises à jour/)).toBeInTheDocument();
+  });
+});
+
 describe('KD-31 : publication', () => {
   it('le bandeau dit ce qui est mis à jour, ajouté et non traité ; la publication n\'est jamais bloquée', async () => {
     api.getUpdates.mockResolvedValue(clone(BEFORE_PUBLICATION));

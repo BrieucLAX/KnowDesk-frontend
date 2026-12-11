@@ -25,6 +25,8 @@ export interface UpdateChange {
   reserved: boolean;
   /** Retrouvé dans l'article d'origine et appliqué au texte proposé. */
   applied:  boolean;
+  /** Pourquoi il n'est pas appliqué : ligne non retrouvée, ou ajout réservé aux conseillers dans une question de FAQ. */
+  reason?:  'not_found' | 'faq_reserved' | null;
   answer:   UpdateAnswer | null;
   sources:  UpdateSource[];
 }
@@ -99,6 +101,8 @@ export interface UpdatesState {
   planId:         string | null;
   published:      boolean;
   answersChanged: boolean;
+  /** L'analyse a été relancée depuis la préparation : la publication est refusée jusqu'à la suivante. */
+  staleAnalysis?: boolean;
   progress:       { treated: number; total: number };
   summary:        null | {
     modified: number; added: number; unchanged: number; accepted: number; refused: number;
@@ -198,3 +202,9 @@ export function answersLeftText(left: NonNullable<UpdatesState['answersLeft']>):
   if (none.length) parts.push(`${none.length > 1 ? 'Les réponses aux questions' : 'La réponse à la question'} ${none.join(', ')} ${none.length > 1 ? 'n\'ont trouvé' : 'n\'a trouvé'} aucun article où s'écrire : ajoutez-la dans un article à la relecture, après la publication.`);
   return parts.join(' ');
 }
+
+/** Ce que dit un changement non appliqué. */
+export const NOT_APPLIED: Record<'not_found' | 'faq_reserved', string> = {
+  not_found:    'Cette ligne n\'a pas été retrouvée telle quelle dans l\'article : ce changement n\'est pas appliqué au texte proposé.',
+  faq_reserved: 'Une question de FAQ n\'a pas d\'encadré « Réservé aux conseillers » : cet ajout, réservé aux conseillers, n\'est pas écrit dans la réponse.',
+};
