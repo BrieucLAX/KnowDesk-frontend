@@ -226,7 +226,7 @@ export function ContextTab({
 
         {card('documents', compact => (
           <RankingSection
-            types={s.documents.types} compact={compact}
+            types={s.documents.types} compact={compact} baseKey={project.journey === 'base_documents' ? 'base_faq' : null}
             onMove={(key, direction) => write(() => onboardingApi.moveDocumentType(pid, key, direction))}
             onRule={(key, rule) => write(() => onboardingApi.setDocumentTypeRule(pid, key, rule))}
             footer={validateButton('documents', 'Valider cet ordre')}
@@ -538,8 +538,16 @@ function AudienceEditor({ audience, onSave, onCancel, onRemove }: {
 
 // ── Vos documents de référence (US 2.2) ───────────────────────
 
-function RankingSection({ types, compact, onMove, onRule, footer }: {
+/** Parcours 3 : à la place de la règle interne, ce que fait la base dans le classement. */
+export const BASE_TYPE_NOTE = 'Reprise tant qu\'un document mieux classé ne la contredit pas';
+
+function RankingSection({ types, compact, baseKey, onMove, onRule, footer }: {
   types: ContextSheet['sections']['documents']['types']; compact: boolean;
+  /**
+   * KD-20, lot 3a (parcours 3) : le type de la base importée (« Votre base existante ») : un type à
+   * part entière, réordonnable, sans règle entre ses articles (la base est un seul document).
+   */
+  baseKey?: string | null;
   onMove: (key: string, direction: 'up' | 'down') => Promise<boolean>;
   onRule: (key: string, rule: DocumentRule) => Promise<boolean>;
   footer: React.ReactNode;
@@ -568,13 +576,17 @@ function RankingSection({ types, compact, onMove, onRule, footer }: {
               <span className="obp-context-ranking__label">{t.name}</span>
               <span className="obp-context-ranking__count">{documentsCountLabel(t.documentsCount)}</span>
             </span>
-            <label className="obp-context-ranking__rule">
-              Entre eux
-              <Select value={t.rule} disabled={busy} aria-label={`Entre deux documents « ${t.name} »`}
-                onChange={e => void run(() => onRule(t.key, e.target.value as DocumentRule))}>
-                {(Object.keys(RULE_LABEL) as DocumentRule[]).map(r => <option key={r} value={r}>{RULE_LABEL[r]}</option>)}
-              </Select>
-            </label>
+            {t.key === baseKey ? (
+              <span className="obp-context-ranking__rule obp-context-help">{BASE_TYPE_NOTE}</span>
+            ) : (
+              <label className="obp-context-ranking__rule">
+                Entre eux
+                <Select value={t.rule} disabled={busy} aria-label={`Entre deux documents « ${t.name} »`}
+                  onChange={e => void run(() => onRule(t.key, e.target.value as DocumentRule))}>
+                  {(Object.keys(RULE_LABEL) as DocumentRule[]).map(r => <option key={r} value={r}>{RULE_LABEL[r]}</option>)}
+                </Select>
+              </label>
+            )}
             <span className="obp-context-ranking__moves">
               <Button variant="secondary" size="sm" iconOnly disabled={busy || i === 0}
                 aria-label={`Monter « ${t.name} »`} onClick={() => void run(() => onMove(t.key, 'up'))}>

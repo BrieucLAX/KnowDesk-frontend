@@ -101,6 +101,14 @@
   border: 1px solid var(--line); border-radius: var(--radius-lg);
   overflow: hidden;
 }
+/* KD-20, lot 3a (parcours 3) : la base importée, ligne à part en tête de la liste. */
+.obp-doc-base {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 14px var(--space-6);
+}
+.obp-doc-base__icon { flex: none; color: var(--ink-muted); margin-top: 2px; }
+.obp-doc-base__main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.obp-doc-base__title { font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
 .obp-doc-group__head {
   display: flex; justify-content: space-between; align-items: center; gap: 12px;
   padding: 14px var(--space-6);

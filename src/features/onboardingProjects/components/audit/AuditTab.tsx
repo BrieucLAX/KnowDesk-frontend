@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { isQuestionsAudit } from '../../lib/questions';
 import { QuestionsStep } from '../questions/QuestionsStep';
 import { Button }     from '../../../../shared/components/ui/Button';
+import { ArrowRight } from 'lucide-react';
 import { Select } from '../../../../shared/components/ui/Select';
 import { Skeleton }   from '../../../../shared/components/ui/Skeleton';
 import { EmptyState } from '../../../../shared/components/ui/EmptyState';
@@ -56,6 +57,8 @@ type Loaded =
  */
 export function AuditTab({ project, onGoToAnalysis, onOpenBase, onOpenReview, openCardId, onLead, onModifyRules }: AuditTabProps) {
   const toast = useToast();
+  // KD-20, lot 3a (parcours 3) : après les questions, les mises à jour de la base (lot 3b).
+  const baseJourney = project.journey === 'base_documents';
   const [analyses, setAnalyses] = useState<OnboardingAnalysis[] | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const [loaded,   setLoaded]   = useState<Loaded>({ state: 'loading' });
@@ -163,7 +166,8 @@ export function AuditTab({ project, onGoToAnalysis, onOpenBase, onOpenReview, op
           analysisId={current.id}
           onLead={onLead}
           onModifyRules={onModifyRules ?? onGoToAnalysis}
-          planAction={requiredLeft => (isLatest && onOpenBase && arbitration.state.status === 'ready' ? (
+          nextStepLabel={baseJourney ? 'aux mises à jour' : undefined}
+          planAction={requiredLeft => baseJourney ? <UpdatesSoon /> : (isLatest && onOpenBase && arbitration.state.status === 'ready' ? (
             <CorrectionEntry
               projectId={project.id}
               analysisId={current.id}
@@ -312,5 +316,16 @@ function ArbitrationEntry({ audit, arbitration, onStart }: {
       </Button>
       {steps.length > 0 && <span className="obp-muted">{p.done} sur {p.total} {p.total > 1 ? 'décisions prises' : 'décision prise'}</span>}
     </div>
+  );
+}
+
+/** Parcours 3 (KD-29) : « Passer aux mises à jour », présent mais inactif jusqu'au lot 3b. */
+export function UpdatesSoon() {
+  return (
+    <ActionBarContent note="Bientôt disponible">
+      <Button variant="primary" size="md" disabled>
+        Passer aux mises à jour<ArrowRight size={16} aria-hidden="true" />
+      </Button>
+    </ActionBarContent>
   );
 }

@@ -23,6 +23,8 @@ interface QuestionsStepProps {
   onModifyRules: () => void;
   /** Le passage au plan (barre d'action), avec les questions obligatoires qui restent. */
   planAction: (requiredLeft: number) => React.ReactNode;
+  /** L'étape qui suit, dans « puis passer … » : « au plan » ; parcours 3 : « aux mises à jour ». */
+  nextStepLabel?: string;
 }
 
 /** Une catégorie de la liste, toujours ouverte (aucun repliage, retours du test du 29/11). */
@@ -65,7 +67,7 @@ function CategoryList({
  * droite la carte de la question, la fiche d'une question réglée ou « Changer la réponse ». Tout ce
  * qui se compte est lu dans la réponse du back.
  */
-export function QuestionsStep({ projectId, analysisId, onLead, onModifyRules, planAction }: QuestionsStepProps) {
+export function QuestionsStep({ projectId, analysisId, onLead, onModifyRules, planAction, nextStepLabel = 'au plan' }: QuestionsStepProps) {
   const toast = useToast();
   const [data, setData] = useState<QuestionsState | null>(null);
   const [failed, setFailed] = useState(false);
@@ -174,7 +176,7 @@ export function QuestionsStep({ projectId, analysisId, onLead, onModifyRules, pl
               <h2 className="obp-qs-empty__title">Aucune question n'attend votre réponse</h2>
               <p className="obp-muted">
                 Vos règles de l'étape 2 ont réglé toutes les questions. Vous pouvez les consulter à gauche,
-                puis passer au plan.
+                puis passer {nextStepLabel}.
               </p>
             </section>
           )}

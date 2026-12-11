@@ -94,6 +94,11 @@ export interface OnboardingDocument {
   datePage:             number | null;
   state:                DocumentState;
   classificationStatus: ClassificationStatus;
+  /**
+   * KD-20, lot 3a (parcours 3) : le document « Votre base existante », écrit par KnowDesk à partir
+   * de la base importée, avec ses nombres ; null (ou absent, back d'avant) pour un document déposé.
+   */
+  base?: { articles: number; faqs: number } | null;
 }
 
 /** Un type de document du projet (`GET …/document-types`), trié par rang. */

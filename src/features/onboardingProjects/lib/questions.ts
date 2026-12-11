@@ -23,6 +23,8 @@ export interface QuestionQuote {
   location:     string | null;
   excerpt:      string;
   imageId:      string | null;
+  /** KD-20, lot 3a (parcours 3) : un passage de la base importée ; `documentName` nomme l'article. */
+  fromBase?:    boolean;
 }
 
 export interface QuestionValue {
@@ -34,6 +36,11 @@ export interface QuestionValue {
   /** « AAAA-MM-JJ » : la date du document, celle de l'utilisateur sinon celle trouvée. */
   date:         string | null;
   quotes:       QuestionQuote[];
+  /**
+   * KD-20, lot 3a (parcours 3) : la valeur vient de la base importée ; `documentName` nomme son
+   * article (« article « Tarifs 2026 » de votre base »), jamais un fichier, et elle n'a pas de date.
+   */
+  fromBase?:    boolean;
 }
 
 export interface QuestionRule {
@@ -182,8 +189,16 @@ export function documentDate(iso: string | null): string | null {
   return `${MONTHS[m - 1]} ${y}`;
 }
 
-/** « Procédure réclamations · mars 2026 » sous une valeur. */
-export function valueSource(v: Pick<QuestionValue, 'documentName' | 'date'>): string {
+/** Le nom d'un document en tête de ligne : « Article « Tarifs 2026 » de votre base ». */
+export const sourceName = (name: string): string => name.charAt(0).toUpperCase() + name.slice(1);
+
+/** Le nom d'un document dans une phrase : « l'article « Tarifs 2026 » de votre base ». */
+const inSentence = (v: Pick<QuestionValue, 'documentName' | 'fromBase'>): string =>
+  v.fromBase && v.documentName.startsWith('article') ? `l'${v.documentName}` : v.documentName;
+
+/** « Procédure réclamations · mars 2026 » sous une valeur ; une valeur de la base n'a que son article. */
+export function valueSource(v: Pick<QuestionValue, 'documentName' | 'date' | 'fromBase'>): string {
+  if (v.fromBase) return sourceName(v.documentName);
   const when = documentDate(v.date);
   return when ? `${v.documentName} · ${when}` : `${v.documentName} · sans date`;
 }
@@ -204,11 +219,23 @@ export function ruleLine(q: Pick<Question, 'rule' | 'status'>): string | null {
   }
 }
 
+/** Le nom du type de la base importée dans un projet du parcours 3 (back, `BASE_TYPE_NAME`). */
+export const BASE_TYPE_NAME = 'Votre base existante';
+
 /** « Règle appliquée : … » d'une question réglée (US 3.3). */
 export function ruleApplied(q: Question): string | null {
   const r = q.rule;
   if (!r) return null;
-  if (r.kind === 'priorite_type') return `les ${r.documentTypeName} sont prioritaires sur les ${r.otherDocumentTypeName}.`;
+  if (r.kind === 'priorite_type') {
+    // KD-20, lot 3a (parcours 3) : « Votre base existante » est un seul document, pas une catégorie.
+    if (r.documentType === 'base_faq' && r.documentTypeName === BASE_TYPE_NAME) {
+      return `votre base existante est prioritaire sur les ${r.otherDocumentTypeName}.`;
+    }
+    if (r.otherDocumentType === 'base_faq' && r.otherDocumentTypeName === BASE_TYPE_NAME) {
+      return `les ${r.documentTypeName} sont prioritaires sur votre base existante.`;
+    }
+    return `les ${r.documentTypeName} sont prioritaires sur les ${r.otherDocumentTypeName}.`;
+  }
   if (r.kind === 'plus_recent') return `pour les ${r.documentTypeName}, vous avez choisi « Le plus récent fait foi ».`;
   return null;
 }
@@ -222,9 +249,9 @@ export const discardedValues = (q: Question): QuestionValue[] =>
 export function decisionReminder(q: Question): string {
   const kept = retainedValue(q);
   const set = discardedValues(q);
-  const others = set.map(v => v.documentName).join(', ');
+  const others = set.map(inSentence).join(', ');
   const why = q.rule?.kind === 'plus_recent' ? 'plus récent que' : 'prioritaire sur';
-  return `KnowDesk a retenu ${kept?.documentName ?? 'un document'}, ${why} ${others || 'les autres documents'}. `
+  return `KnowDesk a retenu ${kept ? inSentence(kept) : 'un document'}, ${why} ${others || 'les autres documents'}. `
     + 'Choisissez une autre réponse si cette règle ne s\'applique pas ici.';
 }
 

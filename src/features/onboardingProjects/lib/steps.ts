@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect } from 'react';
-import { Building, Database, FileText, List, PenLine, Scale, Send, type LucideIcon } from 'lucide-react';
+import { Building, Database, FileText, List, PenLine, RefreshCw, Scale, Send, type LucideIcon } from 'lucide-react';
 import type { StepState } from '../../../shared/components/ui/Stepper';
 import type { Journey, OnboardingProject, ProjectStatus } from '../types';
 
@@ -10,7 +10,7 @@ import type { Journey, OnboardingProject, ProjectStatus } from '../types';
  * → 3 ; « Nouvelle base » partagé entre 4 (le plan, ou la préparation de la correction) et 5 (la
  * rédaction, la relecture et la création de la base).
  */
-export type ProjectStep = 'documents' | 'cadrage' | 'audit' | 'plan' | 'relecture' | 'base' | 'publication';
+export type ProjectStep = 'documents' | 'cadrage' | 'audit' | 'plan' | 'relecture' | 'base' | 'publication' | 'mises_a_jour';
 
 interface StepDef {
   id:    ProjectStep;
@@ -72,12 +72,42 @@ export const BASE_STEPS: readonly StepDef[] = [
     towards: 'la publication' },
 ];
 
+/**
+ * KD-20, lot 3a, parcours 3 « Intégrer ma base et la mettre à jour avec mes documents » (KD-28,
+ * KD-29) : Base existante → Documents → Contexte métier → Questions → Mises à jour → Publication.
+ * Les deux dernières étapes arrivent au lot 3b (« Bientôt disponible »).
+ */
+export const BASE_DOCUMENTS_STEPS: readonly StepDef[] = [
+  { id: 'base', label: 'Base existante', icon: Database, title: 'Votre base existante',
+    lead: 'Déposez l\'export de votre base actuelle, ou importez-la depuis Zendesk. Elle est reprise telle quelle : '
+      + 'vos autres documents viendront ensuite la mettre à jour.',
+    towards: 'la base existante' },
+  { id: 'documents', label: 'Documents', icon: FileText, title: 'Ajoutez vos documents',
+    lead: 'Apportez les documents qui peuvent mettre votre base à jour. Nous proposons pour chaque document un type, '
+      + 'un usage et une date : vérifiez-les, ils serviront à décider quel document fait foi.',
+    towards: 'les documents' },
+  { id: 'cadrage', label: 'Contexte métier', icon: Building, title: 'Votre contexte métier',
+    lead: 'Vérifiez votre fiche de cadrage et l\'ordre de priorité de vos documents, puis lancez l\'analyse.',
+    towards: 'le contexte métier' },
+  { id: 'audit', label: 'Questions', icon: Scale, title: 'Questions',
+    lead: 'Répondez aux questions que l\'analyse a relevées entre votre base et vos documents.', towards: 'les questions' },
+  { id: 'mises_a_jour', label: 'Mises à jour', icon: RefreshCw, title: 'Les mises à jour de votre base',
+    lead: 'KnowDesk vous proposera les mises à jour de votre base tirées de vos documents et de vos réponses.',
+    towards: 'les mises à jour' },
+  { id: 'publication', label: 'Publication', icon: Send, title: 'Publiez votre base',
+    lead: 'Publiez votre base mise à jour pour relecture.', towards: 'la publication' },
+];
+
 /** Le parcours d'un projet : sans parcours (back d'avant KD-20), le parcours 2, celui de tous les projets d'avant. */
 export const journeyOf = (project: Pick<OnboardingProject, 'journey'>): Journey | null =>
   project.journey === undefined ? 'documents' : project.journey;
 
-/** Les étapes du parcours ; parcours 2 (et 3, masqué) : les cinq étapes, inchangées. */
-export const stepsOf = (journey: Journey | null): readonly StepDef[] => (journey === 'base' ? BASE_STEPS : STEPS);
+/** Les étapes du parcours ; parcours 2 : les cinq étapes, inchangées. */
+export const stepsOf = (journey: Journey | null): readonly StepDef[] =>
+  journey === 'base' ? BASE_STEPS : journey === 'base_documents' ? BASE_DOCUMENTS_STEPS : STEPS;
+
+/** Les étapes du parcours 3 qui arrivent au lot 3b. */
+export const COMING_STEPS: ReadonlySet<ProjectStep> = new Set(['mises_a_jour', 'publication']);
 
 export const stepOf = (id: ProjectStep, journey: Journey | null = 'documents'): StepDef =>
   stepsOf(journey).find(s => s.id === id) ?? stepsOf(journey)[0];

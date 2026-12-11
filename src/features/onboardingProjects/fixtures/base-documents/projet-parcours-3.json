@@ -1,0 +1,23 @@
+{
+  "id": "0e0310f1-ab15-4501-92d9-64ad78b7baee",
+  "name": "Ondine 2027",
+  "createdAt": "2026-12-11T08:12:01.340Z",
+  "updatedAt": "2026-12-11T08:12:01.403Z",
+  "documentsCount": 0,
+  "totalBytes": 0,
+  "limits": {
+    "maxFileBytes": 52428800,
+    "maxDocumentsPerProject": 50,
+    "maxProjectBytes": 314572800,
+    "maxFilesPerUpload": 10,
+    "maxTextChars": 450000
+  },
+  "textChars": 0,
+  "unmeasuredDocuments": 0,
+  "cadrageVersion": null,
+  "status": "documents",
+  "currentStep": 1,
+  "completedSteps": 0,
+  "publishedAt": null,
+  "journey": "base_documents"
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "id": "982a31ac-ce64-4533-9899-efe475dca6ba",
+    "filename": "Votre base existante.md",
+    "format": "md",
+    "sizeBytes": 6249,
+    "sha256": "24b6804ac3576c32145c25a46b85e31dcd6d370bd8fda6dd92c4fefe58d8d4e7",
+    "textChars": 6031,
+    "locked": false,
+    "createdAt": "2026-12-11T08:12:01.692Z",
+    "title": "Votre base existante",
+    "documentType": "base_faq",
+    "typeOrigin": "utilisateur",
+    "usage": "client",
+    "usageOrigin": "utilisateur",
+    "toVerify": false,
+    "date": null,
+    "dateOrigin": "aucune",
+    "datePage": null,
+    "state": "lu",
+    "classificationStatus": "termine",
+    "base": {
+      "articles": 24,
+      "faqs": 15
+    }
+  }
+]
