@@ -192,6 +192,12 @@ export function documentDate(iso: string | null): string | null {
 /** Le nom d'un document en tête de ligne : « Article « Tarifs 2026 » de votre base ». */
 export const sourceName = (name: string): string => name.charAt(0).toUpperCase() + name.slice(1);
 
+/** La légende d'un extrait : son document (l'article, pour la base) et son emplacement. */
+export function quoteCaption(q: Pick<QuestionQuote, 'documentName' | 'location' | 'fromBase'>): string {
+  const name = q.fromBase ? sourceName(q.documentName) : q.documentName;
+  return q.location ? `${name} · ${q.location}` : name;
+}
+
 /** Le nom d'un document dans une phrase : « l'article « Tarifs 2026 » de votre base ». */
 const inSentence = (v: Pick<QuestionValue, 'documentName' | 'fromBase'>): string =>
   v.fromBase && v.documentName.startsWith('article') ? `l'${v.documentName}` : v.documentName;

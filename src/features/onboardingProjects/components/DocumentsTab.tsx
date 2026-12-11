@@ -144,8 +144,10 @@ export function DocumentsTab({ project, onChanged, onContinue, onPublishAsIs }: 
     }
   };
 
-  // Parcours 3 (KD-28) : au moins un document en plus de la base pour continuer.
-  const nothingAdded = baseJourney && view.readable.length === 0;
+  // Parcours 3 (KD-28) : la base et au moins un document lisible en plus pour continuer ;
+  // « Publier ma base telle quelle » tant qu'aucun document n'a été déposé (règle du back).
+  const nothingAdded = baseJourney && (view.readable.length === 0 || !baseDocument);
+  const canPublishAsIs = baseJourney && !!baseDocument && added.length === 0;
   const publishAsIs = async () => {
     if (!onPublishAsIs) return;
     setSwitching(true);
@@ -158,8 +160,8 @@ export function DocumentsTab({ project, onChanged, onContinue, onPublishAsIs }: 
     }
   };
   const continueBar = (
-    <ActionBarContent note={nothingAdded ? NO_DOCUMENT_NOTE : actionNote(view)}>
-      {nothingAdded && onPublishAsIs && baseDocument && (
+    <ActionBarContent note={baseJourney && !baseDocument ? NO_BASE_NOTE : nothingAdded ? NO_DOCUMENT_NOTE : actionNote(view)}>
+      {canPublishAsIs && onPublishAsIs && (
         <Button variant="ghost" size="md" loading={switching} onClick={() => { void publishAsIs(); }}>
           Publier ma base telle quelle
         </Button>
@@ -302,6 +304,8 @@ export function DocumentsTab({ project, onChanged, onContinue, onPublishAsIs }: 
 
 /** Parcours 3 : la note de la barre tant qu'aucun document ne s'ajoute à la base. */
 export const NO_DOCUMENT_NOTE = 'Ajoutez au moins un document pour mettre votre base à jour, ou publiez-la telle quelle.';
+/** Parcours 3 : la base n'est pas (ou plus) importée. */
+export const NO_BASE_NOTE = 'Importez d\'abord votre base à l\'étape « Base existante ».';
 
 /** « Votre base existante · N articles », en tête de la liste, non supprimable ici (KD-28). */
 export function baseRowLabel(base: { articles: number; faqs: number }): string {

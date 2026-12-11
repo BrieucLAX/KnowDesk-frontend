@@ -1,7 +1,7 @@
 import React, { useId, useState } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { KnowDeskBadge } from '../../../../shared/components/ui/Origin';
-import { sourceName, valueSource, type QuestionQuote, type QuestionValue } from '../../lib/questions';
+import { quoteCaption, valueSource, type QuestionQuote, type QuestionValue } from '../../lib/questions';
 import { parseExcerpt } from '../../lib/excerpt';
 import { ExcerptText } from '../audit/ExcerptText';
 
@@ -35,7 +35,7 @@ export function ExtractToggle({ quotes }: { quotes: QuestionQuote[] }) {
           {quotes.map((q, i) => (
             <figure key={i} className="obp-qs-extract__quote">
               <Excerpt excerpt={q.excerpt} />
-              <figcaption>{q.location ? `${sourceName(q.documentName)} · ${q.location}` : sourceName(q.documentName)}</figcaption>
+              <figcaption>{quoteCaption(q)}</figcaption>
             </figure>
           ))}
         </div>

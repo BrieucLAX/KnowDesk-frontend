@@ -119,6 +119,22 @@ describe('KD-28 : la base, puis les documents', () => {
     expect(screen.getAllByRole('button', { name: /Retirer/ })).toHaveLength(1);
   });
 
+  it('relecture indépendante : un document ajouté, même illisible, retire « Publier ma base telle quelle » ; sans base, rien ne continue', async () => {
+    const unreadable = { ...clone<OnboardingDocument[]>(WITH_DOCUMENT)[1], state: 'illisible', documentType: null };
+    api.listDocuments.mockResolvedValue([...clone<OnboardingDocument[]>(BASE_ONLY), unreadable as OnboardingDocument]);
+    renderPage(AT_DOCUMENTS, 'documents');
+    await screen.findByText('Votre base existante · 24 articles · 15 questions de FAQ');
+    expect(screen.getByRole('button', { name: /Continuer vers le contexte métier/ })).toBeDisabled();
+    expect(screen.queryByRole('button', { name: 'Publier ma base telle quelle' })).not.toBeInTheDocument();
+  });
+
+  it('sans base importée : message, « Continuer » grisé', async () => {
+    api.listDocuments.mockResolvedValue([clone<OnboardingDocument[]>(WITH_DOCUMENT)[1]]);
+    renderPage(P3_PROJECT, 'documents');
+    expect(await screen.findByText(/Votre base n'est pas encore importée/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Continuer vers le contexte métier/ })).toBeDisabled();
+  });
+
   it('Mises à jour et Publication : « Bientôt disponible »', async () => {
     renderPage({ ...AT_DOCUMENTS, status: 'questions', currentStep: 4, completedSteps: 3 }, 'mises_a_jour');
     expect(await screen.findByRole('region', { name: 'Bientôt disponible' })).toBeInTheDocument();
