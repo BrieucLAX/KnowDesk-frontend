@@ -68,6 +68,14 @@ export interface BaseImportState {
   zendesk?: ZendeskImport | null;
   /** Le plan repris de la base, une fois l'import réussi. */
   planId: string | null;
+  /** KD-20, lot 3a : les nombres de la base importée (aperçu du parcours 3) ; absent : back d'avant. */
+  counts?: { categories: number; articles: number; faqs: number } | null;
+}
+
+/** Parcours 3 (KD-28) : l'aperçu en lecture seule, « 4 catégories · 24 articles · 15 questions ». */
+export function baseCountsLine(c: { categories: number; articles: number; faqs: number }): string {
+  const n = (count: number, one: string, many: string) => `${count} ${count > 1 ? many : one}`;
+  return [n(c.categories, 'catégorie', 'catégories'), n(c.articles, 'article', 'articles'), n(c.faqs, 'question', 'questions')].join(' · ');
 }
 
 export const BASE_POLL_MS = 3000;

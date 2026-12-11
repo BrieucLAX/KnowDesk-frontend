@@ -12,7 +12,7 @@ import { cn } from '../../../../shared/lib/cn';
 import { onboardingApi } from '../../api/onboardingApi';
 import {
   BASE_ACCEPT, BASE_FORMATS_TEXT, BASE_IMPORT_UNAVAILABLE, BASE_POLL_MS, baseSummaryLine, checkBaseFile, emptyPagesLine,
-  attachedLine, filesNotKeptLine, IGNORED_REASON_LABEL, imagesNotKeptLine, IMPORT_FAILED_MESSAGE, indexPagesLine, PAGE_TOO_LARGE_MESSAGE, ZENDESK_IMPORT_FAILED_MESSAGE, type BaseImportState,
+  attachedLine, baseCountsLine, filesNotKeptLine, IGNORED_REASON_LABEL, imagesNotKeptLine, IMPORT_FAILED_MESSAGE, indexPagesLine, PAGE_TOO_LARGE_MESSAGE, ZENDESK_IMPORT_FAILED_MESSAGE, type BaseImportState,
 } from '../../lib/baseImport';
 import { useStatusSignal } from '../../lib/steps';
 import type { OnboardingNotice } from '../../types';
@@ -24,6 +24,11 @@ interface BaseImportStepProps {
   projectId:  string;
   /** « Continuer vers le plan » : la base est importée, son plan est prêt. */
   onContinue: () => void;
+  /**
+   * KD-20, lot 3a : le parcours 3 (`base_documents`). Pas de plan ni de relecture : un aperçu en
+   * lecture seule, « N catégories · N articles · N questions », puis « Continuer vers les documents ».
+   */
+  journey?: 'base' | 'base_documents';
 }
 
 /**
@@ -31,7 +36,8 @@ interface BaseImportStepProps {
  * .zip d'un export Notion. Le texte d'information est accepté au premier import seulement. Le
  * découpage se fait sans rédaction ; la synthèse vient du back, rien n'est compté ici.
  */
-export function BaseImportStep({ projectId, onContinue }: BaseImportStepProps) {
+export function BaseImportStep({ projectId, onContinue, journey = 'base' }: BaseImportStepProps) {
+  const withDocuments = journey === 'base_documents';
   const toast = useToast();
   const inputRef = useRef<HTMLInputElement>(null);
   const [state, setState] = useState<BaseImportState | 'unavailable' | null>(null);
@@ -165,6 +171,9 @@ export function BaseImportStep({ projectId, onContinue }: BaseImportStepProps) {
             <CheckCircle2 size={20} aria-hidden="true" className="bi-summary__icon" />
             {current?.filename}
           </h2>
+          {withDocuments && state.counts && (
+            <p className="bi-summary__counts">{baseCountsLine(state.counts)}</p>
+          )}
           <p className="bi-summary__line">
             {baseSummaryLine(summary, current?.source)}
             {summary.ignored.length > 0 && (
@@ -229,16 +238,26 @@ export function BaseImportStep({ projectId, onContinue }: BaseImportStepProps) {
         </>
       ) : <NoticeGate notice={notice} onChange={setNotice} />}
 
-      <ActionBarContent note={ready ? 'Le plan reprend la structure de votre base. Aucune rédaction : le texte est gardé tel quel.' : undefined}>
-        <Button variant="primary" size="md" disabled={!ready} onClick={onContinue}>
-          Continuer vers le plan<ArrowRight size={16} aria-hidden="true" />
-        </Button>
-      </ActionBarContent>
+      {withDocuments ? (
+        <ActionBarContent note={ready ? 'Votre base est reprise telle quelle. Ajoutez ensuite les documents qui la mettront à jour.' : undefined}>
+          <Button variant="primary" size="md" disabled={!ready} onClick={onContinue}>
+            Continuer vers les documents<ArrowRight size={16} aria-hidden="true" />
+          </Button>
+        </ActionBarContent>
+      ) : (
+        <ActionBarContent note={ready ? 'Le plan reprend la structure de votre base. Aucune rédaction : le texte est gardé tel quel.' : undefined}>
+          <Button variant="primary" size="md" disabled={!ready} onClick={onContinue}>
+            Continuer vers le plan<ArrowRight size={16} aria-hidden="true" />
+          </Button>
+        </ActionBarContent>
+      )}
 
       {replacingZendesk && (
         <ConfirmDialog
           title="Remplacer votre base ?"
-          description="La base importée et son plan, avec vos modifications, seront remplacés par le contenu de votre centre d'aide Zendesk."
+          description={withDocuments
+            ? 'La base importée sera remplacée par le contenu de votre centre d\'aide Zendesk.'
+            : 'La base importée et son plan, avec vos modifications, seront remplacés par le contenu de votre centre d\'aide Zendesk.'}
           confirmLabel="Remplacer"
           cancelLabel="Annuler"
           variant="danger"
@@ -249,7 +268,9 @@ export function BaseImportStep({ projectId, onContinue }: BaseImportStepProps) {
       {replacing && (
         <ConfirmDialog
           title="Remplacer votre base ?"
-          description="La base importée et son plan, avec vos modifications, seront remplacés par ce nouveau fichier."
+          description={withDocuments
+            ? 'La base importée sera remplacée par ce nouveau fichier.'
+            : 'La base importée et son plan, avec vos modifications, seront remplacés par ce nouveau fichier.'}
           confirmLabel="Remplacer"
           cancelLabel="Annuler"
           variant="danger"

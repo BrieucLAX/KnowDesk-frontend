@@ -2,7 +2,8 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { ParcoursHeader } from '../../../shared/components/layout/ParcoursHeader';
 import { Button }     from '../../../shared/components/ui/Button';
 import { Stepper }    from '../../../shared/components/ui/Stepper';
-import { ActionBarHost } from '../../../shared/components/ui/ActionBar';
+import { ActionBarContent, ActionBarHost } from '../../../shared/components/ui/ActionBar';
+import { EmptyState } from '../../../shared/components/ui/EmptyState';
 import { Skeleton }   from '../../../shared/components/ui/Skeleton';
 import { useToast }   from '../../../shared/lib/useToast';
 import { usePolling } from '../../../shared/lib/usePolling';
@@ -27,7 +28,7 @@ import { BaseImportStep } from './journey/BaseImportStep';
 import { ImportedBaseView } from './journey/ImportedBaseView';
 import { ANALYSIS_POLL_MS } from '../lib/analysisStatus';
 import {
-  currentStepOf, journeyOf, nextStep, ProjectRefreshContext, RUNNING_STATUSES, stepOf, stepsOf, stepStates, type ProjectStep,
+  COMING_STEPS, currentStepOf, journeyOf, nextStep, ProjectRefreshContext, RUNNING_STATUSES, stepOf, stepsOf, stepStates, type ProjectStep,
 } from '../lib/steps';
 
 export type ProjectTab = ProjectStep;
@@ -62,6 +63,8 @@ interface OnboardingProjectPageProps {
 export function canChangeJourney(project: OnboardingProject): boolean {
   if (project.journey === undefined) return false;
   if (project.journey === 'base') return project.status !== 'publie';
+  // Parcours 2 et 3 : seulement avant le contexte métier (le parcours 3 y reste tant qu'aucun
+  // document ne s'ajoute à la base).
   return (project.status ?? 'documents') === 'documents';
 }
 
@@ -268,8 +271,22 @@ export function OnboardingProjectPage({
             onLead={tab === 'plan' ? setPlanLead : undefined} onHead={tab === 'plan' ? undefined : setFinHead}
           />
         )}
+        {/* KD-20, lot 3a : le parcours 3 commence par la base, puis reprend les étapes du parcours 2. */}
+        {journey === 'base_documents' && tab === 'base' && (
+          <BaseImportStep projectId={projectId} journey="base_documents" onContinue={() => goTo('documents')} />
+        )}
+        {journey === 'base_documents' && COMING_STEPS.has(tab) && <ComingStep />}
         {journey !== 'base' && <>
-        {tab === 'documents' && <DocumentsTab project={project} onChanged={reload} onContinue={() => goTo('cadrage')} />}
+        {tab === 'documents' && (
+          <DocumentsTab
+            project={project} onChanged={reload} onContinue={() => goTo('cadrage')}
+            onPublishAsIs={journey === 'base_documents' ? async () => {
+              await onboardingApi.setJourney(projectId, 'base', false);
+              await reload();
+              onTabChange('plan');
+            } : undefined}
+          />
+        )}
         {tab === 'cadrage' && (
           <ContextTab
             project={project} onLater={onBack} onChanged={reload}
@@ -308,5 +325,15 @@ export function OnboardingProjectPage({
         />
       )}
     </div>
+  );
+}
+
+/** Parcours 3 : « Mises à jour » et « Publication » arrivent au lot 3b. */
+function ComingStep() {
+  return (
+    <>
+      <EmptyState title="Bientôt disponible" description="Cette étape arrive prochainement. Vos réponses aux questions sont gardées." />
+      <ActionBarContent hidden />
+    </>
   );
 }

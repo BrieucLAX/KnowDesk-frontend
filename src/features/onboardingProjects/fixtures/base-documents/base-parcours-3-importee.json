@@ -1,0 +1,59 @@
+{
+  "import": {
+    "id": "62c2fead-ee74-4929-b42a-1bb4f14b49c8",
+    "filename": "ondine-eau-notion.zip",
+    "status": "succeeded",
+    "errorCode": null,
+    "createdAt": "2026-12-11T08:12:01.615Z",
+    "finishedAt": "2026-12-11T08:12:01.693Z",
+    "summary": {
+      "pages": 30,
+      "images": 5,
+      "ignored": [
+        {
+          "path": "Export Ondine Eau/Facturation et paiement d903e87e1f336b424eff06ef9ce2bf32/Grille tarifaire 2026.pdf",
+          "reason": "format"
+        }
+      ],
+      "emptyPages": 1,
+      "indexPages": [
+        {
+          "title": "Abonnement et contrat",
+          "text": "Tout ce qui concerne l'ouverture, la vie et la fin d'un abonnement."
+        },
+        {
+          "title": "Facturation et paiement",
+          "text": "Les tarifs, la facture et le paiement."
+        },
+        {
+          "title": "Interventions et compteur",
+          "text": "Les interventions sur le réseau et le compteur."
+        },
+        {
+          "title": "Service client",
+          "text": "Accueil, horaires et réclamations."
+        },
+        {
+          "title": "Questions fréquentes",
+          "text": "Les réponses ci-dessous peuvent être lues telles quelles à l'abonné."
+        }
+      ],
+      "attached": [],
+      "imagesNotKept": [
+        {
+          "target": "https://images.ondine-eau.example/plan-reseau.png",
+          "page": "Pose d’un compteur"
+        }
+      ]
+    },
+    "source": "file",
+    "message": null
+  },
+  "planId": "54e20438-2dc2-4673-9ca3-f8a1fc00bc22",
+  "counts": {
+    "categories": 4,
+    "articles": 24,
+    "faqs": 15
+  },
+  "zendesk": null
+}

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Database } from 'lucide-react';
 import { Skeleton } from '../../../shared/components/ui/Skeleton';
 import { Button }   from '../../../shared/components/ui/Button';
 import { Alert }    from '../../../shared/components/ui/Alert';
@@ -27,6 +27,11 @@ interface DocumentsTabProps {
   onChanged: () => void;
   /** « Continuer vers le contexte métier » ; absent : la barre de la page propose la suite. */
   onContinue?: () => void;
+  /**
+   * KD-20, lot 3a (parcours 3, KD-28) : « Publier ma base telle quelle », proposé tant qu'aucun
+   * document ne s'ajoute à la base ; le projet passe au parcours 1 en gardant la base importée.
+   */
+  onPublishAsIs?: () => Promise<void>;
 }
 
 /** Focalise un élément de la page (lien de la synthèse vers un document illisible). */
@@ -43,7 +48,7 @@ function focusElement(id: string) {
  * part. La liste se relit tant qu'un classement est en cours. Rien ne bloque la suite : ni une
  * date absente, ni un document « À vérifier ».
  */
-export function DocumentsTab({ project, onChanged, onContinue }: DocumentsTabProps) {
+export function DocumentsTab({ project, onChanged, onContinue, onPublishAsIs }: DocumentsTabProps) {
   const toast = useToast();
   const [notice,    setNotice]    = useState<OnboardingNotice | null>(null);
   const [documents, setDocuments] = useState<OnboardingDocument[] | null>(null);
@@ -68,7 +73,14 @@ export function DocumentsTab({ project, onChanged, onContinue }: DocumentsTabPro
     return () => { alive = false; };
   }, [project.id, toast]);
 
-  const view = useMemo(() => documentsView(documents ?? [], types), [documents, types]);
+  // KD-20, lot 3a (parcours 3) : la base importée est une ligne à part, en tête ; son type n'est pas
+  // proposé aux documents déposés.
+  const baseJourney = project.journey === 'base_documents';
+  const baseDocument = (documents ?? []).find(d => d.base) ?? null;
+  const added = useMemo(() => (documents ?? []).filter(d => !d.base), [documents]);
+  const choosable = useMemo(() => (baseJourney ? types.filter(t => t.key !== 'base_faq') : types), [baseJourney, types]);
+  const view = useMemo(() => documentsView(added, choosable), [added, choosable]);
+  const [switching, setSwitching] = useState(false);
   const classifying = view.pending.length > 0;
 
   // Classement en arrière-plan : la liste se relit tant qu'il reste des documents à classer.
@@ -132,10 +144,30 @@ export function DocumentsTab({ project, onChanged, onContinue }: DocumentsTabPro
     }
   };
 
+  // Parcours 3 (KD-28) : la base et au moins un document lisible en plus pour continuer ;
+  // « Publier ma base telle quelle » tant qu'aucun document n'a été déposé (règle du back).
+  const nothingAdded = baseJourney && (view.readable.length === 0 || !baseDocument);
+  const canPublishAsIs = baseJourney && !!baseDocument && added.length === 0;
+  const publishAsIs = async () => {
+    if (!onPublishAsIs) return;
+    setSwitching(true);
+    try {
+      await onPublishAsIs();
+    } catch (err) {
+      toast.error(getErrorMessage(err));
+    } finally {
+      setSwitching(false);
+    }
+  };
   const continueBar = (
-    <ActionBarContent note={actionNote(view)}>
+    <ActionBarContent note={baseJourney && !baseDocument ? NO_BASE_NOTE : nothingAdded ? NO_DOCUMENT_NOTE : actionNote(view)}>
+      {canPublishAsIs && onPublishAsIs && (
+        <Button variant="ghost" size="md" loading={switching} onClick={() => { void publishAsIs(); }}>
+          Publier ma base telle quelle
+        </Button>
+      )}
       {onContinue && (
-        <Button variant="primary" size="md" onClick={onContinue}>
+        <Button variant="primary" size="md" disabled={nothingAdded} onClick={onContinue}>
           Continuer vers le contexte métier<ArrowRight size={16} aria-hidden="true" />
         </Button>
       )}
@@ -151,7 +183,7 @@ export function DocumentsTab({ project, onChanged, onContinue }: DocumentsTabPro
   const total = view.readable.length;
 
   const item = (d: OnboardingDocument) => (
-    <DocumentItem key={d.id} document={d} types={types} onUpdate={patch => update(d, patch)} onRemove={() => setRemoving(d)}
+    <DocumentItem key={d.id} document={d} types={choosable} onUpdate={patch => update(d, patch)} onRemove={() => setRemoving(d)}
       onReclassify={() => reclassify(d)} />
   );
 
@@ -160,7 +192,7 @@ export function DocumentsTab({ project, onChanged, onContinue }: DocumentsTabPro
       <section aria-labelledby="obp-useful-title" className="obp-useful">
         <h2 id="obp-useful-title" className="obp-useful__title">Ce qui est utile</h2>
         <ul className="obp-useful__list" role="list">
-          {types.map(t => <li key={t.key} className="obp-useful__chip">{t.name}</li>)}
+          {choosable.map(t => <li key={t.key} className="obp-useful__chip">{t.name}</li>)}
         </ul>
       </section>
 
@@ -211,7 +243,11 @@ export function DocumentsTab({ project, onChanged, onContinue }: DocumentsTabPro
 
         {attention && <Alert tone="warning" role="note">{attention}</Alert>}
 
-        {total === 0 && view.unreadable.length === 0 && <p className="obp-muted">Aucun document pour l'instant.</p>}
+        {baseJourney && <BaseRow document={baseDocument} />}
+
+        {total === 0 && view.unreadable.length === 0 && (
+          <p className="obp-muted">{baseJourney ? 'Aucun document ajouté à votre base pour l\'instant.' : 'Aucun document pour l\'instant.'}</p>
+        )}
 
         {view.pending.length > 0 && (
           <DocumentGroupCard title="En cours de classement" count={view.pending.length}>{view.pending.map(item)}</DocumentGroupCard>
@@ -263,6 +299,39 @@ export function DocumentsTab({ project, onChanged, onContinue }: DocumentsTabPro
         />
       )}
     </>
+  );
+}
+
+/** Parcours 3 : la note de la barre tant qu'aucun document ne s'ajoute à la base. */
+export const NO_DOCUMENT_NOTE = 'Ajoutez au moins un document pour mettre votre base à jour, ou publiez-la telle quelle.';
+/** Parcours 3 : la base n'est pas (ou plus) importée. */
+export const NO_BASE_NOTE = 'Importez d\'abord votre base à l\'étape « Base existante ».';
+
+/** « Votre base existante · N articles », en tête de la liste, non supprimable ici (KD-28). */
+export function baseRowLabel(base: { articles: number; faqs: number }): string {
+  const articles = `${base.articles} article${base.articles > 1 ? 's' : ''}`;
+  const faqs = base.faqs > 0 ? ` · ${base.faqs} question${base.faqs > 1 ? 's' : ''} de FAQ` : '';
+  return `Votre base existante · ${articles}${faqs}`;
+}
+
+function BaseRow({ document }: { document: OnboardingDocument | null }) {
+  if (!document?.base) {
+    return (
+      <Alert tone="info" role="note">
+        Votre base n'est pas encore importée : importez-la à l'étape « Base existante » avant d'ajouter vos documents.
+      </Alert>
+    );
+  }
+  return (
+    <section className="obp-doc-group obp-doc-group--base" aria-label="Votre base existante">
+      <div className="obp-doc-base">
+        <Database size={20} aria-hidden="true" className="obp-doc-base__icon" />
+        <div className="obp-doc-base__main">
+          <span className="obp-doc-base__title">{baseRowLabel(document.base)}</span>
+          <span className="obp-muted">Elle se remplace à l'étape « Base existante ». Vos documents ci-dessous la mettront à jour.</span>
+        </div>
+      </div>
+    </section>
   );
 }
 
