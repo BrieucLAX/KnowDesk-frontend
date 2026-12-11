@@ -73,11 +73,12 @@ describe('KD-21 : la carte 3 du choix du parcours', () => {
     expect(screen.getByText('Intégrer ma base et la mettre à jour avec mes documents')).toBeInTheDocument();
   });
 
-  it('sans le module, deux cartes seulement', async () => {
+  it('module « parcours3 » retiré (validé le 11/12) : sans lui, les trois cartes', async () => {
     useAuthStore.setState({ session: sessionWith(['onboarding', 'knowledge']) });
     renderPage({ ...P3_PROJECT, journey: null });
     await screen.findByRole('heading', { name: 'Que voulez-vous faire ?' });
-    expect(screen.getAllByRole('radio')).toHaveLength(2);
+    expect(screen.getAllByRole('radio')).toHaveLength(3);
+    expect(screen.getByRole('radio', { name: /Intégrer ma base et la mettre à jour avec mes documents/ })).toBeInTheDocument();
   });
 
   it('parcours 3 : six étapes, de la base existante à la publication', async () => {
