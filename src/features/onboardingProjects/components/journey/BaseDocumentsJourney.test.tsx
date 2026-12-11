@@ -145,9 +145,9 @@ describe('KD-29 : les questions entre la base et les documents (audit réel « O
   const questions = clone<{ questions: Question[] }>(QUESTIONS).questions;
   const settled = questions.filter(q => q.status === 'reglee_auto');
 
-  it('3 réglées par KnowDesk, 3 en attente (1 contradiction, 1 document sans date, 1 information incomplète)', () => {
+  it('3 réglées par KnowDesk, 2 en attente (1 contradiction, 1 document sans date), aucune information incomplète avec la base', () => {
     expect(settled).toHaveLength(3);
-    expect(questions.filter(q => q.status === 'a_repondre').map(q => q.category).sort()).toEqual(['contradiction', 'incomplet', 'sans_date']);
+    expect(questions.filter(q => q.status === 'a_repondre').map(q => q.category).sort()).toEqual(['contradiction', 'sans_date']);
   });
 
   it('une valeur de la base nomme son article, sans date ni nom de fichier ; la règle se lit en français', () => {

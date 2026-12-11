@@ -1,27 +1,27 @@
 {
-  "analysisId": "a1b073d4-43c3-4931-bc6d-6d92d8b4a805",
+  "analysisId": "1cbd0266-bf04-4b43-9349-da6c83380881",
   "schemaVersion": "0.18.0",
   "arbitrable": true,
   "summary": {
     "settled": 3,
-    "waiting": 3,
+    "waiting": 2,
     "answered": 0,
     "requiredLeft": 2,
     "userAnswers": 0
   },
   "questions": [
     {
-      "id": "7c02c201-592c-4b1f-bd4a-485da594c5ae",
-      "key": "q_28f7d8827f4e9826",
-      "cardId": "card_28f7d8827f4e9826",
+      "id": "0dd32298-e928-499a-9247-ef4292e2814b",
+      "key": "q_41bd23be4b5920e0",
+      "cardId": "card_41bd23be4b5920e0",
       "type": "sans_date",
       "category": "sans_date",
       "status": "a_repondre",
       "initialStatus": "a_repondre",
       "required": true,
       "title": "Délai de remboursement d'un trop-perçu",
-      "question": "Quel est le délai de remboursement d'un trop-perçu par virement ?",
-      "example": "Ancienne procédure : 15 jours. Nouvelle procédure : 30 jours.",
+      "question": "Quel est le délai de remboursement d'un trop-perçu pour un abonné ?",
+      "example": "Dans un cas : 15 jours. Dans un autre cas : 30 jours.",
       "values": [
         {
           "id": "g1",
@@ -39,6 +39,14 @@
               "excerpt": "Un trop-perçu est remboursé à l'abonné sous 15 jours, par virement sur le compte enregistré.",
               "imageId": null,
               "fromBase": false
+            },
+            {
+              "documentId": "doc_votre_base_existante_md_26cb30ec",
+              "documentName": "article « Traiter une réclamation » de votre base",
+              "location": null,
+              "excerpt": "Toute réclamation écrite reçoit une réponse sous 15 jours.",
+              "imageId": null,
+              "fromBase": true
             }
           ]
         },
@@ -79,69 +87,14 @@
       "answeredAt": null,
       "documentIds": [
         "doc_formation_remboursements_docx_2be9eca5",
-        "doc_support_formation_accueil_2027_docx_03a6585f"
-      ]
-    },
-    {
-      "id": "606ecb32-acb9-4214-b353-a52ac39d95ca",
-      "key": "q_798e62dd860a5f30",
-      "cardId": "card_798e62dd860a5f30",
-      "type": "incomplet",
-      "category": "incomplet",
-      "status": "a_repondre",
-      "initialStatus": "a_repondre",
-      "required": false,
-      "title": "Offre Ondine Sérénité",
-      "question": "Quelles sont les conditions actuelles de l'offre Ondine Sérénité ?",
-      "example": "À partir du 1er mars 2027, Ondine Eau propose l'offre Ondin… est juste, sauf dans tel cas, où il faut retenir …",
-      "values": [
-        {
-          "id": "A",
-          "label": "À partir du 1er mars 2027, Ondine Eau propose l'offre Ondine Sérénité : une assistance de dépannage de plomberie dans le logement, joignabl…",
-          "documentId": "doc_note_interne_offre_s_r_nit_docx_00e5123e",
-          "documentName": "Note interne offre Sérénité.docx",
-          "documentType": "procedures_internes",
-          "date": "2027-01-12",
-          "fromBase": false,
-          "quotes": [
-            {
-              "documentId": "doc_note_interne_offre_s_r_nit_docx_00e5123e",
-              "documentName": "Note interne offre Sérénité.docx",
-              "location": "Note interne : lancement de l'offre Ondine Sérénité",
-              "excerpt": "À partir du 1er mars 2027, Ondine Eau propose l'offre Ondine Sérénité : une assistance de dépannage de plomberie dans le logement, joignable 24 heures sur 24.\n\nL'offre coûte 3,50 € par mois, en plus de l'abonnement. Elle se souscrit depuis l'espace client ou par téléphone, et se résilie à tout moment.\n\nElle couvre jusqu'à deux déplacements d'un plombier par an.",
-              "imageId": null,
-              "fromBase": false
-            }
-          ]
-        }
-      ],
-      "contextQuotes": [
-        {
-          "documentId": "doc_note_interne_offre_s_r_nit_docx_00e5123e",
-          "documentName": "Note interne offre Sérénité.docx",
-          "location": "Note interne : lancement de l'offre Ondine Sérénité",
-          "excerpt": "À partir du 1er mars 2027, Ondine Eau propose l'offre Ondine Sérénité : une assistance de dépannage de plomberie dans le logement, joignable 24 heures sur 24.\n\nL'offre coûte 3,50 € par mois, en plus de l'abonnement. Elle se souscrit depuis l'espace client ou par téléphone, et se résilie à tout moment.\n\nElle couvre jusqu'à deux déplacements d'un plombier par an.",
-          "imageId": null,
-          "fromBase": false
-        }
-      ],
-      "freeTextAction": "complete",
-      "rule": null,
-      "resolution": null,
-      "sameRuleQuestionIds": [],
-      "answer": null,
-      "unclearAnswer": null,
-      "answerOrigin": null,
-      "answeredAt": null,
-      "documentIds": [
-        "doc_note_interne_offre_s_r_nit_docx_00e5123e",
+        "doc_support_formation_accueil_2027_docx_03a6585f",
         "doc_votre_base_existante_md_26cb30ec"
       ]
     },
     {
-      "id": "866d6e90-cf4f-4917-af90-eb6814c88a3d",
-      "key": "q_25e8981714016389",
-      "cardId": "card_25e8981714016389",
+      "id": "3343b8c1-1ce7-4a7d-aae9-5596674e78ab",
+      "key": "q_09ed6b61e49bc511",
+      "cardId": "card_09ed6b61e49bc511",
       "type": "contradiction",
       "category": "remplace_prioritaire",
       "status": "reglee_auto",
@@ -149,7 +102,7 @@
       "required": true,
       "title": "Prix de l'abonnement annuel",
       "question": "Quel est le montant de l'abonnement annuel ?",
-      "example": "Dans tel cas : 48 €. Dans tel autre cas : 52 €.",
+      "example": "Dans un cas : 48 €. Dans un autre cas : 52 €.",
       "values": [
         {
           "id": "g1",
@@ -219,7 +172,7 @@
       ]
     },
     {
-      "id": "d9ee2f37-8c88-48fb-9ad4-90313f738184",
+      "id": "71820549-b1d2-4eb2-9631-93d2f62a4c99",
       "key": "q_a4457eb6078a6e07",
       "cardId": "card_a4457eb6078a6e07",
       "type": "contradiction",
@@ -229,7 +182,7 @@
       "required": true,
       "title": "Prix du mètre cube d'eau",
       "question": "Quel est le prix du mètre cube d'eau ?",
-      "example": "Dans tel cas : 2,15 €. Dans tel autre cas : 2,30 €.",
+      "example": "Dans un cas : 2,15 €. Dans un autre cas : 2,30 €.",
       "values": [
         {
           "id": "g1",
@@ -299,7 +252,7 @@
       ]
     },
     {
-      "id": "12d5d207-423a-4ac1-ad19-64d6f66cb686",
+      "id": "7039adff-a50d-403a-b9dd-d3750f66e389",
       "key": "q_56ba61b0093b98c3",
       "cardId": "card_56ba61b0093b98c3",
       "type": "contradiction",
@@ -309,7 +262,7 @@
       "required": true,
       "title": "Délai de réponse à une réclamation écrite",
       "question": "Quel est le délai de réponse à une réclamation écrite ?",
-      "example": "Ancienne procédure : 15 jours. Nouvelle procédure : 10 jours.",
+      "example": "Dans un cas : 10 jours. Dans un autre cas : 15 jours.",
       "values": [
         {
           "id": "g1",
@@ -379,7 +332,7 @@
       ]
     },
     {
-      "id": "57233505-e204-4008-afb9-7c773e4f2232",
+      "id": "642cd289-092a-42de-9c2a-9f0be5a75be6",
       "key": "q_365eb08d86707281",
       "cardId": "card_365eb08d86707281",
       "type": "contradiction",
@@ -389,7 +342,7 @@
       "required": true,
       "title": "Frais de relance",
       "question": "Quel est le montant des frais de relance ?",
-      "example": "Dans tel cas : 5 €. Dans tel autre cas : 7 €.",
+      "example": "Dans un cas : 5 €. Dans un autre cas : 7 €.",
       "values": [
         {
           "id": "g1",
