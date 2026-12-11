@@ -14,6 +14,7 @@ import { onboardingApi } from '../../api/onboardingApi';
 import { ApiError } from '../../../../shared/lib/apiClient';
 import { ActionBarHost } from '../../../../shared/components/ui/ActionBar';
 import { mockViewportWidth } from '../../../../test/matchMedia';
+import { readSources } from '../../../../test/readSources';
 import { UpdatesStep } from './UpdatesStep';
 import { UpdatesPublication } from './UpdatesPublication';
 import { progressLabel, publicationBanner, type UpdatesState } from '../../lib/updates';
@@ -80,6 +81,17 @@ describe('KD-30 : la liste en trois blocs, tous visibles', () => {
     expect(within(block(/Articles modifiés/)).getAllByRole('button')).toHaveLength(4);
     expect(within(block(/Nouveaux articles proposés/)).getAllByRole('button')).toHaveLength(2);
     expect(within(block(/Articles inchangés/)).getAllByRole('button')).toHaveLength(35);
+  });
+
+  it('retours du 11/12, point 6 : les articles inchangés rangés par catégorie, la FAQ à part', async () => {
+    renderStep(READY);
+    await screen.findByRole('complementary', { name: 'Mises à jour' });
+    const unchanged = block(/Articles inchangés/);
+    expect(within(unchanged).getByRole('heading', { level: 3 })).toHaveTextContent('20 · 15 questions');
+    const groups = within(unchanged).getAllByRole('heading', { level: 4 }).map(h => h.firstChild?.textContent);
+    expect(groups).toEqual(['Abonnement et contrat', 'Facturation et paiement', 'Interventions et compteur', 'Service client', 'FAQ']);
+    const faq = (() => { const h = within(unchanged).getAllByRole('heading', { level: 4 }); return h[h.length - 1]; })().closest('li')!;
+    expect(within(faq).getAllByRole('button')).toHaveLength(15);
     expect(screen.getAllByText('0 mise à jour traitée sur 6').length).toBeGreaterThan(0);
     expect(within(block(/Articles modifiés/)).getAllByText('À traiter')).toHaveLength(4);
   });
@@ -173,7 +185,15 @@ describe('KD-30 : un nouvel article proposé', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Ajouter à la base' }));
     await waitFor(() => expect(api.addNewArticle).toHaveBeenCalledWith('p1', READY.added[0].id, service.id));
     open('Délai de remboursement d\'un trop-perçu');
-    expect(screen.getByText('15 jours pour le moment, puis 30 jours à compter du 1er janvier 2027')).toBeInTheDocument();
+    // Retours du 11/12, points 2 et 3 : phrases complètes, à vérifier, dans une catégorie de la base.
+    expect(screen.getByText(/catégorie proposée : Facturation et paiement/)).toBeInTheDocument();
+    expect(screen.getByText(/Le remboursement d'un trop-perçu .*sous 15 jours\./)).toBeInTheDocument();
+    const refund = READY.added.find(a => a.title === 'Délai de remboursement d\'un trop-perçu')!;
+    expect(refund.phrases.map(p => p.motive)).toEqual([
+      'Rédigée par KnowDesk d\'après votre réponse : « 15 jours pour le moment, puis 30 jours à compter du 1er janvier 2027 ».',
+      'Rédigée par KnowDesk d\'après votre réponse : « 15 jours pour le moment, puis 30 jours à compter du 1er janvier 2027 ».',
+    ]);
+    expect(document.querySelectorAll('.rv-detail mark[data-phrase-id]')).toHaveLength(2);
     api.discardNewArticle.mockResolvedValue(clone(READY));
     fireEvent.click(screen.getByRole('button', { name: 'Écarter' }));
     await waitFor(() => expect(api.discardNewArticle).toHaveBeenCalledWith('p1', READY.added[1].id));
@@ -235,9 +255,25 @@ describe('KD-31 : publication', () => {
   it('publiée : le bilan dit ce qui est signalé aux relecteurs', async () => {
     api.getUpdates.mockResolvedValue(clone(BEFORE_PUBLICATION));
     api.getPublication.mockResolvedValue(clone<PublicationState>(PUBLICATION_DONE));
-    render(<ActionBarHost><UpdatesPublication projectId="p1" knowledgeEnabled onGoToUpdates={() => {}} /></ActionBarHost>);
+    render(<ActionBarHost><UpdatesPublication projectId="p1" knowledgeEnabled onOpenKnowledge={() => {}} onGoToUpdates={() => {}} /></ActionBarHost>);
     expect(await screen.findByText('Bilan de vos mises à jour')).toBeInTheDocument();
     expect(screen.getByText('2 articles mis à jour · signalés')).toBeInTheDocument();
     expect(screen.getByText('1 nouvel article · signalé')).toBeInTheDocument();
+    // Retours du 11/12, point 4 : les articles repris tels quels, sans les questions de FAQ, dites à part.
+    expect(screen.getByText('22 articles repris tels quels')).toBeInTheDocument();
+    expect(screen.getByText(/15 questions rejoignent votre FAQ/)).toBeInTheDocument();
+    // Point 5 : « Aller à ma base » une seule fois.
+    expect(screen.getAllByRole('button', { name: 'Aller à ma base' })).toHaveLength(1);
+  });
+});
+
+describe('retours du 11/12, point 7 : « 48,00 € , puis »', () => {
+  it('le texte proposé : la marque d\'un changement n\'ajoute aucun espace avant ni après lui', () => {
+    const css = Object.values(readSources(n => n === 'updates.css'))[0] ?? '';
+    const rule = /\.rv-change \{([^}]*)\}/.exec(css)?.[1] ?? '';
+    expect(rule).toMatch(/padding: 1px 0;/);
+    // Le texte proposé du back colle la marque à la valeur : « 48,00 €<mark>, puis … ».
+    const tariffs = READY.modified.find(m => m.title === 'Tarifs 2026')!;
+    expect(tariffs.proposedHtml).toContain('48,00 €<mark data-change="chg_1">, puis 52,00 € à partir du 1er janvier 2027</mark>');
   });
 });

@@ -1,5 +1,5 @@
 {
-  "planId": "3446ce19-93f2-4477-b2e0-45504a173b9a",
+  "planId": "1ff876a9-eb3a-4629-98af-bdb74cd808d3",
   "buildId": null,
   "signals": {
     "notReviewed": 3,
@@ -14,7 +14,7 @@
     "message": "Votre base est déjà publiée pour relecture."
   },
   "creation": {
-    "creationId": "233118a3-e8ce-4da4-a132-039447c1625a",
+    "creationId": "df1b57a6-7716-43b1-bf41-fd6fa24bed70",
     "status": "succeeded",
     "progress": {
       "faqs": 15,
@@ -25,9 +25,9 @@
       "synonymsExisting": 0
     },
     "errorCode": null,
-    "createdAt": "2026-12-11T11:50:14.047Z",
-    "startedAt": "2026-12-11T11:50:14.054Z",
-    "finishedAt": "2026-12-11T11:50:14.172Z"
+    "createdAt": "2026-12-11T13:19:30.849Z",
+    "startedAt": "2026-12-11T13:19:30.855Z",
+    "finishedAt": "2026-12-11T13:19:31.008Z"
   },
   "summary": {
     "reviewed": 22,

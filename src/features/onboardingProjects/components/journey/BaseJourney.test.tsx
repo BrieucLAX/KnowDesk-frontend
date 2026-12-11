@@ -253,7 +253,7 @@ describe('retours du porteur du 10/12', () => {
     const list = screen.getByRole('complementary', { name: 'Articles' });
     fireEvent.click(within(list).getByRole('button', { name: /^Lire sa facture/ }));
     const link = await screen.findByRole('link', { name: 'Tarifs 2026' });
-    expect(link).toHaveClass('rv-link');
+    expect(link).toHaveClass('rv-text-link');
     fireEvent.click(link);
     expect(await screen.findByRole('heading', { level: 2, name: 'Tarifs 2026' })).toBeInTheDocument();
     fireEvent.click(within(list).getByRole('button', { name: /^Protéger son compteur du gel/ }));

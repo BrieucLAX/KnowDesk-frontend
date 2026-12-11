@@ -1,19 +1,19 @@
 {
   "run": {
-    "id": "3d5f1e84-7f4b-4de5-a905-f43ffd1e2423",
+    "id": "4ae9c933-0ee0-46ff-899e-e15de9b1878d",
     "status": "succeeded",
     "stage": "checks",
     "done": 1,
     "total": 1,
     "errorCode": null,
     "message": null,
-    "createdAt": "2026-12-11T11:50:12.286Z",
-    "finishedAt": "2026-12-11T11:50:12.350Z"
+    "createdAt": "2026-12-11T13:19:29.548Z",
+    "finishedAt": "2026-12-11T13:19:29.609Z"
   },
   "launch": {
     "allowed": true
   },
-  "planId": "ebd3c9a4-ead2-489b-b61d-fe422c78041f",
+  "planId": "633b2e9e-c64b-4dd7-a02d-8c056a3fce47",
   "published": false,
   "answersChanged": false,
   "staleAnalysis": false,
@@ -29,30 +29,33 @@
     "refused": 0,
     "addedToBase": 0,
     "discarded": 0,
-    "untreated": 6
+    "untreated": 6,
+    "keptArticles": 24,
+    "acceptedArticles": 0,
+    "faqs": 15
   },
   "categories": [
     {
-      "id": "c9173323-28b2-4644-98a6-f6da37a11afc",
+      "id": "02a7a91b-0c47-4b75-b639-bc08fa3ef667",
       "name": "Abonnement et contrat"
     },
     {
-      "id": "25e7b06f-f047-43b8-b96a-df280c0e40c3",
+      "id": "38499fd8-00ac-4539-b030-2af655b98c5d",
       "name": "Facturation et paiement"
     },
     {
-      "id": "1c8228b2-363c-4975-aecf-908950521a56",
+      "id": "585fa5f8-23af-4031-bdf5-86115571665e",
       "name": "Interventions et compteur"
     },
     {
-      "id": "1bf274d9-df3c-42db-a4f0-b3c7dd186ae9",
+      "id": "1d9445d2-ee1d-48fa-b212-409d15e38e66",
       "name": "Service client"
     }
   ],
   "modified": [
     {
-      "id": "651e801c-6ca6-44d9-b25f-8a485758683e",
-      "reviewArticleId": "42dfe0a9-1c1d-49ba-9403-9b966c537c46",
+      "id": "0d0a6e8f-813f-42ef-b777-b2da9fe01f7c",
+      "reviewArticleId": "44461626-b6a9-4a86-b17e-bcbeac1a0be0",
       "title": "Difficultés de paiement",
       "category": "Facturation et paiement",
       "kind": "article",
@@ -71,7 +74,7 @@
           "applied": true,
           "reason": null,
           "answer": {
-            "questionId": "032d4026-213c-429a-b247-e1106e92c8ba",
+            "questionId": "df5a7a9d-ebc5-4f56-9a95-7bc2343a4cdd",
             "title": "Frais de relance",
             "settled": false
           },
@@ -89,15 +92,15 @@
       "audience": null,
       "answers": [
         {
-          "questionId": "032d4026-213c-429a-b247-e1106e92c8ba",
+          "questionId": "df5a7a9d-ebc5-4f56-9a95-7bc2343a4cdd",
           "title": "Frais de relance",
           "settled": false
         }
       ]
     },
     {
-      "id": "ccaae0f9-edb7-4d76-bff7-c8509914a7bd",
-      "reviewArticleId": "b5b912c0-d8c1-4b9a-b9ff-bd4c4d5ad2ea",
+      "id": "20c5a0c6-9120-419e-9ae2-7f70469449db",
+      "reviewArticleId": "a36fcd59-176b-4029-90ec-a01b96c30fd6",
       "title": "Moyens de paiement",
       "category": "Facturation et paiement",
       "kind": "article",
@@ -131,8 +134,8 @@
       "answers": []
     },
     {
-      "id": "bf27168f-e23a-4b40-bc58-12a08e8cd4a9",
-      "reviewArticleId": "8123a16c-4dde-4377-99ba-5459e7b9b90d",
+      "id": "061c98bf-929f-47ac-911e-7bae6ab1f042",
+      "reviewArticleId": "5343cf5b-b5ab-4d60-9ee9-e43daa0629ba",
       "title": "Tarifs 2026",
       "category": "Facturation et paiement",
       "kind": "article",
@@ -151,7 +154,7 @@
           "applied": true,
           "reason": null,
           "answer": {
-            "questionId": "93878ba5-5fb1-4bc6-ad60-a34d7c93450d",
+            "questionId": "7cacdd15-e516-41a9-81e9-dc7d3b58ec85",
             "title": "Prix de l'abonnement annuel",
             "settled": true
           },
@@ -179,7 +182,7 @@
           "applied": true,
           "reason": null,
           "answer": {
-            "questionId": "c340bff3-7ac3-4454-9bf1-5d5fb1e791f8",
+            "questionId": "8641801e-363b-4cf5-b9b0-132f81bfe7a1",
             "title": "Prix du mètre cube d'eau",
             "settled": true
           },
@@ -203,20 +206,20 @@
       "audience": null,
       "answers": [
         {
-          "questionId": "93878ba5-5fb1-4bc6-ad60-a34d7c93450d",
+          "questionId": "7cacdd15-e516-41a9-81e9-dc7d3b58ec85",
           "title": "Prix de l'abonnement annuel",
           "settled": true
         },
         {
-          "questionId": "c340bff3-7ac3-4454-9bf1-5d5fb1e791f8",
+          "questionId": "8641801e-363b-4cf5-b9b0-132f81bfe7a1",
           "title": "Prix du mètre cube d'eau",
           "settled": true
         }
       ]
     },
     {
-      "id": "543f5bc7-85a2-4369-a9a3-5000acb29701",
-      "reviewArticleId": "54c7f168-f7f3-455f-9f60-5455dbfdf51f",
+      "id": "f33a8f64-02cf-49da-80b1-180168b35a5d",
+      "reviewArticleId": "3a1dea39-36cf-4d35-a479-fe6b754f503b",
       "title": "Traiter une réclamation",
       "category": "Service client",
       "kind": "article",
@@ -235,7 +238,7 @@
           "applied": true,
           "reason": null,
           "answer": {
-            "questionId": "07814519-0ffa-4543-87df-efa1782d56bd",
+            "questionId": "4f45a856-09f4-40e4-b8eb-cd0913e92265",
             "title": "Délai de réponse à une réclamation écrite",
             "settled": true
           },
@@ -263,7 +266,7 @@
           "applied": true,
           "reason": null,
           "answer": {
-            "questionId": "07814519-0ffa-4543-87df-efa1782d56bd",
+            "questionId": "4f45a856-09f4-40e4-b8eb-cd0913e92265",
             "title": "Délai de réponse à une réclamation écrite",
             "settled": true
           },
@@ -281,7 +284,7 @@
       "audience": null,
       "answers": [
         {
-          "questionId": "07814519-0ffa-4543-87df-efa1782d56bd",
+          "questionId": "4f45a856-09f4-40e4-b8eb-cd0913e92265",
           "title": "Délai de réponse à une réclamation écrite",
           "settled": true
         }
@@ -290,12 +293,12 @@
   ],
   "added": [
     {
-      "id": "8eb88b00-dd8a-4016-b516-840c1fd2e5f5",
-      "reviewArticleId": "f0a142ff-e2ff-4b5a-98f8-54e0722d4d06",
+      "id": "1a3a02a2-2fa2-4136-bb01-8efa329c5c0f",
+      "reviewArticleId": "1a0a084a-c879-4053-8de5-902b07a24f39",
       "title": "Offre Ondine Sérénité",
       "status": "a_traiter",
       "proposedCategory": "Abonnement et contrat",
-      "categoryId": "c9173323-28b2-4644-98a6-f6da37a11afc",
+      "categoryId": "02a7a91b-0c47-4b75-b639-bc08fa3ef667",
       "html": "<p>L'offre Ondine Sérénité est une assistance de dépannage de plomberie dans le logement, disponible 24 heures sur 24. Elle est proposée à partir du 1er mars 2027. Le tarif de l'offre est de 3,50 € par mois, en plus de l'abonnement en cours.</p><h2>Souscription et résiliation</h2><p>La souscription à l'offre Ondine Sérénité se fait depuis l'espace client ou par téléphone. L'offre peut être résiliée à tout moment.</p><h2>Couverture</h2><p>L'offre Ondine Sérénité couvre jusqu'à deux déplacements d'un plombier par an.</p>",
       "usage": "conseillers",
       "audience": null,
@@ -308,21 +311,67 @@
       "modifiedByUser": false
     },
     {
-      "id": "9c400186-3391-420c-af8d-286035edaaca",
-      "reviewArticleId": "53958ae3-28a1-4a38-a1e9-39a26d74a955",
+      "id": "8496885a-9a21-4c4a-955d-8afc4743b730",
+      "reviewArticleId": "5c358ecc-e393-4383-93a7-db81eb89cdb3",
       "title": "Délai de remboursement d'un trop-perçu",
       "status": "a_traiter",
-      "proposedCategory": "Nouveaux articles",
-      "categoryId": "0aa46b35-359d-4d52-821a-4965b15b6e2c",
-      "html": "<p>15 jours pour le moment, puis 30 jours à compter du 1er janvier 2027</p>",
+      "proposedCategory": "Facturation et paiement",
+      "categoryId": "38499fd8-00ac-4539-b030-2af655b98c5d",
+      "html": "<p><mark data-phrase-id=\"facac545-4245-4392-b096-8b5ce1b3696c\">Le remboursement d'un trop-perçu pour un abonné est effectué sous 15 jours.</mark> <mark data-phrase-id=\"014b3a28-55c6-4efd-9880-467f80d5e776\">À partir du 1er janvier 2027, ce délai passe à 30 jours.</mark></p>",
       "usage": "conseillers",
       "audience": null,
-      "documents": [],
-      "phrases": [],
-      "phrasesLeft": 0,
+      "documents": [
+        "Formation remboursements.docx",
+        "Support formation accueil 2027.docx"
+      ],
+      "phrases": [
+        {
+          "id": "facac545-4245-4392-b096-8b5ce1b3696c",
+          "text": "Le remboursement d'un trop-perçu pour un abonné est effectué sous 15 jours.",
+          "correctedText": null,
+          "motive": "Rédigée par KnowDesk d'après votre réponse : « 15 jours pour le moment, puis 30 jours à compter du 1er janvier 2027 ».",
+          "status": "a_verifier",
+          "sources": [
+            {
+              "documentName": "Formation remboursements.docx",
+              "location": "Formation : les remboursements",
+              "fromBase": false,
+              "excerpt": "Un trop-perçu est remboursé à l'abonné sous 15 jours, par virement sur le compte enregistré."
+            },
+            {
+              "documentName": "Support formation accueil 2027.docx",
+              "location": "Support de formation : l'accueil des abonnés",
+              "fromBase": false,
+              "excerpt": "Un trop-perçu est remboursé à l'abonné sous 30 jours, par virement."
+            }
+          ]
+        },
+        {
+          "id": "014b3a28-55c6-4efd-9880-467f80d5e776",
+          "text": "À partir du 1er janvier 2027, ce délai passe à 30 jours.",
+          "correctedText": null,
+          "motive": "Rédigée par KnowDesk d'après votre réponse : « 15 jours pour le moment, puis 30 jours à compter du 1er janvier 2027 ».",
+          "status": "a_verifier",
+          "sources": [
+            {
+              "documentName": "Formation remboursements.docx",
+              "location": "Formation : les remboursements",
+              "fromBase": false,
+              "excerpt": "Un trop-perçu est remboursé à l'abonné sous 15 jours, par virement sur le compte enregistré."
+            },
+            {
+              "documentName": "Support formation accueil 2027.docx",
+              "location": "Support de formation : l'accueil des abonnés",
+              "fromBase": false,
+              "excerpt": "Un trop-perçu est remboursé à l'abonné sous 30 jours, par virement."
+            }
+          ]
+        }
+      ],
+      "phrasesLeft": 2,
       "answers": [
         {
-          "questionId": "853afee8-d15d-4aee-a3b9-afab702171d7",
+          "questionId": "0775e436-21e3-44a3-bac1-bfc6c180c065",
           "title": "Délai de remboursement d'un trop-perçu",
           "settled": false
         }
@@ -332,211 +381,211 @@
   ],
   "unchanged": [
     {
-      "reviewArticleId": "6339b8ba-b47e-498b-91d0-3b121363ba8c",
-      "title": "Accessibilité",
-      "category": "Service client",
-      "kind": "article"
-    },
-    {
-      "reviewArticleId": "cde902ee-350c-429c-9ce5-eb2da5602841",
-      "title": "Contester une facture",
-      "category": "Facturation et paiement",
-      "kind": "article"
-    },
-    {
-      "reviewArticleId": "e0513bbd-c856-4385-adec-f17a7b240bda",
-      "title": "Abonnement pour un professionnel",
-      "category": "Abonnement et contrat",
-      "kind": "article"
-    },
-    {
-      "reviewArticleId": "957ce7fd-d1f4-4b93-93ab-eb3211be773a",
+      "reviewArticleId": "e1931e3a-cd77-4020-8e5d-a3be77b5e7df",
       "title": "Coupure d'eau programmée",
       "category": "Interventions et compteur",
       "kind": "article"
     },
     {
-      "reviewArticleId": "90010ae6-9efb-43ec-89ce-d7d1a7a1c41c",
-      "title": "Fuite après compteur",
-      "category": "Interventions et compteur",
-      "kind": "article"
-    },
-    {
-      "reviewArticleId": "1e3d16c3-95de-4d38-b616-241f5590810e",
-      "title": "Accueil téléphonique",
+      "reviewArticleId": "3b346161-d11b-4d01-98ac-2cb141959a17",
+      "title": "Accessibilité",
       "category": "Service client",
       "kind": "article"
     },
     {
-      "reviewArticleId": "1fb56454-bc4d-47d6-9ab6-4870d1ba1a05",
+      "reviewArticleId": "15b2e849-e204-4022-866a-2c1acb65fbd6",
+      "title": "Contester une facture",
+      "category": "Facturation et paiement",
+      "kind": "article"
+    },
+    {
+      "reviewArticleId": "77c0adb1-a386-44d6-a901-85a533acd8fa",
+      "title": "Abonnement pour un professionnel",
+      "category": "Abonnement et contrat",
+      "kind": "article"
+    },
+    {
+      "reviewArticleId": "f42a763f-3d2c-458e-a57f-44a9f133b0a9",
       "title": "Changer de titulaire",
       "category": "Abonnement et contrat",
       "kind": "article"
     },
     {
-      "reviewArticleId": "6953f47c-0835-40d0-9f72-30aa5e4b0349",
-      "title": "Conditions générales",
-      "category": "Abonnement et contrat",
-      "kind": "article"
-    },
-    {
-      "reviewArticleId": "bc41ff8b-7246-4551-a78f-8108a73977c5",
-      "title": "Horaires et contacts",
-      "category": "Service client",
-      "kind": "article"
-    },
-    {
-      "reviewArticleId": "9f6efb1a-118f-44f5-bc84-6a4eed9612f5",
-      "title": "Fuite sur la voie publique",
+      "reviewArticleId": "0d38593b-b699-40a9-bdb3-2be32c3c054c",
+      "title": "Fuite après compteur",
       "category": "Interventions et compteur",
       "kind": "article"
     },
     {
-      "reviewArticleId": "163f3d39-9292-4ead-b73f-9403ebcd5fb2",
+      "reviewArticleId": "62402415-34d4-431a-9699-23259eda7a3f",
+      "title": "Accueil téléphonique",
+      "category": "Service client",
+      "kind": "article"
+    },
+    {
+      "reviewArticleId": "6731c526-18f3-4956-90b4-a01847de06ac",
       "title": "Facture élevée",
       "category": "Facturation et paiement",
       "kind": "article"
     },
     {
-      "reviewArticleId": "06f5f138-b8eb-415a-a74d-58069d39b362",
-      "title": "Logement collectif",
+      "reviewArticleId": "18af104f-d9cc-4ae7-a831-ae7f98f50911",
+      "title": "Conditions générales",
       "category": "Abonnement et contrat",
       "kind": "article"
     },
     {
-      "reviewArticleId": "e0ebf3ba-31b4-477f-b3d0-998e0c3df351",
-      "title": "Lire sa facture",
-      "category": "Facturation et paiement",
+      "reviewArticleId": "90640173-7ef0-4293-845a-eee72b42879b",
+      "title": "Horaires et contacts",
+      "category": "Service client",
       "kind": "article"
     },
     {
-      "reviewArticleId": "873f2b1d-ad6f-4d6a-8f40-5f502dbc28bc",
-      "title": "Pose d’un compteur",
+      "reviewArticleId": "8d9ba395-63b5-4aac-a429-c6401b943d1f",
+      "title": "Fuite sur la voie publique",
       "category": "Interventions et compteur",
       "kind": "article"
     },
     {
-      "reviewArticleId": "9eb9fdc3-d4e0-44d6-b696-d682a501c75a",
+      "reviewArticleId": "47f6042d-7907-484a-90c9-0ed249bdbf4c",
       "title": "Comment ouvrir un abonnement ?",
       "category": "Service client",
       "kind": "faq"
     },
     {
-      "reviewArticleId": "f736f0e6-0289-408b-93b7-c85499f33d4f",
-      "title": "Ouvrir un abonnement",
+      "reviewArticleId": "9e93e08d-4f72-4c2e-a643-6dc21b299d9c",
+      "title": "Logement collectif",
       "category": "Abonnement et contrat",
       "kind": "article"
     },
     {
-      "reviewArticleId": "1f9cc57b-9312-4284-bb1a-479b0fa067b1",
-      "title": "Mensualisation",
+      "reviewArticleId": "dee3dfcb-a544-46cb-8378-6eac8e656343",
+      "title": "Lire sa facture",
       "category": "Facturation et paiement",
       "kind": "article"
     },
     {
-      "reviewArticleId": "560f358e-8058-42de-a0eb-dd57898b4709",
-      "title": "Quel est le délai d'ouverture ?",
-      "category": "Service client",
-      "kind": "faq"
+      "reviewArticleId": "4b7e1c4d-c0d9-41f2-85d6-b6ae285e51b4",
+      "title": "Pose d’un compteur",
+      "category": "Interventions et compteur",
+      "kind": "article"
     },
     {
-      "reviewArticleId": "b3a6f9bf-fd27-4e35-ac41-1866165ac7f8",
+      "reviewArticleId": "797a0763-ad43-458a-8568-330dd1ea0f28",
       "title": "Protéger son compteur du gel",
       "category": "Interventions et compteur",
       "kind": "article"
     },
     {
-      "reviewArticleId": "22daabdb-8620-4ea9-b1ad-cc33d80542e4",
+      "reviewArticleId": "58fd65d8-5b98-4155-a359-08979b5f412c",
+      "title": "Ouvrir un abonnement",
+      "category": "Abonnement et contrat",
+      "kind": "article"
+    },
+    {
+      "reviewArticleId": "6ff19e91-2904-4c4b-8fbe-d0d80a60a0cf",
+      "title": "Mensualisation",
+      "category": "Facturation et paiement",
+      "kind": "article"
+    },
+    {
+      "reviewArticleId": "24fc731c-aae3-4358-b810-737cf41a384d",
+      "title": "Quel est le délai d'ouverture ?",
+      "category": "Service client",
+      "kind": "faq"
+    },
+    {
+      "reviewArticleId": "94a3f273-372f-43bb-9927-90c43b843f9c",
       "title": "Qualité de l'eau",
       "category": "Interventions et compteur",
       "kind": "article"
     },
     {
-      "reviewArticleId": "ce9a7f99-838e-4c0d-9aa4-c8a05b9890c4",
+      "reviewArticleId": "e8d9a6a8-b7d6-435f-889a-53dd1dc6cb82",
       "title": "Résilier un abonnement",
       "category": "Abonnement et contrat",
       "kind": "article"
     },
     {
-      "reviewArticleId": "3f4fd30e-1dae-434f-aefd-d5334483abe7",
+      "reviewArticleId": "6e583985-86f5-474a-8090-4fa67d7f99d8",
       "title": "Faut-il être présent à l'ouverture ?",
       "category": "Service client",
       "kind": "faq"
     },
     {
-      "reviewArticleId": "2999b87d-617b-4e31-a0cc-51b044294b29",
-      "title": "Comment résilier mon abonnement ?",
-      "category": "Service client",
-      "kind": "faq"
-    },
-    {
-      "reviewArticleId": "161d8e0c-25db-417b-9f0c-ae644e0a28a2",
+      "reviewArticleId": "38ce0968-d2fb-42ba-a2b3-d3bafebfa03a",
       "title": "Relever son compteur",
       "category": "Interventions et compteur",
       "kind": "article"
     },
     {
-      "reviewArticleId": "6eedaf44-809f-4c0e-8e8f-01fc49630204",
+      "reviewArticleId": "d0a8d823-c473-451d-8234-d9f68869f927",
+      "title": "Comment résilier mon abonnement ?",
+      "category": "Service client",
+      "kind": "faq"
+    },
+    {
+      "reviewArticleId": "c4966a7f-25e6-436b-95ee-83095662be33",
       "title": "Des frais sont-ils dus à la résiliation ?",
       "category": "Service client",
       "kind": "faq"
     },
     {
-      "reviewArticleId": "c2c18bb8-88d9-412d-8510-e4a2aa9151dc",
+      "reviewArticleId": "991bbcb1-f6f7-4544-8210-2631961464b1",
       "title": "Quand ma facture est-elle émise ?",
       "category": "Service client",
       "kind": "faq"
     },
     {
-      "reviewArticleId": "ab012fd1-d67d-421d-84dc-c80df7cebc6f",
+      "reviewArticleId": "8b225b2f-3cba-4065-b89e-a4022b74fc8f",
       "title": "Puis-je être mensualisé ?",
       "category": "Service client",
       "kind": "faq"
     },
     {
-      "reviewArticleId": "eff0263f-e1bc-46e0-9151-54bc40ad4e86",
+      "reviewArticleId": "c4117feb-3ea2-4581-a85c-6d8bb42d20b6",
       "title": "Quels moyens de paiement sont acceptés ?",
       "category": "Service client",
       "kind": "faq"
     },
     {
-      "reviewArticleId": "6c249c64-c7d6-4dbf-bec9-219bf74c3996",
+      "reviewArticleId": "0e4cd154-25da-4d7f-a12b-d29d01093ae6",
       "title": "Que faire en cas de facture élevée ?",
       "category": "Service client",
       "kind": "faq"
     },
     {
-      "reviewArticleId": "677aff1c-c572-4894-8c9a-98161cf41415",
+      "reviewArticleId": "000e63ff-fd1e-4e07-b135-2d962f321486",
       "title": "Comment signaler une fuite ?",
       "category": "Service client",
       "kind": "faq"
     },
     {
-      "reviewArticleId": "a33c5bf4-5e51-4e3b-83ed-3e513d6c068f",
+      "reviewArticleId": "b4b6b6d5-9a1e-4810-be32-8002fca435ed",
       "title": "Qui répare une fuite après le compteur ?",
       "category": "Service client",
       "kind": "faq"
     },
     {
-      "reviewArticleId": "f09918e1-921b-42aa-a9da-5db8739c5d7d",
+      "reviewArticleId": "7e217871-53d1-44ac-b0b2-d00f278017b0",
       "title": "Mon eau a un goût de chlore, est-ce normal ?",
       "category": "Service client",
       "kind": "faq"
     },
     {
-      "reviewArticleId": "f32e508e-4634-41f1-b049-bca8e792305a",
+      "reviewArticleId": "98199bcc-017c-4560-9405-e8ccb9dca097",
       "title": "Comment connaître la dureté de l'eau ?",
       "category": "Service client",
       "kind": "faq"
     },
     {
-      "reviewArticleId": "7b58e3ee-9993-42ab-bab1-e93bc4303e8a",
+      "reviewArticleId": "b1c2dad2-445b-4600-8d96-191c405f84e8",
       "title": "Puis-je contester une facture ?",
       "category": "Service client",
       "kind": "faq"
     },
     {
-      "reviewArticleId": "517a869f-a792-47e0-98b2-ca3b0ff381b7",
+      "reviewArticleId": "748a3b16-f360-4854-9aa5-8bf8e0e7491d",
       "title": "Comment joindre le service client ?",
       "category": "Service client",
       "kind": "faq"

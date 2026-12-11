@@ -47,14 +47,18 @@
 .parcours-stepper__step--done .parcours-stepper__button:hover .parcours-stepper__dot { color: var(--on-primary); }
 .parcours-stepper__step--done .parcours-stepper__label { color: var(--ink); }
 
-.parcours-stepper__step--current .parcours-stepper__dot,
-.parcours-stepper__step--current .parcours-stepper__button:hover .parcours-stepper__dot {
+/* Retours du 11/12, point 10 : l'étape en cours du projet, quand un autre écran est affiché, n'a
+   qu'un contour ; la mise en avant (pétrole plein, halo, gras) va toujours à l'étape affichée. */
+.parcours-stepper__step--current .parcours-stepper__dot { border-color: var(--primary); color: var(--primary); }
+.parcours-stepper__step--current .parcours-stepper__label { color: var(--ink); }
+
+.parcours-stepper__step--shown .parcours-stepper__dot,
+.parcours-stepper__step--shown .parcours-stepper__button:hover .parcours-stepper__dot {
   background: var(--primary); border-color: var(--primary); color: var(--on-primary);
   box-shadow: 0 0 0 6px var(--primary-soft);
 }
-.parcours-stepper__step--current .parcours-stepper__label { color: var(--primary); font-weight: 700; }
-
 .parcours-stepper__step--shown .parcours-stepper__label {
+  color: var(--primary); font-weight: 700;
   text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px;
 }
 

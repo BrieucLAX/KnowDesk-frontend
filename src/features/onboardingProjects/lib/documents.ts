@@ -175,3 +175,6 @@ export function summaryParts(summary: ImportSummary | null | undefined): Summary
   }
   return parts;
 }
+
+/** KD-32 : le bandeau d'un document qui ressemble à une base, au parcours 2 (texte du ticket). */
+export const BASE_HINT_TEXT = 'Ce document ressemble à une base existante. Pour la reprendre telle quelle et la mettre à jour, utilisez « Intégrer ma base et la mettre à jour ».';

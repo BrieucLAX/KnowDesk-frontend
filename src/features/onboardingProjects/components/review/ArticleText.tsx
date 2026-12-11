@@ -75,8 +75,8 @@ export function ArticleText({ html, phrases, renderPhrase, onPageLink, changeTon
     if (tag === 'a' && PAGE_HREF.test(el.getAttribute('href') ?? '')) {
       const pageKey = PAGE_HREF.exec(el.getAttribute('href') ?? '')![1];
       return onPageLink
-        ? <a key={key} href={`#kd-page-${pageKey}`} className="rv-link" onClick={e => { e.preventDefault(); onPageLink(pageKey); }}>{children}</a>
-        : <span key={key} className="rv-link">{children}</span>;
+        ? <a key={key} href={`#kd-page-${pageKey}`} className="rv-text-link" onClick={e => { e.preventDefault(); onPageLink(pageKey); }}>{children}</a>
+        : <span key={key} className="rv-text-link">{children}</span>;
     }
     if (tag === 'a') {
       const href = el.getAttribute('href') ?? '';

@@ -99,6 +99,12 @@ export interface OnboardingDocument {
    * de la base importée, avec ses nombres ; null (ou absent, back d'avant) pour un document déposé.
    */
   base?: { articles: number; faqs: number } | null;
+  /**
+   * KD-32 (parcours 2) : `propose` quand le classement a pris ce document pour une base ou une FAQ
+   * existante (bandeau vers le parcours 3, le document rangé dans « Communications aux clients ») ;
+   * `ferme` une fois le bandeau fermé ; null ou absent sinon.
+   */
+  baseHint?: 'propose' | 'ferme' | null;
 }
 
 /** Un type de document du projet (`GET …/document-types`), trié par rang. */
@@ -128,6 +134,8 @@ export interface DocumentPatch {
   usage?:        DocumentUsage;
   /** null : date retirée. */
   date?:         string | null;
+  /** KD-32 : garder le parcours 2, le bandeau se ferme. */
+  baseHint?:     'ferme';
 }
 
 export interface OnboardingNotice {

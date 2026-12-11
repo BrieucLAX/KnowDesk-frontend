@@ -32,6 +32,11 @@ interface DocumentsTabProps {
    * document ne s'ajoute à la base ; le projet passe au parcours 1 en gardant la base importée.
    */
   onPublishAsIs?: () => Promise<void>;
+  /**
+   * KD-32 (parcours 2) : rouvre le choix du parcours depuis le bandeau d'un document qui ressemble à
+   * une base ; absent : aucun bandeau.
+   */
+  onChangeJourney?: () => void;
 }
 
 /** Focalise un élément de la page (lien de la synthèse vers un document illisible). */
@@ -48,7 +53,7 @@ function focusElement(id: string) {
  * part. La liste se relit tant qu'un classement est en cours. Rien ne bloque la suite : ni une
  * date absente, ni un document « À vérifier ».
  */
-export function DocumentsTab({ project, onChanged, onContinue, onPublishAsIs }: DocumentsTabProps) {
+export function DocumentsTab({ project, onChanged, onContinue, onPublishAsIs, onChangeJourney }: DocumentsTabProps) {
   const toast = useToast();
   const [notice,    setNotice]    = useState<OnboardingNotice | null>(null);
   const [documents, setDocuments] = useState<OnboardingDocument[] | null>(null);
@@ -184,7 +189,7 @@ export function DocumentsTab({ project, onChanged, onContinue, onPublishAsIs }: 
 
   const item = (d: OnboardingDocument) => (
     <DocumentItem key={d.id} document={d} types={choosable} onUpdate={patch => update(d, patch)} onRemove={() => setRemoving(d)}
-      onReclassify={() => reclassify(d)} />
+      onReclassify={() => reclassify(d)} onChangeJourney={baseJourney ? undefined : onChangeJourney} />
   );
 
   return (

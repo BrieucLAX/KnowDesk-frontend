@@ -1,0 +1,51 @@
+{
+  "data": [
+    {
+      "id": "82583b7e-39ad-4375-b4f9-9c92b8516417",
+      "filename": "FAQ abonnés.pdf",
+      "format": "pdf",
+      "sizeBytes": 711,
+      "sha256": "4379aed484de4d306da14fa48d6fce532d5e5b8065a69cfdcc5b8dd9d7adfd66",
+      "textChars": 20,
+      "locked": false,
+      "createdAt": "2026-12-11T13:19:36.288Z",
+      "title": "FAQ abonnés",
+      "documentType": "communications_clients",
+      "typeOrigin": "knowdesk",
+      "usage": "client",
+      "usageOrigin": "knowdesk",
+      "toVerify": false,
+      "date": null,
+      "dateOrigin": "aucune",
+      "datePage": null,
+      "state": "lu",
+      "classificationStatus": "termine",
+      "base": null,
+      "baseHint": "propose"
+    },
+    {
+      "id": "cee889e6-4efd-4fa8-98ec-617fd8d7b496",
+      "filename": "Grille.pdf",
+      "format": "pdf",
+      "sizeBytes": 697,
+      "sha256": "c609a0f0866385923444df3975d853c8291233f7ebc4b616257a1fcabe5a13bc",
+      "textChars": 6,
+      "locked": false,
+      "createdAt": "2026-12-11T13:19:36.288Z",
+      "title": "Grille tarifaire",
+      "documentType": "tarifs",
+      "typeOrigin": "knowdesk",
+      "usage": "client",
+      "usageOrigin": "knowdesk",
+      "toVerify": false,
+      "date": null,
+      "dateOrigin": "aucune",
+      "datePage": null,
+      "state": "lu",
+      "classificationStatus": "termine",
+      "base": null,
+      "baseHint": null
+    }
+  ],
+  "error": null
+}
