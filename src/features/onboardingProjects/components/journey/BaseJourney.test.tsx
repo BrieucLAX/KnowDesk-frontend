@@ -77,15 +77,15 @@ beforeEach(() => {
 afterEach(() => restore());
 
 describe('US 1 (KD-21) : choisir son parcours', () => {
-  it('un nouveau projet ouvre le choix : deux cartes (la troisième est masquée), « Continuer » mène à la base existante', async () => {
+  it('un nouveau projet ouvre le choix : trois cartes (module « parcours3 » retiré le 11/12), « Continuer » mène à la base existante', async () => {
     api.setJourney.mockResolvedValue({ journey: 'base' });
     const { onTabChange } = renderPage(NEW_PROJECT);
     await screen.findByRole('heading', { name: 'Que voulez-vous faire ?' });
     const cards = screen.getAllByRole('radio');
     expect(cards.map(c => c.textContent)).toEqual([
       expect.stringContaining('Intégrer ma base existante'), expect.stringContaining('Créer ma base à partir de mes documents'),
+      expect.stringContaining('Intégrer ma base et la mettre à jour avec mes documents'),
     ]);
-    expect(screen.queryByText(/mettre à jour avec mes documents/)).not.toBeInTheDocument();
     expect(screen.queryByRole('navigation', { name: 'Étapes du projet' })).not.toBeInTheDocument();
     const go = screen.getByRole('button', { name: /Continuer/ });
     expect(go).toBeDisabled();

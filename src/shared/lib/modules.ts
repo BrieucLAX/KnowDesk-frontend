@@ -44,11 +44,11 @@ export const MCP_MODULE = 'mcp' as const;
  */
 export const BASE_DOCUMENTS_MODULE = 'parcours3' as const;
 /**
- * KD-20 : la carte 3 du choix du parcours n'est visible qu'avec le module `parcours3` tant que le
- * porteur ne l'a pas validé. La montrer à toutes les organisations : `false` (et la même constante
- * du back, `JOURNEY_3_BEHIND_MODULE`).
+ * KD-20 : la carte 3 du choix du parcours n'était visible qu'avec le module `parcours3`. Validé par
+ * le porteur le 11/12 : le module est retiré, la carte 3 et le bandeau du parcours 2 (KD-32) valent
+ * pour toutes les organisations (même constante du back, `JOURNEY_3_BEHIND_MODULE`).
  */
-export const JOURNEY_3_BEHIND_MODULE = true;
+export const JOURNEY_3_BEHIND_MODULE = false;
 
 /**
  * Modules dérivés (séquence 1 du masquage, 2026-11-15), donnés par le back à toute organisation
