@@ -6,7 +6,7 @@ import { apiClient } from '../../../shared/lib/apiClient';
 import { useAuthStore, selectUserRole } from '../../../store/authStore';
 import type { Category }     from '../../knowledge/types';
 import type { SearchResult } from '../types';
-import { BookOpen, ChartColumn, CircleHelp, FileText, Folder, House, ListOrdered, Plus, Search, Settings, User, Users } from 'lucide-react';
+import { BookOpen, ChartColumn, CircleHelp, FileText, Flag, Folder, House, ListOrdered, Plus, Search, Settings, User, Users } from 'lucide-react';
 
 /**
  * CommandPalette — quick navigator (Cmd+J / Ctrl+J).
@@ -29,7 +29,7 @@ const PALETTE_SHORTCUT_KEY = 'j'; // Cmd+J / Ctrl+J — Cmd+K reste sur la Searc
 
 type ActionId =
   | 'go-dashboard' | 'go-knowledge' | 'go-faqs' | 'go-trees'
-  | 'go-analytics' | 'go-members'   | 'go-settings' | 'go-account'
+  | 'go-analytics' | 'go-members'   | 'go-settings' | 'go-account' | 'go-reports'
   | 'new-article'  | 'new-faq'      | 'new-category';
 
 interface ActionItem {
@@ -51,6 +51,7 @@ const ACTIONS: ActionItem[] = [
   { id: 'go-knowledge', label: 'Aller aux articles',                icon: <BookOpen size={16} />, keywords: 'base connaissance knowledge articles',  path: '/knowledge', adminOnly: false, module: 'knowledge' },
   { id: 'go-faqs',      label: 'Aller aux FAQ',                     icon: <CircleHelp size={16} />, keywords: 'faq questions',                         path: '/faqs',      adminOnly: false, module: 'faqs' },
   { id: 'go-trees',     label: 'Aller aux processus',               icon: <ListOrdered size={16} />, keywords: 'processus arbres trees',                 path: '/trees',     adminOnly: false, module: 'trees' },
+  { id: 'go-reports',   label: 'Aller aux signalements',            icon: <Flag size={16} />, keywords: 'signalements reports problèmes réponses manquantes', path: '/reports', adminOnly: true, module: 'knowledge' },
   { id: 'go-analytics', label: 'Aller à l\'analyse',                 icon: <ChartColumn size={16} />, keywords: 'analytics statistiques stats',           path: '/analytics', adminOnly: true, module: 'analytics' },
   { id: 'go-members',   label: 'Aller à l\'équipe',                 icon: <Users size={16} />, keywords: 'équipe team members membres',           path: '/members',   adminOnly: true, module: 'members' },
   { id: 'go-settings',  label: 'Aller aux paramètres',              icon: <Settings size={16} />, keywords: 'paramètres settings réglages config',    path: '/settings',  adminOnly: false, module: 'settings' },

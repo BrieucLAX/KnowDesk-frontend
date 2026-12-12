@@ -21,6 +21,7 @@ import { RichTextEditor } from '../../editor/components/RichTextEditor';
 import { reviewApi } from '../api/reviewApi';
 import { ArticleStatusBadge, ReviewState } from './ReviewMarks';
 import { ArticleComments } from './ArticleComments';
+import { ReportDialog } from '../../reports/components/ReportDialog';
 
 interface ArticlePageProps {
   articleId: string;
@@ -38,6 +39,7 @@ export function ArticlePage({ articleId, onBack, onEdit, onOpenArticle }: Articl
   /** Lot 5b : un relecteur modifie sur place le titre et le texte d'un article en relecture. */
   const [draft, setDraft] = useState<{ title: string; html: string } | null>(null);
   const [saving, setSaving] = useState(false);
+  const [reporting, setReporting] = useState(false);
 
   // Tracking analytics : on consigne une vue dès qu'un article est ouvert.
   useEffect(() => {
@@ -236,13 +238,14 @@ if (state.status === 'error') {
       />
 
       {/* Report button */}
-      {!isAdmin && (
+      {article.status === 'published' && (
         <div className="article-page__footer">
-          <button className="article-page__report">
+          <button type="button" className="article-page__report" onClick={() => setReporting(true)}>
             Signaler une information incorrecte
           </button>
         </div>
       )}
+      {reporting && <ReportDialog article={article} onClose={() => setReporting(false)} />}
 
     </article>
   );

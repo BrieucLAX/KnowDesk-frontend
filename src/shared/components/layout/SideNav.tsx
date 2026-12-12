@@ -2,7 +2,7 @@ import React, { useState, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import {
   Bell, BookOpen, ChartColumn, CircleHelp, FileSearch, GraduationCap, House,
-  LifeBuoy, ListOrdered, LogOut, MessageCircle, Radar, Settings, Users,
+  LifeBuoy, Flag, ListOrdered, LogOut, MessageCircle, Radar, Settings, Users,
 } from 'lucide-react';
 import { cn } from '../../lib/cn';
 import { computeInitials } from '../../lib/initials';
@@ -13,7 +13,7 @@ import { NotificationPanel } from '../../../features/notifications/components/No
 // .sidenav__badge est défini dans notifications.css (couplage badge ↔ feature notif)
 import '../../../features/notifications/notifications.css';
 
-export type NavRoute = 'dashboard' | 'search' | 'knowledge' | 'faqs' | 'trees' | 'learning' | 'team' | 'analytics' | 'chats' | 'brand-monitoring' | 'settings' | 'account' | 'onboarding';
+export type NavRoute = 'dashboard' | 'search' | 'knowledge' | 'faqs' | 'trees' | 'learning' | 'team' | 'analytics' | 'chats' | 'brand-monitoring' | 'settings' | 'account' | 'onboarding' | 'reports';
 
 interface NavItem {
   id:        NavRoute;
@@ -43,6 +43,7 @@ const NAV_ITEMS: NavItem[] = [
   { id: 'faqs',      label: 'FAQ',       href: '/faqs',       icon: <CircleHelp size={20} />,  module: 'faqs' },
   { id: 'trees',     label: 'Processus', href: '/trees',      icon: <ListOrdered size={20} />, module: 'trees' },
   { id: 'learning',  label: 'Formations', href: '/learning',   icon: <GraduationCap size={20} />, module: 'learning' },
+  { id: 'reports',   label: 'Signalements', href: '/reports',   icon: <Flag size={20} />, adminOnly: true, module: 'knowledge' },
   { id: 'analytics', label: 'Analyse',       href: '/analytics',  icon: <ChartColumn size={20} />, adminOnly: true, module: 'analytics' },
   { id: 'chats',     label: 'Conversations', href: '/chats',      icon: <MessageCircle size={20} />,  adminOnly: true, module: 'chats' },
   { id: 'brand-monitoring', label: 'Brand monitoring', href: '/brand-monitoring', icon: <Radar size={20} />, adminOnly: true, module: 'brand_monitoring' },
@@ -109,7 +110,7 @@ const initials = (() => {
         {/* Bottom nav */}
         <ul className="sidenav__list sidenav__list--bottom" role="list">
           {/* Notifications : ni bouton ni interrogation périodique sans le module. */}
-          {hasModule(organization, 'notifications') && <NotificationsItem />}
+          {hasModule(organization, 'notifications') && <NotificationsItem onOpenReports={() => onNavigate('reports')} />}
 
           {BOTTOM_ITEMS.map(renderItem)}
 {onHelp && (
@@ -155,7 +156,7 @@ const initials = (() => {
  * Bouton et panneau des notifications. Monté seulement si l'organisation a le
  * module : useNotifications interroge /notifications toutes les 30 s.
  */
-function NotificationsItem() {
+function NotificationsItem({ onOpenReports }: { onOpenReports: () => void }) {
   const [showNotifs, setShowNotifs] = useState(false);
   const {
     notifications, unreadCount, loading,
@@ -192,6 +193,7 @@ function NotificationsItem() {
           onMarkAsRead={markAsRead}
           onMarkAllRead={markAllAsRead}
           onClose={() => setShowNotifs(false)}
+          onOpenReports={() => { setShowNotifs(false); onOpenReports(); }}
         />,
         document.body,
       )}

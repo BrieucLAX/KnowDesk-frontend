@@ -1,8 +1,11 @@
 import React, { useEffect, useRef } from 'react';
+import { cn } from '../../../shared/lib/cn';
 import { formatRelative } from '../../../shared/lib/formatDate';
 import '../notifications.css';
 import type { Notification } from '../types';
-import { Bell, FileText, Pencil, RotateCw, UserPlus, X } from 'lucide-react';
+import { TYPE_LABEL } from '../../reports/lib/texts';
+import type { ReportType } from '../../reports/types';
+import { Bell, FileText, Flag, Pencil, RotateCw, UserPlus, X } from 'lucide-react';
 
 interface NotificationPanelProps {
   notifications: Notification[];
@@ -10,6 +13,9 @@ interface NotificationPanelProps {
   onMarkAsRead:  (id: string) => void;
   onMarkAllRead: () => void;
   onClose:       () => void;
+  /** Ouvre « Signalements », depuis la notification d'un nouveau signalement. */
+  onOpenReports?: () => void;
+  className?:    string;
 }
 
 const TYPE_CONFIG: Record<string, { label: string; icon: React.ReactNode }> = {
@@ -17,10 +23,11 @@ const TYPE_CONFIG: Record<string, { label: string; icon: React.ReactNode }> = {
   article_updated:   { label: 'Article modifié',    icon: <Pencil size={16} /> },
   member_joined:     { label: 'Nouveau membre',     icon: <UserPlus size={16} /> },
   learning_renewal:  { label: 'Module à renouveler', icon: <RotateCw size={16} /> },
+  report_created:    { label: 'Nouveau signalement', icon: <Flag size={16} /> },
 };
 
 export function NotificationPanel({
-  notifications, loading, onMarkAsRead, onMarkAllRead, onClose,
+  notifications, loading, onMarkAsRead, onMarkAllRead, onClose, onOpenReports, className,
 }: NotificationPanelProps) {
   const panelRef = useRef<HTMLDivElement>(null);
 
@@ -49,7 +56,7 @@ export function NotificationPanel({
   return (
     <div
       ref={panelRef}
-      className="notif-panel"
+      className={cn('notif-panel', className)}
       role="dialog"
       aria-label="Notifications"
       aria-modal="false"
@@ -100,6 +107,7 @@ export function NotificationPanel({
             {notifications.map(notif => {
               const config = TYPE_CONFIG[notif.type] ?? { label: notif.type, icon: <Bell size={16} /> };
               const isUnread = !notif.read_at;
+              const isReport = notif.type === 'report_created';
               const title = String(notif.payload?.title ?? '');
 
               return (
@@ -111,7 +119,17 @@ export function NotificationPanel({
                     {config.icon}
                   </span>
                   <div className="notif-item__body">
-                    <p className="notif-item__label">{config.label}</p>
+                    {isReport && onOpenReports ? (
+                      <button
+                        type="button" className="notif-item__label notif-item__open"
+                        onClick={() => { if (isUnread) onMarkAsRead(notif.id); onOpenReports(); }}
+                      >
+                        {config.label}
+                      </button>
+                    ) : (
+                      <p className="notif-item__label">{config.label}</p>
+                    )}
+                    {isReport && <p className="notif-item__title">{TYPE_LABEL[notif.payload?.reportType as ReportType]}</p>}
                     {title && (
                       <p className="notif-item__title">"{title}"</p>
                     )}

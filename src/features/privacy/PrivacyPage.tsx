@@ -102,6 +102,11 @@ export function PrivacyPage() {
             <strong>Votre recherche en cours</strong> et ses résultats, gardés
             jusqu'à la fermeture du navigateur ou à votre déconnexion.
           </li>
+          <li>
+            <strong>Votre signalement en cours d'écriture</strong>, gardé jusqu'à
+            son envoi, son annulation, votre déconnexion ou la fermeture du
+            navigateur.
+          </li>
         </ul>
         <p>
           L'extension <strong>ne collecte aucune donnée</strong> sur les sites
@@ -200,7 +205,42 @@ export function PrivacyPage() {
       </section>
 
       <section className="privacy-page__section">
-        <h2>5. Réponses de l'IA</h2>
+        <h2>5. Signalements</h2>
+        <p>
+          Depuis l'application web ou l'extension, vous pouvez signaler un
+          problème dans un article. Depuis l'extension, vous pouvez aussi
+          signaler une question restée sans réponse.
+        </p>
+        <p>Ce que nous gardons :</p>
+        <ul>
+          <li>
+            <strong>Problème dans un article</strong> : l'article et la version
+            lue, le type de problème et votre commentaire, tel que vous l'écrivez.
+          </li>
+          <li>
+            <strong>Réponse manquante</strong> : la question du client et votre
+            recherche. Les adresses e-mail et les numéros de téléphone y sont
+            masqués avant l'enregistrement.
+          </li>
+          <li>
+            <strong>Dans les deux cas</strong> : votre nom, les dates, la personne
+            qui prend le signalement en charge, sa réponse et l'article corrigé.
+          </li>
+        </ul>
+        <p>
+          <strong>Qui les voit</strong> : les administrateurs et les responsables
+          de votre organisation. Ils sont prévenus dans l'application web et, s'il
+          y a eu des signalements la veille, par un e-mail à 8 h. Cet e-mail donne
+          leur nombre et un lien, jamais leur contenu.
+        </p>
+        <p>
+          <strong>Combien de temps</strong> : tant que votre organisation est
+          cliente de KnowDesk.
+        </p>
+      </section>
+
+      <section className="privacy-page__section">
+        <h2>6. Réponses de l'IA</h2>
         <p>
           Si votre organisation utilise les réponses de l'IA, le texte de votre
           recherche et des extraits de votre base sont envoyés à Mistral AI pour
@@ -209,11 +249,11 @@ export function PrivacyPage() {
       </section>
 
       <section className="privacy-page__section">
-        <h2>6. Finalités et bases légales</h2>
+        <h2>7. Finalités et bases légales</h2>
         <ul>
           <li><strong>Fournir le service</strong> (connexion, création, consultation, recherche, IA, analyse des documents déposés) : exécution du contrat.</li>
-          <li><strong>Envoyer les e-mails du service</strong> (invitation, vérification de l'adresse e-mail, réinitialisation du mot de passe, fin d'une analyse, commentaires de relecture) : exécution du contrat.</li>
-          <li><strong>Améliorer la base de votre organisation</strong> (repérer les recherches qui n'aboutissent pas et les articles consultés) : intérêt légitime.</li>
+          <li><strong>Envoyer les e-mails du service</strong> (invitation, vérification de l'adresse e-mail, réinitialisation du mot de passe, fin d'une analyse, commentaires de relecture, nombre de signalements de la veille) : exécution du contrat.</li>
+          <li><strong>Améliorer la base de votre organisation</strong> (repérer les recherches qui n'aboutissent pas et les articles consultés, traiter les signalements) : intérêt légitime.</li>
           <li><strong>Assurer la sécurité</strong> (limitation du nombre de requêtes, journal d'audit des actions sensibles, suivi des erreurs) : intérêt légitime.</li>
           <li><strong>Facturer</strong>, si une facturation s'applique : obligation légale.</li>
         </ul>
@@ -223,7 +263,7 @@ export function PrivacyPage() {
       </section>
 
       <section className="privacy-page__section">
-        <h2>7. Sous-traitants</h2>
+        <h2>8. Sous-traitants</h2>
         <p>Pour fournir le service, KnowDesk s'appuie sur :</p>
         <ul>
           <li><strong>Railway</strong> (hébergement de l'application, de la base PostgreSQL et de Redis) — région Union européenne.</li>
@@ -256,14 +296,14 @@ export function PrivacyPage() {
       </section>
 
       <section className="privacy-page__section">
-        <h2>8. Vos droits (RGPD)</h2>
+        <h2>9. Vos droits (RGPD)</h2>
         <p>Vous pouvez à tout moment :</p>
         <ul>
           <li>Accéder à vos données (page « Mon compte »).</li>
           <li>Modifier vos données (page « Mon compte »).</li>
           <li>Demander la suppression de votre compte et des données associées, par e-mail à brieuc@knowdesk.fr.</li>
           <li>Exporter vos données dans un format réutilisable (sur demande à brieuc@knowdesk.fr).</li>
-          <li>Désinstaller l'extension à tout moment : plus rien n'est alors enregistré depuis l'extension, et les données déjà enregistrées sont effacées au bout de 90 jours.</li>
+          <li>Désinstaller l'extension à tout moment : plus rien n'est alors enregistré depuis l'extension, et les données déjà enregistrées sont effacées au bout de 90 jours, sauf vos signalements (section 5).</li>
         </ul>
         <p>
           Pour toute réclamation, vous pouvez également saisir la CNIL.
@@ -271,18 +311,19 @@ export function PrivacyPage() {
       </section>
 
       <section className="privacy-page__section">
-        <h2>9. Conservation des données</h2>
+        <h2>10. Conservation des données</h2>
         <ul>
           <li><strong>Compte utilisateur</strong> : conservé tant que le compte est actif.</li>
           <li><strong>Données d'usage</strong> (recherches, consultations, événements de l'application web et de l'extension) : 90 jours, suppression automatique.</li>
           <li><strong>Documents déposés et bases importées</strong> : voir la section 4.</li>
+          <li><strong>Signalements</strong> : tant que votre organisation est cliente.</li>
           <li><strong>Journal d'audit</strong> (dont l'adresse IP et le navigateur) : 365 jours, suppression automatique.</li>
           <li><strong>Session</strong> : 30 jours après votre dernière utilisation, ou jusqu'à votre déconnexion.</li>
         </ul>
       </section>
 
       <section className="privacy-page__section">
-        <h2>10. Modifications de cette politique</h2>
+        <h2>11. Modifications de cette politique</h2>
         <p>
           KnowDesk peut être amené à modifier cette politique. La date de
           dernière mise à jour est affichée en haut de la page. Les

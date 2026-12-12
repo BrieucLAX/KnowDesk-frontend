@@ -13,7 +13,8 @@ interface UseNotificationsReturn {
 
 const POLL_INTERVAL_MS = 30_000; // polling toutes les 30s
 
-export function useNotifications(): UseNotificationsReturn {
+/** `base` : `/notifications` (module `notifications`), ou `/reports/notifications` pour les seuls signalements. */
+export function useNotifications(base = '/notifications'): UseNotificationsReturn {
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [unreadCount,   setUnreadCount]   = useState(0);
   const [loading,       setLoading]       = useState(false);
@@ -22,23 +23,23 @@ export function useNotifications(): UseNotificationsReturn {
   const fetchNotifications = useCallback(async () => {
     try {
       setLoading(true);
-      const res = await apiClient.get<Notification[]>('/notifications?perPage=20');
+      const res = await apiClient.get<Notification[]>(`${base}?perPage=20`);
       setNotifications(res);
     } catch {
       // Silencieux — ne pas bloquer l'UI si les notifs échouent
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [base]);
 
   const fetchUnreadCount = useCallback(async () => {
     try {
-      const res = await apiClient.get<{ count: number }>('/notifications/unread-count');
+      const res = await apiClient.get<{ count: number }>(`${base}/unread-count`);
       setUnreadCount(res.count);
     } catch {
       // Silencieux
     }
-  }, []);
+  }, [base]);
 
   const refetch = useCallback(async () => {
     await Promise.all([fetchNotifications(), fetchUnreadCount()]);
@@ -55,7 +56,7 @@ export function useNotifications(): UseNotificationsReturn {
 
   const markAsRead = useCallback(async (id: string) => {
     try {
-      await apiClient.patch(`/notifications/${id}/read`, {});
+      await apiClient.patch(`${base}/${id}/read`, {});
       setNotifications(prev =>
         prev.map(n => n.id === id ? { ...n, read_at: new Date().toISOString() } : n)
       );
@@ -63,17 +64,17 @@ export function useNotifications(): UseNotificationsReturn {
     } catch {
       // Silencieux
     }
-  }, []);
+  }, [base]);
 
   const markAllAsRead = useCallback(async () => {
     try {
-      await apiClient.patch('/notifications/read-all', {});
+      await apiClient.patch(`${base}/read-all`, {});
       setNotifications(prev => prev.map(n => ({ ...n, read_at: new Date().toISOString() })));
       setUnreadCount(0);
     } catch {
       // Silencieux
     }
-  }, []);
+  }, [base]);
 
   return { notifications, unreadCount, loading, markAsRead, markAllAsRead, refetch };
 }
