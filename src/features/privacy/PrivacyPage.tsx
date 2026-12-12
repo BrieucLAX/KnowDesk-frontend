@@ -63,7 +63,9 @@ export function PrivacyPage() {
         <p>
           L'extension affiche votre base de connaissance dans le panneau
           latéral du navigateur : recherche, réponse de l'IA, lecture des
-          articles. Elle utilise la session ouverte sur app.knowdesk.fr.
+          articles. Elle utilise la session ouverte sur app.knowdesk.fr. À son
+          ouverture, elle demande aussi à app.knowdesk.fr le numéro de la
+          dernière version, sans vous identifier.
         </p>
         <p>Ce que nous enregistrons :</p>
         <ul>
