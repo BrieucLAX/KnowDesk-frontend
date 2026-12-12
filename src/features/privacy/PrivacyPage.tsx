@@ -215,18 +215,22 @@ export function PrivacyPage() {
         <ul>
           <li>
             <strong>Problème dans un article</strong> : l'article et la version
-            lue, le type de problème et votre commentaire, tel que vous l'écrivez.
+            lue, le type de problème et votre commentaire.
           </li>
           <li>
             <strong>Réponse manquante</strong> : la question du client et votre
-            recherche. Les adresses e-mail et les numéros de téléphone y sont
-            masqués avant l'enregistrement.
+            recherche.
           </li>
           <li>
             <strong>Dans les deux cas</strong> : votre nom, les dates, la personne
             qui prend le signalement en charge, sa réponse et l'article corrigé.
           </li>
         </ul>
+        <p>
+          Les adresses e-mail et les numéros de téléphone que vous écrivez dans un
+          signalement sont masqués avant l'enregistrement. Les noms ne le sont
+          pas.
+        </p>
         <p>
           <strong>Qui les voit</strong> : les administrateurs et les responsables
           de votre organisation. Ils sont prévenus dans l'application web et, s'il

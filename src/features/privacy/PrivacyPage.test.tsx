@@ -19,7 +19,8 @@ describe('Politique de confidentialité', () => {
 
   it('signalements : ce qui est gardé, qui les voit, combien de temps, et l\'e-mail quotidien', () => {
     const t = text();
-    for (const part of ['l\'article et la version lue, le type de problème et votre commentaire, tel que vous l\'écrivez', 'la question du client et votre recherche. Les adresses e-mail et les numéros de téléphone y sont masqués avant l\'enregistrement',
+    for (const part of ['l\'article et la version lue, le type de problème et votre commentaire.', 'la question du client et votre recherche.',
+      'Les adresses e-mail et les numéros de téléphone que vous écrivez dans un signalement sont masqués avant l\'enregistrement',
       'les administrateurs et les responsables de votre organisation', 'leur nombre et un lien, jamais leur contenu', 'tant que votre organisation est cliente de KnowDesk',
       'Votre signalement en cours d\'écriture', 'sauf vos signalements (section 5)']) expect(t).toContain(part);
   });
