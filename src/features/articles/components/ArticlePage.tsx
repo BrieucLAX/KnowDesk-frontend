@@ -8,7 +8,7 @@ import { useArticle }           from '../hooks/useArticle';
 import { apiClient }           from '../../../shared/lib/apiClient';
 import { useToast }            from '../../../shared/lib/useToast';
 import { trackEvent }           from '../../../shared/lib/trackEvent';
-import { sanitizeArticleHtml }  from '../../../shared/lib/sanitize';
+import { linkedArticleId, sanitizeArticleHtml } from '../../../shared/lib/sanitize';
 import { useAuthStore, selectUserRole } from '../../../store/authStore';
 import { formatRelative }       from '../../../shared/lib/formatDate';
 import { ArrowLeft, Copy } from 'lucide-react';
@@ -26,9 +26,11 @@ interface ArticlePageProps {
   articleId: string;
   onBack?:   () => void;
   onEdit?:   (articleId: string) => void;
+  /** Un lien du texte vers un autre article de la base. */
+  onOpenArticle?: (articleId: string) => void;
 }
 
-export function ArticlePage({ articleId, onBack, onEdit }: ArticlePageProps) {
+export function ArticlePage({ articleId, onBack, onEdit, onOpenArticle }: ArticlePageProps) {
   const role    = useAuthStore(selectUserRole);
   const isAdmin = role === 'admin' || role === 'manager';
   const { state, reload } = useArticle(articleId);
@@ -206,14 +208,12 @@ if (state.status === 'error') {
   className="article-page__body article-content"
   dangerouslySetInnerHTML={{ __html: sanitizeArticleHtml(article.content) }}
   onClick={e => {
-    const target = (e.target as HTMLElement).closest('a');
-    if (!target) return;
-    const href = target.getAttribute('href') ?? '';
-    if (href.startsWith('knowdesk://article/')) {
-      e.preventDefault();
-      const articleId = href.replace('knowdesk://article/', '');
-      onEdit?.(articleId);
-    }
+    // Ouvert dans l'app, sans recharger la page ; Ctrl ou Cmd + clic garde le nouvel onglet.
+    if (!onOpenArticle || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const linked = linkedArticleId((e.target as HTMLElement).closest('a')?.getAttribute('href'));
+    if (!linked) return;
+    e.preventDefault();
+    onOpenArticle(linked);
   }}
 />
       )}

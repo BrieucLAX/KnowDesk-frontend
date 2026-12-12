@@ -495,8 +495,10 @@ if (!isLoggedIn) {
           )}
           {shown.screen === 'article' && (
             <ArticlePage
+              key={shown.articleId}
               articleId={shown.articleId}
               onBack={goBack}
+              onOpenArticle={id => go({ screen: 'article', articleId: id, from: shown.from })}
               onEdit={id => go({ screen: 'editor', articleId: id, from: 'article' })}
             />
           )}
