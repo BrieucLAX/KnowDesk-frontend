@@ -6,11 +6,17 @@ describe('Politique de confidentialité', () => {
   const text = () => render(<PrivacyPage />).container.textContent!.replace(/\s+/g, ' ');
 
   it('ne cite aucune fonction masquée', () => {
-    expect(text()).not.toMatch(/processus guidé|chatbot|widget|Santé de la base|écran Analyse|Brand monitoring|formation|popup/i);
+    expect(text()).not.toMatch(/processus guidé|chatbot|widget|Santé de la base|écran Analyse|Brand monitoring|\bformation|popup/i);
   });
 
   it('dit ce que l\'extension garde, combien de temps et pour qui', () => {
     const t = text();
-    for (const part of ['Chrome et Edge', 'Recherches sans résultat ou sans clic', 'sont masqués avant l\'enregistrement', 'conservées 90 jours et visibles des administrateurs et des responsables', 'Consultations d\'articles', 'refresh_token', 'envoyés à Mistral AI']) expect(t).toContain(part);
+    for (const part of ['Chrome et Edge', 'Recherches sans résultat ou sans clic', 'sont masqués avant l\'enregistrement', 'conservées 90 jours et visibles des administrateurs et des responsables', 'Consultations d\'articles', 'refresh_token', 'envoyés à Mistral AI', 'société en cours de création', 'son sous-traitant au sens du RGPD', 'clauses contractuelles types', 'gardés chiffrés pendant l\'import, puis effacés']) expect(t).toContain(part);
+  });
+
+  it('un seul contact, et une base légale par finalité', () => {
+    const t = text();
+    expect([...new Set(t.match(/[\w.]+@knowdesk\.fr/g))]).toEqual(['brieuc@knowdesk.fr']);
+    expect(t.match(/: (exécution du contrat|intérêt légitime|obligation légale)\./g)).toHaveLength(5);
   });
 });

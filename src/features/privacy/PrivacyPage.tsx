@@ -22,13 +22,20 @@ export function PrivacyPage() {
         <h2>1. Qui sommes-nous</h2>
         <p>
           KnowDesk est un service SaaS de base de connaissance pour équipes
-          service client, édité par Brieuc Langlois. L'application est
-          accessible sur <strong>app.knowdesk.fr</strong> ainsi que via
+          service client, édité par KnowDesk (société en cours de création),
+          représentée par Brieuc Langlois. L'application est accessible sur <strong>app.knowdesk.fr</strong> ainsi que via
           l'extension « KnowDesk Search » pour les navigateurs Chrome et Edge.
         </p>
         <p>
           Pour toute question concernant cette politique, contactez-nous à
-          {' '}<a href="mailto:contact@knowdesk.fr">contact@knowdesk.fr</a>.
+          {' '}<a href="mailto:brieuc@knowdesk.fr">brieuc@knowdesk.fr</a>.
+        </p>
+        <p>
+          <strong>Notre rôle.</strong> Pour les contenus et les données des
+          utilisateurs d'une organisation cliente, KnowDesk agit pour le compte
+          de cette organisation : elle est responsable du traitement, et
+          KnowDesk est son sous-traitant au sens du RGPD. Pour les comptes, la
+          sécurité et la facturation, KnowDesk est responsable du traitement.
         </p>
       </section>
 
@@ -95,7 +102,89 @@ export function PrivacyPage() {
       </section>
 
       <section className="privacy-page__section">
-        <h2>4. Réponses de l'IA</h2>
+        <h2>4. Documents déposés pour créer ou mettre à jour une base</h2>
+        <p>
+          Vous pouvez déposer des documents dans un projet, ou importer une base
+          existante : fichiers Markdown, export Notion ou centre d'aide Zendesk.
+        </p>
+        <p>Ce que nous gardons, et où :</p>
+        <ul>
+          <li>
+            <strong>Vos fichiers</strong> (documents déposés, fichier de la base
+            importée) : dans un espace de stockage privé chez Cloudflare R2, sans
+            adresse publique.
+          </li>
+          <li>
+            <strong>Ce que nous en tirons</strong> (texte importé, analyse,
+            questions, vos réponses, plan, articles rédigés) : dans notre base de
+            données, chez Railway.
+          </li>
+          <li>
+            <strong>Images d'une base importée et pièces jointes Zendesk</strong> :
+            chez Cloudflare R2, dans l'espace qui sert aussi les images des
+            articles. Chacune a une adresse web aléatoire, qui s'ouvre sans
+            connexion pour qui la connaît.
+          </li>
+          <li>
+            <strong>Identifiants Zendesk</strong> : gardés chiffrés pendant
+            l'import, puis effacés dès qu'il se termine, réussi ou non. Nous
+            gardons l'adresse de votre centre d'aide et le bilan de l'import.
+            L'aperçu avant l'import n'enregistre rien.
+          </li>
+        </ul>
+        <p>
+          Pour l'analyse, le texte de vos documents, et leurs images quand il
+          faut les lire, sont envoyés à Mistral AI. Les fichiers temporaires de
+          l'analyse sont effacés à sa fin.
+        </p>
+        <p>Combien de temps :</p>
+        <ul>
+          <li>
+            <strong>Documents déposés dans un projet</strong> : effacés
+            automatiquement 90 jours après la dernière analyse du projet, ou 90
+            jours après leur dépôt si aucune analyse n'a été lancée. Si vous
+            validez une base corrigée, ils sont effacés 30 jours après cette
+            validation. Après une période de test, ils sont effacés au plus tard
+            30 jours après sa fin. Un document déposé après la dernière analyse
+            attend l'analyse suivante. L'effacement automatique s'applique dès
+            qu'un administrateur de votre organisation a accepté le texte
+            d'information présenté avant le premier dépôt.
+          </li>
+          <li>
+            <strong>Fichier d'une base importée, images et pièces jointes, et
+            tout ce que nous tirons de vos documents</strong> : gardés jusqu'à
+            leur suppression, sans effacement automatique.
+          </li>
+          <li>
+            <strong>Fichier déposé avec « Importer un document »</strong>, dans
+            la base de connaissance : gardé sans effacement automatique, dans le
+            même espace que les images. Vous pouvez demander sa suppression.
+          </li>
+        </ul>
+        <p>Comment les effacer :</p>
+        <ul>
+          <li>
+            <strong>Vous-même</strong> : retirez un document tant qu'aucune
+            analyse ne l'a utilisé ; importez une autre base à la place de la
+            précédente, tant que son plan n'est pas validé et qu'elle n'a pas
+            été analysée ; ou changez de
+            parcours : après votre confirmation, tout ce que le projet a importé
+            est effacé.
+          </li>
+          <li>
+            <strong>Sur demande</strong> à brieuc@knowdesk.fr : nous supprimons un
+            projet, ou tous ceux de votre organisation, avec leurs fichiers,
+            leurs images et tout ce que nous en avons tiré. Pour toute
+            l'organisation, nous supprimons aussi ce que KnowDesk a créé dans
+            votre base à partir de vos documents : articles, catégories, FAQ,
+            synonymes et tags. Ce que vous y avez ajouté vous-même est gardé.
+            Nous conservons une trace de la suppression, sans aucun contenu.
+          </li>
+        </ul>
+      </section>
+
+      <section className="privacy-page__section">
+        <h2>5. Réponses de l'IA</h2>
         <p>
           Si votre organisation utilise les réponses de l'IA, le texte de votre
           recherche et des extraits de votre base sont envoyés à Mistral AI pour
@@ -104,12 +193,13 @@ export function PrivacyPage() {
       </section>
 
       <section className="privacy-page__section">
-        <h2>5. Finalités du traitement</h2>
+        <h2>6. Finalités et bases légales</h2>
         <ul>
-          <li>Fourniture du service de base de connaissance (création, consultation, recherche, IA).</li>
-          <li>Amélioration de la base de votre organisation : repérer les recherches qui n'aboutissent pas et les articles consultés.</li>
-          <li>Sécurité (limitation du nombre de requêtes, journal d'audit des actions sensibles).</li>
-          <li>Communication transactionnelle (invitation, vérification de l'adresse e-mail, réinitialisation du mot de passe, commentaires de relecture).</li>
+          <li><strong>Fournir le service</strong> (création, consultation, recherche, IA, analyse des documents déposés) : exécution du contrat.</li>
+          <li><strong>Envoyer les e-mails du service</strong> (invitation, vérification de l'adresse e-mail, réinitialisation du mot de passe, fin d'une analyse, commentaires de relecture) : exécution du contrat.</li>
+          <li><strong>Améliorer la base de votre organisation</strong> (repérer les recherches qui n'aboutissent pas et les articles consultés) : intérêt légitime.</li>
+          <li><strong>Assurer la sécurité</strong> (limitation du nombre de requêtes, journal d'audit des actions sensibles, suivi des erreurs) : intérêt légitime.</li>
+          <li><strong>Facturer</strong>, si une facturation s'applique : obligation légale.</li>
         </ul>
         <p>
           Ces données ne sont ni vendues, ni utilisées pour de la publicité.
@@ -117,7 +207,7 @@ export function PrivacyPage() {
       </section>
 
       <section className="privacy-page__section">
-        <h2>6. Sous-traitants</h2>
+        <h2>7. Sous-traitants</h2>
         <p>Pour fournir le service, KnowDesk s'appuie sur :</p>
         <ul>
           <li><strong>Railway</strong> (hébergement de l'application, de la base PostgreSQL et de Redis) — région Union européenne.</li>
@@ -128,16 +218,29 @@ export function PrivacyPage() {
           <li><strong>Resend</strong> (envoi d'e-mails transactionnels).</li>
           <li><strong>Sentry</strong> (suivi des erreurs) — données personnelles masquées avant envoi (e-mails, IBAN, cartes, téléphones).</li>
         </ul>
+        <p>
+          <strong>Transferts hors de l'Union européenne.</strong> Vercel, Resend
+          et Sentry sont des sociétés américaines. Voici ce qu'elles reçoivent :
+        </p>
+        <ul>
+          <li><strong>Vercel</strong> : l'adresse IP, le navigateur et l'adresse des pages demandées, dans ses journaux techniques. Le contenu de votre base et vos recherches n'y passent pas : l'interface les échange directement avec api.knowdesk.fr.</li>
+          <li><strong>Resend</strong> : l'adresse e-mail du destinataire et le contenu de l'e-mail. Il peut citer le nom de votre organisation ou d'un projet et le titre d'un article, jamais le texte d'un document ou d'un article.</li>
+          <li><strong>Sentry</strong> : des rapports d'erreur techniques (message d'erreur, partie du programme, page ou service concerné, navigateur). Les cookies, le contenu des requêtes et le texte des recherches en sont retirés.</li>
+        </ul>
+        <p>
+          Ces transferts sont encadrés par les clauses contractuelles types de la
+          Commission européenne prévues par le contrat de chaque prestataire.
+        </p>
       </section>
 
       <section className="privacy-page__section">
-        <h2>7. Vos droits (RGPD)</h2>
+        <h2>8. Vos droits (RGPD)</h2>
         <p>Vous pouvez à tout moment :</p>
         <ul>
           <li>Accéder à vos données (page « Mon compte »).</li>
           <li>Modifier vos données (page « Mon compte »).</li>
-          <li>Demander la suppression de votre compte et des données associées, par e-mail à contact@knowdesk.fr.</li>
-          <li>Exporter vos données dans un format réutilisable (sur demande à contact@knowdesk.fr).</li>
+          <li>Demander la suppression de votre compte et des données associées, par e-mail à brieuc@knowdesk.fr.</li>
+          <li>Exporter vos données dans un format réutilisable (sur demande à brieuc@knowdesk.fr).</li>
           <li>Désinstaller l'extension à tout moment : plus rien n'est alors enregistré depuis l'extension, et les données déjà enregistrées sont effacées au bout de 90 jours.</li>
         </ul>
         <p>
@@ -146,17 +249,18 @@ export function PrivacyPage() {
       </section>
 
       <section className="privacy-page__section">
-        <h2>8. Conservation des données</h2>
+        <h2>9. Conservation des données</h2>
         <ul>
           <li><strong>Compte utilisateur</strong> : conservé tant que le compte est actif.</li>
           <li><strong>Données d'usage</strong> (recherches, consultations, événements de l'application web et de l'extension) : 90 jours, suppression automatique.</li>
+          <li><strong>Documents déposés et bases importées</strong> : voir la section 4.</li>
           <li><strong>Journal d'audit</strong> (dont l'adresse IP et le navigateur) : 365 jours, suppression automatique.</li>
           <li><strong>Session</strong> : 30 jours après votre dernière utilisation, ou jusqu'à votre déconnexion.</li>
         </ul>
       </section>
 
       <section className="privacy-page__section">
-        <h2>9. Modifications de cette politique</h2>
+        <h2>10. Modifications de cette politique</h2>
         <p>
           KnowDesk peut être amené à modifier cette politique. La date de
           dernière mise à jour est affichée en haut de la page. Les

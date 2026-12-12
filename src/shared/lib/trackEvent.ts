@@ -11,7 +11,9 @@ export function trackEvent(
   type: string,
   opts?: { targetType?: string; targetId?: string; payload?: Record<string, unknown> },
 ): void {
-  // POST /events est derrière le module analytics côté back (404 sinon).
-  if (!hasModule(useAuthStore.getState().session?.organization, 'analytics_collect')) return;
+  // Même règle que le back (404 sinon) : une consultation d'article est gardée dès que l'organisation a
+  // la base de connaissance (KD-36) ; les autres événements demandent le module de collecte.
+  const organization = useAuthStore.getState().session?.organization;
+  if (!hasModule(organization, type === 'article.view' ? 'knowledge' : 'analytics_collect')) return;
   apiClient.post('/events', { type, ...opts }).catch(() => { /* ignore */ });
 }
