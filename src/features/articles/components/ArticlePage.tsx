@@ -5,6 +5,8 @@ import { ArticleFaqSection }    from './ArticleFaqSection';
 import { Skeleton }       from '../../../shared/components/ui/Skeleton';
 import { NotFoundPage } from '../../../shared/components/ui/NotFoundPage';
 import { useArticle }           from '../hooks/useArticle';
+import { useArticleHistory }    from '../hooks/useArticleHistory';
+import { ConfirmDialog }        from '../../../shared/components/ui/ConfirmDialog';
 import { apiClient }           from '../../../shared/lib/apiClient';
 import { useToast }            from '../../../shared/lib/useToast';
 import { trackEvent }           from '../../../shared/lib/trackEvent';
@@ -34,6 +36,10 @@ export function ArticlePage({ articleId, onBack, onEdit, onOpenArticle }: Articl
   const role    = useAuthStore(selectUserRole);
   const isAdmin = role === 'admin' || role === 'manager';
   const { state, reload } = useArticle(articleId);
+  // Administrateurs et responsables : eux seuls restaurent.
+  const versions = useArticleHistory(articleId, state.status === 'success' ? state.data.version : null, isAdmin);
+  const [toRestore, setToRestore] = useState<number | null>(null);
+  const [restoring, setRestoring] = useState(false);
   const toast = useToast();
   /** Lot 5b : un relecteur modifie sur place le titre et le texte d'un article en relecture. */
   const [draft, setDraft] = useState<{ title: string; html: string } | null>(null);
@@ -44,12 +50,16 @@ export function ArticlePage({ articleId, onBack, onEdit, onOpenArticle }: Articl
     if (articleId) trackEvent('article.view', { targetType: 'article', targetId: articleId });
   }, [articleId]);
   const handleRestore = useCallback(async (version: number) => {
+    setRestoring(true);
     try {
-      await apiClient.post(`/articles//versions/${version}/restore`, {});
+      await apiClient.post(`/articles/${articleId}/versions/${version}/restore`, {});
       toast.success(`Version ${version} restaurée.`);
       reload();
     } catch (err) {
       toast.error(err instanceof Error ? err.message : 'Restauration impossible. Réessayez dans un instant.');
+    } finally {
+      setRestoring(false);
+      setToRestore(null);
     }
   }, [articleId, reload, toast]);
 
@@ -226,14 +236,22 @@ if (state.status === 'error') {
 
       {/* Version history */}
       <ArticleVersionHistory
-        versions={article.versions ?? []}
+        versions={versions}
         currentVersion={article.version}
         canRestore={isAdmin}
         onRestore={isAdmin
-          ? handleRestore
+          ? setToRestore
           : undefined
         }
       />
+      {toRestore !== null && (
+        <ConfirmDialog
+          title={`Restaurer la version ${toRestore} ?`}
+          description="L'article reprend le contenu de cette version et repasse en brouillon : vos conseillers ne le voient plus tant que vous ne l'avez pas publié."
+          confirmLabel="Restaurer" variant="primary" loading={restoring}
+          onConfirm={() => { void handleRestore(toRestore); }} onCancel={() => setToRestore(null)}
+        />
+      )}
 
       {/* Report button */}
       {!isAdmin && (
