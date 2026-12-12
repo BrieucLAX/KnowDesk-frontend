@@ -8,6 +8,7 @@ import { App } from './App';
 // variables sans soucis de cascade. Toutes les autres CSS sont co-localisées
 // avec leur composant/feature et chargées par les imports ESM (Vite les
 // concatène automatiquement dans le bundle final).
+import './styles/fonts.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/layout.css';

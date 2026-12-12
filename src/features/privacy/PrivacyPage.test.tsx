@@ -11,7 +11,9 @@ describe('Politique de confidentialité', () => {
 
   it('dit ce que l\'extension garde, combien de temps et pour qui', () => {
     const t = text();
-    for (const part of ['Chrome et Edge', 'Recherches sans résultat ou sans clic', 'sont masqués avant l\'enregistrement', 'conservées 90 jours et visibles des administrateurs et des responsables', 'Consultations d\'articles', 'refresh_token', 'envoyés à Mistral AI', 'société en cours de création', 'son sous-traitant au sens du RGPD', 'clauses contractuelles types', 'gardés chiffrés pendant l\'import, puis effacés']) expect(t).toContain(part);
+    for (const part of ['Chrome et Edge', 'Recherches sans résultat ou sans clic', 'sont masqués avant l\'enregistrement', 'conservées 90 jours et visibles des administrateurs et des responsables', 'Consultations d\'articles', 'refresh_token', 'envoyés à Mistral AI', 'société en cours de création', 'son sous-traitant au sens du RGPD', 'clauses contractuelles types', 'gardés chiffrés pendant l\'import, puis effacés',
+      '30 jours après la validation ou la publication de votre base, et au plus tard 90 jours après la dernière analyse', 'effacé dès la fin de l\'import',
+      'Railway, Cloudflare, Vercel, Resend et Sentry sont des sociétés américaines', 'hébergées dans l\'Union européenne']) expect(t).toContain(part);
   });
 
   it('un seul contact, et une base légale par finalité', () => {

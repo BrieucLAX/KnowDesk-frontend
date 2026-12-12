@@ -140,25 +140,31 @@ export function PrivacyPage() {
         <p>Combien de temps :</p>
         <ul>
           <li>
-            <strong>Documents déposés dans un projet</strong> : effacés
-            automatiquement 90 jours après la dernière analyse du projet, ou 90
-            jours après leur dépôt si aucune analyse n'a été lancée. Si vous
-            validez une base corrigée, ils sont effacés 30 jours après cette
-            validation. Après une période de test, ils sont effacés au plus tard
-            30 jours après sa fin. Un document déposé après la dernière analyse
-            attend l'analyse suivante. L'effacement automatique s'applique dès
-            qu'un administrateur de votre organisation a accepté le texte
-            d'information présenté avant le premier dépôt.
+            <strong>Documents déposés et fichier d'une base importée</strong> :
+            effacés automatiquement 30 jours après la validation ou la
+            publication de votre base, et au plus tard 90 jours après la dernière
+            analyse du projet. Ce qu'aucune analyse n'a lu est effacé 90 jours
+            après son dépôt. Après une période de test, ces fichiers sont effacés au
+            plus tard 30 jours après sa fin. Si un traitement est en cours,
+            l'effacement attend qu'il se termine.
           </li>
           <li>
-            <strong>Fichier d'une base importée, images et pièces jointes, et
-            tout ce que nous tirons de vos documents</strong> : gardés jusqu'à
-            leur suppression, sans effacement automatique.
+            <strong>Images d'une base importée et pièces jointes Zendesk</strong> :
+            effacées 30 jours après la publication de votre base. Celles
+            qu'utilisent vos articles y ont été copiées et restent avec eux. Tant
+            que la base n'est pas publiée, elles font partie du projet et sont
+            gardées avec lui.
+          </li>
+          <li>
+            <strong>Ce que vous construisez à partir de vos documents</strong>
+            {' '}(analyse, réponses, plan, articles rédigés, base de
+            connaissance) : conservé tant que votre compte est actif, ou jusqu'à
+            votre demande de suppression.
           </li>
           <li>
             <strong>Fichier déposé avec « Importer un document »</strong>, dans
-            la base de connaissance : gardé sans effacement automatique, dans le
-            même espace que les images. Vous pouvez demander sa suppression.
+            la base de connaissance : effacé dès la fin de l'import, réussi ou
+            non. Pendant l'import, il est dans le même espace que les images.
           </li>
         </ul>
         <p>Comment les effacer :</p>
@@ -219,10 +225,13 @@ export function PrivacyPage() {
           <li><strong>Sentry</strong> (suivi des erreurs) — données personnelles masquées avant envoi (e-mails, IBAN, cartes, téléphones).</li>
         </ul>
         <p>
-          <strong>Transferts hors de l'Union européenne.</strong> Vercel, Resend
-          et Sentry sont des sociétés américaines. Voici ce qu'elles reçoivent :
+          <strong>Transferts hors de l'Union européenne.</strong> Railway,
+          Cloudflare, Vercel, Resend et Sentry sont des sociétés américaines.
+          Voici ce qu'elles reçoivent :
         </p>
         <ul>
+          <li><strong>Railway</strong> : l'ensemble des données du service, hors fichiers. Elles sont hébergées dans l'Union européenne.</li>
+          <li><strong>Cloudflare</strong> : les fichiers et les images. Ils sont hébergés dans l'Union européenne.</li>
           <li><strong>Vercel</strong> : l'adresse IP, le navigateur et l'adresse des pages demandées, dans ses journaux techniques. Le contenu de votre base et vos recherches n'y passent pas : l'interface les échange directement avec api.knowdesk.fr.</li>
           <li><strong>Resend</strong> : l'adresse e-mail du destinataire et le contenu de l'e-mail. Il peut citer le nom de votre organisation ou d'un projet et le titre d'un article, jamais le texte d'un document ou d'un article.</li>
           <li><strong>Sentry</strong> : des rapports d'erreur techniques (message d'erreur, partie du programme, page ou service concerné, navigateur). Les cookies, le contenu des requêtes et le texte des recherches en sont retirés.</li>
