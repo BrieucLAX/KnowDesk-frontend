@@ -45,6 +45,14 @@ export function PrivacyPage() {
         <ul>
           <li><strong>Données de compte</strong> : e-mail, prénom, nom, organisation, rôle.</li>
           <li><strong>Contenu que vous créez</strong> : articles, FAQ, catégories, tags.</li>
+          <li>
+            <strong>Connexion avec Google ou Microsoft</strong>, si vous la
+            choisissez : Google ou Microsoft nous transmet un identifiant propre à
+            votre compte, votre adresse e-mail et, selon le compte, votre nom et
+            votre photo. Nous enregistrons seulement l'identifiant et l'adresse
+            e-mail, pour reconnaître votre compte KnowDesk. Nous ne recevons ni
+            votre mot de passe, ni l'accès à vos e-mails, contacts ou fichiers.
+          </li>
           <li><strong>Données d'usage</strong> : recherches effectuées (avec leur texte), articles consultés, votes positifs ou négatifs sur les FAQ, ouvertures de l'application.</li>
           <li><strong>Données techniques</strong> : adresse IP, navigateur et système d'exploitation. L'adresse IP sert à la limitation du nombre de requêtes et à la sécurité ; elle est enregistrée, avec le navigateur, dans le journal d'audit des actions sensibles, conservé 365 jours.</li>
         </ul>
@@ -201,7 +209,7 @@ export function PrivacyPage() {
       <section className="privacy-page__section">
         <h2>6. Finalités et bases légales</h2>
         <ul>
-          <li><strong>Fournir le service</strong> (création, consultation, recherche, IA, analyse des documents déposés) : exécution du contrat.</li>
+          <li><strong>Fournir le service</strong> (connexion, création, consultation, recherche, IA, analyse des documents déposés) : exécution du contrat.</li>
           <li><strong>Envoyer les e-mails du service</strong> (invitation, vérification de l'adresse e-mail, réinitialisation du mot de passe, fin d'une analyse, commentaires de relecture) : exécution du contrat.</li>
           <li><strong>Améliorer la base de votre organisation</strong> (repérer les recherches qui n'aboutissent pas et les articles consultés) : intérêt légitime.</li>
           <li><strong>Assurer la sécurité</strong> (limitation du nombre de requêtes, journal d'audit des actions sensibles, suivi des erreurs) : intérêt légitime.</li>
@@ -223,10 +231,12 @@ export function PrivacyPage() {
           <li><strong>Vercel</strong> (hébergement de l'interface web).</li>
           <li><strong>Resend</strong> (envoi d'e-mails transactionnels).</li>
           <li><strong>Sentry</strong> (suivi des erreurs) — données personnelles masquées avant envoi (e-mails, IBAN, cartes, téléphones).</li>
+          <li><strong>Google</strong> et <strong>Microsoft</strong> (connexion avec un compte Google ou Microsoft) — seulement si vous choisissez ce mode de connexion.</li>
         </ul>
         <p>
           <strong>Transferts hors de l'Union européenne.</strong> Railway,
-          Cloudflare, Vercel, Resend et Sentry sont des sociétés américaines.
+          Cloudflare, Vercel, Resend, Sentry, Google et Microsoft sont des
+          sociétés américaines.
           Voici ce qu'elles reçoivent :
         </p>
         <ul>
@@ -234,7 +244,8 @@ export function PrivacyPage() {
           <li><strong>Cloudflare</strong> : les fichiers et les images. Ils sont hébergés dans l'Union européenne.</li>
           <li><strong>Vercel</strong> : l'adresse IP, le navigateur et l'adresse des pages demandées, dans ses journaux techniques. Le contenu de votre base et vos recherches n'y passent pas : l'interface les échange directement avec api.knowdesk.fr.</li>
           <li><strong>Resend</strong> : l'adresse e-mail du destinataire et le contenu de l'e-mail. Il peut citer le nom de votre organisation ou d'un projet et le titre d'un article, jamais le texte d'un document ou d'un article.</li>
-          <li><strong>Sentry</strong> : des rapports d'erreur techniques (message d'erreur, partie du programme, page ou service concerné, navigateur). Les cookies, le contenu des requêtes et le texte des recherches en sont retirés.</li>
+          <li><strong>Sentry</strong> : des rapports d'erreur techniques (message d'erreur, partie du programme, page ou service concerné, navigateur). Les cookies, le contenu des requêtes et le texte des recherches en sont retirés. Les rapports d'erreur du serveur sont stockés dans l'Union européenne (Allemagne).</li>
+          <li><strong>Google</strong> et <strong>Microsoft</strong> : rien tant que vous ne cliquez pas sur « Continuer avec Google » ou « Continuer avec Microsoft ». Si vous cliquez, votre navigateur contacte la société choisie : elle reçoit votre adresse IP, votre navigateur et le fait que vous vous connectez à KnowDesk.</li>
         </ul>
         <p>
           Ces transferts sont encadrés par les clauses contractuelles types de la

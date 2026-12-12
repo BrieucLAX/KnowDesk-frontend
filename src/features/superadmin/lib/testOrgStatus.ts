@@ -15,13 +15,13 @@ export function scheduledPurgeDate(testEndedAt: string): Date {
 
 /**
  * Texte de confirmation de « Terminer le test ». Ce que supprime la purge automatique dépend du
- * texte d'information accepté (KnowDesk#49) : les seuls documents importés si un administrateur a
- * accepté le texte du 2026-10-20, tout sinon.
+ * texte d'information accepté (KnowDesk#49, puis #101) : les seuls documents importés si quelqu'un de
+ * l'organisation a accepté le texte du 2026-10-20 ou un plus récent, tout sinon.
  */
 export function endTestDescription(now: Date): string {
   return 'L\'organisation est désactivée immédiatement : ses membres ne peuvent plus se connecter. '
     + `Le ${formatDay(scheduledPurgeDate(now.toISOString()))}, 30 jours après, la purge automatique dépend du texte d'information accepté. `
-    + 'Si un administrateur a accepté le nouveau texte, seuls les documents importés sont supprimés. '
+    + 'Si un membre, quel que soit son rôle, a accepté un texte du 20 octobre 2026 ou plus récent, seuls les documents déposés et le fichier d\'une base importée sont supprimés. '
     + 'Sinon, toutes ses données de test (documents, fiches, analyses, audits, décisions) sont supprimées, comme avant. '
     + 'Pour tout supprimer tout de suite, avec ce que l\'onboarding a créé dans la base de connaissance, utilisez « Données de test ». '
     + 'C\'est définitif : l\'organisation ne pourra pas être réactivée.';

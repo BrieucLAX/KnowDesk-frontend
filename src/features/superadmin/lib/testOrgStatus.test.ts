@@ -47,7 +47,7 @@ describe('endTestDescription (« Terminer le test »)', () => {
   });
 
   it('dit ce que perd chaque organisation selon le texte accepté', () => {
-    expect(text).toContain('Si un administrateur a accepté le nouveau texte, seuls les documents importés sont supprimés.');
+    expect(text).toContain('Si un membre, quel que soit son rôle, a accepté un texte du 20 octobre 2026 ou plus récent, seuls les documents déposés et le fichier d\'une base importée sont supprimés.');
     expect(text).toContain('Sinon, toutes ses données de test (documents, fiches, analyses, audits, décisions) sont supprimées, comme avant.');
   });
 
