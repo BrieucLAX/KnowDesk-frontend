@@ -14,7 +14,6 @@
   },
   "dependencies": {
     "@azure/msal-browser": "^5.10.0",
-    "@react-oauth/google": "^0.13.5",
     "@sentry/react": "^10.51.0",
     "@tiptap/extension-character-count": "^3.23.1",
     "@tiptap/extension-code-block-lowlight": "^3.23.1",

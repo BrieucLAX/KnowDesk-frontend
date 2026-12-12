@@ -5,8 +5,6 @@
    feuilles puissent référencer les variables.
    ───────────────────────────────────────────────────────────── */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap');
-
 :root {
   /* ── Design system CX (lot 1 : socle) ─────────────────────── */
   --surface: #fbf8f4;

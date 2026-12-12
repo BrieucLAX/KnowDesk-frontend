@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { GoogleOAuthProvider, useGoogleLogin } from '@react-oauth/google';
 import { PublicClientApplication, type Configuration } from '@azure/msal-browser';
 import { useOAuthLogin } from '../hooks/useOAuthLogin';
 import type { AuthSession } from '../types';
@@ -29,9 +28,7 @@ export function OAuthButtons({ onSuccess, mode }: {
   return (
     <div className="oauth-buttons">
       {GOOGLE_CLIENT_ID && (
-        <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID}>
-          <GoogleSignInButton onSuccess={onSuccess} mode={mode} />
-        </GoogleOAuthProvider>
+        <GoogleSignInButton onSuccess={onSuccess} mode={mode} />
       )}
 
       {MICROSOFT_CLIENT_ID && (
@@ -48,6 +45,25 @@ export function OAuthButtons({ onSuccess, mode }: {
   );
 }
 
+const GOOGLE_SDK = 'https://accounts.google.com/gsi/client';
+let googleSdk: Promise<void> | null = null;
+
+/**
+ * Charge Google Identity Services, une seule fois et **seulement après un clic** sur « Continuer avec
+ * Google » : sans ce choix, l'écran de connexion n'envoie rien à Google (KD-33).
+ */
+function loadGoogleSdk(): Promise<void> {
+  googleSdk ??= new Promise<void>((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src     = GOOGLE_SDK;
+    s.async   = true;
+    s.onload  = () => resolve();
+    s.onerror = () => { s.remove(); googleSdk = null; reject(new Error('gsi')); };
+    document.body.appendChild(s);
+  });
+  return googleSdk;
+}
+
 // ── Google ─────────────────────────────────────────────────────────────────
 
 function GoogleSignInButton({ onSuccess, mode }: {
@@ -55,11 +71,12 @@ function GoogleSignInButton({ onSuccess, mode }: {
   mode: 'login' | 'register';
 }) {
   const { signIn, loading, error } = useOAuthLogin(onSuccess);
+  const [unavailable, setUnavailable] = useState(false);
 
-  // Avec auth-code flow + idToken : @react-oauth/google `useGoogleLogin` renvoie
-  // un access token, pas l'idToken. On utilise donc le credential flow via le
-  // popup natif Google Identity Services qui retourne directement l'ID token JWT.
-  const handleClick = useCallback(() => {
+  // Le back attend un idToken : on utilise le credential flow, via le popup natif Google Identity Services qui retourne directement l'ID token JWT.
+  const handleClick = useCallback(async () => {
+    setUnavailable(false);
+    try { await loadGoogleSdk(); } catch { setUnavailable(true); return; }
     /* global google */
     const w = window as unknown as { google?: { accounts?: { id?: {
       initialize: (cfg: { client_id: string; callback: (resp: { credential: string }) => void }) => void;
@@ -77,16 +94,6 @@ function GoogleSignInButton({ onSuccess, mode }: {
     w.google.accounts.id.prompt();
   }, [signIn]);
 
-  // Charge le SDK Google Identity Services 1× au mount.
-  useEffect(() => {
-    if (document.querySelector('script[src*="gsi/client"]')) return;
-    const s = document.createElement('script');
-    s.src   = 'https://accounts.google.com/gsi/client';
-    s.async = true;
-    s.defer = true;
-    document.body.appendChild(s);
-  }, []);
-
   return (
     <>
       <button
@@ -99,6 +106,7 @@ function GoogleSignInButton({ onSuccess, mode }: {
         <GoogleIcon />
         {loading ? 'Connexion…' : (mode === 'register' ? 'Créer une organisation avec Google' : 'Continuer avec Google')}
       </button>
+      {unavailable && <p className="oauth-buttons__error" role="alert">Google ne répond pas. Vérifiez votre connexion, puis réessayez.</p>}
       {error && <p className="oauth-buttons__error" role="alert">{error}</p>}
     </>
   );
