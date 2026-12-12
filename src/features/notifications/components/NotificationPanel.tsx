@@ -24,6 +24,7 @@ const TYPE_CONFIG: Record<string, { label: string; icon: React.ReactNode }> = {
   member_joined:     { label: 'Nouveau membre',     icon: <UserPlus size={16} /> },
   learning_renewal:  { label: 'Module à renouveler', icon: <RotateCw size={16} /> },
   report_created:    { label: 'Nouveau signalement', icon: <Flag size={16} /> },
+  report_answered:   { label: 'Réponse à votre signalement', icon: <Flag size={16} /> },
 };
 
 export function NotificationPanel({
