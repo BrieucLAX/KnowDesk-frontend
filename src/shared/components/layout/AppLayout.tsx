@@ -2,7 +2,9 @@ import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { Menu, Search, X } from 'lucide-react';
 import { SideNav, type NavRoute } from './SideNav';
 import { MobileNavDrawer } from './MobileNavDrawer';
-import { useAuthStore } from '../../../store/authStore';
+import { useAuthStore, selectOrganization, selectUserRole } from '../../../store/authStore';
+import { hasModule } from '../../lib/modules';
+import { ReportsBell } from '../../../features/reports/components/ReportsBell';
 import { useIsMobile } from '../../lib/useMediaQuery';
 import { cn } from '../../lib/cn';
 
@@ -26,6 +28,8 @@ export function AppLayout({
 }: AppLayoutProps) {
   const logout        = useAuthStore(s => s.logout);
   const impersonating = useAuthStore(s => s.impersonating);
+  const role          = useAuthStore(selectUserRole);
+  const organization  = useAuthStore(selectOrganization);
   const isMobile      = useIsMobile();
   const drawerId      = useId();
 
@@ -77,6 +81,11 @@ export function AppLayout({
 
   const withoutTopbar = hideTopbar && !isMobile;
 
+  // KD-48 : la cloche des signalements. Avec le module `notifications`, celle du menu les montre déjà.
+  const reportsBell = (role === 'admin' || role === 'manager')
+    && hasModule(organization, 'knowledge') && !hasModule(organization, 'notifications')
+    ? <ReportsBell active={activeRoute === 'reports'} onOpen={() => onNavigate?.('reports')} /> : null;
+
   return (
     <div
       className={cn('app-layout', isMobile && 'app-layout--mobile', withoutTopbar && 'app-layout--no-topbar')}
@@ -118,6 +127,7 @@ export function AppLayout({
                   <Menu size={20} aria-hidden="true" />
                 </button>
                 <span className="topbar__brand">KnowDesk</span>
+                {reportsBell}
                 {searchSlot && (
                   <button
                     ref={searchButtonRef}
@@ -141,6 +151,7 @@ export function AppLayout({
               {searchSlot}
             </div>
             <div className="topbar__actions">
+              {reportsBell}
               <button
                 type="button"
                 className="topbar__logout"

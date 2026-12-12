@@ -2,7 +2,9 @@ export type NotificationType =
   | 'article_published'
   | 'article_updated'
   | 'member_joined'
-  | 'learning_renewal';
+  | 'learning_renewal'
+  /** Nouveau signalement (KD-48) : `payload` porte `reportId` et `reportType`, jamais le texte. */
+  | 'report_created';
 
 export interface Notification {
   id:         string;

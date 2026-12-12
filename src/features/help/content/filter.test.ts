@@ -22,20 +22,19 @@ const MASKED_ARTICLES = [
   'advisor-notifications',                                               // notifications
   'measure-impact', 'find-gaps',                                         // cas d'usage sur l'Analyse seule
   'analytics-overview', 'chats-overview', 'api-keys',
-  'report-issue',                                                        // bouton sans effet (masqué partout)
 ];
 const MASKED_SECTIONS = ['trees', 'analytics', 'chats'];
 
 /** Ce qu'un texte visible ne doit jamais citer avec la valeur actuelle. */
-const MASKED_WORDS = /processus|chatbot|\bAnalyse\b|notification|Conversations|\bAPI\b|webhook|passage à un humain|résumé hebdomadaire|KB Health Score|signaler|signalement|article lié|Interne \/ Public|\*Public\*/i;
+const MASKED_WORDS = /processus|chatbot|\bAnalyse\b|notification|Conversations|\bAPI\b|webhook|passage à un humain|résumé hebdomadaire|KB Health Score|article lié|Interne \/ Public|\*Public\*/i;
 
 const ids = (sections: ReturnType<typeof visibleHelp>) => sections.flatMap(s => s.articles.map(a => a.id));
 
 describe('aide filtrée selon les modules', () => {
-  it('tous les modules actifs : 46 des 47 articles (« Signaler » masqué partout) et les 12 rubriques', () => {
+  it('tous les modules actifs : les 47 articles et les 12 rubriques', () => {
     const sections = visibleHelp(all);
     expect(ALL_IDS).toHaveLength(47);
-    expect(ids(sections)).toEqual(ALL_IDS.filter(id => id !== 'report-issue'));
+    expect(ids(sections)).toEqual(ALL_IDS);
     expect(sections).toHaveLength(HELP_CONTENT.length);
     for (const a of sections.flatMap(s => s.articles)) expect(a.content, a.id).not.toMatch(/\[\[|\]\]/);
   });
@@ -45,7 +44,7 @@ describe('aide filtrée selon les modules', () => {
     const visible = ids(sections);
     for (const id of MASKED_ARTICLES) expect(visible, id).not.toContain(id);
     expect(visible).toEqual(ALL_IDS.filter(id => !MASKED_ARTICLES.includes(id)));
-    expect(visible).toHaveLength(33);
+    expect(visible).toHaveLength(34);
     for (const id of MASKED_SECTIONS) expect(sections.map(s => s.id)).not.toContain(id);
     for (const s of sections) expect(s.articles.length, s.id).toBeGreaterThan(0);
     // Gardés : articles, catégories, tags, synonymes, recherche, réponse IA et son réglage, FAQ,
@@ -63,7 +62,7 @@ describe('aide filtrée selon les modules', () => {
     }
   });
 
-  it.each(['processus', 'chatbot', 'analyse', 'notification', 'API', 'conversation', 'humain', 'signaler', 'article lié'])(
+  it.each(['processus', 'chatbot', 'analyse', 'notification', 'API', 'conversation', 'humain', 'article lié'])(
     'recherche d\'aide « %s » : aucun résultat ne décrit une fonction masquée', term => {
       const q = term.toLowerCase();
       const hits = helpIndex(visibleHelp(prod)).filter(i => i.title.toLowerCase().includes(q) || i.content.toLowerCase().includes(q));
@@ -71,7 +70,7 @@ describe('aide filtrée selon les modules', () => {
       // La recherche de l'aide porte sur des morceaux de mots : « api » trouve « rapide », « conversation »
       // trouve « conversation client », « humain » trouve « humaine ». Ces trois termes et « analyse »
       // peuvent donc donner des articles gardés, qui ne citent aucune fonction masquée (test précédent).
-      if (['processus', 'chatbot', 'notification', 'signaler', 'article lié'].includes(term)) expect(hits.map(h => h.articleId)).toEqual([]);
+      if (['processus', 'chatbot', 'notification', 'article lié'].includes(term)) expect(hits.map(h => h.articleId)).toEqual([]);
     });
 
   it('« Premiers pas » ne cite aucune fonction masquée, et l\'assistant a 2 étapes', () => {
@@ -80,9 +79,10 @@ describe('aide filtrée selon les modules', () => {
     expect(start.articles.find(a => a.id === 'create-workspace')!.content).toContain('2 étapes');
   });
 
-  it('« Signaler une information incorrecte » reste masqué même avec tous les modules', () => {
-    expect(ids(visibleHelp(all))).not.toContain('report-issue');
-    expect(HELP_CONTENT.flatMap(x => x.articles).find(a => a.id === 'report-issue')!.content).toContain('Signaler');
+  it('« Signaler une information incorrecte » : visible avec la base, et dit ce que fait le bouton (KD-37)', () => {
+    const article = visibleHelp(prod).flatMap(x => x.articles).find(a => a.id === 'report-issue')!;
+    for (const part of ['Choisissez le type de problème', '**Envoyer le signalement**', 'Votre nom est joint au signalement', '**Signalements**']) expect(article.content).toContain(part);
+    expect(ids(visibleHelp({ enabledModules: ['help', 'onboarding'] }))).not.toContain('report-issue');
   });
 
   it('historique des versions : en bas de la page de l\'article', () => {

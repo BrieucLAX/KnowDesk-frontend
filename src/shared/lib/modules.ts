@@ -109,6 +109,7 @@ export const SCREEN_MODULES: Record<string, ModuleName | null> = {
   'settings':         'settings',
   'onboarding':         ONBOARDING_MODULE,
   'onboarding-project': ONBOARDING_MODULE,
+  'reports':          'knowledge',
   'account':          null,
 };
 

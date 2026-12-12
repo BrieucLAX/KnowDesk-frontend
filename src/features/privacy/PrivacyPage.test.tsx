@@ -17,6 +17,20 @@ describe('Politique de confidentialité', () => {
       'rien tant que vous ne cliquez pas', 'le numéro de la dernière version, sans vous identifier', 'Nous enregistrons seulement l\'identifiant et l\'adresse e-mail', 'hébergées dans l\'Union européenne']) expect(t).toContain(part);
   });
 
+  it('signalements : ce qui est gardé, qui les voit, combien de temps, et l\'e-mail quotidien', () => {
+    const t = text();
+    for (const part of ['l\'article et la version lue, le type de problème et votre commentaire.', 'la question du client et votre recherche.',
+      'Les adresses e-mail et les numéros de téléphone que vous écrivez dans un signalement sont masqués avant l\'enregistrement',
+      'les administrateurs et les responsables de votre organisation', 'leur nombre et un lien, jamais leur contenu', 'tant que votre organisation est cliente de KnowDesk',
+      'Votre signalement en cours d\'écriture', 'sauf vos signalements (section 5)']) expect(t).toContain(part);
+  });
+
+  it('sections numérotées de 1 à 11, renvois à jour', () => {
+    const titles = [...render(<PrivacyPage />).container.querySelectorAll('h2')].map(h => h.textContent!);
+    expect(titles.map(h => Number(h.split('.')[0]))).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+    expect([titles[3], titles[4]]).toEqual(['4. Documents déposés pour créer ou mettre à jour une base', '5. Signalements']);
+  });
+
   it('un seul contact, et une base légale par finalité', () => {
     const t = text();
     expect([...new Set(t.match(/[\w.]+@knowdesk\.fr/g))]).toEqual(['brieuc@knowdesk.fr']);

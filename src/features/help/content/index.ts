@@ -9,11 +9,7 @@ export interface HelpArticle {
    * citent une autre fonction sont entre balises `[[if module]]…[[else]]…[[/if]]` (voir `filter.ts`).
    */
   modules?: ModuleName[];
-  /**
-   * Article masqué pour toutes les organisations, texte gardé. Sert à « Signaler une information
-   * incorrecte » tant que le bouton ne fait rien (décision du PO du 2026-11-16, réparation en lot
-   * séparé) : retirer `hidden` une fois le bouton réparé, et rétablir ses renvois.
-   */
+  /** Article masqué pour toutes les organisations, texte gardé. */
   hidden?: boolean;
   content: string; // Markdown, balises de condition comprises
 }
@@ -1095,25 +1091,23 @@ Un **processus guidé** est une suite de questions et de réponses qui vous mèn
       {
         id:    'report-issue',
         title: 'Signaler une information incorrecte',
-        hidden: true,
         modules: ['knowledge'],
         content: `
 ## Signaler une information incorrecte
 
-Si vous remarquez une erreur dans un article (procédure périmée, information fausse, lien cassé), vous pouvez la signaler à vos responsables.
+Si un article est faux, incomplet ou difficile à comprendre, vous pouvez le signaler à vos responsables.
 
-**Signaler une erreur**
+**Signaler un problème**
 1. Ouvrez l'article concerné.
 2. Tout en bas de l'article, cliquez sur **Signaler une information incorrecte**.
-3. Précisez ce qui vous semble incorrect.
+3. Choisissez le type de problème et, si c'est utile, ajoutez un commentaire.
+4. Cliquez sur **Envoyer le signalement**.
 
-Le signalement est envoyé aux administrateurs et aux managers de votre organisation, qui pourront vérifier et mettre à jour l'article.
+Votre nom est joint au signalement. Les administrateurs et les managers de votre organisation le reçoivent dans **Signalements**.
 
 **Pourquoi c'est important**
 Vous êtes **en première ligne** : vous repérez les contenus dépassés bien avant les managers. Chaque signalement améliore la base pour toute l'équipe.
-
-[[if trees]]> 💡 **Astuce** : Vous pouvez aussi signaler un problème dans un processus guidé. Si une réponse vous a mené à une mauvaise conclusion, dites-le : c'est précieux pour corriger le processus.
-[[/if]]        `.trim(),
+        `.trim(),
       },
       {
         id:    'advisor-notifications',
@@ -1272,7 +1266,7 @@ Si vous êtes administrateur, vous n'avez pas à tout faire seul. Le rôle **Man
 3. Changez son rôle en **Manager**.
 
 **Une bonne répartition**
-- Les **conseillers** repèrent les contenus à corriger et en parlent aux managers.
+- Les **conseillers** repèrent les contenus à corriger (voir l'article *Signaler une information incorrecte*).
 - Les **managers** créent et entretiennent la base au quotidien[[if analytics]], et consultent la page **Analyse** chaque semaine[[/if]].
 - L'**administrateur** garde la main sur le vocabulaire (synonymes, tags) et sur les orientations.
 
