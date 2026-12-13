@@ -21,8 +21,15 @@ describe('Politique de confidentialité', () => {
     const t = text();
     for (const part of ['l\'article et la version lue, le type de problème et votre commentaire.', 'la question du client et votre recherche.',
       'Les adresses e-mail et les numéros de téléphone que vous écrivez dans un signalement sont masqués avant l\'enregistrement',
-      'les administrateurs et les responsables de votre organisation', 'leur nombre et un lien, jamais leur contenu', 'tant que votre organisation est cliente de KnowDesk',
+      'les administrateurs et les responsables de votre organisation', 'leur nombre et un lien, jamais leur contenu', 'que votre organisation est cliente de KnowDesk',
       'Votre signalement en cours d\'écriture', 'sauf vos signalements (section 5)']) expect(t).toContain(part);
+  });
+
+  it('signalements : l\'auteur voit les siens et il est prévenu dans l\'extension (KD-39, KD-40)', () => {
+    const t = text();
+    for (const part of ['vos propres signalements, dans l\'extension, et jamais ceux de vos collègues', 'le prénom de la personne qui s\'en occupe, sa réponse et l\'article corrigé',
+      'Quand l\'un d\'eux est traité ou clôturé, vous recevez une notification dans l\'extension', 'jamais le texte de la réponse', 'ni e-mail, ni notification du navigateur',
+      'signalements et notifications, tant que votre organisation est cliente']) expect(t).toContain(part);
   });
 
   it('sections numérotées de 1 à 11, renvois à jour', () => {

@@ -238,8 +238,20 @@ export function PrivacyPage() {
           leur nombre et un lien, jamais leur contenu.
         </p>
         <p>
-          <strong>Combien de temps</strong> : tant que votre organisation est
-          cliente de KnowDesk.
+          <strong>Ce que vous voyez</strong> : vos propres signalements, dans
+          l'extension, et jamais ceux de vos collègues si vous n'êtes ni
+          administrateur ni responsable. Vous y lisez leur statut, le prénom de
+          la personne qui s'en occupe, sa réponse et l'article corrigé.
+        </p>
+        <p>
+          <strong>Quand l'un d'eux est traité ou clôturé</strong>, vous recevez
+          une notification dans l'extension : un nombre sur la cloche. Elle
+          garde le statut, sa date et le moment où vous l'avez lue, jamais le
+          texte de la réponse. Vous ne recevez ni e-mail, ni notification du navigateur.
+        </p>
+        <p>
+          <strong>Combien de temps</strong> : signalements et notifications, tant
+          que votre organisation est cliente de KnowDesk.
         </p>
       </section>
 
