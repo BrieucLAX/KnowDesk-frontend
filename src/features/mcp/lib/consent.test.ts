@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { ApiError } from '../../../shared/lib/apiClient';
-import { accountLabel, capabilityText, consentProblem, requestIdFrom, safeRedirect } from './consent';
+import { accountLabel, capabilityText, connectedAppRights, consentProblem, draftsCapabilityText, hasDraftsScope, requestIdFrom, safeRedirect } from './consent';
 import NOT_FOUND from '../fixtures/consent-not-found.response.json';
 import MCP_DISABLED from '../fixtures/consent-approve-mcp-disabled.response.json';
 import IMPERSONATING from '../fixtures/consent-approve-impersonating.response.json';
@@ -50,7 +50,16 @@ describe('safeRedirect', () => {
 
 describe('textes', () => {
   it('ce que l\'application pourra faire', () => {
-    expect(capabilityText('Lumen Énergie')).toBe('Chercher et lire les articles publiés de Lumen Énergie. Lecture seule.');
+    // Depuis KD-44, la lecture suit les droits du compte (brouillons compris) : plus « articles publiés ».
+    expect(capabilityText('Lumen Énergie')).toBe('Chercher et lire les articles de Lumen Énergie auxquels vous avez accès. Lecture seule.');
+    expect(capabilityText('Lumen Énergie', true)).toBe('Chercher et lire les articles de Lumen Énergie auxquels vous avez accès.');
+    expect(draftsCapabilityText('Lumen Énergie', 'Claude')).toBe('Créer des brouillons d\'articles dans Lumen Énergie, que vous relirez et publierez vous-même. Claude ne publie jamais et ne modifie aucun article existant.');
+  });
+  it('droit de créer des brouillons (KD-45) : demande et application connectée', () => {
+    expect(hasDraftsScope(['knowledge:read', 'drafts:write'])).toBe(true);
+    expect(hasDraftsScope(['knowledge:read'])).toBe(false);
+    expect(connectedAppRights('knowledge:read drafts:write')).toBe('Lecture et brouillons');
+    expect(connectedAppRights('knowledge:read')).toMatch(/^Lecture seule.: déconnectez puis reconnectez votre chat pour qu'il puisse créer des brouillons$/);
   });
   it('compte : nom et adresse, sinon l\'adresse seule', () => {
     expect(accountLabel({ email: 'c@x.fr', firstName: 'Camille', lastName: 'Martin' })).toBe('Camille Martin (c@x.fr)');

@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { BookOpen, CircleAlert, ExternalLink, LogOut, ShieldCheck, Unplug } from 'lucide-react';
+import { BookOpen, CircleAlert, ExternalLink, FilePlus, LogOut, ShieldCheck, Unplug } from 'lucide-react';
 import { Button } from '../../../shared/components/ui/Button';
 import { Alert } from '../../../shared/components/ui/Alert';
 import { Skeleton } from '../../../shared/components/ui/Skeleton';
 import { useAuthStore } from '../../../store/authStore';
 import { mcpApi, type ConsentRequest } from '../api/mcpApi';
 import {
-  CONSENT_TEXT, accountLabel, capabilityText, consentProblem, requestIdFrom, safeRedirect,
+  CONSENT_TEXT, accountLabel, capabilityText, consentProblem, draftsCapabilityText, hasDraftsScope, requestIdFrom, safeRedirect,
   type ConsentProblem,
 } from '../lib/consent';
 import './ConsentPage.css';
@@ -140,6 +140,8 @@ function ReadyView({ request, headingRef, impersonating, answering, answerProble
   onSwitchAccount: () => void;
 }) {
   const app = request.client.name;
+  // KD-45 : le droit de créer des brouillons, s'il est demandé (les deux, pour un chat qui se connecte aujourd'hui).
+  const drafts = hasDraftsScope(request.scopes.map(s => s.name));
   // Refus seul : fonction non activée, ou superadmin qui agit au nom d'un utilisateur.
   const blocked: ConsentProblem | null = answerProblem === 'mcpDisabled' || answerProblem === 'impersonating'
     ? answerProblem
@@ -183,9 +185,12 @@ function ReadyView({ request, headingRef, impersonating, answering, answerProble
 
       <section className="consent-scope" aria-labelledby="consent-scope-title">
         <h2 id="consent-scope-title" className="consent-scope__title">Ce que {app} pourra faire</h2>
-        <p className="consent-scope__line"><BookOpen size={18} aria-hidden="true" />{capabilityText(request.organization.name)}</p>
+        <p className="consent-scope__line"><BookOpen size={18} aria-hidden="true" />{capabilityText(request.organization.name, drafts)}</p>
+        {drafts && (
+          <p className="consent-scope__line"><FilePlus size={18} aria-hidden="true" />{draftsCapabilityText(request.organization.name, app)}</p>
+        )}
         <p className="consent-scope__line consent-scope__line--muted">
-          <ShieldCheck size={18} aria-hidden="true" />Vos droits restent ceux de votre compte : {app} ne voit que ce que vous voyez dans KnowDesk.
+          <ShieldCheck size={18} aria-hidden="true" />Vos droits restent ceux de votre compte : {app} ne voit {drafts ? 'et ne crée ' : ''}que ce que votre compte permet dans KnowDesk.
         </p>
         <p className="consent-scope__line consent-scope__line--muted">
           <Unplug size={18} aria-hidden="true" />Vous pourrez déconnecter {app} à tout moment dans Mon compte.

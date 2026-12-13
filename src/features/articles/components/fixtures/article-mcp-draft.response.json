@@ -1,0 +1,35 @@
+{
+  "id": "8ace6cd7-8332-4b73-ba35-8aeb48acc64c",
+  "org_id": "4b8210ec-9582-485d-89fd-628f660496a0",
+  "category_id": "2ca1fa11-5300-478e-b7d9-0e2701a82bec",
+  "title": "Trace",
+  "content": {
+    "html": "<p>Texte.</p>"
+  },
+  "status": "draft",
+  "version": 1,
+  "author_id": "fe6425bc-94c4-4d95-887e-58693cca82fe",
+  "search_vec": "'trac':1",
+  "updated_at": "2026-12-13T11:03:54.609Z",
+  "deleted_at": null,
+  "visibility": "internal",
+  "ai_quality": null,
+  "ai_quality_checked_at": null,
+  "ai_quality_version": null,
+  "ai_quality_dismissed": {},
+  "author_email": "user-1797159834271-fozg7@test.local",
+  "category_name": "Facturation et paiement",
+  "tags": [],
+  "review": null,
+  "mcpDraft": {
+    "clientName": "Claude",
+    "createdAt": "2026-12-13T11:03:54.609Z",
+    "createdBy": {
+      "id": "fe6425bc-94c4-4d95-887e-58693cca82fe",
+      "name": "Camille Martin"
+    },
+    "sourceArticle": null,
+    "isCorrection": false
+  },
+  "essentiel": null
+}

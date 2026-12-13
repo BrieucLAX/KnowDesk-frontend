@@ -3,9 +3,24 @@ import { ApiError } from '../../../shared/lib/apiClient';
 /** Adresse du serveur MCP de KnowDesk, à coller dans le chat. */
 export const MCP_URL = 'https://api.knowdesk.fr/mcp';
 
-/** Ce que l'application pourra faire, en clair. */
-export const capabilityText = (organizationName: string) =>
-  `Chercher et lire les articles publiés de ${organizationName}. Lecture seule.`;
+/** Portée « créer des brouillons » (KD-45, `docs/mcp.md` §3 du back) ; la lecture est toujours accordée. */
+export const DRAFTS_SCOPE = 'drafts:write';
+
+/** Vrai si la demande ou l'application connectée porte le droit de créer des brouillons. */
+export const hasDraftsScope = (scopes: ReadonlyArray<string>) => scopes.includes(DRAFTS_SCOPE);
+
+/** Ce que l'application pourra lire, en clair ; « Lecture seule » si elle ne crée pas de brouillons. */
+export const capabilityText = (organizationName: string, drafts = false) =>
+  `Chercher et lire les articles de ${organizationName} auxquels vous avez accès.${drafts ? '' : ' Lecture seule.'}`;
+
+/** Ce que l'application pourra écrire (KD-45) : des brouillons, jamais une publication. */
+export const draftsCapabilityText = (organizationName: string, app: string) =>
+  `Créer des brouillons d'articles dans ${organizationName}, que vous relirez et publierez vous-même. ${app} ne publie jamais et ne modifie aucun article existant.`;
+
+/** Ce que l'application connectée peut faire, sous son nom dans « Applications connectées ». */
+export const connectedAppRights = (scope: string) => hasDraftsScope(scope.split(' '))
+  ? 'Lecture et brouillons'
+  : 'Lecture seule : déconnectez puis reconnectez votre chat pour qu\'il puisse créer des brouillons';
 
 export const CONSENT_TEXT = {
   notFound:      'Cette demande de connexion a expiré ou n\'existe plus. Relancez la connexion depuis votre chat.',

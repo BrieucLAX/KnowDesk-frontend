@@ -12,6 +12,9 @@ import { ConsentPage } from './ConsentPage';
 // Réponses réelles du back local (KnowDesk main b560180, migration 73, 2026-12-02), données fictives.
 import REQUEST from '../fixtures/consent-request.response.json';
 import REQUEST_MCP_DISABLED from '../fixtures/consent-request-mcp-disabled.response.json';
+// KD-45 : réponses réelles du back local (KnowDesk feat/kd-45-create-draft, mcp-create-draft.test.ts, 2026-12-13).
+import REQUEST_DRAFTS from '../fixtures/consent-request-drafts.response.json';
+import REQUEST_READ_ONLY from '../fixtures/consent-request-read-only.response.json';
 import APPROVE from '../fixtures/consent-approve.response.json';
 import DENY from '../fixtures/consent-deny.response.json';
 import NOT_FOUND from '../fixtures/consent-not-found.response.json';
@@ -47,10 +50,29 @@ describe('ConsentPage : écran de consentement du serveur MCP', () => {
     expect(within(facts).getByText('claude.ai')).toBeInTheDocument();
     expect(within(facts).getByText('Lumen Énergie')).toBeInTheDocument();
     expect(within(facts).getByText('Camille Martin (camille.martin@fixtures.local)')).toBeInTheDocument();
-    expect(screen.getByText('Chercher et lire les articles publiés de Lumen Énergie. Lecture seule.')).toBeInTheDocument();
+    expect(screen.getByText('Chercher et lire les articles de Lumen Énergie auxquels vous avez accès. Lecture seule.')).toBeInTheDocument();
     expect(screen.getByText('Vérifiez que c\'est bien l\'adresse de votre chat.')).toBeInTheDocument();
     expect(authorize()).toBeEnabled();
     expect(refuse()).toBeEnabled();
+  });
+
+  it('KD-45 : un chat qui demande aussi les brouillons : « créer des brouillons, jamais publier »', async () => {
+    vi.mocked(apiClient.get).mockResolvedValue(REQUEST_DRAFTS as never);
+    renderPage(`?request=${REQUEST_DRAFTS.id}`);
+    const scope = (await screen.findByRole('heading', { level: 2, name: 'Ce que Claude pourra faire' })).closest('section')!;
+    expect(within(scope).getByText('Chercher et lire les articles de Org consent auxquels vous avez accès.')).toBeInTheDocument();
+    expect(within(scope).getByText('Créer des brouillons d\'articles dans Org consent, que vous relirez et publierez vous-même. Claude ne publie jamais et ne modifie aucun article existant.')).toBeInTheDocument();
+    expect(within(scope).queryByText(/Lecture seule/)).toBeNull();
+    expect(within(scope).getByText(/Claude ne voit et ne crée que ce que votre compte permet dans KnowDesk/)).toBeInTheDocument();
+    expect(authorize()).toBeEnabled();
+  });
+
+  it('KD-45 : un chat qui ne demande que la lecture : « Lecture seule », aucune ligne de brouillons', async () => {
+    vi.mocked(apiClient.get).mockResolvedValue(REQUEST_READ_ONLY as never);
+    renderPage(`?request=${REQUEST_READ_ONLY.id}`);
+    const scope = (await screen.findByRole('heading', { level: 2, name: 'Ce que Claude pourra faire' })).closest('section')!;
+    expect(within(scope).getByText('Chercher et lire les articles de Org consent auxquels vous avez accès. Lecture seule.')).toBeInTheDocument();
+    expect(within(scope).queryByText(/brouillons/)).toBeNull();
   });
 
   it('Autoriser : envoie l\'accord puis renvoie le navigateur vers le chat, avec le code', async () => {

@@ -22,6 +22,7 @@ import { getErrorMessage } from '../../../shared/lib/apiErrors';
 import { RichTextEditor } from '../../editor/components/RichTextEditor';
 import { reviewApi } from '../api/reviewApi';
 import { ArticleStatusBadge, ReviewState } from './ReviewMarks';
+import { McpDraftNote } from './McpDraftMarks';
 import { ArticleComments } from './ArticleComments';
 import { ReportDialog } from '../../reports/components/ReportDialog';
 import { ArticleEssentiel } from './ArticleEssentiel';
@@ -196,6 +197,7 @@ if (state.status === 'error') {
           </InternalCard>
         )}
         <ReviewState review={article.review} />
+        <McpDraftNote trace={article.mcpDraft} status={article.status} onOpenArticle={onOpenArticle} />
         {/* KD-49 : « L'essentiel », en haut de l'article publié. */}
         {article.status === 'published' && draft === null && (
           <ArticleEssentiel articleId={article.id} essentiel={article.essentiel ?? null} canEdit={isAdmin} />

@@ -39,3 +39,17 @@
 
 .article-review-edit { display: flex; flex-direction: column; gap: 12px; margin-top: var(--space-4); }
 .article-review-edit__actions { display: flex; gap: var(--space-2); justify-content: flex-end; }
+
+/* Brouillon créé par un assistant IA par le connecteur MCP (KD-45) : neutre, pas la prune de KnowDesk. */
+.mcp-draft-note {
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 12px var(--space-4); border-radius: var(--radius-md);
+  background: var(--info-soft); border: 1px solid var(--line);
+}
+.mcp-draft-note__title { display: flex; align-items: center; gap: var(--space-2); margin: 0; font-size: 14px; font-weight: 600; color: var(--ink); }
+.mcp-draft-note__text { margin: 0; font-size: 14px; color: var(--ink); }
+.mcp-draft-note__link {
+  padding: 0; border: 0; background: none; font: inherit; cursor: pointer;
+  color: var(--link); text-decoration: underline;
+}
+.mcp-draft-note__link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }

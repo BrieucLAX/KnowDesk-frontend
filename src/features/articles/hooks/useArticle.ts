@@ -3,6 +3,7 @@ import { apiClient }   from '../../../shared/lib/apiClient';
 import type { Article } from '../types';
 import { readReview } from '../api/reviewApi';
 import { readEssentiel } from '../lib/essentiel';
+import { readMcpDraft } from '../lib/mcpDraft';
 import type { AsyncState } from '../../../shared/types';
 
 type State  = AsyncState<Article>;
@@ -33,6 +34,7 @@ function adaptArticle(raw: any): Article {
     versions:     raw.versions ?? [],
     review:       readReview(raw.review),
     essentiel:    readEssentiel(raw.essentiel),
+    mcpDraft:     readMcpDraft(raw.mcpDraft),
   };
 }
 

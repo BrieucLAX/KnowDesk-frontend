@@ -1,0 +1,27 @@
+{
+  "id": "wkJI5DO7LEiPkato1BPX4g66b6QU1awT",
+  "client": {
+    "name": "Claude",
+    "uri": null,
+    "logoUri": null,
+    "redirectHost": "claude.ai",
+    "verified": false
+  },
+  "scopes": [
+    {
+      "name": "knowledge:read",
+      "description": "Chercher et lire les articles de votre base de connaissance auxquels vous avez accès."
+    }
+  ],
+  "user": {
+    "email": "user-1797159835040-8wrc6@test.local",
+    "firstName": null,
+    "lastName": null
+  },
+  "organization": {
+    "id": "029697aa-0dc2-463b-a559-a628b8dea2da",
+    "name": "Org consent"
+  },
+  "mcpEnabled": true,
+  "expiresAt": "2026-12-13T11:13:55.081Z"
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "id": "8ace6cd7-8332-4b73-ba35-8aeb48acc64c",
+    "title": "Trace",
+    "status": "draft",
+    "visibility": "internal",
+    "version": 1,
+    "updated_at": "2026-12-13T11:03:54.609Z",
+    "category_id": "2ca1fa11-5300-478e-b7d9-0e2701a82bec",
+    "category_name": "Facturation et paiement",
+    "author_email": "user-1797159834271-fozg7@test.local",
+    "is_stale": false,
+    "views_30d": 0,
+    "tags": [],
+    "review": null,
+    "mcpDraft": {
+      "clientName": "Claude",
+      "createdAt": "2026-12-13T11:03:54.609Z",
+      "createdBy": {
+        "id": "fe6425bc-94c4-4d95-887e-58693cca82fe",
+        "name": "Camille Martin"
+      },
+      "sourceArticle": null,
+      "isCorrection": false
+    }
+  },
+  {
+    "id": "34b60568-c977-454d-9782-b3528f8ed0e7",
+    "title": "Changer de forfait mobile",
+    "status": "draft",
+    "visibility": "internal",
+    "version": 1,
+    "updated_at": "2026-12-13T11:03:54.586Z",
+    "category_id": "2ca1fa11-5300-478e-b7d9-0e2701a82bec",
+    "category_name": "Facturation et paiement",
+    "author_email": "user-1797159834271-fozg7@test.local",
+    "is_stale": false,
+    "views_30d": 0,
+    "tags": [],
+    "review": null,
+    "mcpDraft": {
+      "clientName": "Claude",
+      "createdAt": "2026-12-13T11:03:54.586Z",
+      "createdBy": {
+        "id": "fe6425bc-94c4-4d95-887e-58693cca82fe",
+        "name": "Camille Martin"
+      },
+      "sourceArticle": null,
+      "isCorrection": false
+    }
+  },
+  {
+    "id": "77873401-1868-4196-b927-dba61b316bae",
+    "title": "Brouillon existant",
+    "status": "draft",
+    "visibility": "internal",
+    "version": 1,
+    "updated_at": "2026-12-13T11:03:54.306Z",
+    "category_id": null,
+    "category_name": null,
+    "author_email": null,
+    "is_stale": false,
+    "views_30d": 0,
+    "tags": [],
+    "review": null,
+    "mcpDraft": null
+  }
+]

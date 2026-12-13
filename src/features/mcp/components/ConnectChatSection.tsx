@@ -5,7 +5,7 @@ import { ConfirmDialog } from '../../../shared/components/ui/ConfirmDialog';
 import { Skeleton } from '../../../shared/components/ui/Skeleton';
 import { useToast } from '../../../shared/lib/useToast';
 import { mcpApi, type ConnectedApp } from '../api/mcpApi';
-import { CONSENT_TEXT, MCP_URL, consentProblem, formatDay } from '../lib/consent';
+import { CONSENT_TEXT, MCP_URL, connectedAppRights, consentProblem, formatDay } from '../lib/consent';
 import './ConnectChatSection.css';
 
 /**
@@ -70,7 +70,7 @@ export function ConnectChatSection() {
       <div className="account-section__header">
         <h2 id="connect-chat-title" className="account-section__title">Connecter à votre chat</h2>
         <p className="account-section__desc">
-          Interrogez votre base de connaissance depuis Claude ou Le Chat, avec votre propre compte. Votre chat ne voit que les articles publiés auxquels vous avez accès, en lecture seule.
+          Interrogez votre base de connaissance depuis Claude ou Le Chat, avec votre propre compte. Votre chat lit les articles auxquels vous avez accès et, si votre rôle le permet, crée des brouillons que vous relisez et publiez vous-même dans KnowDesk. Il ne publie jamais.
         </p>
       </div>
 
@@ -121,6 +121,7 @@ export function ConnectChatSection() {
                     Connectée le {formatDay(app.createdAt)}
                     {app.lastUsedAt && <> · dernière utilisation le {formatDay(app.lastUsedAt)}</>}
                   </span>
+                  <span className="connect-chat__app-meta">{connectedAppRights(app.scope)}</span>
                 </div>
                 <Button variant="secondary" size="sm" leftIcon={<Unplug size={16} />} onClick={() => setToDisconnect(app)}
                   aria-label={`Déconnecter ${app.clientName}`}>

@@ -19,6 +19,7 @@ const ACTION_LABEL: Record<AuditAction, string> = {
   'article.deleted':          'Article — supprimé',
   'article.restored':         'Article — restauré',
   'article.archived':         'Article — archivé',
+  'mcp.draft_created':        'Article — brouillon créé depuis un assistant IA (MCP)',
   'member.invited':           'Membre — invité',
   'member.role_changed':      'Membre — rôle modifié',
   'member.disabled':          'Membre — désactivé',

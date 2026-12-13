@@ -14,6 +14,8 @@ import { AccountPage } from '../../account/components/AccountPage';
 // Réponses réelles du back local (KnowDesk main b560180, 2026-12-02) : GET /oauth/grants avant et après la déconnexion.
 import APPS from '../fixtures/connected-apps.response.json';
 import APPS_AFTER from '../fixtures/connected-apps-after-disconnect.response.json';
+// KD-45 : une connexion d'avant (lecture seule) et une nouvelle (lecture et brouillons), réponse réelle du back local.
+import APPS_MIXED from '../fixtures/connected-apps-mixed.response.json';
 
 const APP = APPS[0];
 
@@ -47,6 +49,14 @@ describe('ConnectChatSection : « Connecter à votre chat »', () => {
     expect(await screen.findByText('Claude', { selector: '.connect-chat__app-name' })).toBeInTheDocument();
     expect(apiClient.get).toHaveBeenCalledWith('/oauth/grants');
     expect(screen.getByText(/Connectée le 2 déc\. 2026 · dernière utilisation le 2 déc\. 2026/)).toBeInTheDocument();
+  });
+
+  it('KD-45 : chaque application dit ses droits ; une connexion en lecture seule invite à reconnecter', async () => {
+    vi.mocked(apiClient.get).mockResolvedValue(APPS_MIXED as never);
+    render(<ConnectChatSection />);
+    expect(await screen.findByText('Lecture et brouillons')).toBeInTheDocument();
+    expect(screen.getByText(/^Lecture seule.: déconnectez puis reconnectez votre chat pour qu'il puisse créer des brouillons$/)).toBeInTheDocument();
+    expect(screen.getByText(/crée des brouillons que vous relisez et publiez vous-même dans KnowDesk\. Il ne publie jamais\./)).toBeInTheDocument();
   });
 
   it('Déconnecter : confirmation, puis l\'application disparaît de la liste', async () => {

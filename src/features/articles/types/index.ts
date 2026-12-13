@@ -1,4 +1,5 @@
 import type { Essentiel } from '../lib/essentiel';
+import type { McpDraftTrace } from '../lib/mcpDraft';
 export type ArticleStatus  = 'draft' | 'published' | 'archived';
 
 /** Ce qui est signalé aux relecteurs (lot 5b) ; null : relu par le chargé qualité. */
@@ -43,6 +44,8 @@ export interface Article {
   review?:     ArticleReview | null;
   /** « L'essentiel » d'un article publié (KD-49) ; null sans résumé, absent d'un back d'avant. */
   essentiel?:  Essentiel | null;
+  /** Brouillon créé par un assistant IA par le connecteur MCP (KD-45) ; null sinon, absent d'un back d'avant. */
+  mcpDraft?:   McpDraftTrace | null;
 }
 
 export interface ArticleFaq {
@@ -72,4 +75,6 @@ export interface ArticleListItem {
   /** 'internal' (défaut) ou 'public' — gouvernance visibilité chatbot. */
   visibility:   'internal' | 'public';
   review?:      ArticleReview | null;
+  /** KD-45 : brouillon créé par un assistant IA (pastille « Créé par Claude »). */
+  mcpDraft?:    McpDraftTrace | null;
 }
