@@ -35,6 +35,8 @@ import type { Category }    from '../types';
 import type { ArticleListItem } from '../../articles/types';
 import { readReview, reviewApi, type ReviewSummary } from '../../articles/api/reviewApi';
 import { ArticleStatusBadge, ReviewBadges } from '../../articles/components/ReviewMarks';
+import { McpDraftBadge } from '../../articles/components/McpDraftMarks';
+import { readMcpDraft } from '../../articles/lib/mcpDraft';
 import { OpenedNotice, ReviewBanner } from './ReviewBanner';
 import { StatusIcon } from '../../../shared/components/ui/StatusIcon';
 import { Lock, Plus } from 'lucide-react';
@@ -73,7 +75,7 @@ const SIDEBAR_DEFAULT = 220;
 interface ArticleListRow {
   id: string; title: string; status: ArticleListItem['status']; category_id: string; category_name?: string | null;
   version: number; author_email?: string | null; updated_at: string; tags?: unknown; is_stale?: boolean;
-  views_30d?: number | string | null; visibility?: string; review?: unknown;
+  views_30d?: number | string | null; visibility?: string; review?: unknown; mcpDraft?: unknown;
 }
 
 /**
@@ -102,6 +104,7 @@ async function loadArticles(categoryId: string | null, sort: SortKey): Promise<A
     viewsCount:   Number(a.views_30d ?? 0),
     visibility:   a.visibility === 'public' ? 'public' : 'internal',
     review:       readReview(a.review),
+    mcpDraft:     readMcpDraft(a.mcpDraft),
   }));
 }
 
@@ -1292,6 +1295,7 @@ function KnowledgeListView(props: KnowledgeListViewProps) {
                   <ArticleStatusBadge status={a.status} review={a.review} />
                   {a.isStale && <span className="badge badge--warning" title="Non modifié depuis plus de 6 mois"><StatusIcon tone="warning" size={14} className="badge__icon" />À réviser</span>}
                   <ReviewBadges review={a.review} />
+                  <McpDraftBadge trace={a.mcpDraft} />
                 </div>
               ),
             },
@@ -1340,6 +1344,7 @@ function KnowledgeListView(props: KnowledgeListViewProps) {
                     <ArticleStatusBadge status={a.status} review={a.review} />
                     {a.isStale && <span className="badge badge--warning"><StatusIcon tone="warning" size={14} className="badge__icon" />À réviser</span>}
                     <ReviewBadges review={a.review} />
+                    <McpDraftBadge trace={a.mcpDraft} />
                   </>
                 )}
                 onClick={() => onOpenArticle(a.id)}

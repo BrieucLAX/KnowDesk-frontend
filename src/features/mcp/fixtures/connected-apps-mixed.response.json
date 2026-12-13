@@ -1,0 +1,18 @@
+[
+  {
+    "id": "2184f9ae-0830-49ed-9435-4f6a55daaf10",
+    "clientName": "Claude",
+    "redirectHost": "claude.ai",
+    "scope": "knowledge:read",
+    "createdAt": "2026-12-13T11:03:55.096Z",
+    "lastUsedAt": null
+  },
+  {
+    "id": "89f8b7d8-9500-4e15-8a5a-3df333fcb431",
+    "clientName": "Claude",
+    "redirectHost": "claude.ai",
+    "scope": "knowledge:read drafts:write",
+    "createdAt": "2026-12-13T11:03:55.069Z",
+    "lastUsedAt": null
+  }
+]

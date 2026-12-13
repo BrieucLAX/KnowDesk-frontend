@@ -1,0 +1,39 @@
+{
+  "id": "811decf7-1629-4dfe-8f4d-861d0bffa0be",
+  "org_id": "4b8210ec-9582-485d-89fd-628f660496a0",
+  "category_id": "2ca1fa11-5300-478e-b7d9-0e2701a82bec",
+  "title": "Comment obtenir un duplicata de facture ?",
+  "content": {
+    "html": "<p>Le duplicata est <strong>gratuit</strong> depuis le 1er décembre.</p>"
+  },
+  "status": "draft",
+  "version": 1,
+  "author_id": "96488b20-44b3-45b5-962f-fa37da6e1b2e",
+  "search_vec": "'comment':1 'duplicat':4 'factur':6 'obten':2",
+  "updated_at": "2026-12-13T11:03:54.666Z",
+  "deleted_at": null,
+  "visibility": "internal",
+  "ai_quality": null,
+  "ai_quality_checked_at": null,
+  "ai_quality_version": null,
+  "ai_quality_dismissed": {},
+  "author_email": "user-1797159834275-e6f0f@test.local",
+  "category_name": "Facturation et paiement",
+  "tags": [],
+  "review": null,
+  "mcpDraft": {
+    "clientName": "Claude",
+    "createdAt": "2026-12-13T11:03:54.666Z",
+    "createdBy": {
+      "id": "96488b20-44b3-45b5-962f-fa37da6e1b2e",
+      "name": null
+    },
+    "sourceArticle": {
+      "id": "a2918c75-32cd-446d-85cd-fea3dbb1b47b",
+      "title": "Comment obtenir un duplicata de facture ?",
+      "status": "published"
+    },
+    "isCorrection": true
+  },
+  "essentiel": null
+}

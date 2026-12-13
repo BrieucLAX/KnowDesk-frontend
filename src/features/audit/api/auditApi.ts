@@ -13,7 +13,8 @@ export type AuditAction =
   | 'learning.path.created' | 'learning.path.updated' | 'learning.path.deleted'
   | 'learning.module.created' | 'learning.module.updated' | 'learning.module.deleted'
   | 'learning.assigned' | 'learning.unassigned'
-  | 'superadmin.impersonate.start' | 'superadmin.impersonate.stop';
+  | 'superadmin.impersonate.start' | 'superadmin.impersonate.stop'
+  | 'mcp.draft_created';
 
 export interface AuditLogItem {
   id:         string;
