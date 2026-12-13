@@ -32,6 +32,12 @@ describe('Politique de confidentialité', () => {
       'signalements et notifications, tant que votre organisation est cliente']) expect(t).toContain(part);
   });
 
+  it('« L\'essentiel » : le texte des articles publiés part chez Mistral AI pour leur résumé (KD-49)', () => {
+    const t = text();
+    for (const part of ['son texte, partie réservée aux conseillers comprise, est envoyé à Mistral AI pour rédiger son résumé de 3 phrases au plus',
+      'ni le titre, ni le nom de votre organisation', 'résumé des articles publiés']) expect(t).toContain(part);
+  });
+
   it('sections numérotées de 1 à 11, renvois à jour', () => {
     const titles = [...render(<PrivacyPage />).container.querySelectorAll('h2')].map(h => h.textContent!);
     expect(titles.map(h => Number(h.split('.')[0]))).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);

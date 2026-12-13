@@ -1,0 +1,19 @@
+/* « L'essentiel » en haut d'un article publié (KD-49). La prune ne vient que de KnowDeskBlock (Origin). */
+.essentiel {
+  display: flex; flex-direction: column; gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+.essentiel--reviewed,
+.essentiel--empty,
+.essentiel--edit {
+  padding: 12px var(--space-4); border-radius: var(--radius-md);
+  background: var(--surface); border: 1px solid var(--line);
+}
+.essentiel--to-review { border-color: var(--warning); }
+.essentiel__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.essentiel__title { margin: 0; font-size: 15px; line-height: 22px; font-weight: 600; color: var(--ink); }
+.essentiel__text { margin: 0; font-size: 15px; line-height: 24px; color: var(--ink); }
+.essentiel__note { margin: 0; font-size: 13px; line-height: 20px; color: var(--ink-muted); }
+.essentiel__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.essentiel__input { width: 100%; resize: vertical; }
+.essentiel__count--over { color: var(--danger); font-weight: 600; }
