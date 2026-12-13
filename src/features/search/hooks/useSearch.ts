@@ -32,8 +32,11 @@ const DEBOUNCE_MS = 200;
 function recordSearch(search: FinishedSearch, closing: boolean): void {
   if (!hasModule(useAuthStore.getState().session?.organization, 'search_insights')) return;
   const body = { source: 'web', ...search };
-  (closing ? apiClient.postKeepalive(`/search-insights/searches`, body) : apiClient.post(`/search-insights/searches`, body))
-    .catch(() => { /* une recherche non comptée ne gêne jamais la recherche */ });
+  // Une recherche non comptée ne gêne jamais la recherche.
+  try {
+    (closing ? apiClient.postKeepalive(`/search-insights/searches`, body) : apiClient.post(`/search-insights/searches`, body))
+      .catch(() => {});
+  } catch { /* idem */ }
 }
 
 interface UseSearchOptions {
