@@ -53,9 +53,33 @@ export function PrivacyPage() {
             e-mail, pour reconnaître votre compte KnowDesk. Nous ne recevons ni
             votre mot de passe, ni l'accès à vos e-mails, contacts ou fichiers.
           </li>
-          <li><strong>Données d'usage</strong> : recherches effectuées (avec leur texte), articles consultés, votes positifs ou négatifs sur les FAQ, ouvertures de l'application.</li>
+          <li><strong>Données d'usage</strong> : articles consultés, votes positifs ou négatifs sur les FAQ et sur les réponses de l'IA (sans le texte de la question), ouvertures de l'application. Le texte de vos recherches n'est jamais enregistré avec votre compte : voir « Recherches » ci-dessous.</li>
           <li><strong>Données techniques</strong> : adresse IP, navigateur et système d'exploitation. L'adresse IP sert à la limitation du nombre de requêtes et à la sécurité ; elle est enregistrée, avec le navigateur, dans le journal d'audit des actions sensibles, conservé 365 jours.</li>
         </ul>
+        <p>
+          <strong>Recherches (application web, extension et réponse de l'IA).</strong>{' '}
+          Pour aider votre organisation à compléter sa base, KnowDesk compte les
+          recherches faites dans l'application web et dans l'extension, et les
+          questions posées à la réponse de l'IA. Ce sont des compteurs anonymes :
+          pour chaque jour, chaque source et chaque recherche, le nombre de
+          recherches, le nombre de recherches sans résultat (pour la réponse de
+          l'IA : sans réponse sûre) et le nombre de recherches sans article
+          ouvert. Ni votre compte, ni votre nom, ni l'heure, ni votre adresse IP
+          ne sont enregistrés avec ces compteurs : ils ne permettent pas de savoir
+          qui a cherché quoi. Avant l'enregistrement, la recherche est mise en
+          minuscules, et les adresses e-mail, numéros de téléphone, IBAN, numéros
+          de carte bancaire et de sécurité sociale qu'elle contient sont masqués ;
+          les noms et les adresses postales ne le sont pas : évitez d'en taper.
+          Une recherche n'est comptée qu'une fois terminée, jamais lettre par
+          lettre. Ces compteurs sont conservés 90 jours, puis effacés
+          automatiquement. Seuls les administrateurs et les responsables de votre
+          organisation les consultent, dans l'application ou depuis un assistant
+          IA qu'ils ont eux-mêmes relié à KnowDesk (les recherches listées sont
+          alors transmises à cet assistant) ; une recherche n'y apparaît qu'à
+          partir de 2 occurrences sur la période choisie. Ils servent à repérer
+          les sujets que votre base ne couvre pas ou qui sont difficiles à
+          trouver.
+        </p>
       </section>
 
       <section className="privacy-page__section">
@@ -70,13 +94,9 @@ export function PrivacyPage() {
         <p>Ce que nous enregistrons :</p>
         <ul>
           <li>
-            <strong>Recherches sans résultat ou sans clic</strong> : leur texte,
-            le nombre de résultats, la date et votre compte. Les adresses
-            e-mail et les numéros de téléphone sont masqués avant
-            l'enregistrement. Ces recherches sont conservées 90 jours et
-            visibles des administrateurs et des responsables de votre
-            organisation. Elles servent à compléter la base. Le texte des autres
-            recherches faites dans l'extension n'est pas enregistré.
+            <strong>Recherches</strong> : comptées sans lien avec votre compte,
+            comme dans l'application web (section 2, « Recherches »). Le texte de
+            vos recherches n'est jamais enregistré avec votre compte.
           </li>
           <li>
             <strong>Consultations d'articles et de FAQ</strong> : le contenu
@@ -278,7 +298,7 @@ export function PrivacyPage() {
         <ul>
           <li><strong>Fournir le service</strong> (connexion, création, consultation, recherche, IA, analyse des documents déposés) : exécution du contrat.</li>
           <li><strong>Envoyer les e-mails du service</strong> (invitation, vérification de l'adresse e-mail, réinitialisation du mot de passe, fin d'une analyse, commentaires de relecture, nombre de signalements de la veille) : exécution du contrat.</li>
-          <li><strong>Améliorer la base de votre organisation</strong> (repérer les recherches qui n'aboutissent pas et les articles consultés, traiter les signalements) : intérêt légitime.</li>
+          <li><strong>Améliorer la base de votre organisation</strong> (compter de façon anonyme les recherches qui n'aboutissent pas, repérer les articles consultés, traiter les signalements) : intérêt légitime.</li>
           <li><strong>Assurer la sécurité</strong> (limitation du nombre de requêtes, journal d'audit des actions sensibles, suivi des erreurs) : intérêt légitime.</li>
           <li><strong>Facturer</strong>, si une facturation s'applique : obligation légale.</li>
         </ul>
@@ -328,6 +348,7 @@ export function PrivacyPage() {
           <li>Modifier vos données (page « Mon compte »).</li>
           <li>Demander la suppression de votre compte et des données associées, par e-mail à brieuc@knowdesk.fr.</li>
           <li>Exporter vos données dans un format réutilisable (sur demande à brieuc@knowdesk.fr).</li>
+          <li>Les compteurs de recherches ne sont rattachés à aucun compte : ils ne peuvent être ni consultés ni effacés au nom d'une personne, et disparaissent au bout de 90 jours.</li>
           <li>Désinstaller l'extension à tout moment : plus rien n'est alors enregistré depuis l'extension, et les données déjà enregistrées sont effacées au bout de 90 jours, sauf vos signalements (section 5).</li>
         </ul>
         <p>
@@ -339,7 +360,8 @@ export function PrivacyPage() {
         <h2>10. Conservation des données</h2>
         <ul>
           <li><strong>Compte utilisateur</strong> : conservé tant que le compte est actif.</li>
-          <li><strong>Données d'usage</strong> (recherches, consultations, événements de l'application web et de l'extension) : 90 jours, suppression automatique.</li>
+          <li><strong>Données d'usage</strong> (consultations, votes, événements de l'application web et de l'extension) : 90 jours, suppression automatique.</li>
+          <li><strong>Compteurs anonymes des recherches</strong> : 90 jours, suppression automatique.</li>
           <li><strong>Documents déposés et bases importées</strong> : voir la section 4.</li>
           <li><strong>Signalements</strong> : tant que votre organisation est cliente.</li>
           <li><strong>Journal d'audit</strong> (dont l'adresse IP et le navigateur) : 365 jours, suppression automatique.</li>

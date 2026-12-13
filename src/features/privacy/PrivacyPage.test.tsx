@@ -11,10 +11,21 @@ describe('Politique de confidentialité', () => {
 
   it('dit ce que l\'extension garde, combien de temps et pour qui', () => {
     const t = text();
-    for (const part of ['Chrome et Edge', 'Recherches sans résultat ou sans clic', 'sont masqués avant l\'enregistrement', 'conservées 90 jours et visibles des administrateurs et des responsables', 'Consultations d\'articles', 'refresh_token', 'envoyés à Mistral AI', 'société en cours de création', 'son sous-traitant au sens du RGPD', 'clauses contractuelles types', 'gardés chiffrés pendant l\'import, puis effacés',
+    for (const part of ['Chrome et Edge', 'Consultations d\'articles', 'refresh_token', 'envoyés à Mistral AI', 'société en cours de création', 'son sous-traitant au sens du RGPD', 'clauses contractuelles types', 'gardés chiffrés pendant l\'import, puis effacés',
       '30 jours après la validation ou la publication de votre base, et au plus tard 90 jours après la dernière analyse', 'effacé dès la fin de l\'import',
       'Railway, Cloudflare, Vercel, Resend, Sentry, Google et Microsoft sont des sociétés américaines', 'stockés dans l\'Union européenne (Allemagne)',
       'rien tant que vous ne cliquez pas', 'le numéro de la dernière version, sans vous identifier', 'Nous enregistrons seulement l\'identifiant et l\'adresse e-mail', 'hébergées dans l\'Union européenne']) expect(t).toContain(part);
+  });
+
+  it('recherches (KD-47) : compteurs anonymes, sans lien avec le compte, sources, 90 jours, qui les lit, finalité', () => {
+    const t = text();
+    for (const part of ['Recherches (application web, extension et réponse de l\'IA).', 'Ce sont des compteurs anonymes',
+      'Ni votre compte, ni votre nom, ni l\'heure, ni votre adresse IP ne sont enregistrés avec ces compteurs',
+      'les adresses e-mail, numéros de téléphone, IBAN, numéros de carte bancaire et de sécurité sociale qu\'elle contient sont masqués',
+      'Ces compteurs sont conservés 90 jours, puis effacés automatiquement', 'Seuls les administrateurs et les responsables de votre organisation les consultent',
+      'à partir de 2 occurrences', 'repérer les sujets que votre base ne couvre pas', 'Compteurs anonymes des recherches : 90 jours',
+      'Le texte de vos recherches n\'est jamais enregistré avec votre compte']) expect(t).toContain(part);
+    expect(t).not.toMatch(/recherches effectuées \(avec leur texte\)|Recherches sans résultat ou sans clic|search_queries/);
   });
 
   it('signalements : ce qui est gardé, qui les voit, combien de temps, et l\'e-mail quotidien', () => {
