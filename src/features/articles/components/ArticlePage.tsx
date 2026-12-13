@@ -24,6 +24,7 @@ import { reviewApi } from '../api/reviewApi';
 import { ArticleStatusBadge, ReviewState } from './ReviewMarks';
 import { ArticleComments } from './ArticleComments';
 import { ReportDialog } from '../../reports/components/ReportDialog';
+import { ArticleEssentiel } from './ArticleEssentiel';
 
 interface ArticlePageProps {
   articleId: string;
@@ -195,6 +196,10 @@ if (state.status === 'error') {
           </InternalCard>
         )}
         <ReviewState review={article.review} />
+        {/* KD-49 : « L'essentiel », en haut de l'article publié. */}
+        {article.status === 'published' && draft === null && (
+          <ArticleEssentiel articleId={article.id} essentiel={article.essentiel ?? null} canEdit={isAdmin} />
+        )}
         {isOlderThan(article.updatedAt, 90) && !article.review?.inReview && (
           <Alert tone="warning" role="note" className="article-page__stale-warning">
             Cet article n'a pas été mis à jour depuis plus de 90 jours. Vérifiez les informations avant de les communiquer.

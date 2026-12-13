@@ -1,3 +1,4 @@
+import type { Essentiel } from '../lib/essentiel';
 export type ArticleStatus  = 'draft' | 'published' | 'archived';
 
 /** Ce qui est signalé aux relecteurs (lot 5b) ; null : relu par le chargé qualité. */
@@ -40,6 +41,8 @@ export interface Article {
   /** 'internal' : réservé à l'équipe (carte « Interne · réservé aux agents ») ; absent d'une réponse ancienne. */
   visibility?: 'internal' | 'public';
   review?:     ArticleReview | null;
+  /** « L'essentiel » d'un article publié (KD-49) ; null sans résumé, absent d'un back d'avant. */
+  essentiel?:  Essentiel | null;
 }
 
 export interface ArticleFaq {

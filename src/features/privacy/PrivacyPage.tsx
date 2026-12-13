@@ -14,7 +14,7 @@ export function PrivacyPage() {
       <header className="privacy-page__header">
         <h1 className="privacy-page__title">Politique de confidentialité</h1>
         <p className="privacy-page__subtitle">
-          Dernière mise à jour : 12 décembre 2026
+          Dernière mise à jour : 13 décembre 2026
         </p>
       </header>
 
@@ -262,6 +262,15 @@ export function PrivacyPage() {
           recherche et des extraits de votre base sont envoyés à Mistral AI pour
           rédiger la réponse, depuis l'application web comme depuis l'extension.
         </p>
+        <p>
+          <strong>Résumé des articles (« L'essentiel »)</strong> : à chaque
+          publication d'un article, son texte, partie réservée aux conseillers
+          comprise, est envoyé à Mistral AI pour rédiger son résumé de 3 phrases
+          au plus. Rien d'autre n'est envoyé : ni le titre, ni le nom de votre
+          organisation, ni aucune donnée sur les personnes. Le résumé est gardé
+          avec l'article, tant que l'article existe ; administrateurs et
+          responsables peuvent le modifier ou le retirer.
+        </p>
       </section>
 
       <section className="privacy-page__section">
@@ -284,7 +293,7 @@ export function PrivacyPage() {
         <ul>
           <li><strong>Railway</strong> (hébergement de l'application, de la base PostgreSQL et de Redis) — région Union européenne.</li>
           <li><strong>Cloudflare R2</strong> (stockage des fichiers) — juridiction Union européenne.</li>
-          <li><strong>Mistral AI</strong> (réponses de l'IA, contrôle de la qualité des articles, lecture des documents importés) — traitement dans l'Union européenne.</li>
+          <li><strong>Mistral AI</strong> (réponses de l'IA, résumé des articles publiés, contrôle de la qualité des articles, lecture des documents importés) — traitement dans l'Union européenne.</li>
           <li><strong>Meilisearch</strong> (indexation de la recherche), auto-hébergé sur Railway avec l'application.</li>
           <li><strong>Vercel</strong> (hébergement de l'interface web).</li>
           <li><strong>Resend</strong> (envoi d'e-mails transactionnels).</li>
