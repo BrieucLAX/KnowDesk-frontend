@@ -54,8 +54,8 @@ export const JOURNEY_3_BEHIND_MODULE = false;
  * Modules dérivés (séquence 1 du masquage, 2026-11-15), donnés par le back à toute organisation
  * qui a le module source, sauf s'ils sont dans la liste globale `DISABLED_MODULES` :
  * `kbscore` (score de la base, depuis `knowledge`), `analytics_collect` (collecte des vues, depuis
- * `analytics`), `audit` (écran du journal, depuis `settings`), `search_insights` (KD-47 : collecte
- * anonyme des recherches et écran « Recherches », depuis `knowledge`, indépendant d'`analytics`).
+ * `analytics`), `audit` (écran du journal, depuis `settings`), `search_insights` (KD-47 : compteurs
+ * des recherches, rattachés à aucune personne, et écran « Recherches », depuis `knowledge`, indépendant d'`analytics`).
  */
 export const DERIVED_MODULES = {
   kbscore:           'knowledge',

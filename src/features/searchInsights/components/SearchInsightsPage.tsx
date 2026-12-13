@@ -21,8 +21,8 @@ interface SearchInsightsPageProps {
 }
 
 /**
- * KD-47 « Recherches » : ce que l'équipe cherche sans le trouver, lu dans les compteurs anonymes du
- * back (jamais une personne). Administrateurs et responsables (`MANAGER_SCREENS`), module
+ * KD-47 « Recherches » : ce que l'équipe cherche sans le trouver, lu dans les compteurs du back, rattachés
+ * à aucune personne. Administrateurs et responsables (`MANAGER_SCREENS`), module
  * `search_insights`. Le reste de l'écran Analyse reste masqué.
  */
 export function SearchInsightsPage({ onCreateFaq }: SearchInsightsPageProps) {
@@ -70,7 +70,7 @@ export function SearchInsightsPage({ onCreateFaq }: SearchInsightsPageProps) {
       </div>
 
       <p className="search-insights__note">
-        Recherches comptées sans le nom de la personne qui cherche, gardées 90 jours. Une recherche
+        Recherches comptées sans être rattachées à une personne ni à un compte, gardées 90 jours. Une recherche
         n'apparaît qu'à partir de 2 occurrences sur la période.
         {ia && ' « Réponse IA » : les questions posées à la réponse IA, depuis l\'app web et l\'extension.'}
       </p>

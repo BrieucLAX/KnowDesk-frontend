@@ -32,7 +32,7 @@ const MIN_QUERY   = 3;
  * - Debounce 600ms après la dernière frappe avant l'appel.
  * - AbortController : la requête en vol est tuée si la query change.
  * - KD-47 : plus aucun événement avec la question ; la fin de la réponse est jointe à la recherche
- *   terminée par `SearchBar` (collecte anonyme).
+ *   terminée par `SearchBar` (compteurs rattachés à aucune personne).
  */
 export function useAiAnswer(query: string, enabled: boolean): AiState {
   const [state, setState] = useState<AiState>(INITIAL);

@@ -536,7 +536,7 @@ Sous la réponse, vous pouvez voter :
 
 **Pourquoi c'est important** : votre vote remonte aux administrateurs, qui voient le Score helpful de chaque FAQ. Une FAQ souvent jugée inutile sera retravaillée. Une FAQ souvent jugée utile sera conservée, et pourra être publiée plus tard.
 
-> 💡 **Astuce** : Si vous cherchez souvent une question qui n'a pas de FAQ, [[if search_insights]]vos recherches sont comptées automatiquement, sans votre nom : les administrateurs verront une suggestion sur la page Recherches. Vous pouvez aussi leur en parler directement.[[else]]parlez-en à vos administrateurs.[[/if]]
+> 💡 **Astuce** : Si vous cherchez souvent une question qui n'a pas de FAQ, [[if search_insights]]vos recherches sont comptées automatiquement, sans être rattachées à votre compte : les administrateurs verront une suggestion sur la page Recherches. Vous pouvez aussi leur en parler directement.[[else]]parlez-en à vos administrateurs.[[/if]]
 
 **Si la FAQ ne suffit pas :**
 
@@ -669,7 +669,7 @@ Chaque groupe indique son nombre de résultats. Un groupe sans résultat est mas
 - Au clavier : \`Échap\`.
 - À la souris : cliquez n'importe où en dehors de la barre. La liste se ferme mais votre recherche est conservée ; cliquez dans le champ pour la rouvrir.
 
-> 💡 **Astuce** : Si une recherche fréquente ne donne rien, signalez-le : c'est un sujet à couvrir.[[if search_insights]] Les administrateurs et les managers retrouvent ces recherches, comptées sans le nom de la personne qui cherche, sur la page **Recherches**, dans la carte **Recherches sans résultat**, et elles alimentent les suggestions de FAQ.[[/if]]
+> 💡 **Astuce** : Si une recherche fréquente ne donne rien, signalez-le : c'est un sujet à couvrir.[[if search_insights]] Les administrateurs et les managers retrouvent ces recherches, comptées sans être rattachées à une personne, sur la page **Recherches**, dans la carte **Recherches sans résultat**, et elles alimentent les suggestions de FAQ.[[/if]]
         `.trim(),
       },
       {
@@ -700,7 +700,7 @@ Une icône apparaît alors dans la barre pour indiquer que l'IA est active. Elle
 **Quand l'IA répond *« Je n'ai pas la réponse précise dans la base. »***
 C'est voulu. L'IA **n'invente jamais** d'information : si la réponse ne figure pas dans vos articles, elle le dit et affiche tout de même les articles les plus proches. En service client, mieux vaut un doute qu'une information fausse.
 
-Si ce message apparaît souvent sur des questions légitimes, signalez-le à un administrateur.[[if search_insights]] Les questions sans réponse sont comptées, sans le nom de la personne qui les pose, et visibles des administrateurs et des managers sur la page **Recherches** (source « Réponse IA ») : elles aident à repérer les contenus manquants.[[/if]]
+Si ce message apparaît souvent sur des questions légitimes, signalez-le à un administrateur.[[if search_insights]] Les questions sans réponse sont comptées, sans être rattachées à la personne qui les pose, et visibles des administrateurs et des managers sur la page **Recherches** (source « Réponse IA ») : elles aident à repérer les contenus manquants.[[/if]]
 
 **Votre avis compte**
 À la fin de chaque réponse, deux boutons pouce vous permettent de dire si elle a été utile.[[if analytics]] Ces votes alimentent les statistiques de qualité visibles par les administrateurs.[[/if]]
@@ -1060,7 +1060,7 @@ Chaque résultat porte un badge :
 **Le bon réflexe : commencez par les FAQ**
 Si une FAQ répond à votre question, vous gagnez du temps par rapport à la lecture d'un article. Votez avec les pouces sous la réponse pour aider les administrateurs à suivre la qualité.
 
-> 💡 **Astuce** : Si une recherche fréquente ne donne rien, [[if search_insights]]sachez qu'elle est comptée automatiquement, sans votre nom. À partir de 2 recherches identiques sur la période, les administrateurs voient une suggestion sur la page Recherches et peuvent créer la FAQ manquante en 2 minutes.[[else]]signalez-le à un administrateur : c'est un sujet à couvrir.[[/if]]
+> 💡 **Astuce** : Si une recherche fréquente ne donne rien, [[if search_insights]]sachez qu'elle est comptée automatiquement, sans être rattachée à votre compte. À partir de 2 recherches identiques sur la période, les administrateurs voient une suggestion sur la page Recherches et peuvent créer la FAQ manquante en 2 minutes.[[else]]signalez-le à un administrateur : c'est un sujet à couvrir.[[/if]]
         `.trim(),
       },
       {
@@ -1220,7 +1220,7 @@ La meilleure base de connaissance répond aux **vraies** questions des conseille
 **Réservé aux administrateurs et aux managers.** Ouvrez la page **Recherches** du menu de gauche.
 
 **Ce qui est compté**
-KnowDesk compte les recherches faites dans l'application web, dans l'extension et les questions posées à la Réponse IA. Ces compteurs sont **anonymes** : ni le nom de la personne qui cherche, ni l'heure ne sont gardés. Les adresses e-mail et les numéros de téléphone tapés dans une recherche sont masqués. Une recherche n'est comptée qu'une fois, quand elle est terminée, jamais à chaque lettre tapée. Les compteurs sont effacés au bout de 90 jours.
+KnowDesk compte les recherches faites dans l'application web, dans l'extension et les questions posées à la Réponse IA. Ces compteurs ne sont rattachés à aucune personne : ni le nom ou le compte de la personne qui cherche, ni l'heure ne sont gardés. Les adresses e-mail et les numéros de téléphone tapés dans une recherche sont masqués. Une recherche n'est comptée qu'une fois, quand elle est terminée, jamais à chaque lettre tapée. Les compteurs sont effacés au bout de 90 jours.
 
 **Les cartes de la page**
 - **Recherches sans résultat** : rien n'a été trouvé. Chaque ligne est un **sujet à couvrir**.

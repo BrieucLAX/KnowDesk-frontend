@@ -17,15 +17,15 @@ describe('Politique de confidentialité', () => {
       'rien tant que vous ne cliquez pas', 'le numéro de la dernière version, sans vous identifier', 'Nous enregistrons seulement l\'identifiant et l\'adresse e-mail', 'hébergées dans l\'Union européenne']) expect(t).toContain(part);
   });
 
-  it('recherches (KD-47) : compteurs anonymes, sans lien avec le compte, sources, 90 jours, qui les lit, finalité', () => {
+  it('recherches (KD-47) : compteurs rattachés à aucune personne, sans promesse d\'anonymat, sources, 90 jours, qui les lit, finalité', () => {
     const t = text();
-    for (const part of ['Recherches (application web, extension et réponse de l\'IA).', 'Ce sont des compteurs anonymes',
+    for (const part of ['Recherches (application web, extension et réponse de l\'IA).', 'Ce sont des compteurs qui ne sont rattachés à aucune personne', 'ils ne sont rattachés à aucun compte', 'compter, sans les rattacher à un compte, les recherches qui n\'aboutissent pas',
       'Ni votre compte, ni votre nom, ni l\'heure, ni votre adresse IP ne sont enregistrés avec ces compteurs',
       'les adresses e-mail, numéros de téléphone, IBAN, numéros de carte bancaire et de sécurité sociale qu\'elle contient sont masqués',
       'Ces compteurs sont conservés 90 jours, puis effacés automatiquement', 'Seuls les administrateurs et les responsables de votre organisation les consultent',
-      'à partir de 2 occurrences', 'repérer les sujets que votre base ne couvre pas', 'Compteurs anonymes des recherches : 90 jours',
+      'à partir de 2 occurrences', 'repérer les sujets que votre base ne couvre pas', 'Compteurs des recherches : 90 jours',
       'Le texte de vos recherches n\'est jamais enregistré avec votre compte']) expect(t).toContain(part);
-    expect(t).not.toMatch(/recherches effectuées \(avec leur texte\)|Recherches sans résultat ou sans clic|search_queries/);
+    expect(t).not.toMatch(/recherches effectuées \(avec leur texte\)|Recherches sans résultat ou sans clic|search_queries|anonym|qui a cherché quoi/i);
   });
 
   it('signalements : ce qui est gardé, qui les voit, combien de temps, et l\'e-mail quotidien', () => {

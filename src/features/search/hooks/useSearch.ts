@@ -26,7 +26,7 @@ const INITIAL: SearchState = { query: '', results: [], status: 'idle' };
 const DEBOUNCE_MS = 200;
 
 /**
- * KD-47 : une recherche terminée part vers la collecte anonyme (`/search-insights/searches`), sans
+ * KD-47 : une recherche terminée part vers les compteurs de recherches (`/search-insights/searches`), sans
  * identifiant de personne, seulement avec le module `search_insights`. Jamais une par frappe.
  */
 function recordSearch(search: FinishedSearch, closing: boolean): void {

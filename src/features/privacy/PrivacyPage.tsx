@@ -60,13 +60,13 @@ export function PrivacyPage() {
           <strong>Recherches (application web, extension et réponse de l'IA).</strong>{' '}
           Pour aider votre organisation à compléter sa base, KnowDesk compte les
           recherches faites dans l'application web et dans l'extension, et les
-          questions posées à la réponse de l'IA. Ce sont des compteurs anonymes :
-          pour chaque jour, chaque source et chaque recherche, le nombre de
+          questions posées à la réponse de l'IA. Ce sont des compteurs qui ne sont
+          rattachés à aucune personne : pour chaque jour, chaque source et chaque recherche, le nombre de
           recherches, le nombre de recherches sans résultat (pour la réponse de
           l'IA : sans réponse sûre) et le nombre de recherches sans article
           ouvert. Ni votre compte, ni votre nom, ni l'heure, ni votre adresse IP
-          ne sont enregistrés avec ces compteurs : ils ne permettent pas de savoir
-          qui a cherché quoi. Avant l'enregistrement, la recherche est mise en
+          ne sont enregistrés avec ces compteurs : ils ne sont rattachés à aucun
+          compte. Avant l'enregistrement, la recherche est mise en
           minuscules, et les adresses e-mail, numéros de téléphone, IBAN, numéros
           de carte bancaire et de sécurité sociale qu'elle contient sont masqués ;
           les noms et les adresses postales ne le sont pas : évitez d'en taper.
@@ -298,7 +298,7 @@ export function PrivacyPage() {
         <ul>
           <li><strong>Fournir le service</strong> (connexion, création, consultation, recherche, IA, analyse des documents déposés) : exécution du contrat.</li>
           <li><strong>Envoyer les e-mails du service</strong> (invitation, vérification de l'adresse e-mail, réinitialisation du mot de passe, fin d'une analyse, commentaires de relecture, nombre de signalements de la veille) : exécution du contrat.</li>
-          <li><strong>Améliorer la base de votre organisation</strong> (compter de façon anonyme les recherches qui n'aboutissent pas, repérer les articles consultés, traiter les signalements) : intérêt légitime.</li>
+          <li><strong>Améliorer la base de votre organisation</strong> (compter, sans les rattacher à un compte, les recherches qui n'aboutissent pas, repérer les articles consultés, traiter les signalements) : intérêt légitime.</li>
           <li><strong>Assurer la sécurité</strong> (limitation du nombre de requêtes, journal d'audit des actions sensibles, suivi des erreurs) : intérêt légitime.</li>
           <li><strong>Facturer</strong>, si une facturation s'applique : obligation légale.</li>
         </ul>
@@ -361,7 +361,7 @@ export function PrivacyPage() {
         <ul>
           <li><strong>Compte utilisateur</strong> : conservé tant que le compte est actif.</li>
           <li><strong>Données d'usage</strong> (consultations, votes, événements de l'application web et de l'extension) : 90 jours, suppression automatique.</li>
-          <li><strong>Compteurs anonymes des recherches</strong> : 90 jours, suppression automatique.</li>
+          <li><strong>Compteurs des recherches</strong> : 90 jours, suppression automatique.</li>
           <li><strong>Documents déposés et bases importées</strong> : voir la section 4.</li>
           <li><strong>Signalements</strong> : tant que votre organisation est cliente.</li>
           <li><strong>Journal d'audit</strong> (dont l'adresse IP et le navigateur) : 365 jours, suppression automatique.</li>

@@ -50,7 +50,7 @@ describe('KD-47 : écran « Recherches »', () => {
     expect(screen.getByRole('region', { name: 'Recherches les plus fréquentes' })).toBeInTheDocument();
     expect(screen.getByText(/16 recherches sur 30 jours · 7 sans résultat · 4 sans article ouvert/)).toBeInTheDocument();
     expect(document.body.textContent).not.toContain('vue une fois');
-    expect(document.body.textContent).toMatch(/sans le nom de la personne qui cherche, gardées 90 jours/);
+    expect(document.body.textContent).toMatch(/sans être rattachées à une personne ni à un compte, gardées 90 jours/);
 
     const banner = screen.getByRole('region', { name: 'FAQ à créer' });
     expect(within(banner).getByText('« résiliation box »')).toBeInTheDocument();

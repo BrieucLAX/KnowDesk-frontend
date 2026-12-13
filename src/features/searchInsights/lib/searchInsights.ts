@@ -1,7 +1,7 @@
 import { apiClient } from '../../../shared/lib/apiClient';
 
 /**
- * KD-47 « Recherches » : lecture des compteurs anonymes du back (`GET /search-insights`, `docs/recherches.md`
+ * KD-47 « Recherches » : lecture des compteurs du back, rattachés à aucune personne (`GET /search-insights`, `docs/recherches.md`
  * du back). Rien n'est calculé ici : seuil, périodes, listes et totaux viennent du back.
  */
 
