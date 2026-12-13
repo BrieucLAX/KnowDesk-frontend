@@ -1,0 +1,65 @@
+{
+  "data": {
+    "period": {
+      "from": "2026-11-14",
+      "to": "2026-12-13",
+      "days": 30
+    },
+    "source": "all",
+    "minOccurrences": 2,
+    "totals": {
+      "searches": 16,
+      "noResult": 7,
+      "noOpen": 4
+    },
+    "top": [
+      {
+        "query": "carte grise",
+        "searches": 6,
+        "noResult": 0,
+        "noOpen": 3,
+        "lastDay": "2026-12-13"
+      },
+      {
+        "query": "résiliation box",
+        "searches": 6,
+        "noResult": 4,
+        "noOpen": 0,
+        "lastDay": "2026-12-13"
+      },
+      {
+        "query": "frais de port belgique",
+        "searches": 3,
+        "noResult": 2,
+        "noOpen": 1,
+        "lastDay": "2026-12-11"
+      }
+    ],
+    "noResult": [
+      {
+        "query": "résiliation box",
+        "searches": 6,
+        "noResult": 4,
+        "noOpen": 0,
+        "lastDay": "2026-12-13"
+      },
+      {
+        "query": "frais de port belgique",
+        "searches": 3,
+        "noResult": 2,
+        "noOpen": 1,
+        "lastDay": "2026-12-11"
+      }
+    ],
+    "noOpen": [
+      {
+        "query": "carte grise",
+        "searches": 6,
+        "noResult": 0,
+        "noOpen": 3,
+        "lastDay": "2026-12-13"
+      }
+    ]
+  },
+  "error": null
+}

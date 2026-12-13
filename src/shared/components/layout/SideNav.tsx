@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import {
   Bell, BookOpen, ChartColumn, CircleHelp, FileSearch, GraduationCap, House,
   LifeBuoy, Flag, ListOrdered, LogOut, MessageCircle, Radar, Settings, Users,
+  SearchX,
 } from 'lucide-react';
 import { cn } from '../../lib/cn';
 import { computeInitials } from '../../lib/initials';
@@ -13,7 +14,7 @@ import { NotificationPanel } from '../../../features/notifications/components/No
 // .sidenav__badge est défini dans notifications.css (couplage badge ↔ feature notif)
 import '../../../features/notifications/notifications.css';
 
-export type NavRoute = 'dashboard' | 'search' | 'knowledge' | 'faqs' | 'trees' | 'learning' | 'team' | 'analytics' | 'chats' | 'brand-monitoring' | 'settings' | 'account' | 'onboarding' | 'reports';
+export type NavRoute = 'dashboard' | 'search' | 'knowledge' | 'faqs' | 'trees' | 'learning' | 'team' | 'analytics' | 'chats' | 'brand-monitoring' | 'settings' | 'account' | 'onboarding' | 'reports' | 'searches';
 
 interface NavItem {
   id:        NavRoute;
@@ -44,6 +45,7 @@ const NAV_ITEMS: NavItem[] = [
   { id: 'trees',     label: 'Processus', href: '/trees',      icon: <ListOrdered size={20} />, module: 'trees' },
   { id: 'learning',  label: 'Formations', href: '/learning',   icon: <GraduationCap size={20} />, module: 'learning' },
   { id: 'reports',   label: 'Signalements', href: '/reports',   icon: <Flag size={20} />, adminOnly: true, module: 'knowledge' },
+  { id: 'searches',  label: 'Recherches',   href: '/searches',   icon: <SearchX size={20} />, adminOnly: true, module: 'search_insights' },
   { id: 'analytics', label: 'Analyse',       href: '/analytics',  icon: <ChartColumn size={20} />, adminOnly: true, module: 'analytics' },
   { id: 'chats',     label: 'Conversations', href: '/chats',      icon: <MessageCircle size={20} />,  adminOnly: true, module: 'chats' },
   { id: 'brand-monitoring', label: 'Brand monitoring', href: '/brand-monitoring', icon: <Radar size={20} />, adminOnly: true, module: 'brand_monitoring' },

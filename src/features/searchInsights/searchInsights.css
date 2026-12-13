@@ -1,0 +1,14 @@
+/* KD-47 « Recherches » : filtres et notes ; cartes et bandeau repris d'analytics.css et faqs.css. */
+.search-insights__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3, 12px);
+  margin-bottom: var(--space-2, 8px);
+}
+.search-insights__note,
+.search-insights__totals {
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin: 0 0 var(--space-4, 16px);
+}
+.search-insights__totals { color: var(--ink); }

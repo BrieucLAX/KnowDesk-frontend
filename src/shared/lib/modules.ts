@@ -53,13 +53,15 @@ export const JOURNEY_3_BEHIND_MODULE = false;
 /**
  * Modules dérivés (séquence 1 du masquage, 2026-11-15), donnés par le back à toute organisation
  * qui a le module source, sauf s'ils sont dans la liste globale `DISABLED_MODULES` :
- * `kbscore` (score de la base, depuis `knowledge`), `analytics_collect` (collecte des vues et des
- * recherches, depuis `analytics`), `audit` (écran du journal, depuis `settings`).
+ * `kbscore` (score de la base, depuis `knowledge`), `analytics_collect` (collecte des vues, depuis
+ * `analytics`), `audit` (écran du journal, depuis `settings`), `search_insights` (KD-47 : collecte
+ * anonyme des recherches et écran « Recherches », depuis `knowledge`, indépendant d'`analytics`).
  */
 export const DERIVED_MODULES = {
   kbscore:           'knowledge',
   analytics_collect: 'analytics',
   audit:             'settings',
+  search_insights:   'knowledge',
 } as const;
 
 export type ModuleName =
@@ -110,6 +112,7 @@ export const SCREEN_MODULES: Record<string, ModuleName | null> = {
   'onboarding':         ONBOARDING_MODULE,
   'onboarding-project': ONBOARDING_MODULE,
   'reports':          'knowledge',
+  'searches':         'search_insights',
   'account':          null,
 };
 
@@ -137,6 +140,7 @@ const PATH_MODULES: Array<[RegExp, ModuleName]> = [
   [/^\/(trees)(\/|$|\?)/,                'trees'],
   [/^\/(learning)(\/|$|\?)/,             'learning'],
   [/^\/(analytics)(\/|$|\?)/,            'analytics'],
+  [/^\/(searches)(\/|$|\?)/,             'search_insights'],
   [/^\/(chats)(\/|$|\?)/,                'chats'],
   [/^\/(brand-monitoring)(\/|$|\?)/,     'brand_monitoring'],
   [/^\/(onboarding)(\/|$|\?)/,           ONBOARDING_MODULE],
