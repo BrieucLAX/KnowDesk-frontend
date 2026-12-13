@@ -1,0 +1,20 @@
+{
+  "data": {
+    "period": {
+      "from": "2026-12-07",
+      "to": "2026-12-13",
+      "days": 7
+    },
+    "source": "all",
+    "minOccurrences": 2,
+    "totals": {
+      "searches": 0,
+      "noResult": 0,
+      "noOpen": 0
+    },
+    "top": [],
+    "noResult": [],
+    "noOpen": []
+  },
+  "error": null
+}

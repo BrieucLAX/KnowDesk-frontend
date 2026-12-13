@@ -1,7 +1,8 @@
 import { describe, it, expect } from 'vitest';
-import { LEGACY_MODULES, SCREEN_MODULES, canSeeScreen, hasModule, isTestOrganization, linkAllowed } from './modules';
+import { DERIVED_MODULES, LEGACY_MODULES, SCREEN_MODULES, canSeeScreen, hasModule, isTestOrganization, linkAllowed } from './modules';
 
-const legacyOrg  = { enabledModules: [...LEGACY_MODULES] };
+// Ce que le back rend à une organisation historique : sa colonne et les modules qui en dérivent.
+const legacyOrg  = { enabledModules: [...LEGACY_MODULES, ...Object.keys(DERIVED_MODULES)] };
 const testOrg    = { enabledModules: ['onboarding'] };
 const staleOrg   = {}; // session gardée avant que le back n'expose enabledModules
 

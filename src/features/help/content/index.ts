@@ -171,11 +171,13 @@ KnowDesk propose 3 niveaux d'accès :
 - Gère les membres, les paramètres et la facturation
 - Crée, modifie et supprime tous les contenus
 - Accède [[if analytics]]à la page Analyse et [[/if]]à la gestion des tags et des synonymes
-
+[[if search_insights]]- Accède à la page Recherches
+[[/if]]
 **Manager**
 - Crée et publie des articles[[if trees]] et des processus guidés[[/if]]
 - Invite et gère les conseillers
 [[if analytics]]- Accède à la page Analyse
+[[/if]][[if search_insights]]- Accède à la page Recherches
 [[/if]]- Ne gère pas les paramètres avancés (tags, synonymes, facturation)
 
 **Conseiller**
@@ -476,10 +478,10 @@ Si vous pouvez répondre en moins de 3 phrases, c'est une FAQ. S'il vous faut pl
 
 **Réservé aux administrateurs et aux managers.**
 
-[[if analytics]]**Deux façons de commencer :**
+[[if search_insights]]**Deux façons de commencer :**
 
 1. **À la main** : depuis **FAQ** dans le menu de gauche, cliquez sur **Nouvelle FAQ**.
-2. **À partir d'une suggestion** : sur la page **Analyse**, l'encart **FAQ à créer** affiche les recherches restées sans résultat au moins 3 fois ces 7 derniers jours. Cliquez sur **Créer une FAQ** à côté d'une suggestion : l'éditeur s'ouvre avec la question déjà remplie.
+2. **À partir d'une suggestion** : sur la page **Recherches**, l'encart **FAQ à créer** affiche les recherches restées sans résultat au moins 2 fois sur la période choisie (7, 30 ou 90 jours). Cliquez sur **Créer une FAQ** à côté d'une suggestion : l'éditeur s'ouvre avec la question déjà remplie.
 [[else]]**Pour commencer :** depuis **FAQ** dans le menu de gauche, cliquez sur **Nouvelle FAQ**.
 [[/if]]
 **Champs de l'éditeur :**
@@ -534,7 +536,7 @@ Sous la réponse, vous pouvez voter :
 
 **Pourquoi c'est important** : votre vote remonte aux administrateurs, qui voient le Score helpful de chaque FAQ. Une FAQ souvent jugée inutile sera retravaillée. Une FAQ souvent jugée utile sera conservée, et pourra être publiée plus tard.
 
-> 💡 **Astuce** : Si vous cherchez souvent une question qui n'a pas de FAQ, [[if analytics]]vos recherches sont comptées automatiquement : les administrateurs verront une suggestion sur la page Analyse. Vous pouvez aussi leur en parler directement.[[else]]parlez-en à vos administrateurs.[[/if]]
+> 💡 **Astuce** : Si vous cherchez souvent une question qui n'a pas de FAQ, [[if search_insights]]vos recherches sont comptées automatiquement, sans être rattachées à votre compte : les administrateurs verront une suggestion sur la page Recherches. Vous pouvez aussi leur en parler directement.[[else]]parlez-en à vos administrateurs.[[/if]]
 
 **Si la FAQ ne suffit pas :**
 
@@ -579,17 +581,17 @@ Votre vote est enregistré dans votre navigateur. Si vous changez de navigateur 
 
 **Réservé aux administrateurs et aux managers.**
 
-Une FAQ publiée doit être entretenue. [[if analytics]]Quatre[[else]]Trois[[/if]] outils vous y aident :
+Une FAQ publiée doit être entretenue. [[if search_insights]]Quatre[[else]]Trois[[/if]] outils vous y aident :
 
-[[if analytics]]### 1. Suggestions automatiques (page Analyse)
+[[if search_insights]]### 1. Suggestions automatiques (page Recherches)
 [[/if]]
-[[if analytics]]L'encart **FAQ à créer** apparaît sur la page Analyse dès qu'une recherche est restée sans résultat **au moins 3 fois ces 7 derniers jours**. Ce seuil est volontairement bas pour ne manquer aucun besoin.
+[[if search_insights]]L'encart **FAQ à créer** apparaît sur la page Recherches dès qu'une recherche est restée sans résultat **au moins 2 fois sur la période choisie** (7, 30 ou 90 jours).
 [[/if]]
-[[if analytics]]Exemple : *« délai livraison Belgique »* a été cherché 12 fois cette semaine sans résultat. La suggestion apparaît ; cliquez sur « Créer une FAQ » et l'éditeur s'ouvre avec la question déjà remplie.
+[[if search_insights]]Exemple : *« délai livraison belgique »* a été cherché 12 fois cette semaine sans résultat. La suggestion apparaît ; cliquez sur « Créer une FAQ » et l'éditeur s'ouvre avec la question déjà remplie.
 [[/if]]
-[[if analytics]]C'est votre meilleur indicateur des sujets que votre base ne couvre pas.
+[[if search_insights]]C'est votre meilleur indicateur des sujets que votre base ne couvre pas.
 [[/if]]
-### [[if analytics]]2[[else]]1[[/if]]. FAQ à réviser (onglet de la liste)
+### [[if search_insights]]2[[else]]1[[/if]]. FAQ à réviser (onglet de la liste)
 
 Une FAQ publiée n'expire pas, mais **6 mois sans modification** est un signal d'alerte (politique modifiée, prix changé…).
 
@@ -599,7 +601,7 @@ Quand vous ouvrez une FAQ à réviser, un encart apparaît en haut de l'éditeur
 - si vous **modifiez** la réponse, la date de révision est mise à jour automatiquement ;
 - si **rien n'est à changer**, cliquez sur **C'est à jour** : la FAQ est marquée comme révisée, sans modifier son contenu.
 
-### [[if analytics]]3[[else]]2[[/if]]. Score helpful de chaque FAQ
+### [[if search_insights]]3[[else]]2[[/if]]. Score helpful de chaque FAQ
 
 Chaque FAQ affiche son score (en % et en nombre de votes) dans la liste et dans l'éditeur. Quelques repères :
 
@@ -608,14 +610,14 @@ Chaque FAQ affiche son score (en % et en nombre de votes) dans la liste et dans 
 - **Moins de 60 % avec au moins 5 votes** : reformulez-la en priorité, la réponse n'aide pas.
 - **Aucun vote** : pas encore d'avis.
 
-### [[if analytics]]4[[else]]3[[/if]]. Historique des modifications
+### [[if search_insights]]4[[else]]3[[/if]]. Historique des modifications
 
 Dans l'éditeur, ouvrez le panneau **Historique des modifications** pour voir qui a modifié la FAQ et quand. Utile pour comprendre l'évolution d'une réponse contestée ou retrouver la dernière personne à l'avoir modifiée.
 
 > 💡 **Astuce** : Prévoyez chaque mois quelques minutes pour passer en revue :
-[[if analytics]]> 1. Les suggestions « FAQ à créer » de la page Analyse
-[[/if]]> [[if analytics]]2[[else]]1[[/if]]. L'onglet « À réviser » de la liste des FAQ
-> [[if analytics]]3[[else]]2[[/if]]. Les FAQ dont le Score helpful est sous 60 %
+[[if search_insights]]> 1. Les suggestions « FAQ à créer » de la page Recherches
+[[/if]]> [[if search_insights]]2[[else]]1[[/if]]. L'onglet « À réviser » de la liste des FAQ
+> [[if search_insights]]3[[else]]2[[/if]]. Les FAQ dont le Score helpful est sous 60 %
 >
 > 30 minutes par mois suffisent à garder une base saine, et votre équipe y gagne tout de suite.
         `.trim(),
@@ -667,7 +669,7 @@ Chaque groupe indique son nombre de résultats. Un groupe sans résultat est mas
 - Au clavier : \`Échap\`.
 - À la souris : cliquez n'importe où en dehors de la barre. La liste se ferme mais votre recherche est conservée ; cliquez dans le champ pour la rouvrir.
 
-> 💡 **Astuce** : Si une recherche fréquente ne donne rien, signalez-le : c'est un sujet à couvrir.[[if analytics]] Les administrateurs et les managers retrouvent ces recherches sur la page **Analyse**, dans la carte **Recherches sans résultat**, et elles alimentent les suggestions de FAQ.[[/if]]
+> 💡 **Astuce** : Si une recherche fréquente ne donne rien, signalez-le : c'est un sujet à couvrir.[[if search_insights]] Les administrateurs et les managers retrouvent ces recherches, comptées sans être rattachées à une personne, sur la page **Recherches**, dans la carte **Recherches sans résultat**, et elles alimentent les suggestions de FAQ.[[/if]]
         `.trim(),
       },
       {
@@ -698,7 +700,7 @@ Une icône apparaît alors dans la barre pour indiquer que l'IA est active. Elle
 **Quand l'IA répond *« Je n'ai pas la réponse précise dans la base. »***
 C'est voulu. L'IA **n'invente jamais** d'information : si la réponse ne figure pas dans vos articles, elle le dit et affiche tout de même les articles les plus proches. En service client, mieux vaut un doute qu'une information fausse.
 
-Si ce message apparaît souvent sur des questions légitimes, signalez-le à un administrateur.[[if analytics]] Les questions sans réponse sont visibles sur la page **Analyse**, dans le bloc **Réponse IA**, et aident à repérer les contenus manquants.[[/if]]
+Si ce message apparaît souvent sur des questions légitimes, signalez-le à un administrateur.[[if search_insights]] Les questions sans réponse sont comptées, sans être rattachées à la personne qui les pose, et visibles des administrateurs et des managers sur la page **Recherches** (source « Réponse IA ») : elles aident à repérer les contenus manquants.[[/if]]
 
 **Votre avis compte**
 À la fin de chaque réponse, deux boutons pouce vous permettent de dire si elle a été utile.[[if analytics]] Ces votes alimentent les statistiques de qualité visibles par les administrateurs.[[/if]]
@@ -1058,7 +1060,7 @@ Chaque résultat porte un badge :
 **Le bon réflexe : commencez par les FAQ**
 Si une FAQ répond à votre question, vous gagnez du temps par rapport à la lecture d'un article. Votez avec les pouces sous la réponse pour aider les administrateurs à suivre la qualité.
 
-> 💡 **Astuce** : Si une recherche fréquente ne donne rien, [[if analytics]]sachez qu'elle est comptée automatiquement. À partir de 3 recherches identiques en 7 jours, les administrateurs voient une suggestion sur la page Analyse et peuvent créer la FAQ manquante en 2 minutes.[[else]]signalez-le à un administrateur : c'est un sujet à couvrir.[[/if]]
+> 💡 **Astuce** : Si une recherche fréquente ne donne rien, [[if search_insights]]sachez qu'elle est comptée automatiquement, sans être rattachée à votre compte. À partir de 2 recherches identiques sur la période, les administrateurs voient une suggestion sur la page Recherches et peuvent créer la FAQ manquante en 2 minutes.[[else]]signalez-le à un administrateur : c'est un sujet à couvrir.[[/if]]
         `.trim(),
       },
       {
@@ -1209,35 +1211,41 @@ Sur la page **Analyse**, ouvrez la carte **Articles les plus consultés**. Si vo
       {
         id:    'find-gaps',
         title: 'Repérer les sujets manquants',
-        modules: ['analytics'],
+        modules: ['search_insights'],
         content: `
 ## Repérer les sujets manquants
 
 La meilleure base de connaissance répond aux **vraies** questions des conseillers, pas à celles qu'imaginent les managers.
 
-**La carte essentielle : Recherches sans résultat**
-Sur la page **Analyse**, ouvrez la carte **Recherches sans résultat**. Elle liste les recherches de vos conseillers qui n'ont rien donné. Chaque ligne est un **sujet à couvrir**.
+**Réservé aux administrateurs et aux managers.** Ouvrez la page **Recherches** du menu de gauche.
+
+**Ce qui est compté**
+KnowDesk compte les recherches faites dans l'application web, dans l'extension et les questions posées à la Réponse IA. Ces compteurs ne sont rattachés à aucune personne : ni le nom ou le compte de la personne qui cherche, ni l'heure ne sont gardés. Les adresses e-mail et les numéros de téléphone tapés dans une recherche sont masqués. Une recherche n'est comptée qu'une fois, quand elle est terminée, jamais à chaque lettre tapée. Les compteurs sont effacés au bout de 90 jours.
+
+**Les cartes de la page**
+- **Recherches sans résultat** : rien n'a été trouvé. Chaque ligne est un **sujet à couvrir**.
+- **Recherches sans article ouvert** : des résultats, mais personne n'en a ouvert un. Le titre ou les mots de l'article ne correspondent sans doute pas à ce que l'on cherche.
+- **Recherches les plus fréquentes** : ce que votre équipe cherche le plus.
+
+**Période et source** : choisissez 7, 30 ou 90 jours, puis **App web et extension** (par défaut), **App web**, **Extension** ou **Réponse IA**. Pour la Réponse IA, la carte devient **Questions sans réponse de l'IA** : l'IA n'a pas trouvé de réponse sûre dans votre base.
+
+**Seuil de 2** : une recherche n'apparaît qu'à partir de 2 occurrences sur la période. Une faute de frappe isolée ne s'affiche donc pas.
 
 **Exploiter la liste**
-1. Classez les recherches par fréquence (les plus fréquentes en haut).
+1. Commencez par les recherches les plus fréquentes, en haut de chaque carte.
 2. Pour chaque ligne, demandez-vous :
-   - **Une réponse courte (1 à 3 phrases) peut-elle suffire ?** Créez une **FAQ** : c'est le plus rapide, et le plus utile aux conseillers en ligne.
-   - **Le sujet mérite-t-il une explication détaillée ?** Créez un article.
-   - **Le sujet est-il déjà couvert sous un autre nom ?** Ajoutez un **synonyme** (Paramètres > Synonymes) pour relier les deux termes.
+[[if faqs]]   - **Une réponse courte (1 à 3 phrases) peut-elle suffire ?** Créez une **FAQ** : c'est le plus rapide, et le plus utile aux conseillers en ligne.
+[[/if]]   - **Le sujet mérite-t-il une explication détaillée ?** Créez un article.
+   - **Le sujet est-il déjà couvert sous un autre nom ?** Ajoutez un **synonyme** (Paramètres > Synonymes) ou reformulez le titre de l'article : c'est le cas typique d'une recherche sans article ouvert.
    - **S'agit-il d'une faute de frappe ou d'un terme rare ?** Ignorez-la.
 
-**Encore plus rapide : l'encart FAQ à créer**
-Depuis mai 2026, l'encart **FAQ à créer**, en haut de la page Analyse, affiche automatiquement les recherches sans résultat faites **au moins 3 fois ces 7 derniers jours**. Cliquez sur **Créer une FAQ** : l'éditeur s'ouvre avec la question déjà remplie.
-
-C'est le chemin le plus court entre un manque repéré et une réponse publiée.
-
-**Croisez avec Top recherches**
-Si une recherche figure dans **Top recherches** et donne peu de résultats pertinents, c'est un signal fort : l'équipe cherche, mais ne trouve pas vraiment ce qu'elle veut. Créez un contenu plus précis.
+[[if faqs]]**Encore plus rapide : l'encart FAQ à créer**
+[[/if]][[if faqs]]En haut de la page, l'encart **FAQ à créer** reprend les recherches sans résultat de la période. Cliquez sur **Créer une FAQ** : l'éditeur s'ouvre avec la question déjà remplie.
+[[/if]]
+**Page vide ?** Les recherches sont comptées depuis la mise en service de la page Recherches. Revenez dans quelques jours, ou choisissez une période plus longue.
 
 **Une fois par mois**
-Prévoyez 30 minutes par mois pour parcourir ces deux cartes et créer ou ajuster les articles correspondants. C'est sans doute le temps le plus rentable que vous puissiez consacrer à votre base.
-
-> 💡 **Astuce** : Les recherches sans résultat restent visibles **30 jours** sur la page Analyse et sont conservées **90 jours** au total. Plus vous agissez vite, mieux vous captez les nouveaux besoins.
+Prévoyez 30 minutes par mois pour parcourir ces cartes et créer ou ajuster les contenus correspondants. C'est sans doute le temps le plus rentable que vous puissiez consacrer à votre base.
         `.trim(),
       },
       {

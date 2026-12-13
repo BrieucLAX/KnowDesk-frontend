@@ -158,6 +158,8 @@ export const apiClient = {
   /** GET d'un contenu binaire, avec le même rafraîchissement de session et les mêmes erreurs. */
   getBlob: (path: string)                   => request<Blob>(path, {}, parseBlob),
   post:   <T>(path: string, body: unknown)  => request<T>(path, { method: 'POST',   body: JSON.stringify(body) }),
+  /** POST qui survit à la fermeture de l'onglet (`keepalive`) : la dernière recherche, quand on quitte la page. */
+  postKeepalive: <T>(path: string, body: unknown) => request<T>(path, { method: 'POST', body: JSON.stringify(body), keepalive: true }),
   patch:  <T>(path: string, body: unknown)  => request<T>(path, { method: 'PATCH',  body: JSON.stringify(body) }),
   put:    <T>(path: string, body?: unknown) => request<T>(path, { method: 'PUT',    body: body ? JSON.stringify(body) : undefined }),
   delete: <T>(path: string)                => request<T>(path, { method: 'DELETE' }),

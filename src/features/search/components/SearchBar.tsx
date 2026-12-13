@@ -54,8 +54,11 @@ export function SearchBar({ onSelect, className }: SearchBarProps) {
   // Override local : permet de fermer le dropdown sans vider la query
   // (click outside, Escape avec query). Reset à false au focus / au change.
   const [dismissed, setDismissed] = useState(false);
+  // KD-47 : ouvrir un résultat (ou déplier une FAQ) termine la recherche en cours.
+  const openedRef = useRef<() => void>(() => {});
 
   const handleSelect = useCallback((result: SearchResult) => {
+    openedRef.current();
     if (result.type === 'faq') {
       // Pour une FAQ, on n'ouvre pas une page — on déplie la réponse en place
       // pour permettre la copie en 1 clic. C'est le cas d'usage conseiller.
@@ -91,8 +94,9 @@ export function SearchBar({ onSelect, className }: SearchBarProps) {
   const {
     state, activeIndex, isOpen,
     inputRef, listRef,
-    handleChange, handleClear, handleKeyDown, handleFocus,
+    handleChange, handleClear, handleKeyDown, handleFocus, session,
   } = useSearch({ token, onSelect: handleSelect });
+  openedRef.current = session.opened;
 
   // Reset l'expansion ET le dismissed quand la query change
   useEffect(() => {
@@ -129,7 +133,14 @@ export function SearchBar({ onSelect, className }: SearchBarProps) {
   const aiVisible   = aiModule && aiTriggered && !dismissed && state.query.trim().length > 0;
   const aiState     = useAiAnswer(state.query, aiVisible);
 
+  // KD-47 : la réponse IA terminée est jointe à la recherche (« pas sûre » = pas de réponse dans la base).
+  useEffect(() => {
+    if (aiState.status === 'done') session.answered(state.query, aiState.answer.trim() ? 'answered' : 'unsure');
+    else if (aiState.status === 'unsure') session.answered(state.query, 'unsure');
+  }, [aiState.status, aiState.answer, state.query, session]);
+
   const handleSelectSource = useCallback((source: AiSource) => {
+    session.opened();
     // Construit un SearchResult-like minimal et délègue au handler standard
     const synthetic: SearchResult = {
       id:        source.id,
@@ -142,7 +153,7 @@ export function SearchBar({ onSelect, className }: SearchBarProps) {
     };
     onSelect(synthetic);
     setDismissed(true);
-  }, [onSelect]);
+  }, [onSelect, session]);
 
   const activeResultId = activeIndex >= 0
     ? `${resultIdPrefix}-${activeIndex}`

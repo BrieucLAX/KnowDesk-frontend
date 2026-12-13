@@ -57,16 +57,16 @@ export function AiAnswerCard({ state, query, onSelectSource }: AiAnswerCardProps
   const handleFeedback = useCallback((helpful: boolean) => {
     if (feedback) return;  // anti double-click
     setFeedback(helpful ? 'up' : 'down');
+    // KD-47 : le vote et les sources, jamais la question.
     trackEvent('ai_answer.feedback', {
       payload: {
-        query:      query.toLowerCase().slice(0, 200),
         helpful,
         status:     state.status,
         sourceIds:  state.sources.map(s => s.id),
       },
     });
     toast.success(helpful ? 'Merci pour votre retour.' : 'Merci, votre retour nous aide à améliorer les réponses.');
-  }, [feedback, query, state.status, state.sources, toast]);
+  }, [feedback, state.status, state.sources, toast]);
 
   const isStreaming = state.status === 'streaming';
   const isUnsure    = state.status === 'unsure';

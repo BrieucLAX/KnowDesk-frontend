@@ -1,0 +1,36 @@
+{
+  "data": {
+    "period": {
+      "from": "2026-11-14",
+      "to": "2026-12-13",
+      "days": 30
+    },
+    "source": "ia",
+    "minOccurrences": 2,
+    "totals": {
+      "searches": 3,
+      "noResult": 2,
+      "noOpen": 0
+    },
+    "top": [
+      {
+        "query": "délai de rétractation",
+        "searches": 3,
+        "noResult": 2,
+        "noOpen": 0,
+        "lastDay": "2026-12-13"
+      }
+    ],
+    "noResult": [
+      {
+        "query": "délai de rétractation",
+        "searches": 3,
+        "noResult": 2,
+        "noOpen": 0,
+        "lastDay": "2026-12-13"
+      }
+    ],
+    "noOpen": []
+  },
+  "error": null
+}

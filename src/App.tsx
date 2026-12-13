@@ -26,6 +26,7 @@ import { MembersPage }      from './features/members/components/MembersPage';
 import { SettingsPage }     from './features/settings/components/SettingsPage';
 import { AnalyticsPage }    from './features/analytics/components/AnalyticsPage';
 import { ReportsPage }      from './features/reports/components/ReportsPage';
+import { SearchInsightsPage } from './features/searchInsights/components/SearchInsightsPage';
 import { ChatsPage }        from './features/chats/components/ChatsPage';
 import { BrandMonitoringPage } from './features/brandMonitoring/BrandMonitoringPage';
 import { LearningPage }     from './features/learning/components/LearningPage';
@@ -71,7 +72,8 @@ type Screen =
   | 'learning-play'
   | 'onboarding'
   | 'onboarding-project'
-  | 'reports';
+  | 'reports'
+  | 'searches';
 
 type View =
   | { screen: 'dashboard' }
@@ -93,6 +95,7 @@ type View =
   | { screen: 'learning-edit'; pathId: string }
   | { screen: 'learning-play'; moduleId: string }
   | { screen: 'reports' }
+  | { screen: 'searches' }
   | { screen: 'onboarding' }
   /** `tab` null : l'étape en cours du projet (statut du parcours), choisie par la page. */
   | { screen: 'onboarding-project'; projectId: string; tab: ProjectTab | null; validationId?: string; knowledgeBase?: boolean };
@@ -126,6 +129,7 @@ function pathToView(pathname: string, fallbackFrom: Screen): View | null {
   if (pathname === '/settings')                   return { screen: 'settings' };
   if (pathname === '/account')                    return { screen: 'account' };
   if (pathname === '/reports')                    return { screen: 'reports' };
+  if (pathname === '/searches')                   return { screen: 'searches' };
   if (pathname === '/trees')                      return { screen: 'trees' };
   if (pathname === '/faqs')                       return { screen: 'faqs' };
   if (pathname === '/faqs/new')                   return { screen: 'faq-editor' };
@@ -208,6 +212,7 @@ function viewToPath(view: View): string | null {
     case 'settings':    return view.section === 'audit' ? '/audit' : '/settings';
     case 'account':     return '/account';
     case 'reports':     return '/reports';
+    case 'searches':    return '/searches';
     case 'faqs':        return '/faqs';
     case 'faq-editor':  return view.faqId ? `/faqs/${view.faqId}/edit` : '/faqs/new';
     case 'onboarding':  return '/onboarding';
@@ -223,7 +228,7 @@ function viewToPath(view: View): string | null {
  * Écrans réservés aux admins et managers, comme leurs routes côté back.
  * (Les écrans historiques ne sont pas gardés ici : voir S12.)
  */
-const MANAGER_SCREENS: ReadonlySet<string> = new Set(['onboarding', 'onboarding-project', 'reports']);
+const MANAGER_SCREENS: ReadonlySet<string> = new Set(['onboarding', 'onboarding-project', 'reports', 'searches']);
 
 function isScreenAllowed(org: Parameters<typeof canSeeScreen>[0], role: string | null, screen: string): boolean {
   if (!canSeeScreen(org, screen)) return false;
@@ -388,6 +393,7 @@ export function App() {
     shown.screen === 'faqs'  || shown.screen === 'faq-editor'  ? 'faqs' :
     shown.screen === 'account' ? 'account' :
     shown.screen === 'reports' ? 'reports' :
+    shown.screen === 'searches' ? 'searches' :
     shown.screen === 'knowledge' || shown.screen === 'article' || shown.screen === 'editor'
       ? 'knowledge'
     : shown.screen === 'members'   ? 'team'
@@ -398,7 +404,7 @@ export function App() {
     : shown.screen === 'settings'  ? 'settings'
     : shown.screen === 'onboarding' || shown.screen === 'onboarding-project' ? 'onboarding'
     : 'dashboard'
-  ) as 'dashboard' | 'search' | 'knowledge' | 'faqs' | 'trees' | 'learning' | 'team' | 'analytics' | 'chats' | 'brand-monitoring' | 'settings' | 'account' | 'onboarding' | 'reports';
+  ) as 'dashboard' | 'search' | 'knowledge' | 'faqs' | 'trees' | 'learning' | 'team' | 'analytics' | 'chats' | 'brand-monitoring' | 'settings' | 'account' | 'onboarding' | 'reports' | 'searches';
 
 // Mode superadmin — accessible via ?superadmin dans l'URL
 if (window.location.search.includes('superadmin')) {
@@ -484,6 +490,7 @@ if (!isLoggedIn) {
             if (route === 'faqs')      go({ screen: 'faqs'      });
             if (route === 'account')   go({ screen: 'account'   });
             if (route === 'reports')   go({ screen: 'reports'   });
+            if (route === 'searches')  go({ screen: 'searches'  });
             if (route === 'onboarding') go({ screen: 'onboarding' });
           }}
           searchSlot={hasModule(organization, 'knowledge') ? <SearchBar onSelect={handleSearchSelect} /> : null}
@@ -586,6 +593,11 @@ if (!isLoggedIn) {
   />
 )}
 {shown.screen === 'account' && <AccountPage />}
+{shown.screen === 'searches' && (
+            <SearchInsightsPage
+              onCreateFaq={hasModule(organization, 'faqs') ? question => navigate(`/faqs/new?question=${encodeURIComponent(question)}`) : undefined}
+            />
+          )}
 {shown.screen === 'reports' && <ReportsPage onOpenArticle={id => go({ screen: 'article', articleId: id, from: 'reports' })} />}
 {shown.screen === 'onboarding' && (
   <OnboardingHomePage

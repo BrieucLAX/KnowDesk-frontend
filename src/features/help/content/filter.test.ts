@@ -8,7 +8,7 @@ import { visibleHelp, helpIndex, resolveHelpText } from './filter';
  */
 const PRODUCTION = [
   'ai_answer', 'analytics_collect', 'article_quality', 'dashboard', 'faqs', 'help',
-  'imports', 'knowledge', 'members', 'settings',
+  'imports', 'knowledge', 'members', 'search_insights', 'settings',
 ];
 const prod = { enabledModules: PRODUCTION };
 const all  = { enabledModules: undefined }; // organisation historique : tous les modules
@@ -20,7 +20,7 @@ const MASKED_ARTICLES = [
   'chatbot-config', 'chatbot-handoff',                                   // chatbot, passage à un humain
   'what-is-tree', 'create-tree', 'tree-nodes', 'tree-publish', 'follow-tree', // processus guidés
   'advisor-notifications',                                               // notifications
-  'measure-impact', 'find-gaps',                                         // cas d'usage sur l'Analyse seule
+  'measure-impact',                                                      // cas d'usage sur l'Analyse seule
   'analytics-overview', 'chats-overview', 'api-keys',
 ];
 const MASKED_SECTIONS = ['trees', 'analytics', 'chats'];
@@ -44,7 +44,7 @@ describe('aide filtrée selon les modules', () => {
     const visible = ids(sections);
     for (const id of MASKED_ARTICLES) expect(visible, id).not.toContain(id);
     expect(visible).toEqual(ALL_IDS.filter(id => !MASKED_ARTICLES.includes(id)));
-    expect(visible).toHaveLength(34);
+    expect(visible).toHaveLength(35);
     for (const id of MASKED_SECTIONS) expect(sections.map(s => s.id)).not.toContain(id);
     for (const s of sections) expect(s.articles.length, s.id).toBeGreaterThan(0);
     // Gardés : articles, catégories, tags, synonymes, recherche, réponse IA et son réglage, FAQ,
@@ -132,7 +132,7 @@ describe('aide filtrée selon les modules', () => {
   });
 
   it('balises : jamais imbriquées, toujours fermées, modules connus', () => {
-    const known = /^!?(dashboard|knowledge|faqs|trees|learning|analytics|chats|chatbot|ai_answer|article_quality|imports|brand_monitoring|notifications|members|api_keys|help|settings|onboarding|kbscore|analytics_collect|audit)$/;
+    const known = /^!?(dashboard|knowledge|faqs|trees|learning|analytics|chats|chatbot|ai_answer|article_quality|imports|brand_monitoring|notifications|members|api_keys|help|settings|onboarding|kbscore|analytics_collect|audit|search_insights)$/;
     for (const a of HELP_CONTENT.flatMap(s => s.articles)) {
       let open = false;
       for (const tok of a.content.matchAll(/\[\[(if ([^\]]+)|else|\/if)\]\]/g)) {

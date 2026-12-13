@@ -1,6 +1,8 @@
 import { useReducer, useCallback, useEffect, useRef } from 'react';
 import { apiClient }          from '../../../shared/lib/apiClient';
-import { trackEvent }         from '../../../shared/lib/trackEvent';
+import { hasModule }          from '../../../shared/lib/modules';
+import { useAuthStore }       from '../../../store/authStore';
+import { createSearchSession, type FinishedSearch, type SearchSession } from '../lib/searchSession';
 import type { SearchState, SearchResult } from '../types';
 
 type Action =
@@ -22,7 +24,20 @@ function reducer(state: SearchState, action: Action): SearchState {
 
 const INITIAL: SearchState = { query: '', results: [], status: 'idle' };
 const DEBOUNCE_MS = 200;
-const TRACK_DEBOUNCE_MS = 1500;   // ne consigne une recherche qu'après 1,5 s d'inactivité
+
+/**
+ * KD-47 : une recherche terminée part vers les compteurs de recherches (`/search-insights/searches`), sans
+ * identifiant de personne, seulement avec le module `search_insights`. Jamais une par frappe.
+ */
+function recordSearch(search: FinishedSearch, closing: boolean): void {
+  if (!hasModule(useAuthStore.getState().session?.organization, 'search_insights')) return;
+  const body = { source: 'web', ...search };
+  // Une recherche non comptée ne gêne jamais la recherche.
+  try {
+    (closing ? apiClient.postKeepalive(`/search-insights/searches`, body) : apiClient.post(`/search-insights/searches`, body))
+      .catch(() => {});
+  } catch { /* idem */ }
+}
 
 interface UseSearchOptions {
   token?:   string;
@@ -34,7 +49,22 @@ export function useSearch({ onSelect }: UseSearchOptions) {
   const [activeIndex, setActiveIndex] = useReducer((_: number, n: number) => n, -1);
 
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const trackRef    = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const sessionRef  = useRef<SearchSession | null>(null);
+  if (!sessionRef.current) sessionRef.current = createSearchSession({ record: recordSearch });
+  const session = sessionRef.current;
+
+  // Page cachée (autre onglet, autre application) ou quittée : la recherche à l'écran est terminée.
+  useEffect(() => {
+    const onHidden = () => { if (document.visibilityState === 'hidden') session.closed(); };
+    const onLeave  = () => session.closed();
+    document.addEventListener('visibilitychange', onHidden);
+    window.addEventListener('pagehide', onLeave);
+    return () => {
+      document.removeEventListener('visibilitychange', onHidden);
+      window.removeEventListener('pagehide', onLeave);
+      session.closed();
+    };
+  }, [session]);
   const inputRef    = useRef<HTMLInputElement>(null);
   const listRef     = useRef<HTMLUListElement>(null);
 
@@ -63,50 +93,39 @@ export function useSearch({ onSelect }: UseSearchOptions) {
         (TYPE_ORDER[a.type] ?? 99) - (TYPE_ORDER[b.type] ?? 99)
       );
       dispatch({ type: 'SUCCESS', results: sorted });
-      // Tracking analytics : on ne consigne que les recherches "intentionnelles" (avec query),
-      // après TRACK_DEBOUNCE_MS d'inactivité. Si l'utilisateur continue de taper, on annule
-      // et on reprogramme — seule la dernière query "stable" sera consignée.
-      const query = q.trim();
-      if (trackRef.current) clearTimeout(trackRef.current);
-      if (query) {
-        const count = results.length;
-        trackRef.current = setTimeout(() => {
-          trackEvent('search.query', {
-            payload: { query: query.toLowerCase(), resultsCount: count },
-          });
-        }, TRACK_DEBOUNCE_MS);
-      }
+      session.shown(q.trim(), results.length);
     } catch (err) {
       dispatch({
         type:    'ERROR',
         message: err instanceof Error ? err.message : 'La recherche a échoué. Réessayez dans un instant.',
       });
     }
-  }, []);
+  }, [session]);
 
   const handleChange = useCallback((q: string) => {
     dispatch({ type: 'SET_QUERY', query: q });
     setActiveIndex(-1);
     if (debounceRef.current) clearTimeout(debounceRef.current);
+    session.typing();
     if (!q.trim()) {
+      session.cleared();
       dispatch({ type: 'CLEAR' });
       return;
     }
     dispatch({ type: 'LOADING' });
     debounceRef.current = setTimeout(() => search(q), DEBOUNCE_MS);
-  }, [search]);
+  }, [search, session]);
 
   const handleClear = useCallback(() => {
-    if (trackRef.current) clearTimeout(trackRef.current);
+    session.cleared();
     dispatch({ type: 'CLEAR' });
     setActiveIndex(-1);
     inputRef.current?.focus();
-  }, []);
+  }, [session]);
 
   // Cleanup des timers au démontage
   useEffect(() => () => {
     if (debounceRef.current) clearTimeout(debounceRef.current);
-    if (trackRef.current)    clearTimeout(trackRef.current);
   }, []);
 
   const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
@@ -136,5 +155,7 @@ export function useSearch({ onSelect }: UseSearchOptions) {
     state, activeIndex, isOpen,
     inputRef, listRef,
     handleChange, handleClear, handleKeyDown, handleFocus,
+    /** La recherche en cours, pour dire qu'un résultat a été ouvert ou que la réponse IA est arrivée. */
+    session,
   };
 }
