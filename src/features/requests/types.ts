@@ -28,7 +28,28 @@ export interface RequestItem {
   assignee:         Person | null;
   createdAt:        string;
   closedAt:         string | null;
+  /** KD-62 : la demande a une pièce jointe (encore gardée). */
+  hasAttachment:    boolean;
 }
+
+/** KD-64 : filtres de la file, tous facultatifs ; `category` : identifiant ou `none` (« Sans catégorie »). */
+export interface QueueFilters {
+  origin?:   RequestOrigin;
+  type?:     RequestType;
+  category?: string;
+}
+
+/** KD-62 : ce que `GET /reports/create-form` rend au formulaire « Nouvelle demande ». */
+export interface CreateForm {
+  /** Origine imposée par l'équipe de la personne ; null : à choisir entre Qualité et Formation. */
+  origin:    'qualite' | 'formation' | null;
+  canAssign: boolean;
+}
+
+/** KD-62 : un article publié proposé dans « Article concerné ». */
+export interface ArticleOption { id: string; title: string; category: string | null }
+
+export type AttachmentFormat = 'pdf' | 'doc' | 'docx';
 
 export interface QueueMeta {
   tab:     QueueTab;
@@ -77,6 +98,9 @@ export interface RequestDetail extends Omit<RequestItem, 'article'> {
   fromAdvisor:      boolean;
   /** KD-61 : motif ; null pour une demande ouverte ou fermée avant le lot 2. */
   closeReason:      CloseReason | null;
+  /** KD-62 : la pièce jointe ; null si aucune, ou effacée (`attachmentErasedAt`). */
+  attachment:       { name: string; size: number; format: AttachmentFormat } | null;
+  attachmentErasedAt: string | null;
   /** Ce que la personne connectée peut faire, décidé par le back. */
   can:              { take: boolean; putBack: boolean; assign: boolean; close: boolean; editArticle: boolean };
 }

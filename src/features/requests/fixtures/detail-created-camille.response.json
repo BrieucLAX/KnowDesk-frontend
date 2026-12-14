@@ -1,0 +1,57 @@
+{
+    "data": {
+        "id": "0b6c9f80-5009-4f59-b6f3-df285c74b59c",
+        "type": "nouvelle_procedure",
+        "status": "non_attribuee",
+        "origin": "formation",
+        "article": null,
+        "articleDeleted": false,
+        "searchQuery": null,
+        "customerQuestion": null,
+        "comment": "Nouvelle procédure de reprise des meubles abîmés à la livraison : le transporteur passe sous 48 h, le client garde le meuble en attendant.",
+        "author": {
+            "id": "d9bca6b5-129b-49eb-8960-83080efbd7df",
+            "name": "Camille Roux"
+        },
+        "assignee": null,
+        "createdAt": "2026-12-14T16:57:41.258Z",
+        "closedAt": null,
+        "hasAttachment": true,
+        "fromAdvisor": false,
+        "closeReason": null,
+        "attachment": {
+            "name": "Procédure reprise meubles.pdf",
+            "size": 697,
+            "format": "pdf"
+        },
+        "attachmentErasedAt": null,
+        "articleVersion": null,
+        "message": null,
+        "correctedArticle": null,
+        "assignedAt": null,
+        "othersOpen": [],
+        "history": [
+            {
+                "id": "25f97a74-7301-40d1-8887-3bbe04114d95",
+                "type": "creee",
+                "comment": null,
+                "createdAt": "2026-12-14T16:57:41.258Z",
+                "actor": {
+                    "id": "d9bca6b5-129b-49eb-8960-83080efbd7df",
+                    "name": "Camille Roux"
+                },
+                "target": null,
+                "source": null,
+                "reason": null
+            }
+        ],
+        "can": {
+            "take": true,
+            "putBack": false,
+            "assign": false,
+            "close": false,
+            "editArticle": false
+        }
+    },
+    "error": null
+}

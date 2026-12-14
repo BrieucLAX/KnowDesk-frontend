@@ -16,7 +16,8 @@
             },
             "assignee": null,
             "createdAt": "2026-12-07T10:05:00.000Z",
-            "closedAt": null
+            "closedAt": null,
+            "hasAttachment": false
         },
         {
             "id": "aaad5110-8134-4f22-8b85-d7239f355d4d",
@@ -37,7 +38,8 @@
             },
             "assignee": null,
             "createdAt": "2026-12-09T14:45:00.000Z",
-            "closedAt": null
+            "closedAt": null,
+            "hasAttachment": false
         },
         {
             "id": "eb928fd3-55b9-44bd-8d78-93602755b6ba",
@@ -58,7 +60,8 @@
             },
             "assignee": null,
             "createdAt": "2026-12-11T09:00:00.000Z",
-            "closedAt": null
+            "closedAt": null,
+            "hasAttachment": false
         },
         {
             "id": "c05f7eac-e8fc-49f9-812b-53f42c36f567",
@@ -76,7 +79,8 @@
             },
             "assignee": null,
             "createdAt": "2026-12-12T13:00:00.000Z",
-            "closedAt": null
+            "closedAt": null,
+            "hasAttachment": true
         }
     ],
     "meta": {

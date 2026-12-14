@@ -1,0 +1,7 @@
+{
+    "data": null,
+    "error": {
+        "code": "REQUEST_FILE_REFUSED",
+        "message": "Fichier refusé : PDF ou Word, 10 Mo au maximum."
+    }
+}

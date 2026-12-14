@@ -104,3 +104,38 @@
 
 /* ── Accès refusé ────────────────────────────────────────────── */
 .no-access { padding: var(--space-6) 0; font-size: 16px; color: var(--ink); }
+
+/* ── Filtres (KD-64) ─────────────────────────────────────────── */
+.request-filters { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.request-filters__label { font-size: 14px; font-weight: 600; color: var(--ink-muted); }
+.request-filters .cx-select select { max-width: 240px; }
+.request-filters__clear { padding: 0; border: 0; background: none; font: inherit; font-size: 14px; color: var(--primary); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.request-filters__clear:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
+.requests-page__nomatch { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); padding: var(--space-6) var(--space-4); border: 1px dashed var(--line); border-radius: var(--radius-lg); text-align: center; }
+.requests-page__nomatch p { margin: 0; font-size: 15px; color: var(--ink); }
+.request-row__clip { display: inline-flex; align-items: center; color: var(--ink-muted); }
+
+/* ── « Nouvelle demande » (KD-62, maquette 5b) ───────────────── */
+.new-request { display: flex; flex-direction: column; gap: var(--space-4); }
+.new-request textarea { width: 100%; }
+.new-request__chosen { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); font-size: 14px; overflow-wrap: anywhere; }
+.new-request__chosen-title { display: block; font-weight: 600; color: var(--ink); }
+.new-request__chosen-meta { display: block; font-size: 13px; color: var(--ink-muted); }
+.new-request__options { max-height: 220px; overflow: auto; margin: 4px 0 0; padding: 4px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface-raised); list-style: none; }
+.new-request__options-empty { padding: 8px 10px; font-size: 14px; color: var(--ink-muted); }
+.new-request__option { display: block; width: 100%; padding: 8px 10px; border: 0; border-radius: var(--radius-sm); background: none; font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+.new-request__option:hover { background: var(--primary-soft); }
+.new-request__option:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.new-request__file-input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.new-request__origins { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: 0; padding: 0; border: 0; }
+.new-request__origins legend { padding: 0; margin-bottom: 4px; width: 100%; }
+.new-request__origins .field-error { width: 100%; margin: 0; }
+.new-request__origin { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; cursor: pointer; }
+.new-request__origin input { width: 18px; height: 18px; margin: 0; accent-color: var(--primary); }
+.new-request__origin-fixed { margin: 0; font-size: 14px; color: var(--ink-muted); }
+
+/* ── Pièce jointe du détail (KD-62) ──────────────────────────── */
+.request-attachment { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
+.request-attachment__name { font-size: 15px; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+.request-attachment__size { font-size: 14px; color: var(--ink-muted); }
+.request-block__muted { color: var(--ink-muted); }

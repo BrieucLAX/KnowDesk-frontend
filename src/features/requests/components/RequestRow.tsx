@@ -1,6 +1,7 @@
+import { Paperclip } from 'lucide-react';
 import { Button } from '../../../shared/components/ui/Button';
 import { Badge } from '../../../shared/components/ui/StatusBadge';
-import { ORIGIN_LABEL, requestTitle, shortDate, SHORT_STATUS, STATUS_TONE, TYPE_LABEL, TYPE_TONE } from '../lib/texts';
+import { ORIGIN_LABEL, requestTitle, shortDate, SHORT_STATUS, STATUS_TONE, titleIsDescription, TYPE_LABEL, TYPE_TONE } from '../lib/texts';
 import type { Assignee, RequestItem } from '../types';
 import { AssignPicker } from './AssignPicker';
 
@@ -49,8 +50,10 @@ export function RequestRow({ item: r, meId, href, showStatus, leaving, busy, ass
         <div className="request-row__badges">
           <Badge tone={TYPE_TONE[r.type]}>{TYPE_LABEL[r.type]}</Badge>
           {showStatus && <Badge tone={STATUS_TONE[r.status]}>{SHORT_STATUS[r.status]}</Badge>}
+          {r.hasAttachment && <span className="request-row__clip" title="Pièce jointe"><Paperclip size={14} aria-hidden="true" /><span className="sr-only">Pièce jointe</span></span>}
         </div>
-        {r.comment && <p className="request-row__comment">{r.comment}</p>}
+        {/* KD-62 : sans article, le titre est déjà le début de la description. */}
+        {r.comment && !titleIsDescription(r) && <p className="request-row__comment">{r.comment}</p>}
       </td>
       <td className="request-row__origin" data-label="Origine">
         <span>{ORIGIN_LABEL[r.origin]}</span>

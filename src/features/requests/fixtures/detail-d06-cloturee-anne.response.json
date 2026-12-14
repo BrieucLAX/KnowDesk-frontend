@@ -28,6 +28,8 @@
         "closedAt": "2026-12-14T15:45:50.392Z",
         "fromAdvisor": true,
         "closeReason": "article_juste",
+        "attachment": null,
+        "attachmentErasedAt": null,
         "articleVersion": 2,
         "message": "Le lien est dans le premier paragraphe.",
         "correctedArticle": null,
@@ -102,7 +104,8 @@
             "assign": false,
             "close": false,
             "editArticle": false
-        }
+        },
+        "hasAttachment": false
     },
     "error": null
 }

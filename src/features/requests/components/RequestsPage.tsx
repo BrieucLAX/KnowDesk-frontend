@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { Plus } from 'lucide-react';
 import { PageHeader } from '../../../shared/components/layout/PageHeader';
 import { Alert } from '../../../shared/components/ui/Alert';
 import { Button } from '../../../shared/components/ui/Button';
@@ -11,10 +12,16 @@ import { ApiError } from '../../../shared/lib/apiClient';
 import { getErrorMessage } from '../../../shared/lib/apiErrors';
 import { useToast } from '../../../shared/lib/useToast';
 import { useAuthStore, selectUserRole } from '../../../store/authStore';
+import { knowledgeApi } from '../../knowledge/api/knowledgeApi';
 import { requestsApi } from '../api/requestsApi';
 import { useRequestsBadge } from '../lib/badge';
-import { canAssignRequests, defaultTab, PAGE_TITLE, queueSearch, slugOf, tabOfSlug, TABS } from '../lib/texts';
-import type { Assignee, QueueMeta, QueueTab, RequestItem } from '../types';
+import {
+  canAssignRequests, defaultTab, flattenCategories, hasFilters, NO_CATEGORY, NO_MATCH, PAGE_TITLE, queueSearch, readFilters, saveFilters,
+  slugOf, tabOfSlug, TABS,
+} from '../lib/texts';
+import type { Assignee, QueueFilters, QueueMeta, QueueTab, RequestItem } from '../types';
+import { NewRequestDialog } from './NewRequestDialog';
+import { RequestFilters } from './RequestFilters';
 import { RequestRow } from './RequestRow';
 import '../requests.css';
 
@@ -45,6 +52,11 @@ export function RequestsPage({ onOpen }: { onOpen: (id: string, search: string) 
   // KD-60 : la liste « Attribuer à… », chargée une fois, à la première ouverture.
   const canAssign = canAssignRequests(role);
   const [assignees, setAssignees] = useState<Assignee[] | undefined>(undefined);
+  // KD-64 : filtres de la session du navigateur, gardés d'un onglet à l'autre et au retour du détail.
+  const [filters, setFilters] = useState<QueueFilters>(readFilters);
+  const [categories, setCategories] = useState<Array<{ id: string; name: string; depth: number }> | null>(null);
+  // KD-62 : « Nouvelle demande ».
+  const [creating, setCreating] = useState(false);
   const timers = useRef<number[]>([]);
   useEffect(() => () => { timers.current.forEach(t => window.clearTimeout(t)); }, []);
   // Une réponse arrivée après un changement d'onglet ou de page est ignorée.
@@ -54,11 +66,31 @@ export function RequestsPage({ onOpen }: { onOpen: (id: string, search: string) 
     setParams({ onglet: slugOf(nextTab), ...(nextPage > 1 && { page: String(nextPage) }) });
   }, [setParams]);
 
+  useEffect(() => {
+    knowledgeApi.getCategories().then(tree => {
+      const flat = flattenCategories(tree);
+      setCategories(flat);
+      // Une catégorie gardée de la session qui n'existe plus : filtre retiré.
+      setFilters(f => {
+        if (!f.category || f.category === NO_CATEGORY || flat.some(c => c.id === f.category)) return f;
+        const { category: _gone, ...rest } = f;
+        saveFilters(rest);
+        return rest;
+      });
+    }, () => setCategories([]));
+  }, []);
+
+  const changeFilters = (next: QueueFilters) => {
+    saveFilters(next);
+    setFilters(next);
+    if (page > 1) go(tab, 1);
+  };
+
   const load = useCallback(async () => {
     const mine = ++turn.current;
     setError(null);
     try {
-      const res = await requestsApi.queue(tab, page);
+      const res = await requestsApi.queue(tab, page, filters);
       if (mine !== turn.current) return;
       if (res.data.length === 0 && page > 1) { go(tab, page - 1); return; }
       setItems(res.data);
@@ -74,7 +106,7 @@ export function RequestsPage({ onOpen }: { onOpen: (id: string, search: string) 
     } catch (err) {
       if (mine === turn.current) setError(getErrorMessage(err));
     }
-  }, [tab, page, go]);
+  }, [tab, page, go, filters]);
 
   useEffect(() => { setItems(null); void load(); }, [load]);
 
@@ -144,7 +176,10 @@ export function RequestsPage({ onOpen }: { onOpen: (id: string, search: string) 
   const counts = meta?.counts;
   return (
     <div className="requests-page">
-      <PageHeader title={PAGE_TITLE} subtitle="Les signalements des conseillers et les mises à jour à faire dans vos articles." />
+      <PageHeader
+        title={PAGE_TITLE} subtitle="Les signalements des conseillers et les mises à jour à faire dans vos articles."
+        actions={<Button variant="primary" onClick={() => setCreating(true)}><Plus size={18} aria-hidden="true" />Nouvelle demande</Button>}
+      />
 
       <FilterTabs<QueueTab>
         ariaLabel="Onglets des demandes" value={tab}
@@ -154,6 +189,8 @@ export function RequestsPage({ onOpen }: { onOpen: (id: string, search: string) 
           ...(t.id === 'mes_demandes' && { badge: received, badgeLabel: `${received} ${received > 1 ? 'demandes reçues' : 'demande reçue'}` }),
         }))}
       />
+
+      <RequestFilters value={filters} categories={categories} onChange={changeFilters} />
 
       {error && (
         <Alert tone="danger" className="requests-page__error">
@@ -166,7 +203,12 @@ export function RequestsPage({ onOpen }: { onOpen: (id: string, search: string) 
           {[0, 1, 2].map(i => <Skeleton key={i} className="requests-page__skeleton" />)}
         </div>
       )}
-      {items?.length === 0 && <EmptyState title={EMPTY[tab].title} description={EMPTY[tab].description} />}
+      {items?.length === 0 && (hasFilters(filters) ? (
+        <div className="requests-page__nomatch" role="status">
+          <p>{NO_MATCH}</p>
+          <button type="button" className="request-filters__clear" onClick={() => changeFilters({})}>Effacer les filtres</button>
+        </div>
+      ) : <EmptyState title={EMPTY[tab].title} description={EMPTY[tab].description} />)}
       {items && items.length > 0 && (
         <table className="requests-table" aria-label="Demandes">
           <thead>
@@ -192,6 +234,18 @@ export function RequestsPage({ onOpen }: { onOpen: (id: string, search: string) 
         </table>
       )}
       {meta && <Pager page={page} totalPages={Math.ceil(meta.total / meta.perPage)} onChange={p => go(tab, p)} />}
+
+      {creating && (
+        <NewRequestDialog
+          meId={meId} onClose={() => setCreating(false)}
+          onCreated={item => {
+            setCreating(false);
+            toast.success(item.assignee ? `Demande créée et attribuée à ${item.assignee.id === meId ? 'vous' : item.assignee.name}.` : 'Demande créée.');
+            void load();
+            void reloadBadge();
+          }}
+        />
+      )}
     </div>
   );
 }

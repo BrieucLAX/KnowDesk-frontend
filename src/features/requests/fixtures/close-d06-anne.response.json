@@ -21,7 +21,8 @@
             "name": "Anne Leroy"
         },
         "createdAt": "2026-12-09T14:45:00.000Z",
-        "closedAt": "2026-12-14T15:45:50.392Z"
+        "closedAt": "2026-12-14T15:45:50.392Z",
+        "hasAttachment": false
     },
     "error": null
 }

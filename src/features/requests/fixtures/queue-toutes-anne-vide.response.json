@@ -1,0 +1,16 @@
+{
+    "data": [],
+    "meta": {
+        "tab": "toutes",
+        "total": 0,
+        "counts": {
+            "non_attribuees": 0,
+            "mes_demandes": 0,
+            "toutes": 0
+        },
+        "received": 0,
+        "page": 1,
+        "perPage": 25
+    },
+    "error": null
+}

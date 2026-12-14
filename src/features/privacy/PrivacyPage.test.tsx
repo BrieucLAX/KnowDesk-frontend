@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { render } from '@testing-library/react';
 import { PrivacyPage } from './PrivacyPage';
+import { ATTACHMENT_RETENTION_DAYS } from '../requests/lib/texts';
 
 describe('Politique de confidentialité', () => {
   const text = () => render(<PrivacyPage />).container.textContent!.replace(/\s+/g, ' ');
@@ -41,6 +42,16 @@ describe('Politique de confidentialité', () => {
     for (const part of ['vos propres signalements, dans l\'extension, et jamais ceux de vos collègues', 'le prénom de la personne qui s\'en occupe, sa réponse et l\'article corrigé',
       'Quand l\'un d\'eux est traité ou clôturé, vous recevez une notification dans l\'extension', 'jamais le texte de la réponse', 'ni e-mail, ni notification du navigateur',
       'signalements et notifications, tant que votre organisation est cliente']) expect(t).toContain(part);
+  });
+
+  it('pièces jointes des demandes (KD-62) : ce qui est gardé, où, qui les lit, effacées 90 jours après la clôture', () => {
+    const t = text();
+    for (const part of ['joindre un fichier PDF ou Word à une demande qu\'elle crée', 'avec son nom et sa taille, dans un espace de stockage privé chez Cloudflare R2, dans l\'Union européenne',
+      'seuls les membres de votre organisation qui traitent les demandes le téléchargent, par un lien valable 5 minutes',
+      'Il est effacé automatiquement 90 jours après la clôture de la demande, qui reste, sans le fichier.',
+      'Pièces jointes des demandes : 90 jours après la clôture de la demande, suppression automatique.', 'Dernière mise à jour : 14 décembre 2026']) expect(t).toContain(part);
+    // Même durée que le back (`REQUEST_ATTACHMENT_RETENTION_DAYS`), recopiée dans `ATTACHMENT_RETENTION_DAYS`.
+    expect(t.match(/(\d+) jours après la clôture/g)).toEqual([`${ATTACHMENT_RETENTION_DAYS} jours après la clôture`, `${ATTACHMENT_RETENTION_DAYS} jours après la clôture`]);
   });
 
   it('« L\'essentiel » : le texte des articles publiés part chez Mistral AI pour leur résumé (KD-49)', () => {

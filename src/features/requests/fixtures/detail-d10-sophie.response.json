@@ -28,6 +28,8 @@
         "closedAt": "2026-12-11T08:30:00.000Z",
         "fromAdvisor": true,
         "closeReason": "deja_corrige",
+        "attachment": null,
+        "attachmentErasedAt": null,
         "articleVersion": 2,
         "message": "Merci, c'est ajouté.",
         "correctedArticle": {
@@ -92,7 +94,8 @@
             "assign": false,
             "close": false,
             "editArticle": false
-        }
+        },
+        "hasAttachment": false
     },
     "error": null
 }

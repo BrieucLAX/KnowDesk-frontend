@@ -28,6 +28,8 @@
         "closedAt": null,
         "fromAdvisor": true,
         "closeReason": null,
+        "attachment": null,
+        "attachmentErasedAt": null,
         "articleVersion": 2,
         "message": null,
         "correctedArticle": null,
@@ -70,7 +72,8 @@
             "assign": false,
             "close": false,
             "editArticle": false
-        }
+        },
+        "hasAttachment": false
     },
     "error": null
 }
