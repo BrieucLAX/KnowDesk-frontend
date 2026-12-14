@@ -38,6 +38,11 @@ import RECUE from './fixtures/queue-non-attribuees-camille-recue.response.json';
 import CLOSE_D06 from './fixtures/close-d06-anne.response.json';
 import CLOSE_409 from './fixtures/close-d06-409.response.json';
 import D05 from './fixtures/detail-d05-anne.response.json';
+import QUEUE_REPRISE from './fixtures/queue-non-attribuees-anne-reprise.response.json';
+import D08_REPRISE from './fixtures/detail-d08-reprise-sophie.response.json';
+import DROITS from './fixtures/detail-droits-sophie.response.json';
+import { eventText, requeueText } from './lib/texts';
+import type { RequestEvent } from './types';
 
 const ANNE_ID = ASSIGNEES.data.find(a => a.name === 'Anne Leroy')!.id;
 const ANNE = 'anne-id', SOPHIE = D01.data.assignee!.id, CAMILLE = TAKE_D06.data.assignee!.id;
@@ -491,5 +496,57 @@ describe('Équipe d\'un membre (KD-56, décision 2)', () => {
     render(<MembersPage />);
     await screen.findAllByRole('row');
     expect(screen.queryByRole('columnheader', { name: 'Équipe' })).toBeNull();
+  });
+});
+
+describe('KD-63 : demandes revenues seules dans la file', () => {
+  it('jeu Maison Alba après la reprise : d09 et d08 (Thomas Girard, désactivé) en tête de « Non attribuées », 6 en tout', async () => {
+    getWithMeta.mockImplementation(async () => QUEUE_REPRISE as never);
+    at('/demandes');
+    await screen.findByRole('table', { name: 'Demandes' });
+    expect(within(screen.getByRole('group', { name: 'Onglets des demandes' })).getAllByRole('button').map(b => b.textContent))
+      .toEqual(['Non attribuées6', 'Mes demandes0', 'Toutes13']);
+    expect(rows().map(titleOf)).toEqual([
+      'Comment prendre rendez-vous pour la livraison d\'un meuble ?', 'Le client peut-il retourner un produit en magasin ?',
+      'Réponse manquante : carte cadeau expirée remboursement', 'Comment suivre un colis ?', 'Comment appliquer un geste commercial ?', D04_TITLE,
+    ]);
+    const d09 = rows()[0];
+    expect(cell(d09, 'Origine')).toHaveTextContent('FormationThomas G.');
+    expect(within(cell(d09, 'Prise en charge')).getByRole('button', { name: /^Je m'en occupe/ })).toBeInTheDocument();
+  });
+
+  it('détail : « Remise dans la file : compte de Thomas Girard désactivé », sans auteur, et « Je m\'en occupe »', async () => {
+    signIn('manager', SOPHIE);
+    detail[D08_REPRISE.data.id] = D08_REPRISE.data;
+    at(`/demandes/${D08_REPRISE.data.id}`);
+    const history = await screen.findByRole('region', { name: 'Historique' });
+    const lines = within(history).getAllByRole('listitem').map(li => li.textContent);
+    expect(lines[0]).toMatch(/· Remise dans la file : compte de Thomas Girard désactivé$/);
+    expect(lines[1]).toMatch(/· Prise en charge par Thomas Girard/);
+    expect(screen.getByText('Non attribuée')).toBeInTheDocument();
+    const box = screen.getByRole('complementary', { name: 'Que faire de cette demande ?' });
+    expect(within(box).getAllByRole('button')[0]).toHaveTextContent('Je m\'en occupe');
+  });
+
+  it('détail : passée Conseiller, « … n\'a plus le droit de modifier les articles »', async () => {
+    signIn('manager', SOPHIE);
+    detail[DROITS.data.id] = DROITS.data;
+    at(`/demandes/${DROITS.data.id}`);
+    const history = await screen.findByRole('region', { name: 'Historique' });
+    expect(within(history).getAllByRole('listitem')[0]).toHaveTextContent(/Remise dans la file : Camille Test n'a plus le droit de modifier les articles$/);
+  });
+
+  it('les quatre motifs ; sans nom, l\'adresse e-mail que le back envoie ; compte supprimé', () => {
+    expect(requeueText('desactive', 'Thomas Girard')).toBe('Remise dans la file : compte de Thomas Girard désactivé');
+    expect(requeueText('retire', 'Thomas Girard')).toBe('Remise dans la file : Thomas Girard retiré de l\'organisation');
+    expect(requeueText('droits', 'Thomas Girard')).toBe('Remise dans la file : Thomas Girard n\'a plus le droit de modifier les articles');
+    const base: RequestEvent = { id: 'e', type: 'remise_dans_la_file', comment: null, createdAt: '2026-12-14T12:00:00Z', actor: null, target: null, source: { id: 'u', name: 'thomas.girard@maison-alba.test' }, reason: null, requeueReason: 'desactive' };
+    expect(eventText(base)).toBe('Remise dans la file : compte de thomas.girard@maison-alba.test désactivé');
+    expect(eventText({ ...base, source: null, requeueReason: 'supprime' })).toBe('Remise dans la file : compte supprimé');
+    // Remise faite par la personne elle-même : inchangé.
+    expect(eventText({ ...base, actor: { id: 'c', name: 'Camille Roux' }, requeueReason: null, comment: 'Pas mon périmètre.' })).toBe('Remise dans la file par Camille Roux : Pas mon périmètre.');
+    // Back d'avant le lot 4 : le champ manque.
+    const { requeueReason: _omitted, ...old } = base;
+    expect(eventText({ ...old, actor: { id: 'n', name: 'Nadia Robert' }, comment: 'Compte désactivé.' })).toBe('Remise dans la file par Nadia Robert : Compte désactivé.');
   });
 });

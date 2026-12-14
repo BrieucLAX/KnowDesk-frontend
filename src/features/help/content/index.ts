@@ -1463,6 +1463,9 @@ Désactiver un membre lui retire l'accès à KnowDesk, sans supprimer son compte
 4. Confirmez.
 
 Le membre ne peut plus se connecter, immédiatement. Vous pouvez le réactiver à tout moment depuis la même liste : sur la ligne d'un membre désactivé, le bouton **Désactiver** est remplacé par **Réactiver**.
+[[if knowledge]]
+Les demandes de mise à jour qu'il avait en cours reviennent aussitôt dans **Demandes**, onglet *Non attribuées*, avec la raison dans leur historique. C'est aussi le cas si vous le passez **Conseiller**. Les demandes déjà traitées gardent son nom. Réactivé, il ne récupère pas ses anciennes demandes.
+[[/if]]
 
 > 💡 **Astuce** : Préférez la désactivation à la suppression : vous conservez ainsi l'historique des contributions du membre.
         `.trim(),

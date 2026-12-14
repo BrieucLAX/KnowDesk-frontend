@@ -1,0 +1,103 @@
+{
+  "data": {
+    "id": "27822506-11b3-4d80-a41f-9cd67e20d352",
+    "type": "info_fausse",
+    "status": "non_attribuee",
+    "origin": "conseiller",
+    "article": {
+      "id": "2a2941e3-8099-4f21-9c66-d8ce8cc653c3",
+      "title": "Modifier une adresse",
+      "status": "published",
+      "category": null,
+      "essentiel": null,
+      "version": 3
+    },
+    "articleDeleted": false,
+    "searchQuery": null,
+    "customerQuestion": null,
+    "comment": "Délai périmé",
+    "author": {
+      "id": "69bf3663-30aa-4d34-8cf9-d7a74c073442",
+      "name": "Léa Bernard"
+    },
+    "assignee": null,
+    "createdAt": "2026-12-14T18:00:26.244Z",
+    "closedAt": null,
+    "hasAttachment": false,
+    "fromAdvisor": true,
+    "closeReason": null,
+    "attachment": null,
+    "attachmentErasedAt": null,
+    "articleVersion": 3,
+    "message": null,
+    "correctedArticle": null,
+    "assignedAt": null,
+    "othersOpen": [
+      {
+        "id": "2aca05f5-baf3-49f8-958b-869416cc32af",
+        "type": "info_fausse",
+        "status": "prise_en_charge",
+        "createdAt": "2026-12-14T18:00:26.248Z",
+        "author": "Léa B."
+      }
+    ],
+    "history": [
+      {
+        "id": "45822fc6-5dc8-4034-9b2e-bd86c90ad31d",
+        "type": "remise_dans_la_file",
+        "comment": null,
+        "createdAt": "2026-12-14T18:00:26.276Z",
+        "actor": {
+          "id": "b13e39f8-f97d-4255-9e72-8dc5b9982c96",
+          "name": "Nadia Robert"
+        },
+        "target": null,
+        "source": {
+          "id": "83cd415d-1955-4e78-90b9-2f44e4e3804f",
+          "name": "Camille Test"
+        },
+        "reason": null,
+        "requeueReason": "droits"
+      },
+      {
+        "id": "572ee948-467d-45b8-a03d-fdc98c7a250c",
+        "type": "attribuee",
+        "comment": null,
+        "createdAt": "2026-12-14T18:00:26.253Z",
+        "actor": {
+          "id": "b13e39f8-f97d-4255-9e72-8dc5b9982c96",
+          "name": "Nadia Robert"
+        },
+        "target": {
+          "id": "83cd415d-1955-4e78-90b9-2f44e4e3804f",
+          "name": "Camille Test"
+        },
+        "source": null,
+        "reason": null,
+        "requeueReason": null
+      },
+      {
+        "id": "bd2b426e-fa1e-40f2-a901-efbc80e7120f",
+        "type": "creee",
+        "comment": null,
+        "createdAt": "2026-12-14T18:00:26.244Z",
+        "actor": {
+          "id": "69bf3663-30aa-4d34-8cf9-d7a74c073442",
+          "name": "Léa Bernard"
+        },
+        "target": null,
+        "source": null,
+        "reason": null,
+        "requeueReason": null
+      }
+    ],
+    "can": {
+      "take": true,
+      "putBack": false,
+      "assign": true,
+      "close": true,
+      "editArticle": true
+    }
+  },
+  "error": null
+}

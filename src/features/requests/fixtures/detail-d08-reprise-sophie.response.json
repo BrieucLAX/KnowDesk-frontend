@@ -1,0 +1,92 @@
+{
+  "data": {
+    "id": "ae00b3ed-04b4-475a-814b-4ba6cf2be4ef",
+    "type": "info_fausse",
+    "status": "non_attribuee",
+    "origin": "conseiller",
+    "article": {
+      "id": "0ef07215-51da-438a-8d77-084642fc87ac",
+      "title": "Le client peut-il retourner un produit en magasin ?",
+      "status": "published",
+      "category": "Retours, échanges et remboursements",
+      "essentiel": "Oui, dans tous les magasins, avec le numéro de commande. Le remboursement suit les délais habituels, soit 10 jours.",
+      "version": 1
+    },
+    "articleDeleted": false,
+    "searchQuery": null,
+    "customerQuestion": null,
+    "comment": "L'article dit 10 jours mais l'article sur les délais de remboursement dit 14 jours.",
+    "author": {
+      "id": "bafb120a-04cb-46bb-89ef-91daec49b797",
+      "name": "Chloé Vasseur"
+    },
+    "assignee": null,
+    "createdAt": "2026-12-06T16:30:00.000Z",
+    "closedAt": null,
+    "hasAttachment": false,
+    "fromAdvisor": true,
+    "closeReason": null,
+    "attachment": null,
+    "attachmentErasedAt": null,
+    "articleVersion": 1,
+    "message": null,
+    "correctedArticle": null,
+    "assignedAt": null,
+    "othersOpen": [],
+    "history": [
+      {
+        "id": "e94cae16-cce7-42d5-a023-4e060acdb3fc",
+        "type": "remise_dans_la_file",
+        "comment": null,
+        "createdAt": "2026-12-14T18:00:26.941Z",
+        "actor": null,
+        "target": null,
+        "source": {
+          "id": "20580027-bfd1-4ea8-8864-1b5c9345fb7a",
+          "name": "Thomas Girard"
+        },
+        "reason": null,
+        "requeueReason": "desactive"
+      },
+      {
+        "id": "982c7d30-0b20-4013-bf6d-4363deb010bd",
+        "type": "prise_en_charge",
+        "comment": null,
+        "createdAt": "2026-12-06T16:33:00.000Z",
+        "actor": {
+          "id": "20580027-bfd1-4ea8-8864-1b5c9345fb7a",
+          "name": "Thomas Girard"
+        },
+        "target": {
+          "id": "20580027-bfd1-4ea8-8864-1b5c9345fb7a",
+          "name": "Thomas Girard"
+        },
+        "source": null,
+        "reason": null,
+        "requeueReason": null
+      },
+      {
+        "id": "344c2af8-751b-4d3d-b257-13230553c599",
+        "type": "creee",
+        "comment": null,
+        "createdAt": "2026-12-06T16:30:00.000Z",
+        "actor": {
+          "id": "bafb120a-04cb-46bb-89ef-91daec49b797",
+          "name": "Chloé Vasseur"
+        },
+        "target": null,
+        "source": null,
+        "reason": null,
+        "requeueReason": null
+      }
+    ],
+    "can": {
+      "take": true,
+      "putBack": false,
+      "assign": true,
+      "close": true,
+      "editArticle": true
+    }
+  },
+  "error": null
+}
