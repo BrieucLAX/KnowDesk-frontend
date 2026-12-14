@@ -26,6 +26,8 @@
         },
         "createdAt": "2026-12-13T08:20:00.000Z",
         "closedAt": null,
+        "fromAdvisor": true,
+        "closeReason": null,
         "articleVersion": 2,
         "message": null,
         "correctedArticle": null,
@@ -33,7 +35,7 @@
         "othersOpen": [],
         "history": [
             {
-                "id": "a555f94b-d766-4e0f-859e-3762e1996b50",
+                "id": "b451b0a8-1ff6-416e-8322-119142c3d1ac",
                 "type": "prise_en_charge",
                 "comment": null,
                 "createdAt": "2026-12-13T08:23:00.000Z",
@@ -44,10 +46,12 @@
                 "target": {
                     "id": "d9bca6b5-129b-49eb-8960-83080efbd7df",
                     "name": "Camille Roux"
-                }
+                },
+                "source": null,
+                "reason": null
             },
             {
-                "id": "a3b31b5d-1711-4ef6-8749-83c5fe094aaa",
+                "id": "5e7571ad-f80a-4be3-b7d8-a319780cf521",
                 "type": "creee",
                 "comment": null,
                 "createdAt": "2026-12-13T08:20:00.000Z",
@@ -55,13 +59,16 @@
                     "id": "6ec9512a-dacb-4243-864b-763f77108e45",
                     "name": "Karim Dupuis"
                 },
-                "target": null
+                "target": null,
+                "source": null,
+                "reason": null
             }
         ],
         "can": {
             "take": false,
             "putBack": true,
-            "close": true,
+            "assign": false,
+            "close": false,
             "editArticle": false
         }
     },

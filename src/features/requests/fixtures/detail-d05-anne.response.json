@@ -1,0 +1,57 @@
+{
+    "data": {
+        "id": "eb928fd3-55b9-44bd-8d78-93602755b6ba",
+        "type": "info_fausse",
+        "status": "non_attribuee",
+        "origin": "qualite",
+        "article": {
+            "id": "67cf5df5-ca27-431f-83bf-53e5643c13e2",
+            "title": "Comment appliquer un geste commercial ?",
+            "status": "published",
+            "category": "Réclamations et gestes commerciaux",
+            "essentiel": "Bon d'achat jusqu'à 15 € sans accord, au-delà accord du superviseur. Jamais de remboursement en espèces.",
+            "version": 3
+        },
+        "articleDeleted": false,
+        "searchQuery": null,
+        "customerQuestion": null,
+        "comment": "Relevé en évaluation : 3 conseillers ont appliqué l'ancien plafond de 10 €. L'article est-il à jour ?",
+        "author": {
+            "id": "58d719e0-c38b-45f7-871c-65772f1f48d1",
+            "name": "Julien Petit"
+        },
+        "assignee": null,
+        "createdAt": "2026-12-11T09:00:00.000Z",
+        "closedAt": null,
+        "fromAdvisor": false,
+        "closeReason": null,
+        "articleVersion": 3,
+        "message": null,
+        "correctedArticle": null,
+        "assignedAt": null,
+        "othersOpen": [],
+        "history": [
+            {
+                "id": "38f6e7ec-411c-497b-932c-8a9fa8255eb9",
+                "type": "creee",
+                "comment": null,
+                "createdAt": "2026-12-11T09:00:00.000Z",
+                "actor": {
+                    "id": "58d719e0-c38b-45f7-871c-65772f1f48d1",
+                    "name": "Julien Petit"
+                },
+                "target": null,
+                "source": null,
+                "reason": null
+            }
+        ],
+        "can": {
+            "take": true,
+            "putBack": false,
+            "assign": true,
+            "close": true,
+            "editArticle": true
+        }
+    },
+    "error": null
+}

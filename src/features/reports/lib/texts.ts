@@ -1,4 +1,4 @@
-import type { ArticleProblem, ReportStatus, ReportType } from '../types';
+import type { ArticleProblem, ReportType } from '../types';
 
 /**
  * Textes et limites du formulaire, les mêmes que dans l'extension (`src/core/reportForm.js` de
@@ -27,14 +27,3 @@ export const TYPE_LABEL: Record<ReportType, string> = {
   difficile:         'C\'est difficile à comprendre',
   reponse_manquante: 'Réponse manquante',
 };
-
-export const STATUS_LABEL: Record<ReportStatus, string> = {
-  envoye: 'Envoyé', pris_en_charge: 'Pris en charge', traite: 'Traité', cloture: 'Clôturé',
-};
-
-export const isOpen = (status: ReportStatus) => status === 'envoye' || status === 'pris_en_charge';
-
-/** « Appliquer aussi aux N autres signalements ouverts sur cet article ». */
-export const othersLabel = (n: number) => (n === 1
-  ? 'Appliquer aussi à l\'autre signalement ouvert sur cet article'
-  : `Appliquer aussi aux ${n} autres signalements ouverts sur cet article`);

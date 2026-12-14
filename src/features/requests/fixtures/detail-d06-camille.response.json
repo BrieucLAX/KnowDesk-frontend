@@ -23,6 +23,8 @@
         "assignee": null,
         "createdAt": "2026-12-09T14:45:00.000Z",
         "closedAt": null,
+        "fromAdvisor": true,
+        "closeReason": null,
         "articleVersion": 2,
         "message": null,
         "correctedArticle": null,
@@ -30,7 +32,7 @@
         "othersOpen": [],
         "history": [
             {
-                "id": "0b47f197-35c2-4220-8cf4-0951c33de80c",
+                "id": "6dee4fc3-d676-4077-bd5c-1c83d8918c5c",
                 "type": "creee",
                 "comment": null,
                 "createdAt": "2026-12-09T14:45:00.000Z",
@@ -38,12 +40,15 @@
                     "id": "65e2f149-44b2-45f9-8f9c-7b924185715f",
                     "name": "Inès Thomas"
                 },
-                "target": null
+                "target": null,
+                "source": null,
+                "reason": null
             }
         ],
         "can": {
             "take": true,
             "putBack": false,
+            "assign": false,
             "close": false,
             "editArticle": false
         }

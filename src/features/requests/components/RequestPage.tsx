@@ -8,15 +8,16 @@ import { Badge } from '../../../shared/components/ui/StatusBadge';
 import { getErrorMessage } from '../../../shared/lib/apiErrors';
 import { useToast } from '../../../shared/lib/useToast';
 import { useAuthStore } from '../../../store/authStore';
-import { CloseReportDialog } from '../../reports/components/CloseReportDialog';
 import { MESSAGE_MAX } from '../../reports/lib/texts';
 import { requestsApi } from '../api/requestsApi';
 import { useRequestsBadge } from '../lib/badge';
 import {
-  dayAndTime, defaultTab, eventText, fullDateTime, ORIGIN_LABEL, queueSearch, requestTitle, shortDate, statusLabel, STATUS_TONE,
+  dayAndTime, defaultTab, eventMessage, eventText, fullDateTime, ORIGIN_LABEL, queueSearch, REASON_LABEL, requestTitle, shortDate, statusLabel, STATUS_TONE,
   tabLabel, tabOfSlug, TYPE_LABEL, TYPE_TONE, versionNotice,
 } from '../lib/texts';
-import type { RequestDetail } from '../types';
+import type { Assignee, RequestDetail } from '../types';
+import { AssignPicker } from './AssignPicker';
+import { CloseRequestDialog } from './CloseRequestDialog';
 import '../requests.css';
 
 interface RequestPageProps {
@@ -43,7 +44,12 @@ export function RequestPage({ requestId, onBack, onOpenRequest, onOpenArticle, o
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [putBack, setPutBack] = useState<string | null>(null);
-  const [closing, setClosing] = useState<'resolve' | 'dismiss' | null>(null);
+  const [closing, setClosing] = useState(false);
+  const [assignees, setAssignees] = useState<Assignee[] | null>(null);
+  const loadAssignees = () => {
+    if (assignees) return;
+    requestsApi.assignees().then(setAssignees, err => { toast.error(getErrorMessage(err)); setAssignees([]); });
+  };
 
   const load = useCallback(async () => {
     try {
@@ -168,10 +174,16 @@ export function RequestPage({ requestId, onBack, onOpenRequest, onOpenArticle, o
             </section>
           )}
 
-          {(d.message || d.correctedArticle) && (
-            <section className="request-block" aria-labelledby="request-answer">
-              <h2 id="request-answer" className="request-block__title">Réponse au conseiller</h2>
-              {d.message && <p className="request-block__text">{d.message}</p>}
+          {!open && (
+            <section className="request-block" aria-labelledby="request-closing">
+              <h2 id="request-closing" className="request-block__title">Clôture</h2>
+              <p className="request-block__text">
+                {d.closeReason ? 'Clôturée' : d.status === 'traitee' ? 'Traitée' : 'Classée sans suite'}
+                {' par '}{d.assignee?.name ?? 'un membre de l\'équipe'}
+                {d.closedAt && <> le <time dateTime={d.closedAt}>{fullDateTime(d.closedAt)}</time></>}
+              </p>
+              {d.closeReason && <p className="request-block__text">Motif : {REASON_LABEL[d.closeReason]}</p>}
+              {d.message && <p className="request-block__text request-block__quote">{d.message}</p>}
               {d.correctedArticle && <p className="request-block__text">Article corrigé : {articleLink(d.correctedArticle)}</p>}
             </section>
           )}
@@ -180,7 +192,10 @@ export function RequestPage({ requestId, onBack, onOpenRequest, onOpenArticle, o
             <h2 id="request-history" className="request-block__title">Historique</h2>
             <ol className="request-history">
               {d.history.map(e => (
-                <li key={e.id}><time dateTime={e.createdAt}>{dayAndTime(e.createdAt)}</time> · {eventText(e)}</li>
+                <li key={e.id}>
+                  <time dateTime={e.createdAt}>{dayAndTime(e.createdAt)}</time> · {eventText(e)}
+                  {eventMessage(e) && <span className="request-history__message">{eventMessage(e)}</span>}
+                </li>
               ))}
             </ol>
           </section>
@@ -188,21 +203,26 @@ export function RequestPage({ requestId, onBack, onOpenRequest, onOpenArticle, o
 
         <aside className="request-actions" aria-labelledby="request-actions-title">
           <h2 id="request-actions-title" className="request-block__title">Que faire de cette demande ?</h2>
-          {!open && <p className="request-block__text">Cette demande est {d.status === 'traitee' ? 'traitée' : 'classée sans suite'} : elle se lit seulement.</p>}
+          {!open && <p className="request-block__text">Cette demande est clôturée : elle se lit seulement.</p>}
           {open && !actions && d.assignee && <p className="request-block__text">{d.assignee.name} s'en occupe.</p>}
           {open && actions && (
             <div className="request-actions__buttons">
+              {/* Demande libre : « Je m'en occupe » d'abord ; une fois prise : « Modifier l'article » (lot 2, A6). */}
               {d.can.take && (
                 <Button variant="primary" loading={busy} onClick={() => { void act(() => requestsApi.take(d.id)); }}>Je m'en occupe</Button>
               )}
               {d.can.editArticle && d.article && (
                 <Button variant={d.can.take ? 'secondary' : 'primary'} onClick={() => onEditArticle(d.article!.id)}>Modifier l'article</Button>
               )}
+              {d.can.assign && (
+                <AssignPicker
+                  label={d.status === 'non_attribuee' ? 'Attribuer à…' : 'Réattribuer à…'} size="md" busy={busy}
+                  assignees={assignees} currentId={d.assignee?.id} onOpen={loadAssignees}
+                  onPick={a => { void act(() => requestsApi.assign(d.id, a.id), `Demande attribuée à ${a.name}.`); }}
+                />
+              )}
               {d.can.close && (
-                <>
-                  <Button variant="secondary" disabled={busy} onClick={() => setClosing('resolve')}>Traiter</Button>
-                  <Button variant="ghost" disabled={busy} onClick={() => setClosing('dismiss')}>Clôturer sans suite</Button>
-                </>
+                <Button variant="secondary" disabled={busy} onClick={() => setClosing(true)}>Clôturer sans modification</Button>
               )}
               {d.can.putBack && putBack === null && (
                 <Button variant="ghost" disabled={busy} onClick={() => setPutBack('')}>Remettre dans la file</Button>
@@ -229,16 +249,11 @@ export function RequestPage({ requestId, onBack, onOpenRequest, onOpenArticle, o
       </div>
 
       {closing && (
-        <CloseReportDialog
-          report={{
-            id: d.id, customerQuestion: d.customerQuestion, othersOpen: d.othersOpen.length,
-            article: d.article && { id: d.article.id, title: d.article.title, published: d.article.status === 'published' },
-          }}
-          action={closing} onClose={() => setClosing(null)}
-          onDone={count => {
-            const done = closing === 'dismiss' ? 'clôturée' : 'traitée';
-            toast.success(count > 1 ? `${count} demandes ${done}s.` : `Demande ${done}.`);
-            setClosing(null);
+        <CloseRequestDialog
+          request={d} title={requestTitle(d)} onClose={() => setClosing(false)}
+          onDone={() => {
+            toast.success('Demande clôturée.');
+            setClosing(false);
             void load();
             void reloadBadge();
           }}

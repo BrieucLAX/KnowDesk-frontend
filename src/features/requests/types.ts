@@ -6,6 +6,8 @@ export type RequestType   = ReportType | 'nouvelle_procedure';
 export type RequestOrigin = 'conseiller' | 'qualite' | 'formation';
 /** Les trois onglets de la file (KD-57), noms du back. */
 export type QueueTab      = 'non_attribuees' | 'mes_demandes' | 'toutes';
+/** KD-61 : motif de « Clôturer sans modification ». */
+export type CloseReason   = 'deja_corrige' | 'article_juste' | 'hors_perimetre';
 
 interface Person { id: string; name: string }
 
@@ -32,6 +34,8 @@ export interface QueueMeta {
   tab:     QueueTab;
   total:   number;
   counts:  Record<QueueTab, number>;
+  /** KD-60 : demandes attribuées par un autre depuis la dernière ouverture de « Mes demandes ». */
+  received: number;
   page:    number;
   perPage: number;
 }
@@ -45,6 +49,19 @@ export interface RequestEvent {
   createdAt: string;
   actor:     Person | null;
   target:    Person | null;
+  /** « Réattribuée de X à Y » : X. */
+  source:    Person | null;
+  /** Motif d'une clôture du lot 2 (KD-61) ; null sinon. */
+  reason:    CloseReason | null;
+}
+
+/** Une personne à qui attribuer (KD-60), `GET /reports/assignees`. */
+export interface Assignee {
+  id:   string;
+  name: string;
+  team: 'qualite' | 'formation' | 'service_client' | null;
+  /** Demandes prises en charge en ce moment. */
+  open: number;
 }
 
 /** Le détail (KD-58), `GET /reports/:id`. */
@@ -56,6 +73,10 @@ export interface RequestDetail extends Omit<RequestItem, 'article'> {
   assignedAt:       string | null;
   othersOpen:       Array<{ id: string; type: RequestType; status: RequestStatus; createdAt: string; author: string }>;
   history:          RequestEvent[];
+  /** KD-61 : venue d'un conseiller (il reçoit le message) ; sinon le message reste dans la demande. */
+  fromAdvisor:      boolean;
+  /** KD-61 : motif ; null pour une demande ouverte ou fermée avant le lot 2. */
+  closeReason:      CloseReason | null;
   /** Ce que la personne connectée peut faire, décidé par le back. */
-  can:              { take: boolean; putBack: boolean; close: boolean; editArticle: boolean };
+  can:              { take: boolean; putBack: boolean; assign: boolean; close: boolean; editArticle: boolean };
 }
