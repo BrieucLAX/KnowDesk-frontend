@@ -1,0 +1,31 @@
+{
+    "data": {
+        "user": {
+            "id": "6d85a9bb-3812-4ec5-86c5-e8a1e8b7eb22",
+            "email": "nadia.robert@maison-alba.test",
+            "firstName": "Nadia",
+            "lastName": "Robert",
+            "role": "admin",
+            "onboardingDone": true,
+            "emailVerified": true
+        },
+        "organization": {
+            "id": "6cb91aa2-011f-4b48-8dff-7b4b0d4eb05b",
+            "name": "Maison Alba",
+            "slug": "maison-alba",
+            "enabledModules": [
+                "onboarding",
+                "knowledge",
+                "faqs",
+                "ai_answer",
+                "lecture_v2",
+                "mcp",
+                "kbscore",
+                "search_insights",
+                "members"
+            ],
+            "hasPublicArticles": false
+        }
+    },
+    "error": null
+}
