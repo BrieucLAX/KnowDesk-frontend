@@ -1,0 +1,249 @@
+import { useCallback, useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
+import { Alert } from '../../../shared/components/ui/Alert';
+import { Button } from '../../../shared/components/ui/Button';
+import { Skeleton } from '../../../shared/components/ui/Skeleton';
+import { Badge } from '../../../shared/components/ui/StatusBadge';
+import { getErrorMessage } from '../../../shared/lib/apiErrors';
+import { useToast } from '../../../shared/lib/useToast';
+import { useAuthStore } from '../../../store/authStore';
+import { CloseReportDialog } from '../../reports/components/CloseReportDialog';
+import { MESSAGE_MAX } from '../../reports/lib/texts';
+import { requestsApi } from '../api/requestsApi';
+import { useRequestsBadge } from '../lib/badge';
+import {
+  dayAndTime, defaultTab, eventText, fullDateTime, ORIGIN_LABEL, queueSearch, requestTitle, shortDate, statusLabel, STATUS_TONE,
+  tabLabel, tabOfSlug, TYPE_LABEL, TYPE_TONE, versionNotice,
+} from '../lib/texts';
+import type { RequestDetail } from '../types';
+import '../requests.css';
+
+interface RequestPageProps {
+  requestId:     string;
+  /** Retour à la file, au même onglet et à la même page (`?onglet=&page=`). */
+  onBack:        (search: string) => void;
+  onOpenRequest: (id: string, search: string) => void;
+  onOpenArticle: (id: string) => void;
+  onEditArticle: (id: string) => void;
+}
+
+/** KD-58 : le détail d'une demande, son historique, et ce qu'on peut en faire. */
+export function RequestPage({ requestId, onBack, onOpenRequest, onOpenArticle, onEditArticle }: RequestPageProps) {
+  const toast = useToast();
+  const meId = useAuthStore(s => s.session?.user.id);
+  const role = useAuthStore(s => s.session?.user.role ?? null);
+  const reloadBadge = useRequestsBadge(s => s.load);
+  const [params] = useSearchParams();
+  const tab = tabOfSlug(params.get('onglet')) ?? defaultTab(role);
+  const page = Math.max(1, Number(params.get('page')) || 1);
+  const search = queueSearch(tab, page);
+
+  const [d, setD] = useState<RequestDetail | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [putBack, setPutBack] = useState<string | null>(null);
+  const [closing, setClosing] = useState<'resolve' | 'dismiss' | null>(null);
+
+  const load = useCallback(async () => {
+    try {
+      setD(await requestsApi.detail(requestId));
+      setError(null);
+    } catch (err) {
+      setError(getErrorMessage(err));
+    }
+  }, [requestId]);
+  useEffect(() => { setD(null); setPutBack(null); void load(); }, [load]);
+
+  const act = async (work: () => Promise<unknown>, done?: string) => {
+    setBusy(true);
+    try {
+      await work();
+      if (done) toast.success(done);
+      setPutBack(null);
+    } catch (err) {
+      toast.error(getErrorMessage(err));
+    }
+    await load();
+    setBusy(false);
+    void reloadBadge();
+  };
+
+  const back = (
+    <a
+      href={`/demandes${search}`} className="request-page__back icon-label"
+      onClick={e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); onBack(search); }}
+    >
+      <ArrowLeft size={16} aria-hidden="true" />Demandes · {tabLabel(tab)}
+    </a>
+  );
+  const articleLink = (a: { id: string; title: string }) => (
+    <a href={`/articles/${a.id}`} className="request-page__link" onClick={e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); onOpenArticle(a.id); }}>
+      {a.title}
+    </a>
+  );
+
+  if (error && !d) {
+    return (
+      <div className="request-page">
+        {back}
+        <Alert tone="danger"><p>{error}</p><Button variant="secondary" size="sm" onClick={() => { void load(); }}>Réessayer</Button></Alert>
+      </div>
+    );
+  }
+  if (!d) {
+    return <div className="request-page" aria-busy="true" aria-label="Chargement de la demande">{back}<Skeleton className="request-page__skeleton" /></div>;
+  }
+
+  const open = d.status === 'non_attribuee' || d.status === 'prise_en_charge';
+  const notice = versionNotice(d);
+  const missing = d.type === 'reponse_manquante';
+  const actions = d.can.editArticle || d.can.take || d.can.putBack || d.can.close;
+
+  return (
+    <div className="request-page">
+      {back}
+
+      <header className="request-page__head">
+        <div className="request-page__badges">
+          <Badge tone={TYPE_TONE[d.type]}>{TYPE_LABEL[d.type]}</Badge>
+          <Badge tone={STATUS_TONE[d.status]}>{statusLabel(d, meId)}</Badge>
+        </div>
+        <h1 className="request-page__title">{requestTitle({ ...d, articleDeleted: d.articleDeleted })}</h1>
+        <p className="request-page__meta">
+          Signalée par {d.author?.name ?? 'un compte supprimé'} · <time dateTime={d.createdAt}>{fullDateTime(d.createdAt)}</time> · Origine : {ORIGIN_LABEL[d.origin]}
+        </p>
+      </header>
+
+      <div className="request-page__grid">
+        <div className="request-page__content">
+          {d.comment && (
+            <section className="request-block" aria-labelledby="request-comment">
+              <h2 id="request-comment" className="request-block__title">Commentaire du conseiller</h2>
+              <p className="request-block__text">{d.comment}</p>
+            </section>
+          )}
+
+          <section className="request-block" aria-labelledby="request-article">
+            <h2 id="request-article" className="request-block__title">{missing ? 'Ce que cherchait le conseiller' : 'Article concerné'}</h2>
+            {missing ? (
+              <dl className="request-block__facts">
+                {d.searchQuery && <><dt>Recherche du conseiller</dt><dd>{d.searchQuery}</dd></>}
+                {d.customerQuestion && <><dt>Question du client</dt><dd>{d.customerQuestion}</dd></>}
+              </dl>
+            ) : d.article ? (
+              <>
+                {d.article.category && <p className="request-block__category">{d.article.category}</p>}
+                <p className="request-block__article">{articleLink(d.article)}</p>
+                {d.article.essentiel && (
+                  <div className="request-block__essentiel">
+                    <p className="request-block__label">L'essentiel</p>
+                    <p>{d.article.essentiel}</p>
+                  </div>
+                )}
+                {notice && <Alert tone="warning" className="request-block__notice"><p>{notice}</p></Alert>}
+              </>
+            ) : (
+              <p className="request-block__text">{d.articleDeleted ? 'L\'article a été supprimé.' : 'Aucun article lié à cette demande.'}</p>
+            )}
+          </section>
+
+          {d.othersOpen.length > 0 && (
+            <section className="request-block" aria-labelledby="request-others">
+              <h2 id="request-others" className="request-block__title">Autres demandes sur cet article · {d.othersOpen.length}</h2>
+              <ul className="request-block__others">
+                {d.othersOpen.map(o => (
+                  <li key={o.id}>
+                    <a
+                      href={`/demandes/${o.id}${search}`} className="request-page__link"
+                      onClick={e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); onOpenRequest(o.id, search); }}
+                    >
+                      {TYPE_LABEL[o.type]}
+                    </a>
+                    {' · '}{o.author} · <time dateTime={o.createdAt}>{shortDate(o.createdAt)}</time>
+                  </li>
+                ))}
+              </ul>
+              <p className="request-block__hint">Elles seront traitées ensemble à la publication de l'article.</p>
+            </section>
+          )}
+
+          {(d.message || d.correctedArticle) && (
+            <section className="request-block" aria-labelledby="request-answer">
+              <h2 id="request-answer" className="request-block__title">Réponse au conseiller</h2>
+              {d.message && <p className="request-block__text">{d.message}</p>}
+              {d.correctedArticle && <p className="request-block__text">Article corrigé : {articleLink(d.correctedArticle)}</p>}
+            </section>
+          )}
+
+          <section className="request-block" aria-labelledby="request-history">
+            <h2 id="request-history" className="request-block__title">Historique</h2>
+            <ol className="request-history">
+              {d.history.map(e => (
+                <li key={e.id}><time dateTime={e.createdAt}>{dayAndTime(e.createdAt)}</time> · {eventText(e)}</li>
+              ))}
+            </ol>
+          </section>
+        </div>
+
+        <aside className="request-actions" aria-labelledby="request-actions-title">
+          <h2 id="request-actions-title" className="request-block__title">Que faire de cette demande ?</h2>
+          {!open && <p className="request-block__text">Cette demande est {d.status === 'traitee' ? 'traitée' : 'classée sans suite'} : elle se lit seulement.</p>}
+          {open && !actions && d.assignee && <p className="request-block__text">{d.assignee.name} s'en occupe.</p>}
+          {open && actions && (
+            <div className="request-actions__buttons">
+              {d.can.take && (
+                <Button variant="primary" loading={busy} onClick={() => { void act(() => requestsApi.take(d.id)); }}>Je m'en occupe</Button>
+              )}
+              {d.can.editArticle && d.article && (
+                <Button variant={d.can.take ? 'secondary' : 'primary'} onClick={() => onEditArticle(d.article!.id)}>Modifier l'article</Button>
+              )}
+              {d.can.close && (
+                <>
+                  <Button variant="secondary" disabled={busy} onClick={() => setClosing('resolve')}>Traiter</Button>
+                  <Button variant="ghost" disabled={busy} onClick={() => setClosing('dismiss')}>Clôturer sans suite</Button>
+                </>
+              )}
+              {d.can.putBack && putBack === null && (
+                <Button variant="ghost" disabled={busy} onClick={() => setPutBack('')}>Remettre dans la file</Button>
+              )}
+              {d.can.putBack && putBack !== null && (
+                <form
+                  className="request-actions__putback"
+                  onSubmit={e => { e.preventDefault(); void act(() => requestsApi.putBack(d.id, putBack.trim()), 'Demande remise dans la file.'); }}
+                >
+                  <label htmlFor="request-putback" className="field-label">Commentaire (facultatif)</label>
+                  <textarea
+                    id="request-putback" className="field-input" rows={3} maxLength={MESSAGE_MAX}
+                    value={putBack} onChange={e => setPutBack(e.target.value)}
+                  />
+                  <div className="request-actions__row">
+                    <Button type="button" variant="secondary" size="sm" disabled={busy} onClick={() => setPutBack(null)}>Annuler</Button>
+                    <Button type="submit" variant="primary" size="sm" loading={busy}>Remettre dans la file</Button>
+                  </div>
+                </form>
+              )}
+            </div>
+          )}
+        </aside>
+      </div>
+
+      {closing && (
+        <CloseReportDialog
+          report={{
+            id: d.id, customerQuestion: d.customerQuestion, othersOpen: d.othersOpen.length,
+            article: d.article && { id: d.article.id, title: d.article.title, published: d.article.status === 'published' },
+          }}
+          action={closing} onClose={() => setClosing(null)}
+          onDone={count => {
+            const done = closing === 'dismiss' ? 'clôturée' : 'traitée';
+            toast.success(count > 1 ? `${count} demandes ${done}s.` : `Demande ${done}.`);
+            setClosing(null);
+            void load();
+            void reloadBadge();
+          }}
+        />
+      )}
+    </div>
+  );
+}

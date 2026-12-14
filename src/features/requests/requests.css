@@ -1,0 +1,65 @@
+/* Demandes (KD-56) : la file, le détail, l'accès refusé. */
+
+/* ── File ────────────────────────────────────────────────────── */
+.requests-page { display: flex; flex-direction: column; gap: var(--space-4); }
+.requests-page__error p { margin: 0 0 var(--space-2); }
+.requests-page__skeleton { display: block; height: 112px; margin-bottom: 12px; }
+.requests-page__list { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; list-style: none; }
+
+.request-row { display: flex; gap: var(--space-4); align-items: flex-start; justify-content: space-between; padding: var(--space-4) 20px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface-raised); }
+.request-row__main { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1; }
+.request-row__badges { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.request-row__title { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.5; color: var(--ink); overflow-wrap: anywhere; }
+.request-row__link { color: var(--ink); text-decoration: none; }
+.request-row__link:hover { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
+.request-row__link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
+/* Extrait du commentaire sur 2 lignes. */
+.request-row__comment { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+.request-row__meta { margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink-muted); }
+.request-row__side { flex: none; display: flex; align-items: center; min-height: 32px; }
+.request-row__assignee { margin: 0; font-size: 13px; font-weight: 600; color: var(--ink-muted); text-align: right; max-width: 220px; }
+
+@media (max-width: 640px) {
+  .request-row { flex-direction: column; }
+  .request-row__assignee { text-align: left; }
+}
+
+/* ── Détail ──────────────────────────────────────────────────── */
+.request-page { display: flex; flex-direction: column; gap: var(--space-4); }
+.request-page__back { align-self: flex-start; font-size: 14px; color: var(--primary); text-decoration: none; }
+.request-page__back:hover { text-decoration: underline; text-underline-offset: 2px; }
+.request-page__skeleton { display: block; height: 240px; }
+.request-page__head { display: flex; flex-direction: column; gap: var(--space-2); }
+.request-page__badges { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.request-page__title { margin: 0; font-size: 24px; font-weight: 700; line-height: 1.3; color: var(--ink); overflow-wrap: anywhere; }
+.request-page__meta { margin: 0; font-size: 14px; color: var(--ink-muted); }
+.request-page__link { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
+.request-page__grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--space-4); align-items: start; }
+@media (max-width: 960px) { .request-page__grid { grid-template-columns: minmax(0, 1fr); } }
+.request-page__content { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+
+.request-block, .request-actions { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4) 20px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface-raised); }
+.request-block__title { margin: 0; font-size: 15px; font-weight: 600; color: var(--ink); }
+.request-block__text { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink); white-space: pre-line; overflow-wrap: anywhere; }
+.request-block__category, .request-block__label { margin: 0; font-size: 13px; font-weight: 600; color: var(--ink-muted); }
+.request-block__article { margin: 0; font-size: 16px; font-weight: 600; }
+.request-block__essentiel { padding: 10px 12px; border-radius: var(--radius-md); background: var(--surface); font-size: 14px; line-height: 1.5; }
+.request-block__essentiel p { margin: 0; }
+.request-block__essentiel p + p { margin-top: 4px; }
+.request-block__notice p { margin: 0; }
+.request-block__facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px var(--space-4); margin: 0; font-size: 15px; }
+.request-block__facts dt { color: var(--ink-muted); }
+.request-block__facts dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+.request-block__others { display: flex; flex-direction: column; gap: 4px; margin: 0; padding-left: 20px; font-size: 14px; }
+.request-block__hint { margin: 0; font-size: 13px; color: var(--ink-muted); }
+.request-history { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.5; color: var(--ink); }
+.request-history time { color: var(--ink-muted); }
+
+.request-actions { position: sticky; top: var(--space-4); }
+.request-actions__buttons { display: flex; flex-direction: column; gap: var(--space-2); }
+.request-actions__putback { display: flex; flex-direction: column; gap: var(--space-2); }
+.request-actions__putback textarea { width: 100%; }
+.request-actions__row { display: flex; justify-content: flex-end; gap: var(--space-2); }
+
+/* ── Accès refusé ────────────────────────────────────────────── */
+.no-access { padding: var(--space-6) 0; font-size: 16px; color: var(--ink); }

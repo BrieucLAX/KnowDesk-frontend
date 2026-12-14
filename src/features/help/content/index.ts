@@ -1105,7 +1105,7 @@ Si un article est faux, incomplet ou difficile à comprendre, vous pouvez le sig
 3. Choisissez le type de problème et, si c'est utile, ajoutez un commentaire.
 4. Cliquez sur **Envoyer le signalement**.
 
-Votre nom est joint au signalement. Les administrateurs et les managers de votre organisation le reçoivent dans **Signalements**.
+Votre nom est joint au signalement. Les personnes qui mettent à jour les articles de votre organisation le reçoivent dans **Demandes**.
 
 **Pourquoi c'est important**
 Vous êtes **en première ligne** : vous repérez les contenus dépassés bien avant les managers. Chaque signalement améliore la base pour toute l'équipe.

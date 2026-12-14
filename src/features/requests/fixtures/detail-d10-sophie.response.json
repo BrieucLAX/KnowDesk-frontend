@@ -1,0 +1,86 @@
+{
+    "data": {
+        "id": "cf8d44ee-5c37-4afc-8694-9b998573f609",
+        "type": "info_manquante",
+        "status": "traitee",
+        "origin": "conseiller",
+        "article": {
+            "id": "751d71d4-90f4-44d3-8684-cd5408d51b9b",
+            "title": "Comment fonctionne le programme de fidélité ?",
+            "status": "published",
+            "category": "Programme de fidélité",
+            "essentiel": "1 € dépensé = 1 point. 200 points donnent un bon de 10 €, valable 6 mois.",
+            "version": 3
+        },
+        "articleDeleted": false,
+        "searchQuery": null,
+        "customerQuestion": null,
+        "comment": "L'article ne dit pas que les points expirent après 2 ans sans achat.",
+        "author": {
+            "id": "c374a198-dcda-4ddc-85fc-81737aa1929d",
+            "name": "Mehdi Saïdi"
+        },
+        "assignee": {
+            "id": "58d719e0-c38b-45f7-871c-65772f1f48d1",
+            "name": "Julien Petit"
+        },
+        "createdAt": "2026-12-05T09:00:00.000Z",
+        "closedAt": "2026-12-11T08:30:00.000Z",
+        "articleVersion": 2,
+        "message": "Merci, c'est ajouté.",
+        "correctedArticle": {
+            "id": "751d71d4-90f4-44d3-8684-cd5408d51b9b",
+            "title": "Comment fonctionne le programme de fidélité ?"
+        },
+        "assignedAt": "2026-12-05T09:03:00.000Z",
+        "othersOpen": [],
+        "history": [
+            {
+                "id": "12288d76-8f41-452e-a970-bd3f9ad14849",
+                "type": "traitee",
+                "comment": "Merci, c'est ajouté.",
+                "createdAt": "2026-12-11T08:30:00.000Z",
+                "actor": {
+                    "id": "58d719e0-c38b-45f7-871c-65772f1f48d1",
+                    "name": "Julien Petit"
+                },
+                "target": {
+                    "id": "58d719e0-c38b-45f7-871c-65772f1f48d1",
+                    "name": "Julien Petit"
+                }
+            },
+            {
+                "id": "3d12c4f4-ebb4-477f-b498-6023802c1a74",
+                "type": "prise_en_charge",
+                "comment": null,
+                "createdAt": "2026-12-05T09:03:00.000Z",
+                "actor": {
+                    "id": "58d719e0-c38b-45f7-871c-65772f1f48d1",
+                    "name": "Julien Petit"
+                },
+                "target": {
+                    "id": "58d719e0-c38b-45f7-871c-65772f1f48d1",
+                    "name": "Julien Petit"
+                }
+            },
+            {
+                "id": "d3ec9e38-ef1f-4087-a0fc-6760aeed20fa",
+                "type": "creee",
+                "comment": null,
+                "createdAt": "2026-12-05T09:00:00.000Z",
+                "actor": {
+                    "id": "c374a198-dcda-4ddc-85fc-81737aa1929d",
+                    "name": "Mehdi Saïdi"
+                },
+                "target": null
+            }
+        ],
+        "can": {
+            "take": false,
+            "putBack": false,
+            "close": false,
+            "editArticle": false
+        }
+    },
+    "error": null
+}

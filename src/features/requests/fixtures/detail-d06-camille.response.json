@@ -1,0 +1,52 @@
+{
+    "data": {
+        "id": "aaad5110-8134-4f22-8b85-d7239f355d4d",
+        "type": "difficile",
+        "status": "non_attribuee",
+        "origin": "conseiller",
+        "article": {
+            "id": "b9a5b57b-c269-44cb-8ab9-7d782fc3f8c1",
+            "title": "Comment suivre un colis ?",
+            "status": "published",
+            "category": "Livraison et suivi des colis",
+            "essentiel": "Le lien de suivi est dans l'e-mail d'expédition et dans l'espace client, rubrique Mes commandes.",
+            "version": 3
+        },
+        "articleDeleted": false,
+        "searchQuery": null,
+        "customerQuestion": null,
+        "comment": "Introduction trop longue, on ne voit pas tout de suite où est le lien.",
+        "author": {
+            "id": "65e2f149-44b2-45f9-8f9c-7b924185715f",
+            "name": "Inès Thomas"
+        },
+        "assignee": null,
+        "createdAt": "2026-12-09T14:45:00.000Z",
+        "closedAt": null,
+        "articleVersion": 2,
+        "message": null,
+        "correctedArticle": null,
+        "assignedAt": null,
+        "othersOpen": [],
+        "history": [
+            {
+                "id": "0b47f197-35c2-4220-8cf4-0951c33de80c",
+                "type": "creee",
+                "comment": null,
+                "createdAt": "2026-12-09T14:45:00.000Z",
+                "actor": {
+                    "id": "65e2f149-44b2-45f9-8f9c-7b924185715f",
+                    "name": "Inès Thomas"
+                },
+                "target": null
+            }
+        ],
+        "can": {
+            "take": true,
+            "putBack": false,
+            "close": false,
+            "editArticle": false
+        }
+    },
+    "error": null
+}

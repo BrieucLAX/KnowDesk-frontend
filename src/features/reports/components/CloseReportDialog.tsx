@@ -4,11 +4,19 @@ import { Button } from '../../../shared/components/ui/Button';
 import { getErrorMessage } from '../../../shared/lib/apiErrors';
 import { reportsApi } from '../api/reportsApi';
 import { MESSAGE_MAX, othersLabel } from '../lib/texts';
-import type { Report } from '../types';
 import { ArticlePicker } from './ArticlePicker';
 
+/** Ce que la fenêtre lit d'une demande (KD-48, puis le détail de KD-58). */
+export interface Closable {
+  id:               string;
+  article:          { id: string; title: string; published: boolean } | null;
+  customerQuestion: string | null;
+  /** Autres demandes ouvertes sur le même article. */
+  othersOpen:       number;
+}
+
 interface CloseReportDialogProps {
-  report:   Report;
+  report:   Closable;
   /** « Traiter », ou « Clôturer sans suite » : message obligatoire, pas d'article corrigé. */
   action:   'resolve' | 'dismiss';
   onClose:  () => void;

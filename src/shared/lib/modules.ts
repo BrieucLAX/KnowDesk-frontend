@@ -111,7 +111,9 @@ export const SCREEN_MODULES: Record<string, ModuleName | null> = {
   'settings':         'settings',
   'onboarding':         ONBOARDING_MODULE,
   'onboarding-project': ONBOARDING_MODULE,
-  'reports':          'knowledge',
+  // KD-56 : la file des demandes et le détail (`/demandes`, ancienne adresse `/reports`).
+  'requests':         'knowledge',
+  'request':          'knowledge',
   'searches':         'search_insights',
   'account':          null,
 };

@@ -1,0 +1,7 @@
+{
+    "data": null,
+    "error": {
+        "code": "REPORT_ALREADY_TAKEN",
+        "message": "Cette demande vient d'être prise par Camille Roux."
+    }
+}
