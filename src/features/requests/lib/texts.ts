@@ -1,6 +1,6 @@
 import type { BadgeTone } from '../../../shared/components/ui/StatusBadge';
 import type { UserRole } from '../../../shared/types';
-import type { Assignee, CloseReason, QueueFilters, QueueTab, RequestDetail, RequestEvent, RequestItem, RequestOrigin, RequestStatus, RequestType } from '../types';
+import type { Assignee, CloseReason, QueueFilters, QueueTab, RequestDetail, RequestEvent, RequestItem, RequestOrigin, RequestStatus, RequestType, RequeueReason } from '../types';
 
 /**
  * Droits (KD-56, décision 1), copie de `reports.rights.ts` du back, qui les vérifie : « peut modifier
@@ -148,7 +148,19 @@ export function eventText(e: RequestEvent, origin: RequestOrigin = 'conseiller')
   }[e.type];
   // KD-61 : « Clôturée par Y : Déjà corrigé » ; le message à part (`eventMessage`).
   if (e.reason) return `Clôturée par ${who} : ${REASON_LABEL[e.reason]}`;
+  // KD-63 : revenue seule dans la file ; le nom est celui de la personne d'avant (e-mail sans nom).
+  if (e.type === 'remise_dans_la_file' && e.requeueReason) return requeueText(e.requeueReason, e.source?.name ?? 'un membre de l\'équipe');
   return e.comment ? `${base} : ${e.comment}` : base;
+}
+
+/** KD-63 : « Remise dans la file : compte de Thomas Girard désactivé », etc. */
+export function requeueText(reason: RequeueReason, name: string): string {
+  return `Remise dans la file : ${{
+    desactive: `compte de ${name} désactivé`,
+    retire:    `${name} retiré de l'organisation`,
+    droits:    `${name} n'a plus le droit de modifier les articles`,
+    supprime:  'compte supprimé',
+  }[reason]}`;
 }
 
 /** « L'article a été modifié depuis ce signalement (version 4 signalée, version 5 en ligne). » ; null sinon. */

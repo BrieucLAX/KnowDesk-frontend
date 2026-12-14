@@ -74,7 +74,15 @@ export interface RequestEvent {
   source:    Person | null;
   /** Motif d'une clôture du lot 2 (KD-61) ; null sinon. */
   reason:    CloseReason | null;
+  /**
+   * KD-63 : remise dans la file sans geste de la personne (`source`) : compte désactivé, retiré de
+   * l'organisation, plus le droit de modifier, compte supprimé. Null sinon (et absent d'un back
+   * d'avant le lot 4).
+   */
+  requeueReason?: RequeueReason | null;
 }
+
+export type RequeueReason = 'desactive' | 'retire' | 'droits' | 'supprime';
 
 /** Une personne à qui attribuer (KD-60), `GET /reports/assignees`. */
 export interface Assignee {
