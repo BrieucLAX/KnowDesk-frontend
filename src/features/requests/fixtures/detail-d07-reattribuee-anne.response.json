@@ -1,0 +1,88 @@
+{
+    "data": {
+        "id": "e6456260-76c0-4a71-8941-ac83ad4f03c3",
+        "type": "reponse_manquante",
+        "status": "prise_en_charge",
+        "origin": "conseiller",
+        "article": null,
+        "articleDeleted": false,
+        "searchQuery": "carte cadeau expirée remboursement",
+        "customerQuestion": "carte cadeau expirée remboursement",
+        "comment": null,
+        "author": {
+            "id": "546ad7db-5591-4ff3-8a35-9fcc398ef614",
+            "name": "Tom Lefèvre"
+        },
+        "assignee": {
+            "id": "58d719e0-c38b-45f7-871c-65772f1f48d1",
+            "name": "Julien Petit"
+        },
+        "createdAt": "2026-12-07T10:05:00.000Z",
+        "closedAt": null,
+        "fromAdvisor": true,
+        "closeReason": null,
+        "articleVersion": null,
+        "message": null,
+        "correctedArticle": null,
+        "assignedAt": "2026-12-14T15:45:50.239Z",
+        "othersOpen": [],
+        "history": [
+            {
+                "id": "a1196daa-e8b6-48de-b212-87aabb473a89",
+                "type": "reattribuee",
+                "comment": null,
+                "createdAt": "2026-12-14T15:45:50.239Z",
+                "actor": {
+                    "id": "cca8578c-38c3-499d-83e6-48dc5292a016",
+                    "name": "Anne Leroy"
+                },
+                "target": {
+                    "id": "58d719e0-c38b-45f7-871c-65772f1f48d1",
+                    "name": "Julien Petit"
+                },
+                "source": {
+                    "id": "d9bca6b5-129b-49eb-8960-83080efbd7df",
+                    "name": "Camille Roux"
+                },
+                "reason": null
+            },
+            {
+                "id": "fec692fe-3758-4f35-b384-f97ef796e36b",
+                "type": "attribuee",
+                "comment": null,
+                "createdAt": "2026-12-14T15:45:50.098Z",
+                "actor": {
+                    "id": "cca8578c-38c3-499d-83e6-48dc5292a016",
+                    "name": "Anne Leroy"
+                },
+                "target": {
+                    "id": "d9bca6b5-129b-49eb-8960-83080efbd7df",
+                    "name": "Camille Roux"
+                },
+                "source": null,
+                "reason": null
+            },
+            {
+                "id": "4e3a62b5-8299-44f0-b26f-a56c3f2ff563",
+                "type": "creee",
+                "comment": null,
+                "createdAt": "2026-12-07T10:05:00.000Z",
+                "actor": {
+                    "id": "546ad7db-5591-4ff3-8a35-9fcc398ef614",
+                    "name": "Tom Lefèvre"
+                },
+                "target": null,
+                "source": null,
+                "reason": null
+            }
+        ],
+        "can": {
+            "take": false,
+            "putBack": false,
+            "assign": true,
+            "close": true,
+            "editArticle": false
+        }
+    },
+    "error": null
+}

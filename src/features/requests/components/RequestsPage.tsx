@@ -13,8 +13,8 @@ import { useToast } from '../../../shared/lib/useToast';
 import { useAuthStore, selectUserRole } from '../../../store/authStore';
 import { requestsApi } from '../api/requestsApi';
 import { useRequestsBadge } from '../lib/badge';
-import { defaultTab, PAGE_TITLE, queueSearch, slugOf, tabOfSlug, TABS } from '../lib/texts';
-import type { QueueMeta, QueueTab, RequestItem } from '../types';
+import { canAssignRequests, defaultTab, PAGE_TITLE, queueSearch, slugOf, tabOfSlug, TABS } from '../lib/texts';
+import type { Assignee, QueueMeta, QueueTab, RequestItem } from '../types';
 import { RequestRow } from './RequestRow';
 import '../requests.css';
 
@@ -23,6 +23,9 @@ const EMPTY: Record<QueueTab, { title: string; description: string }> = {
   mes_demandes:   { title: 'Aucune demande pour vous', description: 'Prenez une demande dans « Non attribuées » avec « Je m\'en occupe ».' },
   toutes:         { title: 'Aucune demande', description: 'Les conseillers signalent un problème depuis un article, dans KnowDesk ou dans l\'extension.' },
 };
+
+/** Une ligne prise ou attribuée dans « Non attribuées » reste ce temps-là, puis sort (KD-56, lot 2, A5). */
+export const LEAVE_MS = 3000;
 
 /** KD-57 : la file des demandes, en trois onglets. L'onglet et la page sont dans l'adresse. */
 export function RequestsPage({ onOpen }: { onOpen: (id: string, search: string) => void }) {
@@ -36,7 +39,14 @@ export function RequestsPage({ onOpen }: { onOpen: (id: string, search: string) 
   const [items, setItems] = useState<RequestItem[] | null>(null);
   const [meta, setMeta] = useState<QueueMeta | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [taking, setTaking] = useState<string | null>(null);
+  const [busy, setBusy] = useState<string | null>(null);
+  const [leaving, setLeaving] = useState<ReadonlySet<string>>(new Set());
+  const [received, setReceived] = useState(0);
+  // KD-60 : la liste « Attribuer à… », chargée une fois, à la première ouverture.
+  const canAssign = canAssignRequests(role);
+  const [assignees, setAssignees] = useState<Assignee[] | undefined>(undefined);
+  const timers = useRef<number[]>([]);
+  useEffect(() => () => { timers.current.forEach(t => window.clearTimeout(t)); }, []);
   // Une réponse arrivée après un changement d'onglet ou de page est ignorée.
   const turn = useRef(0);
 
@@ -53,6 +63,14 @@ export function RequestsPage({ onOpen }: { onOpen: (id: string, search: string) 
       if (res.data.length === 0 && page > 1) { go(tab, page - 1); return; }
       setItems(res.data);
       setMeta(res.meta);
+      setLeaving(new Set());
+      // KD-60 : « Mes demandes » ouvert, ses nouveautés sont vues.
+      if (tab === 'mes_demandes' && res.meta.received > 0) {
+        setReceived(0);
+        void requestsApi.markReceivedSeen().catch(() => { /* la pastille reviendra au prochain chargement */ });
+      } else {
+        setReceived(tab === 'mes_demandes' ? 0 : res.meta.received ?? 0);
+      }
     } catch (err) {
       if (mine === turn.current) setError(getErrorMessage(err));
     }
@@ -62,31 +80,65 @@ export function RequestsPage({ onOpen }: { onOpen: (id: string, search: string) 
 
   const replace = (id: string, patch: Partial<RequestItem>) => setItems(list => list && list.map(r => (r.id === id ? { ...r, ...patch } : r)));
 
-  /** « Je m'en occupe » : la ligne change tout de suite ; prise entre-temps : le nom, et la ligne à jour. */
+  /** Une demande quitte « Non attribuées » : la ligne dit ce qui s'est passé, puis sort (≈ 3 s) ; les nombres changent tout de suite. */
+  const leave = (id: string, mine: boolean) => {
+    setMeta(m => m && {
+      ...m, total: tab === 'non_attribuees' ? Math.max(0, m.total - 1) : m.total,
+      counts: { ...m.counts, non_attribuees: Math.max(0, m.counts.non_attribuees - 1), mes_demandes: m.counts.mes_demandes + (mine ? 1 : 0) },
+    });
+    if (tab !== 'non_attribuees') return;
+    setLeaving(set => new Set(set).add(id));
+    timers.current.push(window.setTimeout(() => {
+      setItems(list => list && list.filter(r => r.id !== id));
+      setLeaving(set => { const next = new Set(set); next.delete(id); return next; });
+    }, LEAVE_MS));
+  };
+
+  /** Prise ou attribution refusée parce que la demande a changé : la ligne relue (prise entre-temps : le nom). */
+  const refused = async (item: RequestItem, err: unknown) => {
+    toast.error(getErrorMessage(err));
+    if (err instanceof ApiError && (err.code === 'REPORT_ALREADY_TAKEN' || err.code === 'REPORT_ALREADY_CLOSED')) {
+      try {
+        const now = await requestsApi.detail(item.id);
+        replace(item.id, { status: now.status, assignee: now.assignee, closedAt: now.closedAt });
+        if (now.status !== 'non_attribuee' && item.status === 'non_attribuee') leave(item.id, false);
+      } catch { /* la ligne reste ; la page suivante la relira */ }
+    }
+  };
+
+  /** « Je m'en occupe » : la ligne change tout de suite (« Prise en charge par vous »). */
   const take = async (item: RequestItem) => {
-    setTaking(item.id);
+    setBusy(item.id);
     try {
-      const updated = await requestsApi.take(item.id);
-      replace(item.id, updated);
-      setMeta(m => m && {
-        ...m, counts: { ...m.counts, non_attribuees: Math.max(0, m.counts.non_attribuees - 1), mes_demandes: m.counts.mes_demandes + 1 },
-      });
+      replace(item.id, await requestsApi.take(item.id));
+      leave(item.id, true);
     } catch (err) {
-      toast.error(getErrorMessage(err));
-      if (err instanceof ApiError && (err.code === 'REPORT_ALREADY_TAKEN' || err.code === 'REPORT_ALREADY_CLOSED')) {
-        try {
-          const now = await requestsApi.detail(item.id);
-          replace(item.id, { status: now.status, assignee: now.assignee, closedAt: now.closedAt });
-          // Elle a quitté « Non attribuées » ; « Mes demandes » ne change pas (elle n'est pas à moi).
-          if (now.status !== 'non_attribuee') {
-            setMeta(m => m && { ...m, counts: { ...m.counts, non_attribuees: Math.max(0, m.counts.non_attribuees - 1) } });
-          }
-        } catch { /* la ligne reste ; la page suivante la relira */ }
-      }
+      await refused(item, err);
     } finally {
-      setTaking(null);
+      setBusy(null);
       void reloadBadge();
     }
+  };
+
+  /** KD-60 : « Attribuer à… » une demande libre. */
+  const assign = async (item: RequestItem, to: Assignee) => {
+    setBusy(item.id);
+    try {
+      replace(item.id, await requestsApi.assign(item.id, to.id));
+      toast.success(`Demande attribuée à ${to.name}.`);
+      leave(item.id, to.id === meId);
+      setAssignees(list => list?.map(a => (a.id === to.id ? { ...a, open: a.open + 1 } : a)));
+    } catch (err) {
+      await refused(item, err);
+    } finally {
+      setBusy(null);
+      void reloadBadge();
+    }
+  };
+
+  const loadAssignees = () => {
+    if (assignees !== undefined || !canAssign) return;
+    requestsApi.assignees().then(setAssignees, err => { toast.error(getErrorMessage(err)); setAssignees([]); });
   };
 
   const counts = meta?.counts;
@@ -97,7 +149,10 @@ export function RequestsPage({ onOpen }: { onOpen: (id: string, search: string) 
       <FilterTabs<QueueTab>
         ariaLabel="Onglets des demandes" value={tab}
         onChange={id => go(id, 1)}
-        options={TABS.map(t => ({ id: t.id, label: t.label, count: counts?.[t.id] }))}
+        options={TABS.map(t => ({
+          id: t.id, label: t.label, count: counts?.[t.id],
+          ...(t.id === 'mes_demandes' && { badge: received, badgeLabel: `${received} ${received > 1 ? 'demandes reçues' : 'demande reçue'}` }),
+        }))}
       />
 
       {error && (
@@ -113,16 +168,28 @@ export function RequestsPage({ onOpen }: { onOpen: (id: string, search: string) 
       )}
       {items?.length === 0 && <EmptyState title={EMPTY[tab].title} description={EMPTY[tab].description} />}
       {items && items.length > 0 && (
-        <ul className="requests-page__list" aria-label="Demandes">
-          {items.map(r => (
-            <RequestRow
-              key={r.id} item={r} meId={meId} showStatus={tab === 'toutes'} taking={taking === r.id}
-              href={`/demandes/${r.id}${queueSearch(tab, page)}`}
-              onOpen={() => onOpen(r.id, queueSearch(tab, page))}
-              onTake={() => { void take(r); }}
-            />
-          ))}
-        </ul>
+        <table className="requests-table" aria-label="Demandes">
+          <thead>
+            <tr>
+              <th scope="col">Demande</th>
+              <th scope="col">Origine</th>
+              <th scope="col">Reçue</th>
+              <th scope="col">Prise en charge</th>
+            </tr>
+          </thead>
+          <tbody>
+            {items.map(r => (
+              <RequestRow
+                key={r.id} item={r} meId={meId} showStatus={tab === 'toutes'} busy={busy === r.id} leaving={leaving.has(r.id)}
+                href={`/demandes/${r.id}${queueSearch(tab, page)}`}
+                assignees={canAssign ? assignees : null} onLoadAssignees={loadAssignees}
+                onOpen={() => onOpen(r.id, queueSearch(tab, page))}
+                onTake={() => { void take(r); }}
+                onAssign={a => { void assign(r, a); }}
+              />
+            ))}
+          </tbody>
+        </table>
       )}
       {meta && <Pager page={page} totalPages={Math.ceil(meta.total / meta.perPage)} onChange={p => go(tab, p)} />}
     </div>

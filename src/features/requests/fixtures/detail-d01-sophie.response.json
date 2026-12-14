@@ -26,6 +26,8 @@
         },
         "createdAt": "2026-12-14T10:37:00.000Z",
         "closedAt": null,
+        "fromAdvisor": true,
+        "closeReason": null,
         "articleVersion": 4,
         "message": null,
         "correctedArticle": null,
@@ -41,7 +43,7 @@
         ],
         "history": [
             {
-                "id": "0d8f96ab-3fbc-4c7d-957b-1b4cb4b7c274",
+                "id": "ca4dddb8-22bf-4bca-89bf-1bcfcc72742e",
                 "type": "prise_en_charge",
                 "comment": null,
                 "createdAt": "2026-12-14T10:40:00.000Z",
@@ -52,10 +54,12 @@
                 "target": {
                     "id": "74d0a321-9774-41e7-865d-00d33dcc4de4",
                     "name": "Sophie Martin"
-                }
+                },
+                "source": null,
+                "reason": null
             },
             {
-                "id": "1a0075d0-0c99-48fa-89ea-c07276371de6",
+                "id": "1a01ad5b-d19e-4594-b257-3384d03e5df6",
                 "type": "creee",
                 "comment": null,
                 "createdAt": "2026-12-14T10:37:00.000Z",
@@ -63,12 +67,15 @@
                     "id": "426f57e7-493a-4ccf-8012-85a5195bece9",
                     "name": "Léa Bernard"
                 },
-                "target": null
+                "target": null,
+                "source": null,
+                "reason": null
             }
         ],
         "can": {
             "take": false,
             "putBack": true,
+            "assign": true,
             "close": true,
             "editArticle": true
         }

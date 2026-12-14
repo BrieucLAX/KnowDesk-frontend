@@ -1,0 +1,24 @@
+{
+    "data": {
+        "id": "e6456260-76c0-4a71-8941-ac83ad4f03c3",
+        "type": "reponse_manquante",
+        "status": "prise_en_charge",
+        "origin": "conseiller",
+        "article": null,
+        "articleDeleted": false,
+        "searchQuery": "carte cadeau expirée remboursement",
+        "customerQuestion": "carte cadeau expirée remboursement",
+        "comment": null,
+        "author": {
+            "id": "546ad7db-5591-4ff3-8a35-9fcc398ef614",
+            "name": "Tom L."
+        },
+        "assignee": {
+            "id": "58d719e0-c38b-45f7-871c-65772f1f48d1",
+            "name": "Julien Petit"
+        },
+        "createdAt": "2026-12-07T10:05:00.000Z",
+        "closedAt": null
+    },
+    "error": null
+}

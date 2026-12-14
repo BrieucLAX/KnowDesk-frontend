@@ -31,7 +31,15 @@ import TAKE_D06 from './fixtures/take-d06-camille.response.json';
 import TAKE_409 from './fixtures/take-d06-julien-409.response.json';
 import PUT_BACK from './fixtures/put-back-d06-camille.response.json';
 import MEMBERS from './fixtures/members-nadia.response.json';
+import ASSIGNEES from './fixtures/assignees-anne.response.json';
+import ASSIGN_D07 from './fixtures/assign-d07-camille.response.json';
+import REATTRIBUEE from './fixtures/detail-d07-reattribuee-anne.response.json';
+import RECUE from './fixtures/queue-non-attribuees-camille-recue.response.json';
+import CLOSE_D06 from './fixtures/close-d06-anne.response.json';
+import CLOSE_409 from './fixtures/close-d06-409.response.json';
+import D05 from './fixtures/detail-d05-anne.response.json';
 
+const ANNE_ID = ASSIGNEES.data.find(a => a.name === 'Anne Leroy')!.id;
 const ANNE = 'anne-id', SOPHIE = D01.data.assignee!.id, CAMILLE = TAKE_D06.data.assignee!.id;
 const D06_ID = D06.data.id, D01_ID = D01.data.id;
 const A01 = 'Comment modifier l\'adresse de livraison d\'une commande ?';
@@ -53,8 +61,11 @@ function Where() {
 }
 const at = (path: string) => render(<MemoryRouter initialEntries={[path]}><App /><Where /></MemoryRouter>);
 const where = () => screen.getByTestId('where').textContent;
-const rows = () => within(screen.getByRole('list', { name: 'Demandes' })).getAllByRole('listitem');
-const row = (title: string) => rows().find(li => within(li).queryByRole('heading', { name: title }))!;
+/** Lot 2 (A4) : la file est un tableau ; ses lignes sans l'en-tête. */
+const rows = () => within(screen.getByRole('table', { name: 'Demandes' })).getAllByRole('row').slice(1);
+const titleOf = (tr: HTMLElement) => tr.querySelector('.request-row__link')!.textContent;
+const row = (title: string) => rows().find(tr => titleOf(tr) === title)!;
+const cell = (tr: HTMLElement, column: 'Demande' | 'Origine' | 'Reçue' | 'Prise en charge') => tr.querySelector(`td[data-label="${column}"]`) as HTMLElement;
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -85,56 +96,64 @@ describe('KD-57 : la file', () => {
   it('administrateur et responsable : « Non attribuées » par défaut, de la plus ancienne à la plus récente, avec leur nombre', async () => {
     at('/demandes');
     expect(await screen.findByRole('heading', { level: 1, name: 'Demandes de mise à jour' })).toBeInTheDocument();
-    await screen.findByRole('list', { name: 'Demandes' });
+    await screen.findByRole('table', { name: 'Demandes' });
     expect(queueCalls()).toEqual(['/reports?tab=non_attribuees&page=1']);
     const tabs = screen.getByRole('group', { name: 'Onglets des demandes' });
     expect(within(tabs).getAllByRole('button').map(b => [b.textContent, b.getAttribute('aria-pressed')])).toEqual([
       ['Non attribuées4', 'true'], ['Mes demandes0', 'false'], ['Toutes13', 'false'],
     ]);
-    expect(rows().map(li => within(li).getByRole('heading').textContent)).toEqual([
+    expect(within(screen.getByRole('table', { name: 'Demandes' })).getAllByRole('columnheader').map(th => th.textContent)).toEqual(['Demande', 'Origine', 'Reçue', 'Prise en charge']);
+    expect(rows().map(titleOf)).toEqual([
       'Réponse manquante : carte cadeau expirée remboursement', 'Comment suivre un colis ?', 'Comment appliquer un geste commercial ?', 'Nouvelle procédure',
     ]);
   });
 
-  it('une ligne : titre, badge de type, extrait du commentaire, origine et auteur, date, « Je m\'en occupe »', async () => {
+  it('une ligne : Demande (lien, badge de type du back-office, commentaire sur 2 lignes), Origine et « Prénom N. », Reçue, Prise en charge', async () => {
     at('/demandes');
-    await screen.findByRole('list', { name: 'Demandes' });
+    await screen.findByRole('table', { name: 'Demandes' });
     const colis = row('Comment suivre un colis ?');
-    expect(within(colis).getByText('C\'est difficile à comprendre')).toBeInTheDocument();
+    expect(within(cell(colis, 'Demande')).getByRole('link', { name: 'Comment suivre un colis ?' })).toHaveAttribute('href', `/demandes/${D06_ID}?onglet=non-attribuees`);
+    expect(within(cell(colis, 'Demande')).getByText('Difficile à comprendre')).toBeInTheDocument();
     expect(within(colis).getByText('Introduction trop longue, on ne voit pas tout de suite où est le lien.')).toHaveClass('request-row__comment');
-    expect(within(colis).getByText(/^Conseiller · Inès T\. ·/)).toHaveTextContent('Conseiller · Inès T. · 9 déc.');
-    expect(within(colis).getByRole('button', { name: 'Je m\'en occupe : Comment suivre un colis ?' })).toBeInTheDocument();
-    expect(within(row('Nouvelle procédure')).getByText(/^Formation · Camille R\./)).toBeInTheDocument();
-    expect(within(row('Comment appliquer un geste commercial ?')).getByText(/^Qualité · Julien P\./)).toBeInTheDocument();
-    expect(within(colis).getByRole('link')).toHaveAttribute('href', `/demandes/${D06_ID}?onglet=non-attribuees`);
+    expect([...cell(colis, 'Origine').children].map(c => c.textContent)).toEqual(['Conseiller', 'Inès T.']);
+    expect(cell(colis, 'Reçue')).toHaveTextContent('9 déc.');
+    expect(within(cell(colis, 'Prise en charge')).getByRole('button', { name: 'Je m\'en occupe : Comment suivre un colis ?' })).toBeInTheDocument();
+    expect(within(cell(colis, 'Prise en charge')).getByRole('button', { name: 'Attribuer à… : Comment suivre un colis ?' })).toBeInTheDocument();
+    expect(cell(row('Nouvelle procédure'), 'Origine')).toHaveTextContent('FormationCamille R.');
+    expect(cell(row('Comment appliquer un geste commercial ?'), 'Origine')).toHaveTextContent('QualitéJulien P.');
+    // A3 : les libellés du back-office.
+    expect(rows().map(tr => tr.querySelector('.badge')!.textContent)).toEqual(['Réponse manquante', 'Difficile à comprendre', 'Info fausse', 'Nouvelle procédure']);
   });
 
   it('« Toutes » : le statut de chaque demande et la personne ; l\'onglet est dans l\'adresse', async () => {
     at('/demandes');
-    await screen.findByRole('list', { name: 'Demandes' });
+    await screen.findByRole('table', { name: 'Demandes' });
     fireEvent.click(screen.getByRole('button', { name: /^Toutes/ }));
     await waitFor(() => expect(where()).toBe('/demandes?onglet=toutes'));
     await waitFor(() => expect(rows()).toHaveLength(13));
     expect(queueCalls().slice(-1)[0]).toBe('/reports?tab=toutes&page=1');
     const [d01] = rows();
-    expect(within(d01).getByText('Prise en charge par Sophie Martin', { selector: '.badge, .badge *' })).toBeInTheDocument();
-    expect(rows().filter(li => within(li).queryByText('Traitée'))).toHaveLength(4);
-    expect(within(rows()[8]).getByText('Julien Petit')).toBeInTheDocument();
+    expect(within(cell(d01, 'Demande')).getByText('Prise en charge')).toBeInTheDocument();
+    expect(cell(d01, 'Prise en charge')).toHaveTextContent('Prise en charge par Sophie Martin');
+    expect(rows().filter(tr => within(tr).queryByText('Traitée'))).toHaveLength(4);
+    expect(cell(rows()[8], 'Prise en charge')).toHaveTextContent('Julien Petit');
   });
 
   it('relecteur : « Mes demandes » par défaut ; sa demande dit « Prise en charge par vous »', async () => {
     signIn('reviewer', CAMILLE);
     badge = BADGE_CAMILLE.data;
     at('/demandes');
-    await screen.findByRole('list', { name: 'Demandes' });
+    await screen.findByRole('table', { name: 'Demandes' });
     expect(queueCalls()).toEqual(['/reports?tab=mes_demandes&page=1']);
     expect(within(rows()[0]).getByText('Prise en charge par vous')).toBeInTheDocument();
+    // Le relecteur n'attribue pas.
+    expect(screen.queryByRole('button', { name: /^Attribuer à/ })).toBeNull();
   });
 
-  it('« Je m\'en occupe » : la ligne change tout de suite, sans relire la file ; les nombres suivent', async () => {
+  it('« Je m\'en occupe » : « Prise en charge par vous » tout de suite, sans relire la file ; nombres et pastille tout de suite ; la ligne sort au bout de 3 s', async () => {
     signIn('reviewer', CAMILLE);
     at('/demandes?onglet=non-attribuees');
-    await screen.findByRole('list', { name: 'Demandes' });
+    await screen.findByRole('table', { name: 'Demandes' });
     post.mockResolvedValueOnce(TAKE_D06.data as never);
     fireEvent.click(within(row('Comment suivre un colis ?')).getByRole('button', { name: /^Je m'en occupe/ }));
     expect(await within(row('Comment suivre un colis ?')).findByText('Prise en charge par vous')).toBeInTheDocument();
@@ -143,12 +162,19 @@ describe('KD-57 : la file', () => {
     const tabs = screen.getByRole('group', { name: 'Onglets des demandes' });
     expect(within(tabs).getByRole('button', { name: /^Non attribuées/ })).toHaveTextContent('Non attribuées3');
     expect(within(tabs).getByRole('button', { name: /^Mes demandes/ })).toHaveTextContent('Mes demandes1');
+    expect(get.mock.calls.filter(c => c[0] === '/reports/badge').length).toBeGreaterThanOrEqual(2);
+    expect(rows()).toHaveLength(4);
+    // Elle reste lisible un moment (≈ 3 s), puis sort de l'onglet.
+    await new Promise(r => setTimeout(r, 1500));
+    expect(rows().map(titleOf)).toContain('Comment suivre un colis ?');
+    await waitFor(() => expect(rows().map(titleOf)).not.toContain('Comment suivre un colis ?'), { timeout: 3000 });
+    expect(rows()).toHaveLength(3);
   });
 
   it('prise par quelqu\'un d\'autre entre-temps : le nom, et la ligne à jour', async () => {
     signIn('manager', 'julien-id');
     at('/demandes');
-    await screen.findByRole('list', { name: 'Demandes' });
+    await screen.findByRole('table', { name: 'Demandes' });
     post.mockRejectedValueOnce(new ApiError(TAKE_409.error.code, TAKE_409.error.message, 409));
     detail[D06_ID] = D06_PRISE.data;
     fireEvent.click(within(row('Comment suivre un colis ?')).getByRole('button', { name: /^Je m'en occupe/ }));
@@ -173,7 +199,7 @@ describe('KD-57 : la file', () => {
   it('25 par page : la page est dans l\'adresse', async () => {
     getWithMeta.mockResolvedValue({ ...TOUTES, meta: { ...TOUTES.meta, total: 30 } } as never);
     at('/demandes?onglet=toutes');
-    await screen.findByRole('list', { name: 'Demandes' });
+    await screen.findByRole('table', { name: 'Demandes' });
     fireEvent.click(screen.getByRole('button', { name: /Suivant/ }));
     await waitFor(() => expect(where()).toBe('/demandes?onglet=toutes&page=2'));
     await waitFor(() => expect(queueCalls().slice(-1)[0]).toBe('/reports?tab=toutes&page=2'));
@@ -184,12 +210,12 @@ describe('KD-58 : le détail', () => {
   it('en-tête, commentaire, article et « L\'essentiel », autres demandes, historique ; ouvert depuis la file', async () => {
     signIn('manager', SOPHIE);
     at('/demandes?onglet=toutes');
-    await screen.findByRole('list', { name: 'Demandes' });
+    await screen.findByRole('table', { name: 'Demandes' });
     fireEvent.click(within(rows()[0]).getByRole('link', { name: A01 }));
     expect(await screen.findByRole('heading', { level: 1, name: A01 })).toBeInTheDocument();
     expect(where()).toBe(`/demandes/${D01_ID}?onglet=toutes`);
     const head = screen.getByRole('heading', { level: 1, name: A01 }).closest('header')!;
-    expect(within(head).getByText('Une info est fausse')).toBeInTheDocument();
+    expect(within(head).getByText('Info fausse')).toBeInTheDocument();
     expect(within(head).getByText('Prise en charge par vous')).toBeInTheDocument();
     expect(screen.getByText(/^Signalée par/)).toHaveTextContent('Signalée par Léa Bernard · 14 déc. 2026 à 11 h 37 · Origine : Conseiller');
     const comment = screen.getByRole('region', { name: 'Commentaire du conseiller' });
@@ -200,7 +226,7 @@ describe('KD-58 : le détail', () => {
     // Version 4 signalée, version 4 en ligne : rien à dire.
     expect(within(article).queryByText(/a été modifié depuis/)).toBeNull();
     const others = screen.getByRole('region', { name: 'Autres demandes sur cet article · 1' });
-    expect(within(others).getByRole('link', { name: 'Une info est fausse' })).toHaveAttribute('href', `/demandes/${D01.data.othersOpen[0].id}?onglet=toutes`);
+    expect(within(others).getByRole('link', { name: 'Info fausse' })).toHaveAttribute('href', `/demandes/${D01.data.othersOpen[0].id}?onglet=toutes`);
     expect(within(others).getByText(/Mehdi S\./)).toBeInTheDocument();
     expect(within(others).getByText('Elles seront traitées ensemble à la publication de l\'article.')).toBeInTheDocument();
     expect(within(screen.getByRole('region', { name: 'Historique' })).getAllByRole('listitem').map(li => li.textContent)).toEqual([
@@ -208,25 +234,32 @@ describe('KD-58 : le détail', () => {
     ]);
   });
 
-  it('« Que faire de cette demande ? » : actions de la personne attribuée ; « Modifier l\'article » ouvre l\'éditeur', async () => {
+  it('« Que faire de cette demande ? » : demande prise, « Modifier l\'article » en premier ; puis réattribuer, clôturer, remettre ; l\'éditeur s\'ouvre', async () => {
     signIn('manager', SOPHIE);
     at(`/demandes/${D01_ID}?onglet=mes-demandes`);
     const box = await screen.findByRole('complementary', { name: 'Que faire de cette demande ?' });
-    expect(within(box).getAllByRole('button').map(b => b.textContent)).toEqual(['Modifier l\'article', 'Traiter', 'Clôturer sans suite', 'Remettre dans la file']);
+    const buttons = within(box).getAllByRole('button');
+    expect(buttons.map(b => b.textContent)).toEqual(['Modifier l\'article', 'Réattribuer à…', 'Clôturer sans modification', 'Remettre dans la file']);
+    // A6 : le bouton principal ; « Clôturer sans modification » reste secondaire.
+    expect(buttons[0].className).toMatch(/primary/);
+    expect(buttons[2].className).not.toMatch(/primary/);
     fireEvent.click(within(box).getByRole('button', { name: 'Modifier l\'article' }));
     await waitFor(() => expect(where()).toBe(`/articles/${D01.data.article!.id}/edit`));
   });
 
-  it('article modifié depuis : version signalée et version en ligne ; traitée : lecture seule, avec la réponse', async () => {
+  it('article modifié depuis : version signalée et version en ligne ; clôturée : motif, message, qui et quand, aucune action', async () => {
     signIn('manager', SOPHIE);
     at(`/demandes/${D10.data.id}`);
     expect(await screen.findByText('L\'article a été modifié depuis ce signalement (version 2 signalée, version 3 en ligne).')).toBeInTheDocument();
     expect(screen.getByText('Traitée')).toBeInTheDocument();
     const box = screen.getByRole('complementary', { name: 'Que faire de cette demande ?' });
     expect(within(box).queryByRole('button')).toBeNull();
-    expect(box).toHaveTextContent('Cette demande est traitée : elle se lit seulement.');
-    expect(within(screen.getByRole('region', { name: 'Historique' })).getAllByRole('listitem')[0]).toHaveTextContent('11 déc., 09 h 30 · Traitée par Julien Petit : Merci, c\'est ajouté.');
-    expect(screen.getByRole('region', { name: 'Réponse au conseiller' })).toHaveTextContent('Article corrigé : Comment fonctionne le programme de fidélité ?');
+    expect(box).toHaveTextContent('Cette demande est clôturée : elle se lit seulement.');
+    const closing = screen.getByRole('region', { name: 'Clôture' });
+    expect(closing).toHaveTextContent('Clôturée par Julien Petit le 11 déc. 2026 à 09 h 30');
+    expect(closing).toHaveTextContent('Motif : Déjà corrigé');
+    expect(closing).toHaveTextContent('Merci, c\'est ajouté.');
+    expect(within(screen.getByRole('region', { name: 'Historique' })).getAllByRole('listitem')[0]).toHaveTextContent('11 déc., 09 h 30 · Clôturée par Julien Petit : Déjà corrigéMerci, c\'est ajouté.');
   });
 
   it('réponse manquante : la recherche et la question du client à la place de l\'article', async () => {
@@ -262,7 +295,8 @@ describe('KD-59 : « Je m\'en occupe » et « Remettre dans la file » dans le d
     fireEvent.click(within(box).getByRole('button', { name: 'Je m\'en occupe' }));
     expect(await screen.findByText('Prise en charge par vous')).toBeInTheDocument();
     expect(post).toHaveBeenCalledWith(`/reports/${D06_ID}/take`, {});
-    await waitFor(() => expect(within(box).getAllByRole('button').map(b => b.textContent)).toEqual(['Traiter', 'Clôturer sans suite', 'Remettre dans la file']));
+    // KD-61 : le relecteur ne clôture pas ; il remet dans la file.
+    await waitFor(() => expect(within(box).getAllByRole('button').map(b => b.textContent)).toEqual(['Remettre dans la file']));
 
     fireEvent.click(within(box).getByRole('button', { name: 'Remettre dans la file' }));
     const field = within(box).getByLabelText('Commentaire (facultatif)');
@@ -277,17 +311,150 @@ describe('KD-59 : « Je m\'en occupe » et « Remettre dans la file » dans le d
     expect(within(screen.getByRole('region', { name: 'Historique' })).getAllByRole('listitem')[0]).toHaveTextContent('Remise dans la file par Camille Roux : Pas mon périmètre.');
   });
 
-  it('« Traiter » depuis le détail : l\'article signalé par défaut, la case des autres demandes', async () => {
+  it('demande libre : « Je m\'en occupe » est le bouton principal, puis « Modifier l\'article »', async () => {
+    signIn('manager', SOPHIE);
+    at(`/demandes/${D07.data.id}`);
+    const box = await screen.findByRole('complementary', { name: 'Que faire de cette demande ?' });
+    const buttons = within(box).getAllByRole('button');
+    expect(buttons.map(b => b.textContent)).toEqual(['Je m\'en occupe', 'Attribuer à…', 'Clôturer sans modification']);
+    expect(buttons[0].className).toMatch(/primary/);
+  });
+});
+
+describe('KD-60 : attribuer ou réattribuer', () => {
+  beforeEach(() => {
+    get.mockImplementation(async path => {
+      if (path === '/auth/me') { const s = useAuthStore.getState().session!; return { user: s.user, organization: s.organization } as never; }
+      if (path === '/reports/badge') return badge as never;
+      if (path === '/reports/assignees') return ASSIGNEES.data as never;
+      const id = path.match(/^\/reports\/([0-9a-f-]{36})$/)?.[1];
+      if (id && detail[id]) return detail[id] as never;
+      return [] as never;
+    });
+  });
+
+  it('file : « Attribuer à… » liste les membres « Nom · Équipe · N en cours », filtrés par les premières lettres ; la ligne dit à qui, puis sort', async () => {
+    signIn('manager', ANNE_ID);
+    at('/demandes');
+    await screen.findByRole('table', { name: 'Demandes' });
+    const target = row('Réponse manquante : carte cadeau expirée remboursement');
+    fireEvent.click(within(target).getByRole('button', { name: /^Attribuer à…/ }));
+    const list = await within(target).findByRole('listbox');
+    expect(within(list).getAllByRole('button').map(b => b.textContent)).toEqual(ASSIGNEES.data.map(a => [a.name, { qualite: 'Qualité', formation: 'Formation', service_client: 'Service client' }[a.team!], `${a.open} en cours`].filter(Boolean).join(' · ')));
+    expect(within(list).getByRole('button', { name: 'Camille Roux · Formation · 1 en cours' })).toBeInTheDocument();
+    fireEvent.change(within(target).getByLabelText('Filtrer les membres'), { target: { value: 'ca' } });
+    expect(within(list).getAllByRole('button').map(b => b.textContent)).toEqual(['Camille Roux · Formation · 1 en cours']);
+    fireEvent.change(within(target).getByLabelText('Filtrer les membres'), { target: { value: 'rou' } });
+    expect(within(target).getAllByRole('option')).toHaveLength(1);
+    post.mockResolvedValueOnce(ASSIGN_D07.data as never);
+    fireEvent.click(within(target).getByRole('button', { name: 'Camille Roux · Formation · 1 en cours' }));
+    await waitFor(() => expect(post).toHaveBeenCalledWith(`/reports/${D07.data.id}/assign`, { assigneeId: CAMILLE }));
+    expect(await within(target).findByText('Prise en charge par Camille Roux')).toBeInTheDocument();
+    expect(await screen.findByText('Demande attribuée à Camille Roux.')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Non attribuées/ })).toHaveTextContent('Non attribuées3');
+    expect(screen.getByRole('button', { name: /^Mes demandes/ })).toHaveTextContent('Mes demandes0');
+    await waitFor(() => expect(rows()).toHaveLength(3), { timeout: 4500 });
+  });
+
+  it('détail : « Attribuer à… » sur une demande libre, « Réattribuer à… » sur une demande prise (sans la personne actuelle) ; historique', async () => {
+    signIn('manager', ANNE_ID);
+    at(`/demandes/${D07.data.id}`);
+    const box = await screen.findByRole('complementary', { name: 'Que faire de cette demande ?' });
+    post.mockResolvedValueOnce(ASSIGN_D07.data as never);
+    detail[D07.data.id] = REATTRIBUEE.data;
+    fireEvent.click(within(box).getByRole('button', { name: 'Attribuer à…' }));
+    fireEvent.click(await within(box).findByRole('button', { name: 'Camille Roux · Formation · 1 en cours' }));
+    expect(await screen.findByText('Demande attribuée à Camille Roux.')).toBeInTheDocument();
+    await waitFor(() => expect(within(box).getByRole('button', { name: 'Réattribuer à…' })).toBeInTheDocument());
+    fireEvent.click(within(box).getByRole('button', { name: 'Réattribuer à…' }));
+    const names = (await within(box).findAllByRole('option')).map(o => o.textContent);
+    expect(names.some(n => n!.startsWith('Julien Petit'))).toBe(false);
+    expect(within(screen.getByRole('region', { name: 'Historique' })).getAllByRole('listitem').map(li => li.textContent!.split(' · ').slice(1).join(' · '))).toEqual([
+      'Réattribuée de Camille Roux à Julien Petit par Anne Leroy', 'Attribuée à Camille Roux par Anne Leroy', 'Créée par Tom Lefèvre',
+    ]);
+  });
+
+  it('relecteur : ni « Attribuer à… » dans la file, ni dans le détail', async () => {
+    signIn('reviewer', CAMILLE);
+    at('/demandes?onglet=non-attribuees');
+    await screen.findByRole('table', { name: 'Demandes' });
+    expect(screen.queryByRole('button', { name: /^Attribuer à/ })).toBeNull();
+    expect(get.mock.calls.map(c => c[0])).not.toContain('/reports/assignees');
+  });
+
+  it('pastille de « Mes demandes » : les demandes reçues ; ouvrir l\'onglet la remet à zéro', async () => {
+    signIn('reviewer', CAMILLE);
+    getWithMeta.mockImplementation(async path => (path.includes('tab=mes_demandes') ? { ...MES_DEMANDES, meta: { ...MES_DEMANDES.meta, received: 1 } } : RECUE) as never);
+    at('/demandes?onglet=non-attribuees');
+    await screen.findByRole('table', { name: 'Demandes' });
+    const mine = screen.getByRole('button', { name: /^Mes demandes/ });
+    expect(within(mine).getByLabelText('1 demande reçue')).toHaveTextContent('1');
+    fireEvent.click(mine);
+    await waitFor(() => expect(post).toHaveBeenCalledWith('/reports/received/seen', {}));
+    await waitFor(() => expect(within(screen.getByRole('button', { name: /^Mes demandes/ })).queryByLabelText(/reçue/)).toBeNull());
+  });
+});
+
+describe('KD-61 : clôturer sans modification', () => {
+  it('fenêtre : titre, sous-titre, trois motifs, message obligatoire pour le conseiller, alerte ; rien n\'est envoyé sans motif ni message', async () => {
     signIn('manager', SOPHIE);
     at(`/demandes/${D01_ID}`);
-    fireEvent.click(await screen.findByRole('button', { name: 'Traiter' }));
-    const form = await screen.findByRole('dialog', { name: 'Traiter le signalement' });
-    expect(form.querySelector('.article-picker__title')).toHaveTextContent(A01);
-    fireEvent.click(within(form).getByLabelText('Appliquer aussi à l\'autre signalement ouvert sur cet article'));
-    post.mockResolvedValueOnce({ closed: 2 } as never);
-    fireEvent.click(within(form).getByRole('button', { name: 'Traiter' }));
-    expect(await screen.findByText('2 demandes traitées.')).toBeInTheDocument();
-    expect(post).toHaveBeenCalledWith(`/reports/${D01_ID}/resolve`, { correctedArticleId: D01.data.article!.id, applyToOthers: true });
+    fireEvent.click(await screen.findByRole('button', { name: 'Clôturer sans modification' }));
+    const form = await screen.findByRole('dialog', { name: 'Clôturer sans modifier l\'article' });
+    expect(within(form).getByText(`${A01} · signalée par Léa Bernard`)).toBeInTheDocument();
+    expect(within(form).getAllByRole('radio').map(r => r.closest('label')!.textContent)).toEqual([
+      'Déjà corrigéL\'article a été mis à jour entre-temps. Compte comme signalement traité.',
+      'L\'article est justeL\'information en ligne est correcte. Classée sans suite.',
+      'Hors du périmètre de la baseLe sujet ne relève pas de la base. Classée sans suite.',
+    ]);
+    const message = within(form).getByLabelText('Message pour Léa Bernard · obligatoire');
+    expect(message).toHaveAttribute('maxlength', '500');
+    expect(within(form).getByText('Le conseiller le recevra dans son extension.')).toBeInTheDocument();
+    expect(within(form).getByText('Une demande clôturée ne peut plus être rouverte.')).toBeInTheDocument();
+    expect(within(form).getAllByRole('button').map(b => b.textContent)).toEqual(expect.arrayContaining(['Annuler', 'Clôturer la demande']));
+    fireEvent.click(within(form).getByLabelText(/^Déjà corrigé/));
+    fireEvent.change(message, { target: { value: '   ' } });
+    fireEvent.click(within(form).getByRole('button', { name: 'Clôturer la demande' }));
+    expect(await within(form).findByText('Écrivez un message pour le conseiller.')).toBeInTheDocument();
+    expect(post).not.toHaveBeenCalled();
+    fireEvent.change(message, { target: { value: ' Le délai de 2 h est ajouté. ' } });
+    post.mockResolvedValueOnce(CLOSE_D06.data as never);
+    fireEvent.click(within(form).getByRole('button', { name: 'Clôturer la demande' }));
+    expect(await screen.findByText('Demande clôturée.')).toBeInTheDocument();
+    expect(post).toHaveBeenCalledWith(`/reports/${D01_ID}/close`, { reason: 'deja_corrige', message: 'Le délai de 2 h est ajouté.' });
+  });
+
+  it('sans motif : « Choisissez un motif. » ; refus du back : le message reste dans la fenêtre', async () => {
+    signIn('manager', SOPHIE);
+    at(`/demandes/${D01_ID}`);
+    fireEvent.click(await screen.findByRole('button', { name: 'Clôturer sans modification' }));
+    const form = await screen.findByRole('dialog');
+    fireEvent.change(within(form).getByRole('textbox'), { target: { value: 'Rien à changer.' } });
+    fireEvent.click(within(form).getByRole('button', { name: 'Clôturer la demande' }));
+    expect(await within(form).findByText('Choisissez un motif.')).toBeInTheDocument();
+    fireEvent.click(within(form).getByLabelText(/^L'article est juste/));
+    post.mockRejectedValueOnce(new ApiError(CLOSE_409.error.code, CLOSE_409.error.message, 409));
+    fireEvent.click(within(form).getByRole('button', { name: 'Clôturer la demande' }));
+    expect(await within(form).findByText('Cette demande est déjà traitée ou classée sans suite.')).toBeInTheDocument();
+    expect(within(form).getByRole('textbox')).toHaveValue('Rien à changer.');
+  });
+
+  it('demande sans conseiller auteur (qualité) : « Message (gardé dans la demande) », sans l\'aide de l\'extension', async () => {
+    signIn('manager', ANNE_ID);
+    detail[D05.data.id] = D05.data;
+    at(`/demandes/${D05.data.id}`);
+    fireEvent.click(await screen.findByRole('button', { name: 'Clôturer sans modification' }));
+    const form = await screen.findByRole('dialog');
+    expect(within(form).getByLabelText('Message (gardé dans la demande)')).toBeInTheDocument();
+    expect(within(form).queryByText('Le conseiller le recevra dans son extension.')).toBeNull();
+  });
+
+  it('relecteur : pas de « Clôturer sans modification »', async () => {
+    signIn('reviewer', CAMILLE);
+    detail[D06_ID] = D06_PRISE.data;
+    at(`/demandes/${D06_ID}`);
+    const box = await screen.findByRole('complementary', { name: 'Que faire de cette demande ?' });
+    expect(within(box).queryByRole('button', { name: 'Clôturer sans modification' })).toBeNull();
   });
 });
 

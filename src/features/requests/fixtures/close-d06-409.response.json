@@ -1,0 +1,7 @@
+{
+    "data": null,
+    "error": {
+        "code": "REPORT_ALREADY_CLOSED",
+        "message": "Cette demande est déjà traitée ou classée sans suite."
+    }
+}

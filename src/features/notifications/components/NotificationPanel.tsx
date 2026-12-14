@@ -3,8 +3,9 @@ import { cn } from '../../../shared/lib/cn';
 import { formatRelative } from '../../../shared/lib/formatDate';
 import '../notifications.css';
 import type { Notification } from '../types';
-import { TYPE_LABEL } from '../../reports/lib/texts';
-import type { ReportType } from '../../reports/types';
+// KD-56 lot 2 (A3) : les libellés du back-office.
+import { TYPE_LABEL } from '../../requests/lib/texts';
+import type { RequestType } from '../../requests/types';
 import { Bell, FileText, Flag, Pencil, RotateCw, UserPlus, X } from 'lucide-react';
 
 interface NotificationPanelProps {
@@ -130,7 +131,7 @@ export function NotificationPanel({
                     ) : (
                       <p className="notif-item__label">{config.label}</p>
                     )}
-                    {isReport && <p className="notif-item__title">{TYPE_LABEL[notif.payload?.reportType as ReportType]}</p>}
+                    {isReport && <p className="notif-item__title">{TYPE_LABEL[notif.payload?.reportType as RequestType]}</p>}
                     {title && (
                       <p className="notif-item__title">"{title}"</p>
                     )}

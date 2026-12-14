@@ -1,0 +1,35 @@
+{
+    "data": [
+        {
+            "id": "cca8578c-38c3-499d-83e6-48dc5292a016",
+            "name": "Anne Leroy",
+            "team": "qualite",
+            "open": 0
+        },
+        {
+            "id": "74d0a321-9774-41e7-865d-00d33dcc4de4",
+            "name": "Sophie Martin",
+            "team": "qualite",
+            "open": 2
+        },
+        {
+            "id": "58d719e0-c38b-45f7-871c-65772f1f48d1",
+            "name": "Julien Petit",
+            "team": "qualite",
+            "open": 0
+        },
+        {
+            "id": "6d85a9bb-3812-4ec5-86c5-e8a1e8b7eb22",
+            "name": "Nadia Robert",
+            "team": "qualite",
+            "open": 0
+        },
+        {
+            "id": "d9bca6b5-129b-49eb-8960-83080efbd7df",
+            "name": "Camille Roux",
+            "team": "formation",
+            "open": 1
+        }
+    ],
+    "error": null
+}

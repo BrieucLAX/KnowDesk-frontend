@@ -1,0 +1,108 @@
+{
+    "data": {
+        "id": "aaad5110-8134-4f22-8b85-d7239f355d4d",
+        "type": "difficile",
+        "status": "classee_sans_suite",
+        "origin": "conseiller",
+        "article": {
+            "id": "b9a5b57b-c269-44cb-8ab9-7d782fc3f8c1",
+            "title": "Comment suivre un colis ?",
+            "status": "published",
+            "category": "Livraison et suivi des colis",
+            "essentiel": "Le lien de suivi est dans l'e-mail d'expédition et dans l'espace client, rubrique Mes commandes.",
+            "version": 3
+        },
+        "articleDeleted": false,
+        "searchQuery": null,
+        "customerQuestion": null,
+        "comment": "Introduction trop longue, on ne voit pas tout de suite où est le lien.",
+        "author": {
+            "id": "65e2f149-44b2-45f9-8f9c-7b924185715f",
+            "name": "Inès Thomas"
+        },
+        "assignee": {
+            "id": "cca8578c-38c3-499d-83e6-48dc5292a016",
+            "name": "Anne Leroy"
+        },
+        "createdAt": "2026-12-09T14:45:00.000Z",
+        "closedAt": "2026-12-14T15:45:50.392Z",
+        "fromAdvisor": true,
+        "closeReason": "article_juste",
+        "articleVersion": 2,
+        "message": "Le lien est dans le premier paragraphe.",
+        "correctedArticle": null,
+        "assignedAt": "2026-12-14T15:45:50.392Z",
+        "othersOpen": [],
+        "history": [
+            {
+                "id": "7a73cc28-cd99-4925-b292-939a8d301388",
+                "type": "classee",
+                "comment": "Le lien est dans le premier paragraphe.",
+                "createdAt": "2026-12-14T15:45:50.392Z",
+                "actor": {
+                    "id": "cca8578c-38c3-499d-83e6-48dc5292a016",
+                    "name": "Anne Leroy"
+                },
+                "target": {
+                    "id": "cca8578c-38c3-499d-83e6-48dc5292a016",
+                    "name": "Anne Leroy"
+                },
+                "source": null,
+                "reason": "article_juste"
+            },
+            {
+                "id": "8dee1970-56c3-490e-bd2d-41a947aacf2f",
+                "type": "remise_dans_la_file",
+                "comment": "Pas mon périmètre.",
+                "createdAt": "2026-12-14T15:45:49.901Z",
+                "actor": {
+                    "id": "d9bca6b5-129b-49eb-8960-83080efbd7df",
+                    "name": "Camille Roux"
+                },
+                "target": null,
+                "source": {
+                    "id": "d9bca6b5-129b-49eb-8960-83080efbd7df",
+                    "name": "Camille Roux"
+                },
+                "reason": null
+            },
+            {
+                "id": "c90d880c-a266-4dfc-96ef-6545eb474019",
+                "type": "prise_en_charge",
+                "comment": null,
+                "createdAt": "2026-12-14T15:45:49.683Z",
+                "actor": {
+                    "id": "d9bca6b5-129b-49eb-8960-83080efbd7df",
+                    "name": "Camille Roux"
+                },
+                "target": {
+                    "id": "d9bca6b5-129b-49eb-8960-83080efbd7df",
+                    "name": "Camille Roux"
+                },
+                "source": null,
+                "reason": null
+            },
+            {
+                "id": "6dee4fc3-d676-4077-bd5c-1c83d8918c5c",
+                "type": "creee",
+                "comment": null,
+                "createdAt": "2026-12-09T14:45:00.000Z",
+                "actor": {
+                    "id": "65e2f149-44b2-45f9-8f9c-7b924185715f",
+                    "name": "Inès Thomas"
+                },
+                "target": null,
+                "source": null,
+                "reason": null
+            }
+        ],
+        "can": {
+            "take": false,
+            "putBack": false,
+            "assign": false,
+            "close": false,
+            "editArticle": false
+        }
+    },
+    "error": null
+}

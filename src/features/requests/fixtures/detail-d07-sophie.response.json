@@ -16,6 +16,8 @@
         "assignee": null,
         "createdAt": "2026-12-07T10:05:00.000Z",
         "closedAt": null,
+        "fromAdvisor": true,
+        "closeReason": null,
         "articleVersion": null,
         "message": null,
         "correctedArticle": null,
@@ -23,7 +25,7 @@
         "othersOpen": [],
         "history": [
             {
-                "id": "b9dd63ee-3ef8-45d1-b984-403fb58a5881",
+                "id": "4e3a62b5-8299-44f0-b26f-a56c3f2ff563",
                 "type": "creee",
                 "comment": null,
                 "createdAt": "2026-12-07T10:05:00.000Z",
@@ -31,12 +33,15 @@
                     "id": "546ad7db-5591-4ff3-8a35-9fcc398ef614",
                     "name": "Tom Lefèvre"
                 },
-                "target": null
+                "target": null,
+                "source": null,
+                "reason": null
             }
         ],
         "can": {
             "take": true,
             "putBack": false,
+            "assign": true,
             "close": true,
             "editArticle": false
         }

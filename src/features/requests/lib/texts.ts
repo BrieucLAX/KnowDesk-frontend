@@ -1,7 +1,6 @@
-import { TYPE_LABEL as REPORT_TYPE_LABEL } from '../../reports/lib/texts';
 import type { BadgeTone } from '../../../shared/components/ui/StatusBadge';
 import type { UserRole } from '../../../shared/types';
-import type { QueueTab, RequestDetail, RequestEvent, RequestItem, RequestOrigin, RequestStatus, RequestType } from '../types';
+import type { Assignee, CloseReason, QueueTab, RequestDetail, RequestEvent, RequestItem, RequestOrigin, RequestStatus, RequestType } from '../types';
 
 /**
  * Droits (KD-56, décision 1), copie de `reports.rights.ts` du back, qui les vérifie : « peut modifier
@@ -32,7 +31,31 @@ export function queueSearch(tab: QueueTab, page: number): string {
   return `?onglet=${slugOf(tab)}${page > 1 ? `&page=${page}` : ''}`;
 }
 
-export const TYPE_LABEL: Record<RequestType, string> = { ...REPORT_TYPE_LABEL, nouvelle_procedure: 'Nouvelle procédure' };
+/** Libellés du back-office (KD-56, lot 2) ; l'extension et le formulaire du conseiller gardent les leurs. */
+export const TYPE_LABEL: Record<RequestType, string> = {
+  info_fausse: 'Info fausse', info_manquante: 'Il manque une info', difficile: 'Difficile à comprendre',
+  reponse_manquante: 'Réponse manquante', nouvelle_procedure: 'Nouvelle procédure',
+};
+
+/** KD-61 : les trois motifs de « Clôturer sans modification », dans l'ordre de la fenêtre. */
+export const CLOSE_REASONS: ReadonlyArray<{ id: CloseReason; label: string; help: string }> = [
+  { id: 'deja_corrige',   label: 'Déjà corrigé',                 help: 'L\'article a été mis à jour entre-temps. Compte comme signalement traité.' },
+  { id: 'article_juste',  label: 'L\'article est juste',         help: 'L\'information en ligne est correcte. Classée sans suite.' },
+  { id: 'hors_perimetre', label: 'Hors du périmètre de la base', help: 'Le sujet ne relève pas de la base. Classée sans suite.' },
+];
+export const REASON_LABEL = Object.fromEntries(CLOSE_REASONS.map(r => [r.id, r.label])) as Record<CloseReason, string>;
+export const MESSAGE_REQUIRED = 'Écrivez un message pour le conseiller.';
+export const CLOSE_MESSAGE_MAX = 500;
+
+const TEAM_NAME = { qualite: 'Qualité', formation: 'Formation', service_client: 'Service client' } as const;
+/** « Camille Roux · Formation · 1 en cours » (équipe omise si vide). */
+export const assigneeLabel = (a: Assignee) => [a.name, a.team && TEAM_NAME[a.team], `${a.open} en cours`].filter(Boolean).join(' · ');
+/** On tape les premières lettres : du prénom, du nom ou de l'adresse, sans accents ni majuscules. */
+const fold = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+export const assigneeMatches = (a: Assignee, query: string) => {
+  const q = fold(query.trim());
+  return !q || fold(a.name).split(/[\s.@-]+/).some(w => w.startsWith(q)) || fold(a.name).startsWith(q);
+};
 export const TYPE_TONE: Record<RequestType, BadgeTone> = {
   info_fausse: 'danger', info_manquante: 'warning', difficile: 'info', reponse_manquante: 'neutral', nouvelle_procedure: 'primary',
 };
@@ -40,6 +63,11 @@ export const ORIGIN_LABEL: Record<RequestOrigin, string> = { conseiller: 'Consei
 
 export const STATUS_TONE: Record<RequestStatus, BadgeTone> = {
   non_attribuee: 'warning', prise_en_charge: 'info', traitee: 'success', classee_sans_suite: 'neutral',
+};
+
+/** Statut seul, pour le badge de « Toutes » (la personne est dans sa colonne). */
+export const SHORT_STATUS: Record<RequestStatus, string> = {
+  non_attribuee: 'Non attribuée', prise_en_charge: 'Prise en charge', traitee: 'Traitée', classee_sans_suite: 'Classée sans suite',
 };
 
 /** « Prise en charge par vous », « … par Sophie Martin », « Non attribuée », « Traitée », « Classée sans suite ». */
@@ -83,10 +111,12 @@ export function eventText(e: RequestEvent): string {
     prise_en_charge:     `Prise en charge par ${who} (« Je m'en occupe »)`,
     remise_dans_la_file: `Remise dans la file par ${who}`,
     attribuee:           `Attribuée à ${to} par ${who}`,
-    reattribuee:         `Réattribuée à ${to} par ${who}`,
+    reattribuee:         `Réattribuée de ${e.source?.name ?? 'un membre de l\'équipe'} à ${to} par ${who}`,
     traitee:             `Traitée par ${who}`,
     classee:             `Classée sans suite par ${who}`,
   }[e.type];
+  // KD-61 : « Clôturée par Y : Déjà corrigé » ; le message à part (`eventMessage`).
+  if (e.reason) return `Clôturée par ${who} : ${REASON_LABEL[e.reason]}`;
   return e.comment ? `${base} : ${e.comment}` : base;
 }
 
@@ -95,3 +125,6 @@ export function versionNotice(d: Pick<RequestDetail, 'articleVersion' | 'article
   if (!d.article || d.articleVersion === null || d.article.version <= d.articleVersion) return null;
   return `L'article a été modifié depuis ce signalement (version ${d.articleVersion} signalée, version ${d.article.version} en ligne).`;
 }
+
+/** Le message d'une clôture du lot 2, montré sous sa ligne d'historique ; null sinon. */
+export const eventMessage = (e: RequestEvent) => (e.reason && e.comment ? e.comment : null);

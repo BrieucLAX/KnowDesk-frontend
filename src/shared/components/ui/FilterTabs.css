@@ -54,3 +54,9 @@
   background: color-mix(in srgb, var(--on-primary) 18%, transparent);
   color: var(--on-primary);
 }
+
+/* Pastille de nouveautés (KD-60, « Mes demandes ») : même rouge que la pastille du menu. */
+.filter-tabs__badge {
+  min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px;
+  background: var(--color-danger); color: var(--on-primary); font-size: 11px; font-weight: 700; line-height: 18px; text-align: center;
+}

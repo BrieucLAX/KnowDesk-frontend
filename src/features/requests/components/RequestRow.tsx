@@ -1,56 +1,74 @@
 import { Button } from '../../../shared/components/ui/Button';
 import { Badge } from '../../../shared/components/ui/StatusBadge';
-import { ORIGIN_LABEL, requestTitle, shortDate, statusLabel, STATUS_TONE, TYPE_LABEL, TYPE_TONE } from '../lib/texts';
-import type { RequestItem } from '../types';
+import { ORIGIN_LABEL, requestTitle, shortDate, SHORT_STATUS, STATUS_TONE, TYPE_LABEL, TYPE_TONE } from '../lib/texts';
+import type { Assignee, RequestItem } from '../types';
+import { AssignPicker } from './AssignPicker';
 
 interface RequestRowProps {
-  item:    RequestItem;
-  meId:    string | undefined;
-  href:    string;
+  item:       RequestItem;
+  meId:       string | undefined;
+  href:       string;
   /** « Toutes » : le statut de chaque demande. */
   showStatus: boolean;
-  taking:  boolean;
-  onOpen:  () => void;
-  onTake:  () => void;
+  /** Après « Je m'en occupe » ou « Attribuer à… » dans « Non attribuées » : la ligne va sortir. */
+  leaving:    boolean;
+  busy:       boolean;
+  /** KD-60 : null pour qui n'attribue pas (pas de « Attribuer à… »). */
+  assignees:  Assignee[] | null | undefined;
+  onLoadAssignees: () => void;
+  onOpen:     () => void;
+  onTake:     () => void;
+  onAssign:   (a: Assignee) => void;
 }
 
-/** Une ligne de la file (KD-57) : quoi, par qui, quand, et qui s'en occupe. */
-export function RequestRow({ item: r, meId, href, showStatus, taking, onOpen, onTake }: RequestRowProps) {
+/** Ce que dit la colonne « Prise en charge » d'une demande qui a une personne. */
+function handledBy(r: RequestItem, meId: string | undefined): string {
+  if (r.status === 'prise_en_charge') return r.assignee!.id === meId ? 'Prise en charge par vous' : `Prise en charge par ${r.assignee!.name}`;
+  return r.assignee!.id === meId ? 'Vous' : r.assignee!.name;
+}
+
+/**
+ * Une ligne de la file (KD-57, tableau du lot 2) : Demande · Origine · Reçue · Prise en charge. Sous
+ * 720 px, la même ligne se lit en carte (CSS).
+ */
+export function RequestRow({ item: r, meId, href, showStatus, leaving, busy, assignees, onLoadAssignees, onOpen, onTake, onAssign }: RequestRowProps) {
   const title = requestTitle(r);
   return (
-    <li className="request-row">
-      <div className="request-row__main">
+    <tr className={`request-row${leaving ? ' request-row--leaving' : ''}`}>
+      <td className="request-row__main" data-label="Demande">
+        <a
+          href={href} className="request-row__link"
+          onClick={e => {
+            if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+            e.preventDefault();
+            onOpen();
+          }}
+        >
+          {title}
+        </a>
         <div className="request-row__badges">
           <Badge tone={TYPE_TONE[r.type]}>{TYPE_LABEL[r.type]}</Badge>
-          {showStatus && <Badge tone={STATUS_TONE[r.status]}>{statusLabel(r, meId)}</Badge>}
+          {showStatus && <Badge tone={STATUS_TONE[r.status]}>{SHORT_STATUS[r.status]}</Badge>}
         </div>
-        <h2 className="request-row__title">
-          <a
-            href={href} className="request-row__link"
-            onClick={e => {
-              if (e.ctrlKey || e.metaKey || e.shiftKey) return;
-              e.preventDefault();
-              onOpen();
-            }}
-          >
-            {title}
-          </a>
-        </h2>
         {r.comment && <p className="request-row__comment">{r.comment}</p>}
-        <p className="request-row__meta">
-          {ORIGIN_LABEL[r.origin]} · {r.author?.name ?? 'Compte supprimé'} · <time dateTime={r.createdAt}>{shortDate(r.createdAt)}</time>
-        </p>
-      </div>
-      <div className="request-row__side">
-        {r.status === 'non_attribuee'
-          ? <Button variant="secondary" size="sm" loading={taking} onClick={onTake} aria-label={`Je m'en occupe : ${title}`}>Je m'en occupe</Button>
-          // « Toutes » : une demande prise en charge le dit déjà dans son badge.
-          : r.assignee && !(showStatus && r.status === 'prise_en_charge') && (
-            <p className="request-row__assignee">
-              {r.status === 'prise_en_charge' ? statusLabel(r, meId) : r.assignee.id === meId ? 'Par vous' : r.assignee.name}
-            </p>
-          )}
-      </div>
-    </li>
+      </td>
+      <td className="request-row__origin" data-label="Origine">
+        <span>{ORIGIN_LABEL[r.origin]}</span>
+        <span className="request-row__author">{r.author?.name ?? 'Compte supprimé'}</span>
+      </td>
+      <td className="request-row__date" data-label="Reçue">
+        <time dateTime={r.createdAt}>{shortDate(r.createdAt)}</time>
+      </td>
+      <td className="request-row__side" data-label="Prise en charge">
+        {r.status === 'non_attribuee' ? (
+          <div className="request-row__actions">
+            <Button variant="secondary" size="sm" loading={busy} onClick={onTake} aria-label={`Je m'en occupe : ${title}`}>Je m'en occupe</Button>
+            {assignees !== null && (
+              <AssignPicker label="Attribuer à…" assignees={assignees ?? null} context={title} variant="ghost" onOpen={onLoadAssignees} onPick={onAssign} />
+            )}
+          </div>
+        ) : r.assignee && <p className="request-row__assignee">{handledBy(r, meId)}</p>}
+      </td>
+    </tr>
   );
 }

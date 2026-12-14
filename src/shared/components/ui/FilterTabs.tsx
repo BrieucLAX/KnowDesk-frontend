@@ -5,6 +5,9 @@ interface FilterTabOption<T extends string> {
   id:     T;
   label:  string;
   count?: number;
+  /** Pastille (nouveautés), distincte du nombre ; absente à 0. */
+  badge?: number;
+  badgeLabel?: string;
 }
 
 interface FilterTabsProps<T extends string> {
@@ -39,6 +42,9 @@ export function FilterTabs<T extends string>({
           {t.label}
           {typeof t.count === 'number' && (
             <span className="filter-tabs__count">{t.count}</span>
+          )}
+          {!!t.badge && (
+            <span className="filter-tabs__badge" aria-label={t.badgeLabel}>{t.badge > 99 ? '99+' : t.badge}</span>
           )}
         </button>
       ))}
