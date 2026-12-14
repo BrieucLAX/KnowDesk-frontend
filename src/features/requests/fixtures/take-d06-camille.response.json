@@ -1,0 +1,27 @@
+{
+    "data": {
+        "id": "aaad5110-8134-4f22-8b85-d7239f355d4d",
+        "type": "difficile",
+        "status": "prise_en_charge",
+        "origin": "conseiller",
+        "article": {
+            "id": "b9a5b57b-c269-44cb-8ab9-7d782fc3f8c1",
+            "title": "Comment suivre un colis ?"
+        },
+        "articleDeleted": false,
+        "searchQuery": null,
+        "customerQuestion": null,
+        "comment": "Introduction trop longue, on ne voit pas tout de suite où est le lien.",
+        "author": {
+            "id": "65e2f149-44b2-45f9-8f9c-7b924185715f",
+            "name": "Inès T."
+        },
+        "assignee": {
+            "id": "d9bca6b5-129b-49eb-8960-83080efbd7df",
+            "name": "Camille Roux"
+        },
+        "createdAt": "2026-12-09T14:45:00.000Z",
+        "closedAt": null
+    },
+    "error": null
+}

@@ -81,7 +81,7 @@ describe('aide filtrée selon les modules', () => {
 
   it('« Signaler une information incorrecte » : visible avec la base, et dit ce que fait le bouton (KD-37)', () => {
     const article = visibleHelp(prod).flatMap(x => x.articles).find(a => a.id === 'report-issue')!;
-    for (const part of ['Choisissez le type de problème', '**Envoyer le signalement**', 'Votre nom est joint au signalement', '**Signalements**']) expect(article.content).toContain(part);
+    for (const part of ['Choisissez le type de problème', '**Envoyer le signalement**', 'Votre nom est joint au signalement', '**Demandes**']) expect(article.content).toContain(part);
     expect(ids(visibleHelp({ enabledModules: ['help', 'onboarding'] }))).not.toContain('report-issue');
   });
 

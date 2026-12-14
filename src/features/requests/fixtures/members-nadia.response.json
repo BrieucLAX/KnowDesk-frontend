@@ -1,0 +1,125 @@
+{
+    "data": [
+        {
+            "id": "426f57e7-493a-4ccf-8012-85a5195bece9",
+            "email": "lea.bernard@maison-alba.test",
+            "first_name": "Léa",
+            "last_name": "Bernard",
+            "created_at": "2026-12-14T13:28:27.552Z",
+            "role": "advisor",
+            "status": "active",
+            "team": "service_client"
+        },
+        {
+            "id": "6ec9512a-dacb-4243-864b-763f77108e45",
+            "email": "karim.dupuis@maison-alba.test",
+            "first_name": "Karim",
+            "last_name": "Dupuis",
+            "created_at": "2026-12-14T13:28:27.552Z",
+            "role": "advisor",
+            "status": "active",
+            "team": "service_client"
+        },
+        {
+            "id": "65e2f149-44b2-45f9-8f9c-7b924185715f",
+            "email": "ines.thomas@maison-alba.test",
+            "first_name": "Inès",
+            "last_name": "Thomas",
+            "created_at": "2026-12-14T13:28:27.552Z",
+            "role": "advisor",
+            "status": "active",
+            "team": "service_client"
+        },
+        {
+            "id": "546ad7db-5591-4ff3-8a35-9fcc398ef614",
+            "email": "tom.lefevre@maison-alba.test",
+            "first_name": "Tom",
+            "last_name": "Lefèvre",
+            "created_at": "2026-12-14T13:28:27.552Z",
+            "role": "advisor",
+            "status": "active",
+            "team": "service_client"
+        },
+        {
+            "id": "c374a198-dcda-4ddc-85fc-81737aa1929d",
+            "email": "mehdi.saidi@maison-alba.test",
+            "first_name": "Mehdi",
+            "last_name": "Saïdi",
+            "created_at": "2026-12-14T13:28:27.552Z",
+            "role": "advisor",
+            "status": "active",
+            "team": "service_client"
+        },
+        {
+            "id": "bafb120a-04cb-46bb-89ef-91daec49b797",
+            "email": "chloe.vasseur@maison-alba.test",
+            "first_name": "Chloé",
+            "last_name": "Vasseur",
+            "created_at": "2026-12-14T13:28:27.552Z",
+            "role": "advisor",
+            "status": "active",
+            "team": "service_client"
+        },
+        {
+            "id": "d9bca6b5-129b-49eb-8960-83080efbd7df",
+            "email": "camille.roux@maison-alba.test",
+            "first_name": "Camille",
+            "last_name": "Roux",
+            "created_at": "2026-12-14T13:28:27.552Z",
+            "role": "reviewer",
+            "status": "active",
+            "team": "formation"
+        },
+        {
+            "id": "20580027-bfd1-4ea8-8864-1b5c9345fb7a",
+            "email": "thomas.girard@maison-alba.test",
+            "first_name": "Thomas",
+            "last_name": "Girard",
+            "created_at": "2026-12-14T13:28:27.552Z",
+            "role": "reviewer",
+            "status": "disabled",
+            "team": "formation"
+        },
+        {
+            "id": "74d0a321-9774-41e7-865d-00d33dcc4de4",
+            "email": "sophie.martin@maison-alba.test",
+            "first_name": "Sophie",
+            "last_name": "Martin",
+            "created_at": "2026-12-14T13:28:27.552Z",
+            "role": "manager",
+            "status": "active",
+            "team": "qualite"
+        },
+        {
+            "id": "58d719e0-c38b-45f7-871c-65772f1f48d1",
+            "email": "julien.petit@maison-alba.test",
+            "first_name": "Julien",
+            "last_name": "Petit",
+            "created_at": "2026-12-14T13:28:27.552Z",
+            "role": "manager",
+            "status": "active",
+            "team": "qualite"
+        },
+        {
+            "id": "cca8578c-38c3-499d-83e6-48dc5292a016",
+            "email": "anne.leroy@maison-alba.test",
+            "first_name": "Anne",
+            "last_name": "Leroy",
+            "created_at": "2026-12-14T13:28:27.552Z",
+            "role": "manager",
+            "status": "active",
+            "team": "qualite"
+        },
+        {
+            "id": "6d85a9bb-3812-4ec5-86c5-e8a1e8b7eb22",
+            "email": "nadia.robert@maison-alba.test",
+            "first_name": "Nadia",
+            "last_name": "Robert",
+            "created_at": "2026-12-14T13:28:27.552Z",
+            "role": "admin",
+            "status": "active",
+            "team": "qualite"
+        }
+    ],
+    "error": null
+}

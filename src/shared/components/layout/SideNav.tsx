@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import {
   Bell, BookOpen, ChartColumn, CircleHelp, FileSearch, GraduationCap, House,
@@ -11,6 +11,9 @@ import { useAuthStore, selectUserRole, selectOrganization } from '../../../store
 import { hasModule, type ModuleName } from '../../lib/modules';
 import { useNotifications } from '../../../features/notifications/hooks/useNotifications';
 import { NotificationPanel } from '../../../features/notifications/components/NotificationPanel';
+import { useRequestsBadge } from '../../../features/requests/lib/badge';
+import { canHandleRequests } from '../../../features/requests/lib/texts';
+import type { UserRole } from '../../types';
 // .sidenav__badge est défini dans notifications.css (couplage badge ↔ feature notif)
 import '../../../features/notifications/notifications.css';
 
@@ -27,6 +30,8 @@ interface NavItem {
   adminStrict?: boolean;
   /** Module requis sur l'organisation (organization.enabledModules). */
   module:    ModuleName;
+  /** Visible seulement pour ces rôles (remplace `adminOnly`). */
+  visibleFor?: (role: UserRole | null) => boolean;
 }
 
 interface SideNavProps {
@@ -44,7 +49,8 @@ const NAV_ITEMS: NavItem[] = [
   { id: 'faqs',      label: 'FAQ',       href: '/faqs',       icon: <CircleHelp size={20} />,  module: 'faqs' },
   { id: 'trees',     label: 'Processus', href: '/trees',      icon: <ListOrdered size={20} />, module: 'trees' },
   { id: 'learning',  label: 'Formations', href: '/learning',   icon: <GraduationCap size={20} />, module: 'learning' },
-  { id: 'reports',   label: 'Signalements', href: '/reports',   icon: <Flag size={20} />, adminOnly: true, module: 'knowledge' },
+  // KD-56 : les rôles qui modifient un article ; pastille (`RequestsBadge`).
+  { id: 'reports',   label: 'Demandes',     href: '/demandes',  icon: <Flag size={20} />, visibleFor: canHandleRequests, module: 'knowledge' },
   { id: 'searches',  label: 'Recherches',   href: '/searches',   icon: <SearchX size={20} />, adminOnly: true, module: 'search_insights' },
   { id: 'analytics', label: 'Analyse',       href: '/analytics',  icon: <ChartColumn size={20} />, adminOnly: true, module: 'analytics' },
   { id: 'chats',     label: 'Conversations', href: '/chats',      icon: <MessageCircle size={20} />,  adminOnly: true, module: 'chats' },
@@ -62,6 +68,12 @@ export function SideNav({ active, onNavigate, onHelp, onLogout }: SideNavProps) 
   const isAdmin = role === 'admin' || role === 'manager';
   const organization = useAuthStore(selectOrganization);
   const session  = useAuthStore(s => s.session);
+  // KD-57 : pastille de « Demandes », relue au chargement de chaque page ; disparaît à zéro.
+  const showRequests = hasModule(organization, 'knowledge') && canHandleRequests(role);
+  const requestsCount = useRequestsBadge(s => s.count);
+  const loadRequestsBadge = useRequestsBadge(s => s.load);
+  useEffect(() => { if (showRequests) void loadRequestsBadge(); }, [showRequests, active, loadRequestsBadge]);
+  const requestsBadge = showRequests && requestsCount ? requestsCount : null;
 const initials = (() => {
   const fn = session?.user?.firstName;
   const ln = session?.user?.lastName;
@@ -78,7 +90,9 @@ const initials = (() => {
     if (!hasModule(organization, item.module)) return null;
     if (item.adminOnly && !isAdmin) return null;
     if (item.adminStrict && role !== 'admin') return null;
+    if (item.visibleFor && !item.visibleFor(role)) return null;
     const isActive = item.id === active;
+    const badge = item.id === 'reports' ? requestsBadge : null;
 
     return (
       <li key={item.id}>
@@ -86,10 +100,11 @@ const initials = (() => {
           className={cn('sidenav__item', isActive && 'sidenav__item--active')}
           onClick={() => onNavigate(item.id)}
           aria-current={isActive ? 'page' : undefined}
-          aria-label={item.label}
+          aria-label={badge ? `${item.label} : ${badge}` : item.label}
         >
           <span className="sidenav__icon" aria-hidden="true">{item.icon}</span>
           <span className="sidenav__label">{item.label}</span>
+          {badge && <span className="sidenav__badge" aria-hidden="true">{badge > 99 ? '99+' : badge}</span>}
         </button>
       </li>
     );

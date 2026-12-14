@@ -33,7 +33,10 @@ export function MembersPage() {
   const plan         = session?.organization.plan ?? 'free';
   const currentUserId = session?.user.id ?? '';
 
-  const { members, loading, error, mutating, invite, changeRole, disable, reactivate, resend } = useMembers();
+  const { members, loading, error, mutating, invite, changeRole, changeTeam, disable, reactivate, resend } = useMembers();
+  // KD-56 : l'équipe, réglée par l'administrateur ; colonne cachée tant que le back ne la rend pas.
+  const showTeam = members.some(m => m.team !== undefined);
+  const isAdmin = session?.user.role === 'admin';
 
   const [filter,      setFilter]      = useState<FilterTab>('all');
   const [showInvite,  setShowInvite]  = useState(false);
@@ -201,6 +204,7 @@ export function MembersPage() {
               <tr>
                 <th className="members-th" scope="col">Membre</th>
                 <th className="members-th" scope="col">Rôle</th>
+                {showTeam && <th className="members-th" scope="col">Équipe</th>}
                 <th className="members-th" scope="col">Statut</th>
                 <th className="members-th" scope="col">Rejoint</th>
                 <th className="members-th" scope="col"><span className="sr-only">Actions</span></th>
@@ -214,6 +218,8 @@ export function MembersPage() {
                   isMutating={mutating === member.id}
                   currentUserId={currentUserId}
                   onChangeRole={changeRole}
+                  showTeam={showTeam}
+                  onChangeTeam={isAdmin ? changeTeam : undefined}
                   onDisable={disable}
                   onReactivate={reactivate}
                   onResend={resend}

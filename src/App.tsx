@@ -25,7 +25,10 @@ import { ApiDocsApp }     from './features/apidocs/components/ApiDocsApp';
 import { MembersPage }      from './features/members/components/MembersPage';
 import { SettingsPage }     from './features/settings/components/SettingsPage';
 import { AnalyticsPage }    from './features/analytics/components/AnalyticsPage';
-import { ReportsPage }      from './features/reports/components/ReportsPage';
+import { RequestsPage }     from './features/requests/components/RequestsPage';
+import { RequestPage }      from './features/requests/components/RequestPage';
+import { NoAccessPage }     from './features/requests/components/NoAccessPage';
+import { canHandleRequests } from './features/requests/lib/texts';
 import { SearchInsightsPage } from './features/searchInsights/components/SearchInsightsPage';
 import { ChatsPage }        from './features/chats/components/ChatsPage';
 import { BrandMonitoringPage } from './features/brandMonitoring/BrandMonitoringPage';
@@ -72,15 +75,16 @@ type Screen =
   | 'learning-play'
   | 'onboarding'
   | 'onboarding-project'
-  | 'reports'
+  | 'requests'
+  | 'request'
   | 'searches';
 
 type View =
   | { screen: 'dashboard' }
   | { screen: 'knowledge' }
-  | { screen: 'article';  articleId: string; from: Screen }
+  | { screen: 'article';  articleId: string; from: Screen; returnTo?: string }
   | { screen: 'tree';     treeId: string;    from: Screen }
-  | { screen: 'editor';   articleId?: string; from: Screen }
+  | { screen: 'editor';   articleId?: string; from: Screen; returnTo?: string }
   | { screen: 'members'  }
   | { screen: 'analytics' }
   | { screen: 'chats' }
@@ -94,7 +98,9 @@ type View =
   | { screen: 'learning' }
   | { screen: 'learning-edit'; pathId: string }
   | { screen: 'learning-play'; moduleId: string }
-  | { screen: 'reports' }
+  /** KD-56 : la file ; l'onglet et la page sont dans `?onglet=&page=`, lus par la page. */
+  | { screen: 'requests' }
+  | { screen: 'request'; requestId: string }
   | { screen: 'searches' }
   | { screen: 'onboarding' }
   /** `tab` null : l'étape en cours du projet (statut du parcours), choisie par la page. */
@@ -128,7 +134,10 @@ function pathToView(pathname: string, fallbackFrom: Screen): View | null {
   if (learningPlayMatch) return { screen: 'learning-play', moduleId: learningPlayMatch[1] };
   if (pathname === '/settings')                   return { screen: 'settings' };
   if (pathname === '/account')                    return { screen: 'account' };
-  if (pathname === '/reports')                    return { screen: 'reports' };
+  // KD-56 : « Signalements » devient « Demandes » ; l'ancienne adresse y mène.
+  if (pathname === '/reports' || pathname === '/demandes') return { screen: 'requests' };
+  const requestMatch = pathname.match(/^\/demandes\/([^/]+)$/);
+  if (requestMatch) return { screen: 'request', requestId: requestMatch[1] };
   if (pathname === '/searches')                   return { screen: 'searches' };
   if (pathname === '/trees')                      return { screen: 'trees' };
   if (pathname === '/faqs')                       return { screen: 'faqs' };
@@ -211,7 +220,8 @@ function viewToPath(view: View): string | null {
     // retour à l'accueil, et les deux synchronisations se relançaient sans fin.
     case 'settings':    return view.section === 'audit' ? '/audit' : '/settings';
     case 'account':     return '/account';
-    case 'reports':     return '/reports';
+    case 'requests':    return '/demandes';
+    case 'request':     return `/demandes/${view.requestId}`;
     case 'searches':    return '/searches';
     case 'faqs':        return '/faqs';
     case 'faq-editor':  return view.faqId ? `/faqs/${view.faqId}/edit` : '/faqs/new';
@@ -228,7 +238,9 @@ function viewToPath(view: View): string | null {
  * Écrans réservés aux admins et managers, comme leurs routes côté back.
  * (Les écrans historiques ne sont pas gardés ici : voir S12.)
  */
-const MANAGER_SCREENS: ReadonlySet<string> = new Set(['onboarding', 'onboarding-project', 'reports', 'searches']);
+const MANAGER_SCREENS: ReadonlySet<string> = new Set(['onboarding', 'onboarding-project', 'searches']);
+/** KD-56 : un rôle qui ne modifie pas les articles voit « Vous n'avez pas accès à cette page. » (le back répond 403). */
+const REQUEST_SCREENS: ReadonlySet<string> = new Set(['requests', 'request']);
 
 function isScreenAllowed(org: Parameters<typeof canSeeScreen>[0], role: string | null, screen: string): boolean {
   if (!canSeeScreen(org, screen)) return false;
@@ -277,24 +289,35 @@ export function App() {
       (next as { treeId?: string }).treeId       === (view as { treeId?: string }).treeId &&
       (next as { faqId?: string }).faqId         === (view as { faqId?: string }).faqId &&
       (next as { projectId?: string }).projectId === (view as { projectId?: string }).projectId &&
+      (next as { requestId?: string }).requestId === (view as { requestId?: string }).requestId &&
       (next as { tab?: string }).tab             === (view as { tab?: string }).tab;
     if (sameTarget) return;
     setView(next);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.pathname]);
 
-  // View → URL : synchronise l'URL quand la navigation est faite via setView
+  // View → URL : synchronise l'URL quand la navigation est faite via setView, et quand l'écran
+  // devient permis (session ouverte depuis un lien : `/reports` → `/demandes`).
+  const viewAllowed = isScreenAllowed(organization, role, view.screen);
   useEffect(() => {
     // Sur les paths spéciaux gérés par early-return (invitation, verify-email,
     // privacy…), on ne touche pas à l'URL — sinon on remplace `/accept-invitation
     // ?token=…` par `/` et le token est perdu.
     if (isSpecialPath(location.pathname, location.search)) return;
+    // Écran refusé : l'effet d'aiguillage le remplace par l'accueil, qui réécrira l'adresse. Sans ce
+    // garde, une adresse qui change de nom (`/reports` → `/demandes`) ferait des allers-retours.
+    if (!viewAllowed) return;
     const expected = viewToPath(view);
+    // Ancienne adresse de « Signalements » (liens des e-mails et des notifications) : remplacée, sans entrée d'historique.
+    if (location.pathname === '/reports' && expected === '/demandes') {
+      navigate(`/demandes${location.search}`, { replace: true });
+      return;
+    }
     if (expected && expected !== location.pathname) {
       navigate(expected);
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [view]);
+  }, [view, viewAllowed]);
   
   // Détection du token d'invitation dans l'URL
   const urlParams = new URLSearchParams(window.location.search);
@@ -365,6 +388,11 @@ export function App() {
 
   // Retourne à l'écran précédent selon le contexte
   const goBack = useCallback(() => {
+    // Ouvert depuis une demande (KD-58) : retour à la même adresse, onglet et page compris.
+    if ((view.screen === 'article' || view.screen === 'editor') && view.returnTo) {
+      navigate(view.returnTo);
+      return;
+    }
     if (
       view.screen === 'article' ||
       view.screen === 'tree'    ||
@@ -373,12 +401,12 @@ export function App() {
       const from = view.from ?? 'dashboard';
       if (from === 'knowledge') go({ screen: 'knowledge' });
       else if (from === 'editor') go({ screen: 'knowledge' });
-      else if (from === 'reports') go({ screen: 'reports' });
+      else if (from === 'requests' || from === 'request') go({ screen: 'requests' });
       else go(homeView(organization, role));
     } else {
       go(homeView(organization, role));
     }
-  }, [view, go, organization, role]);
+  }, [view, go, organization, role, navigate]);
 
   const handleSearchSelect = useCallback((result: SearchResult) => {
     if (result.type === 'tree') {
@@ -392,7 +420,7 @@ export function App() {
     shown.screen === 'trees' || shown.screen === 'tree-editor' || shown.screen === 'tree' ? 'trees' :
     shown.screen === 'faqs'  || shown.screen === 'faq-editor'  ? 'faqs' :
     shown.screen === 'account' ? 'account' :
-    shown.screen === 'reports' ? 'reports' :
+    shown.screen === 'requests' || shown.screen === 'request' ? 'reports' :
     shown.screen === 'searches' ? 'searches' :
     shown.screen === 'knowledge' || shown.screen === 'article' || shown.screen === 'editor'
       ? 'knowledge'
@@ -489,7 +517,7 @@ if (!isLoggedIn) {
             if (route === 'learning')  go({ screen: 'learning'  });
             if (route === 'faqs')      go({ screen: 'faqs'      });
             if (route === 'account')   go({ screen: 'account'   });
-            if (route === 'reports')   go({ screen: 'reports'   });
+            if (route === 'reports')   go({ screen: 'requests'  });
             if (route === 'searches')  go({ screen: 'searches'  });
             if (route === 'onboarding') go({ screen: 'onboarding' });
           }}
@@ -598,7 +626,20 @@ if (!isLoggedIn) {
               onCreateFaq={hasModule(organization, 'faqs') ? question => navigate(`/faqs/new?question=${encodeURIComponent(question)}`) : undefined}
             />
           )}
-{shown.screen === 'reports' && <ReportsPage onOpenArticle={id => go({ screen: 'article', articleId: id, from: 'reports' })} />}
+{(shown.screen === 'requests' || shown.screen === 'request') && !canHandleRequests(role) && <NoAccessPage />}
+{shown.screen === 'requests' && canHandleRequests(role) && (
+            <RequestsPage onOpen={(id, search) => navigate(`/demandes/${id}${search}`)} />
+          )}
+{shown.screen === 'request' && canHandleRequests(role) && (
+            <RequestPage
+              key={shown.requestId}
+              requestId={shown.requestId}
+              onBack={search => navigate(`/demandes${search}`)}
+              onOpenRequest={(id, search) => navigate(`/demandes/${id}${search}`)}
+              onOpenArticle={id => go({ screen: 'article', articleId: id, from: 'request', returnTo: `${location.pathname}${location.search}` })}
+              onEditArticle={id => go({ screen: 'editor', articleId: id, from: 'request', returnTo: `${location.pathname}${location.search}` })}
+            />
+          )}
 {shown.screen === 'onboarding' && (
   <OnboardingHomePage
     onOpenProject={projectId => go({ screen: 'onboarding-project', projectId, tab: null })}

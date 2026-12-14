@@ -1,7 +1,8 @@
 import { useReducer, useEffect, useCallback } from 'react';
 import { apiClient }     from '../../../shared/lib/apiClient';
 import { useToast }     from '../../../shared/lib/useToast';
-import type { Member }   from '../types';
+import { getErrorMessage } from '../../../shared/lib/apiErrors';
+import type { Member, MemberTeam } from '../types';
 import type { UserRole } from '../../../shared/types';
 
 interface State {
@@ -53,6 +54,7 @@ function adaptMember(raw: any): Member {
     status:     raw.status,
     joinedAt:   raw.created_at,
     invitedAt:  raw.created_at,
+    ...(raw.team !== undefined && { team: raw.team as MemberTeam | null }),
   };
 }
 
@@ -130,5 +132,18 @@ export function useMembers() {
     dispatch({ type: 'UPDATE', id, patch: { invitedAt: new Date().toISOString() } });
   }, []);
 
-  return { ...state, invite, changeRole, disable, reactivate, resend };
+  /** KD-56 : l'équipe du membre (administrateur seulement, comme le back). */
+  const changeTeam = useCallback(async (id: string, team: MemberTeam | null) => {
+    dispatch({ type: 'MUTATING', id });
+    try {
+      await apiClient.patch(`/members/${id}/team`, { team });
+      dispatch({ type: 'UPDATE', id, patch: { team } });
+      toast.success('Équipe mise à jour.');
+    } catch (err) {
+      dispatch({ type: 'MUTATING', id: null });
+      toast.error(getErrorMessage(err));
+    }
+  }, []);
+
+  return { ...state, invite, changeRole, changeTeam, disable, reactivate, resend };
 }

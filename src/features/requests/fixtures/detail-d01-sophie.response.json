@@ -1,0 +1,77 @@
+{
+    "data": {
+        "id": "08491387-4212-4926-8fea-ce226d64f7b6",
+        "type": "info_fausse",
+        "status": "prise_en_charge",
+        "origin": "conseiller",
+        "article": {
+            "id": "d91a622f-2b04-4f36-86f9-6f21b473166c",
+            "title": "Comment modifier l'adresse de livraison d'une commande ?",
+            "status": "published",
+            "category": "Commandes",
+            "essentiel": "L'adresse peut être modifiée tant que la commande n'est pas expédiée. Après expédition, il faut passer par le transporteur.",
+            "version": 4
+        },
+        "articleDeleted": false,
+        "searchQuery": null,
+        "customerQuestion": null,
+        "comment": "Le client dit qu'il a pu modifier son adresse après l'expédition, depuis l'appli.",
+        "author": {
+            "id": "426f57e7-493a-4ccf-8012-85a5195bece9",
+            "name": "Léa Bernard"
+        },
+        "assignee": {
+            "id": "74d0a321-9774-41e7-865d-00d33dcc4de4",
+            "name": "Sophie Martin"
+        },
+        "createdAt": "2026-12-14T10:37:00.000Z",
+        "closedAt": null,
+        "articleVersion": 4,
+        "message": null,
+        "correctedArticle": null,
+        "assignedAt": "2026-12-14T10:40:00.000Z",
+        "othersOpen": [
+            {
+                "id": "12bd2108-5197-4c96-80b8-a3a846a2f30a",
+                "type": "info_fausse",
+                "status": "prise_en_charge",
+                "createdAt": "2026-12-13T15:10:00.000Z",
+                "author": "Mehdi S."
+            }
+        ],
+        "history": [
+            {
+                "id": "0d8f96ab-3fbc-4c7d-957b-1b4cb4b7c274",
+                "type": "prise_en_charge",
+                "comment": null,
+                "createdAt": "2026-12-14T10:40:00.000Z",
+                "actor": {
+                    "id": "74d0a321-9774-41e7-865d-00d33dcc4de4",
+                    "name": "Sophie Martin"
+                },
+                "target": {
+                    "id": "74d0a321-9774-41e7-865d-00d33dcc4de4",
+                    "name": "Sophie Martin"
+                }
+            },
+            {
+                "id": "1a0075d0-0c99-48fa-89ea-c07276371de6",
+                "type": "creee",
+                "comment": null,
+                "createdAt": "2026-12-14T10:37:00.000Z",
+                "actor": {
+                    "id": "426f57e7-493a-4ccf-8012-85a5195bece9",
+                    "name": "Léa Bernard"
+                },
+                "target": null
+            }
+        ],
+        "can": {
+            "take": false,
+            "putBack": true,
+            "close": true,
+            "editArticle": true
+        }
+    },
+    "error": null
+}

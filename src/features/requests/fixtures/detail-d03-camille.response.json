@@ -1,0 +1,69 @@
+{
+    "data": {
+        "id": "cc0171e7-6939-476d-8176-5f6ff0b3abff",
+        "type": "info_manquante",
+        "status": "prise_en_charge",
+        "origin": "conseiller",
+        "article": {
+            "id": "bf8e6d6a-4f8d-4c87-8601-764302627b31",
+            "title": "Quels sont les délais de remboursement ?",
+            "status": "published",
+            "category": "Retours, échanges et remboursements",
+            "essentiel": "Le remboursement est fait sous 14 jours après réception du retour à l'entrepôt.",
+            "version": 2
+        },
+        "articleDeleted": false,
+        "searchQuery": null,
+        "customerQuestion": null,
+        "comment": "Rien sur les remboursements de cartes cadeaux.",
+        "author": {
+            "id": "6ec9512a-dacb-4243-864b-763f77108e45",
+            "name": "Karim Dupuis"
+        },
+        "assignee": {
+            "id": "d9bca6b5-129b-49eb-8960-83080efbd7df",
+            "name": "Camille Roux"
+        },
+        "createdAt": "2026-12-13T08:20:00.000Z",
+        "closedAt": null,
+        "articleVersion": 2,
+        "message": null,
+        "correctedArticle": null,
+        "assignedAt": "2026-12-13T08:23:00.000Z",
+        "othersOpen": [],
+        "history": [
+            {
+                "id": "a555f94b-d766-4e0f-859e-3762e1996b50",
+                "type": "prise_en_charge",
+                "comment": null,
+                "createdAt": "2026-12-13T08:23:00.000Z",
+                "actor": {
+                    "id": "d9bca6b5-129b-49eb-8960-83080efbd7df",
+                    "name": "Camille Roux"
+                },
+                "target": {
+                    "id": "d9bca6b5-129b-49eb-8960-83080efbd7df",
+                    "name": "Camille Roux"
+                }
+            },
+            {
+                "id": "a3b31b5d-1711-4ef6-8749-83c5fe094aaa",
+                "type": "creee",
+                "comment": null,
+                "createdAt": "2026-12-13T08:20:00.000Z",
+                "actor": {
+                    "id": "6ec9512a-dacb-4243-864b-763f77108e45",
+                    "name": "Karim Dupuis"
+                },
+                "target": null
+            }
+        ],
+        "can": {
+            "take": false,
+            "putBack": true,
+            "close": true,
+            "editArticle": false
+        }
+    },
+    "error": null
+}

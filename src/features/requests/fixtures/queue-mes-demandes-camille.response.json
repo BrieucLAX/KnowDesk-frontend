@@ -1,0 +1,40 @@
+{
+    "data": [
+        {
+            "id": "cc0171e7-6939-476d-8176-5f6ff0b3abff",
+            "type": "info_manquante",
+            "status": "prise_en_charge",
+            "origin": "conseiller",
+            "article": {
+                "id": "bf8e6d6a-4f8d-4c87-8601-764302627b31",
+                "title": "Quels sont les délais de remboursement ?"
+            },
+            "articleDeleted": false,
+            "searchQuery": null,
+            "customerQuestion": null,
+            "comment": "Rien sur les remboursements de cartes cadeaux.",
+            "author": {
+                "id": "6ec9512a-dacb-4243-864b-763f77108e45",
+                "name": "Karim D."
+            },
+            "assignee": {
+                "id": "d9bca6b5-129b-49eb-8960-83080efbd7df",
+                "name": "Camille Roux"
+            },
+            "createdAt": "2026-12-13T08:20:00.000Z",
+            "closedAt": null
+        }
+    ],
+    "meta": {
+        "tab": "mes_demandes",
+        "total": 1,
+        "counts": {
+            "non_attribuees": 4,
+            "mes_demandes": 1,
+            "toutes": 13
+        },
+        "page": 1,
+        "perPage": 25
+    },
+    "error": null
+}

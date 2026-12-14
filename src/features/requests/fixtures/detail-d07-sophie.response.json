@@ -1,0 +1,45 @@
+{
+    "data": {
+        "id": "e6456260-76c0-4a71-8941-ac83ad4f03c3",
+        "type": "reponse_manquante",
+        "status": "non_attribuee",
+        "origin": "conseiller",
+        "article": null,
+        "articleDeleted": false,
+        "searchQuery": "carte cadeau expirée remboursement",
+        "customerQuestion": "carte cadeau expirée remboursement",
+        "comment": null,
+        "author": {
+            "id": "546ad7db-5591-4ff3-8a35-9fcc398ef614",
+            "name": "Tom Lefèvre"
+        },
+        "assignee": null,
+        "createdAt": "2026-12-07T10:05:00.000Z",
+        "closedAt": null,
+        "articleVersion": null,
+        "message": null,
+        "correctedArticle": null,
+        "assignedAt": null,
+        "othersOpen": [],
+        "history": [
+            {
+                "id": "b9dd63ee-3ef8-45d1-b984-403fb58a5881",
+                "type": "creee",
+                "comment": null,
+                "createdAt": "2026-12-07T10:05:00.000Z",
+                "actor": {
+                    "id": "546ad7db-5591-4ff3-8a35-9fcc398ef614",
+                    "name": "Tom Lefèvre"
+                },
+                "target": null
+            }
+        ],
+        "can": {
+            "take": true,
+            "putBack": false,
+            "close": true,
+            "editArticle": false
+        }
+    },
+    "error": null
+}

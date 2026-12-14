@@ -2,7 +2,7 @@ import React, { useState, useCallback } from 'react';
 import { cn }              from '../../../shared/lib/cn';
 import { formatRelative }  from '../../../shared/lib/formatDate';
 import { computeInitials } from '../../../shared/lib/initials';
-import type { Member }     from '../types';
+import { TEAM_LABEL, type Member, type MemberTeam } from '../types';
 import type { UserRole }   from '../../../shared/types';
 import { Badge, type BadgeTone } from '../../../shared/components/ui/StatusBadge';
 
@@ -11,6 +11,9 @@ interface MemberRowProps {
   isMutating: boolean;
   currentUserId: string;
   onChangeRole:  (id: string, role: UserRole) => void;
+  /** KD-56 : colonne « Équipe » (back à jour) ; `onChangeTeam` absent : lecture seule. */
+  showTeam?:     boolean;
+  onChangeTeam?: (id: string, team: MemberTeam | null) => void;
   onDisable:     (id: string) => void;
   onReactivate:  (id: string) => void;
   onResend:      (id: string) => void;
@@ -32,7 +35,7 @@ const ROLE_LABELS: Record<UserRole, string> = {
 
 export function MemberRow({
   member, isMutating, currentUserId,
-  onChangeRole, onDisable, onReactivate, onResend,
+  onChangeRole, onDisable, onReactivate, onResend, showTeam = false, onChangeTeam,
 }: MemberRowProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const isCurrentUser = member.id === currentUserId;
@@ -83,6 +86,26 @@ export function MemberRow({
           </select>
         )}
       </td>
+
+      {/* Équipe (KD-56) */}
+      {showTeam && (
+        <td data-label="Équipe" className="member-row__cell">
+          {onChangeTeam ? (
+            <select
+              className="member-row__role-select"
+              value={member.team ?? ''}
+              onChange={e => onChangeTeam(member.id, (e.target.value || null) as MemberTeam | null)}
+              disabled={isMutating}
+              aria-label={`Équipe de ${member.firstName}`}
+            >
+              <option value="">Aucune équipe</option>
+              {(Object.keys(TEAM_LABEL) as MemberTeam[]).map(t => <option key={t} value={t}>{TEAM_LABEL[t]}</option>)}
+            </select>
+          ) : (
+            <span className="member-row__role-static">{member.team ? TEAM_LABEL[member.team] : '—'}</span>
+          )}
+        </td>
+      )}
 
       {/* Status */}
       <td data-label="Statut" className="member-row__cell">
