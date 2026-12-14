@@ -1,0 +1,77 @@
+{
+    "data": [
+        {
+            "id": "9fb5077a-c8c4-4bf8-8cdd-36ea1b8a8697",
+            "org_id": "6cb91aa2-011f-4b48-8dff-7b4b0d4eb05b",
+            "parent_id": null,
+            "name": "Commandes",
+            "position": 0,
+            "deleted_at": null,
+            "children": []
+        },
+        {
+            "id": "8d94fbbb-8466-41dc-8979-4500c8496067",
+            "org_id": "6cb91aa2-011f-4b48-8dff-7b4b0d4eb05b",
+            "parent_id": null,
+            "name": "Livraison et suivi des colis",
+            "position": 1,
+            "deleted_at": null,
+            "children": []
+        },
+        {
+            "id": "0db94d4e-0fa1-4c03-857c-a466270e9f61",
+            "org_id": "6cb91aa2-011f-4b48-8dff-7b4b0d4eb05b",
+            "parent_id": null,
+            "name": "Retours, échanges et remboursements",
+            "position": 2,
+            "deleted_at": null,
+            "children": []
+        },
+        {
+            "id": "a53da461-38b6-4b69-8b4e-62d1ed809288",
+            "org_id": "6cb91aa2-011f-4b48-8dff-7b4b0d4eb05b",
+            "parent_id": null,
+            "name": "Paiement et facturation",
+            "position": 3,
+            "deleted_at": null,
+            "children": []
+        },
+        {
+            "id": "c094d2c6-ded7-4887-8f1e-018a3acc6df3",
+            "org_id": "6cb91aa2-011f-4b48-8dff-7b4b0d4eb05b",
+            "parent_id": null,
+            "name": "Compte client et données personnelles",
+            "position": 4,
+            "deleted_at": null,
+            "children": []
+        },
+        {
+            "id": "798d2c1c-00bb-400d-83ef-57f0cce6bb9f",
+            "org_id": "6cb91aa2-011f-4b48-8dff-7b4b0d4eb05b",
+            "parent_id": null,
+            "name": "Programme de fidélité",
+            "position": 5,
+            "deleted_at": null,
+            "children": []
+        },
+        {
+            "id": "c5ccaca0-c18f-4806-8ec8-40e905eae14d",
+            "org_id": "6cb91aa2-011f-4b48-8dff-7b4b0d4eb05b",
+            "parent_id": null,
+            "name": "Produits et garanties",
+            "position": 6,
+            "deleted_at": null,
+            "children": []
+        },
+        {
+            "id": "dab0980e-b52e-4742-81bf-232484cd34fc",
+            "org_id": "6cb91aa2-011f-4b48-8dff-7b4b0d4eb05b",
+            "parent_id": null,
+            "name": "Réclamations et gestes commerciaux",
+            "position": 7,
+            "deleted_at": null,
+            "children": []
+        }
+    ],
+    "error": null
+}

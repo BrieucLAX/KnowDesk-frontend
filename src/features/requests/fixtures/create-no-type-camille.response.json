@@ -1,0 +1,7 @@
+{
+    "data": null,
+    "error": {
+        "code": "REQUEST_TYPE_INVALID",
+        "message": "Choisissez un type."
+    }
+}

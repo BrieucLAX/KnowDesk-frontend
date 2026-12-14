@@ -22,7 +22,8 @@
                 "name": "Sophie Martin"
             },
             "createdAt": "2026-12-14T10:37:00.000Z",
-            "closedAt": null
+            "closedAt": null,
+            "hasAttachment": false
         },
         {
             "id": "12bd2108-5197-4c96-80b8-a3a846a2f30a",
@@ -46,7 +47,8 @@
                 "name": "Sophie Martin"
             },
             "createdAt": "2026-12-13T15:10:00.000Z",
-            "closedAt": null
+            "closedAt": null,
+            "hasAttachment": false
         },
         {
             "id": "cc0171e7-6939-476d-8176-5f6ff0b3abff",
@@ -70,7 +72,8 @@
                 "name": "Camille Roux"
             },
             "createdAt": "2026-12-13T08:20:00.000Z",
-            "closedAt": null
+            "closedAt": null,
+            "hasAttachment": false
         },
         {
             "id": "c05f7eac-e8fc-49f9-812b-53f42c36f567",
@@ -88,7 +91,8 @@
             },
             "assignee": null,
             "createdAt": "2026-12-12T13:00:00.000Z",
-            "closedAt": null
+            "closedAt": null,
+            "hasAttachment": true
         },
         {
             "id": "eb928fd3-55b9-44bd-8d78-93602755b6ba",
@@ -109,7 +113,8 @@
             },
             "assignee": null,
             "createdAt": "2026-12-11T09:00:00.000Z",
-            "closedAt": null
+            "closedAt": null,
+            "hasAttachment": false
         },
         {
             "id": "aaad5110-8134-4f22-8b85-d7239f355d4d",
@@ -130,7 +135,8 @@
             },
             "assignee": null,
             "createdAt": "2026-12-09T14:45:00.000Z",
-            "closedAt": null
+            "closedAt": null,
+            "hasAttachment": false
         },
         {
             "id": "e6456260-76c0-4a71-8941-ac83ad4f03c3",
@@ -148,7 +154,8 @@
             },
             "assignee": null,
             "createdAt": "2026-12-07T10:05:00.000Z",
-            "closedAt": null
+            "closedAt": null,
+            "hasAttachment": false
         },
         {
             "id": "ae00b3ed-04b4-475a-814b-4ba6cf2be4ef",
@@ -172,7 +179,8 @@
                 "name": "Thomas Girard"
             },
             "createdAt": "2026-12-06T16:30:00.000Z",
-            "closedAt": null
+            "closedAt": null,
+            "hasAttachment": false
         },
         {
             "id": "cf8d44ee-5c37-4afc-8694-9b998573f609",
@@ -196,7 +204,8 @@
                 "name": "Julien Petit"
             },
             "createdAt": "2026-12-05T09:00:00.000Z",
-            "closedAt": "2026-12-11T08:30:00.000Z"
+            "closedAt": "2026-12-11T08:30:00.000Z",
+            "hasAttachment": false
         },
         {
             "id": "9b8c08b2-781f-4d35-8ea4-c092eec36a8b",
@@ -220,7 +229,8 @@
                 "name": "Camille Roux"
             },
             "createdAt": "2026-12-02T09:00:00.000Z",
-            "closedAt": "2026-12-08T09:00:00.000Z"
+            "closedAt": "2026-12-08T09:00:00.000Z",
+            "hasAttachment": false
         },
         {
             "id": "ed268d86-9008-4d63-8452-59f6aac1aafc",
@@ -244,7 +254,8 @@
                 "name": "Camille Roux"
             },
             "createdAt": "2026-12-02T08:00:00.000Z",
-            "closedAt": "2026-12-08T09:00:00.000Z"
+            "closedAt": "2026-12-08T09:00:00.000Z",
+            "hasAttachment": false
         },
         {
             "id": "9021570b-65ea-44a3-8a4f-4b1f075ea517",
@@ -268,7 +279,8 @@
                 "name": "Thomas Girard"
             },
             "createdAt": "2026-11-27T08:00:00.000Z",
-            "closedAt": null
+            "closedAt": null,
+            "hasAttachment": false
         },
         {
             "id": "0647d3cb-a6f7-4367-8fcc-74c5e8ddc198",
@@ -292,7 +304,8 @@
                 "name": "Sophie Martin"
             },
             "createdAt": "2026-11-19T09:00:00.000Z",
-            "closedAt": "2026-11-22T10:00:00.000Z"
+            "closedAt": "2026-11-22T10:00:00.000Z",
+            "hasAttachment": false
         }
     ],
     "meta": {

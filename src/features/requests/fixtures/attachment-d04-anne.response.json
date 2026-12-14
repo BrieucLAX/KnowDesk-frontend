@@ -1,0 +1,7 @@
+{
+    "data": {
+        "url": "http://localhost:9000/onboarding/orgs/6cb91aa2-011f-4b48-8dff-7b4b0d4eb05b/demandes/c05f7eac-e8fc-49f9-812b-53f42c36f567/32ee2d6d-7828-4b91-8753-7ab14f79fd85.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=local%2F20261214%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261214T165741Z&X-Amz-Expires=300&X-Amz-Signature=9cfaba433388c4edbd9ca1b8b4fbb7899bcc687950b5c38ec9c060bc313005aa&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%3D%22Note%20de%20service%20-%20conditions%20de%20retour.pdf%22%3B%20filename%2A%3DUTF-8%27%27Note%2520de%2520service%2520-%2520conditions%2520de%2520retour.pdf&x-amz-checksum-mode=ENABLED&x-id=GetObject",
+        "expiresIn": 300
+    },
+    "error": null
+}

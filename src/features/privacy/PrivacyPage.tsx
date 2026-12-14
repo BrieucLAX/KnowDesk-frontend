@@ -14,7 +14,7 @@ export function PrivacyPage() {
       <header className="privacy-page__header">
         <h1 className="privacy-page__title">Politique de confidentialité</h1>
         <p className="privacy-page__subtitle">
-          Dernière mise à jour : 13 décembre 2026
+          Dernière mise à jour : 14 décembre 2026
         </p>
       </header>
 
@@ -273,6 +273,16 @@ export function PrivacyPage() {
           <strong>Combien de temps</strong> : signalements et notifications, tant
           que votre organisation est cliente de KnowDesk.
         </p>
+        <p>
+          <strong>Pièces jointes des demandes</strong> : une personne qui met à
+          jour les articles peut joindre un fichier PDF ou Word à une demande
+          qu'elle crée. Nous gardons ce fichier, avec son nom et sa taille, dans un
+          espace de stockage privé chez Cloudflare R2, dans l'Union européenne ;
+          seuls les membres de votre organisation qui traitent les demandes le
+          téléchargent, par un lien valable 5 minutes. Il est effacé
+          automatiquement 90 jours après la clôture de la demande, qui reste,
+          sans le fichier.
+        </p>
       </section>
 
       <section className="privacy-page__section">
@@ -364,6 +374,7 @@ export function PrivacyPage() {
           <li><strong>Compteurs des recherches</strong> : 90 jours, suppression automatique.</li>
           <li><strong>Documents déposés et bases importées</strong> : voir la section 4.</li>
           <li><strong>Signalements</strong> : tant que votre organisation est cliente.</li>
+          <li><strong>Pièces jointes des demandes</strong> : 90 jours après la clôture de la demande, suppression automatique.</li>
           <li><strong>Journal d'audit</strong> (dont l'adresse IP et le navigateur) : 365 jours, suppression automatique.</li>
           <li><strong>Session</strong> : 30 jours après votre dernière utilisation, ou jusqu'à votre déconnexion.</li>
         </ul>

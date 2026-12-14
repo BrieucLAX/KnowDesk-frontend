@@ -18,7 +18,8 @@
         },
         "assignee": null,
         "createdAt": "2026-12-09T14:45:00.000Z",
-        "closedAt": null
+        "closedAt": null,
+        "hasAttachment": false
     },
     "error": null
 }

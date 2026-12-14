@@ -22,7 +22,8 @@
                 "name": "Camille Roux"
             },
             "createdAt": "2026-12-13T08:20:00.000Z",
-            "closedAt": null
+            "closedAt": null,
+            "hasAttachment": false
         }
     ],
     "meta": {

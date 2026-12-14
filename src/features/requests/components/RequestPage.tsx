@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Download, Paperclip } from 'lucide-react';
 import { Alert } from '../../../shared/components/ui/Alert';
 import { Button } from '../../../shared/components/ui/Button';
 import { Skeleton } from '../../../shared/components/ui/Skeleton';
@@ -12,8 +12,8 @@ import { MESSAGE_MAX } from '../../reports/lib/texts';
 import { requestsApi } from '../api/requestsApi';
 import { useRequestsBadge } from '../lib/badge';
 import {
-  dayAndTime, defaultTab, eventMessage, eventText, fullDateTime, ORIGIN_LABEL, queueSearch, REASON_LABEL, requestTitle, shortDate, statusLabel, STATUS_TONE,
-  tabLabel, tabOfSlug, TYPE_LABEL, TYPE_TONE, versionNotice,
+  dayAndTime, defaultTab, erasedText, eventMessage, eventText, fileSize, fullDateTime, ORIGIN_LABEL, queueSearch, REASON_LABEL, requestTitle, shortDate,
+  statusLabel, STATUS_TONE, tabLabel, tabOfSlug, TYPE_LABEL, TYPE_TONE, versionNotice,
 } from '../lib/texts';
 import type { Assignee, RequestDetail } from '../types';
 import { AssignPicker } from './AssignPicker';
@@ -46,6 +46,20 @@ export function RequestPage({ requestId, onBack, onOpenRequest, onOpenArticle, o
   const [putBack, setPutBack] = useState<string | null>(null);
   const [closing, setClosing] = useState(false);
   const [assignees, setAssignees] = useState<Assignee[] | null>(null);
+  const [downloading, setDownloading] = useState(false);
+  /** KD-62 : lien signé de 5 minutes, demandé au clic ; le navigateur télécharge sans quitter la page. */
+  const download = async (id: string) => {
+    setDownloading(true);
+    try {
+      const { url } = await requestsApi.attachmentLink(id);
+      window.location.assign(url);
+    } catch (err) {
+      toast.error(getErrorMessage(err));
+      void load();
+    } finally {
+      setDownloading(false);
+    }
+  };
   const loadAssignees = () => {
     if (assignees) return;
     requestsApi.assignees().then(setAssignees, err => { toast.error(getErrorMessage(err)); setAssignees([]); });
@@ -104,6 +118,8 @@ export function RequestPage({ requestId, onBack, onOpenRequest, onOpenArticle, o
   const open = d.status === 'non_attribuee' || d.status === 'prise_en_charge';
   const notice = versionNotice(d);
   const missing = d.type === 'reponse_manquante';
+  /** KD-62 : demande créée dans le back-office (Qualité, Formation). */
+  const backOffice = d.origin !== 'conseiller';
   const actions = d.can.editArticle || d.can.take || d.can.putBack || d.can.close;
 
   return (
@@ -117,7 +133,7 @@ export function RequestPage({ requestId, onBack, onOpenRequest, onOpenArticle, o
         </div>
         <h1 className="request-page__title">{requestTitle({ ...d, articleDeleted: d.articleDeleted })}</h1>
         <p className="request-page__meta">
-          Signalée par {d.author?.name ?? 'un compte supprimé'} · <time dateTime={d.createdAt}>{fullDateTime(d.createdAt)}</time> · Origine : {ORIGIN_LABEL[d.origin]}
+          {backOffice ? 'Créée' : 'Signalée'} par {d.author?.name ?? 'un compte supprimé'} · <time dateTime={d.createdAt}>{fullDateTime(d.createdAt)}</time> · Origine : {ORIGIN_LABEL[d.origin]}
         </p>
       </header>
 
@@ -125,8 +141,25 @@ export function RequestPage({ requestId, onBack, onOpenRequest, onOpenArticle, o
         <div className="request-page__content">
           {d.comment && (
             <section className="request-block" aria-labelledby="request-comment">
-              <h2 id="request-comment" className="request-block__title">Commentaire du conseiller</h2>
-              <p className="request-block__text">{d.comment}</p>
+              <h2 id="request-comment" className="request-block__title">{backOffice ? 'Description' : 'Commentaire du conseiller'}</h2>
+              <p className="request-block__text request-block__description">{d.comment}</p>
+            </section>
+          )}
+
+          {(d.attachment || d.attachmentErasedAt) && (
+            <section className="request-block" aria-labelledby="request-attachment">
+              <h2 id="request-attachment" className="request-block__title">Pièce jointe</h2>
+              {d.attachment ? (
+                <div className="request-attachment">
+                  <span className="icon-label request-attachment__name"><Paperclip size={16} aria-hidden="true" />{d.attachment.name}</span>
+                  <span className="request-attachment__size">{fileSize(d.attachment.size)}</span>
+                  <Button variant="secondary" size="sm" loading={downloading} onClick={() => { void download(d.id); }} aria-label={`Télécharger ${d.attachment.name}`}>
+                    <Download size={16} aria-hidden="true" />Télécharger
+                  </Button>
+                </div>
+              ) : (
+                <p className="request-block__text request-block__muted">{erasedText(d.attachmentErasedAt!)}</p>
+              )}
             </section>
           )}
 
@@ -193,7 +226,7 @@ export function RequestPage({ requestId, onBack, onOpenRequest, onOpenArticle, o
             <ol className="request-history">
               {d.history.map(e => (
                 <li key={e.id}>
-                  <time dateTime={e.createdAt}>{dayAndTime(e.createdAt)}</time> · {eventText(e)}
+                  <time dateTime={e.createdAt}>{dayAndTime(e.createdAt)}</time> · {eventText(e, d.origin)}
                   {eventMessage(e) && <span className="request-history__message">{eventMessage(e)}</span>}
                 </li>
               ))}

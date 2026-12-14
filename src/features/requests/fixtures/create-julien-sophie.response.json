@@ -1,0 +1,28 @@
+{
+    "data": {
+        "id": "70aa800e-a3c8-4a03-a19c-9560c2473ade",
+        "type": "info_fausse",
+        "status": "prise_en_charge",
+        "origin": "qualite",
+        "article": {
+            "id": "67cf5df5-ca27-431f-83bf-53e5643c13e2",
+            "title": "Comment appliquer un geste commercial ?"
+        },
+        "articleDeleted": false,
+        "searchQuery": null,
+        "customerQuestion": null,
+        "comment": "Relevé en évaluation : 3 conseillers ont appliqué l'ancien plafond de 10 €.",
+        "author": {
+            "id": "58d719e0-c38b-45f7-871c-65772f1f48d1",
+            "name": "Julien P."
+        },
+        "assignee": {
+            "id": "74d0a321-9774-41e7-865d-00d33dcc4de4",
+            "name": "Sophie Martin"
+        },
+        "createdAt": "2026-12-14T16:57:41.277Z",
+        "closedAt": null,
+        "hasAttachment": false
+    },
+    "error": null
+}

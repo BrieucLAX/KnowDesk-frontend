@@ -1,0 +1,67 @@
+{
+    "data": [
+        {
+            "id": "08491387-4212-4926-8fea-ce226d64f7b6",
+            "type": "info_fausse",
+            "status": "prise_en_charge",
+            "origin": "conseiller",
+            "article": {
+                "id": "d91a622f-2b04-4f36-86f9-6f21b473166c",
+                "title": "Comment modifier l'adresse de livraison d'une commande ?"
+            },
+            "articleDeleted": false,
+            "searchQuery": null,
+            "customerQuestion": null,
+            "comment": "Le client dit qu'il a pu modifier son adresse après l'expédition, depuis l'appli.",
+            "author": {
+                "id": "426f57e7-493a-4ccf-8012-85a5195bece9",
+                "name": "Léa B."
+            },
+            "assignee": {
+                "id": "74d0a321-9774-41e7-865d-00d33dcc4de4",
+                "name": "Sophie Martin"
+            },
+            "createdAt": "2026-12-14T10:37:00.000Z",
+            "closedAt": null,
+            "hasAttachment": false
+        },
+        {
+            "id": "12bd2108-5197-4c96-80b8-a3a846a2f30a",
+            "type": "info_fausse",
+            "status": "prise_en_charge",
+            "origin": "conseiller",
+            "article": {
+                "id": "d91a622f-2b04-4f36-86f9-6f21b473166c",
+                "title": "Comment modifier l'adresse de livraison d'une commande ?"
+            },
+            "articleDeleted": false,
+            "searchQuery": null,
+            "customerQuestion": null,
+            "comment": "Un client a modifié l'adresse dans l'appli 1 h après l'expédition.",
+            "author": {
+                "id": "c374a198-dcda-4ddc-85fc-81737aa1929d",
+                "name": "Mehdi S."
+            },
+            "assignee": {
+                "id": "74d0a321-9774-41e7-865d-00d33dcc4de4",
+                "name": "Sophie Martin"
+            },
+            "createdAt": "2026-12-13T15:10:00.000Z",
+            "closedAt": null,
+            "hasAttachment": false
+        }
+    ],
+    "meta": {
+        "tab": "toutes",
+        "total": 2,
+        "counts": {
+            "non_attribuees": 0,
+            "mes_demandes": 0,
+            "toutes": 2
+        },
+        "received": 0,
+        "page": 1,
+        "perPage": 25
+    },
+    "error": null
+}

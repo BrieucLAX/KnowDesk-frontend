@@ -431,6 +431,32 @@ KnowDesk conserve toutes les versions publiées de vos articles.
 > 💡 **Astuce** : La restauration ne publie rien automatiquement : vous pouvez relire et ajuster avant de remettre l'article en ligne.
         `.trim(),
       },
+      {
+        id:    'requests',
+        title: 'Créer et filtrer les demandes de mise à jour',
+        modules: ['knowledge'],
+        content: `
+## Créer et filtrer les demandes de mise à jour
+
+L'écran **Demandes** rassemble les signalements des conseillers et les demandes de votre équipe. Il est ouvert aux administrateurs, aux managers et aux relecteurs.
+
+**Créer une demande**
+1. Dans **Demandes**, cliquez sur **Nouvelle demande**, en haut à droite. La fenêtre s'ouvre au-dessus de la file : l'onglet et les filtres ne changent pas.
+2. Choisissez le type : nouvelle procédure, info fausse, il manque une info ou difficile à comprendre.
+3. Si la demande porte sur un seul article publié, cherchez-le par son titre. Laissez le champ vide si elle touche plusieurs articles ou un nouveau sujet.
+4. Décrivez la demande (2 000 caractères au plus). Les adresses e-mail et les numéros de téléphone sont masqués.
+5. Si besoin, joignez un fichier PDF ou Word de 10 Mo au plus, par exemple une note de service.
+6. Les administrateurs et les managers peuvent l'attribuer tout de suite, à eux-mêmes ou à une autre personne. Sinon, elle arrive dans **Non attribuées**.
+7. Cliquez sur **Créer la demande**.
+
+L'origine de la demande est celle de votre équipe. Si vous n'êtes dans aucune des deux équipes qui créent des demandes, vous la choisissez. Une demande créée ici ne compte pas dans les signalements des conseillers, et aucun conseiller n'en est prévenu.
+
+**Pièce jointe** : le fichier est gardé dans un espace de stockage privé, dans l'Union européenne. Seuls les membres qui voient les demandes le téléchargent, par un lien valable 5 minutes. Il est effacé automatiquement 90 jours après la clôture de la demande ; la demande reste, avec la date de l'effacement.
+
+**Filtrer la file**
+Sous les onglets, la ligne **Filtrer** propose trois listes : origine, type et catégorie. Une catégorie comprend ses sous-catégories. **Sans catégorie** montre les demandes sans article, comme les réponses manquantes. Les filtres se combinent, s'appliquent à l'onglet affiché et changent les nombres des onglets. Ils restent actifs quand vous changez d'onglet ou revenez d'une demande, jusqu'à la fermeture de l'onglet du navigateur. **Effacer les filtres** les retire tous.
+        `.trim(),
+      },
     ],
   },
   {

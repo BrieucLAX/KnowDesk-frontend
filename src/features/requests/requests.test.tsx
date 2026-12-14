@@ -6,7 +6,7 @@ import type { UserRole } from '../../shared/types';
 
 vi.mock('../../shared/lib/apiClient', async importOriginal => ({
   ...(await importOriginal<typeof import('../../shared/lib/apiClient')>()),
-  apiClient: { get: vi.fn(), getWithMeta: vi.fn(), post: vi.fn(), put: vi.fn(), patch: vi.fn(), delete: vi.fn() },
+  apiClient: { get: vi.fn(), getWithMeta: vi.fn(), post: vi.fn(), postForm: vi.fn(), put: vi.fn(), patch: vi.fn(), delete: vi.fn() },
 }));
 
 import { apiClient, ApiError } from '../../shared/lib/apiClient';
@@ -43,6 +43,8 @@ const ANNE_ID = ASSIGNEES.data.find(a => a.name === 'Anne Leroy')!.id;
 const ANNE = 'anne-id', SOPHIE = D01.data.assignee!.id, CAMILLE = TAKE_D06.data.assignee!.id;
 const D06_ID = D06.data.id, D01_ID = D01.data.id;
 const A01 = 'Comment modifier l\'adresse de livraison d\'une commande ?';
+/** KD-62 : d04, sans article, a pour titre le début de sa description (corrige « titre = badge »). */
+const D04_TITLE = 'Changement des conditions de retour au 1er décembre : 30 jours deviennent 21…';
 
 const signIn = (role: UserRole, id = ANNE, enabledModules = ['knowledge', 'dashboard']) => useAuthStore.setState({
   session: { user: { id, email: 'x@test.local', role, onboardingDone: true, emailVerified: true, firstName: 'Alex' }, organization: { id: 'o1', name: 'Maison Alba', slug: 'maison-alba', plan: 'pro', enabledModules } } as AuthSession,
@@ -104,7 +106,7 @@ describe('KD-57 : la file', () => {
     ]);
     expect(within(screen.getByRole('table', { name: 'Demandes' })).getAllByRole('columnheader').map(th => th.textContent)).toEqual(['Demande', 'Origine', 'Reçue', 'Prise en charge']);
     expect(rows().map(titleOf)).toEqual([
-      'Réponse manquante : carte cadeau expirée remboursement', 'Comment suivre un colis ?', 'Comment appliquer un geste commercial ?', 'Nouvelle procédure',
+      'Réponse manquante : carte cadeau expirée remboursement', 'Comment suivre un colis ?', 'Comment appliquer un geste commercial ?', D04_TITLE,
     ]);
   });
 
@@ -119,7 +121,11 @@ describe('KD-57 : la file', () => {
     expect(cell(colis, 'Reçue')).toHaveTextContent('9 déc.');
     expect(within(cell(colis, 'Prise en charge')).getByRole('button', { name: 'Je m\'en occupe : Comment suivre un colis ?' })).toBeInTheDocument();
     expect(within(cell(colis, 'Prise en charge')).getByRole('button', { name: 'Attribuer à… : Comment suivre un colis ?' })).toBeInTheDocument();
-    expect(cell(row('Nouvelle procédure'), 'Origine')).toHaveTextContent('FormationCamille R.');
+    expect(cell(row(D04_TITLE), 'Origine')).toHaveTextContent('FormationCamille R.');
+    // Le titre est déjà le début de la description : pas répétée dessous ; trombone de la pièce jointe.
+    expect(row(D04_TITLE).querySelector('.request-row__comment')).toBeNull();
+    expect(within(row(D04_TITLE)).getByTitle('Pièce jointe')).toBeInTheDocument();
+    expect(within(row('Comment suivre un colis ?')).queryByTitle('Pièce jointe')).toBeNull();
     expect(cell(row('Comment appliquer un geste commercial ?'), 'Origine')).toHaveTextContent('QualitéJulien P.');
     // A3 : les libellés du back-office.
     expect(rows().map(tr => tr.querySelector('.badge')!.textContent)).toEqual(['Réponse manquante', 'Difficile à comprendre', 'Info fausse', 'Nouvelle procédure']);

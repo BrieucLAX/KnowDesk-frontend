@@ -1,0 +1,57 @@
+{
+    "data": {
+        "id": "c05f7eac-e8fc-49f9-812b-53f42c36f567",
+        "type": "nouvelle_procedure",
+        "status": "non_attribuee",
+        "origin": "formation",
+        "article": null,
+        "articleDeleted": false,
+        "searchQuery": null,
+        "customerQuestion": null,
+        "comment": "Changement des conditions de retour au 1er décembre : 30 jours deviennent 21 jours pour les promotions. Note de service jointe.",
+        "author": {
+            "id": "d9bca6b5-129b-49eb-8960-83080efbd7df",
+            "name": "Camille Roux"
+        },
+        "assignee": null,
+        "createdAt": "2026-12-12T13:00:00.000Z",
+        "closedAt": null,
+        "hasAttachment": true,
+        "fromAdvisor": false,
+        "closeReason": null,
+        "attachment": {
+            "name": "Note de service - conditions de retour.pdf",
+            "size": 697,
+            "format": "pdf"
+        },
+        "attachmentErasedAt": null,
+        "articleVersion": null,
+        "message": null,
+        "correctedArticle": null,
+        "assignedAt": null,
+        "othersOpen": [],
+        "history": [
+            {
+                "id": "0dc7939d-81d0-47cb-9865-7e3b4de21d24",
+                "type": "creee",
+                "comment": null,
+                "createdAt": "2026-12-12T13:00:00.000Z",
+                "actor": {
+                    "id": "d9bca6b5-129b-49eb-8960-83080efbd7df",
+                    "name": "Camille Roux"
+                },
+                "target": null,
+                "source": null,
+                "reason": null
+            }
+        ],
+        "can": {
+            "take": true,
+            "putBack": false,
+            "assign": true,
+            "close": true,
+            "editArticle": false
+        }
+    },
+    "error": null
+}

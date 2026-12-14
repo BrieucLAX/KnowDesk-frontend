@@ -31,9 +31,9 @@ const MASKED_WORDS = /processus|chatbot|\bAnalyse\b|notification|Conversations|\
 const ids = (sections: ReturnType<typeof visibleHelp>) => sections.flatMap(s => s.articles.map(a => a.id));
 
 describe('aide filtrée selon les modules', () => {
-  it('tous les modules actifs : les 47 articles et les 12 rubriques', () => {
+  it('tous les modules actifs : les 48 articles et les 12 rubriques', () => {
     const sections = visibleHelp(all);
-    expect(ALL_IDS).toHaveLength(47);
+    expect(ALL_IDS).toHaveLength(48);
     expect(ids(sections)).toEqual(ALL_IDS);
     expect(sections).toHaveLength(HELP_CONTENT.length);
     for (const a of sections.flatMap(s => s.articles)) expect(a.content, a.id).not.toMatch(/\[\[|\]\]/);
@@ -44,7 +44,7 @@ describe('aide filtrée selon les modules', () => {
     const visible = ids(sections);
     for (const id of MASKED_ARTICLES) expect(visible, id).not.toContain(id);
     expect(visible).toEqual(ALL_IDS.filter(id => !MASKED_ARTICLES.includes(id)));
-    expect(visible).toHaveLength(35);
+    expect(visible).toHaveLength(36);
     for (const id of MASKED_SECTIONS) expect(sections.map(s => s.id)).not.toContain(id);
     for (const s of sections) expect(s.articles.length, s.id).toBeGreaterThan(0);
     // Gardés : articles, catégories, tags, synonymes, recherche, réponse IA et son réglage, FAQ,
