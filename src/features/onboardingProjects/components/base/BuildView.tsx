@@ -1,3 +1,4 @@
+import { AiActivity } from '../AiActivity';
 import React, { useState } from 'react';
 import { Button } from '../../../../shared/components/ui/Button';
 import { ConfirmDialog } from '../../../../shared/components/ui/ConfirmDialog';
@@ -114,7 +115,14 @@ export function BuildEntry({ articleCount, builds, meta, launching, onLaunch, on
 // ── Avancement ────────────────────────────────────────────────
 
 /** Rédaction en cours : étapes, articles rédigés i / n, ou l'échec en clair. */
-export function BuildProgress({ build, onBackToPlan }: { build: OnboardingBuild; onBackToPlan: () => void }) {
+export function BuildProgress({ build, projectId, onBackToPlan, onRelaunch, relaunching = false }: {
+  build:        OnboardingBuild;
+  projectId:    string;
+  onBackToPlan: () => void;
+  /** KD-68 : relance directe de la rédaction en échec. */
+  onRelaunch:   () => void;
+  relaunching?: boolean;
+}) {
   const states = buildStepStates(build);
   return (
     <section className="obp-analysis" aria-labelledby="obp-build-progress-title">
@@ -145,10 +153,17 @@ export function BuildProgress({ build, onBackToPlan }: { build: OnboardingBuild;
         <p className="obp-analysis__note">Vous pouvez fermer cette page : la rédaction continue, et vous la retrouverez ici.</p>
       )}
       {build.status === 'failed' && (
-        <>
-          <p className="obp-analysis__error" role="alert">{buildFailureMessage(build.errorCode)}</p>
+        <p className="obp-analysis__error" role="alert">{buildFailureMessage(build.errorCode)}</p>
+      )}
+      <AiActivity
+        projectId={projectId} taskId={build.id} status={build.status} what="la rédaction"
+        errorCode={build.errorCode} finishedAt={build.finishedAt}
+      />
+      {build.status === 'failed' && (
+        <div className="obp-clean-actions">
+          <Button variant="primary" size="md" loading={relaunching} onClick={onRelaunch}>Relancer la rédaction</Button>
           <Button variant="secondary" size="md" onClick={onBackToPlan}>Revenir au plan</Button>
-        </>
+        </div>
       )}
     </section>
   );

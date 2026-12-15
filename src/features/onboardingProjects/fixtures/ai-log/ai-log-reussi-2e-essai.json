@@ -1,0 +1,37 @@
+{
+  "data": {
+    "taskId": null,
+    "task": "plan",
+    "events": [
+      {
+        "at": "2026-12-14T19:45:27Z",
+        "stage": "plan",
+        "step": "plan_sujets",
+        "kind": "retry_scheduled",
+        "cause": "provider_outage",
+        "attempt": 1,
+        "delaySeconds": 30,
+        "timeLimit": false,
+        "document": null,
+        "image": null,
+        "location": null
+      },
+      {
+        "at": "2026-12-14T19:45:27Z",
+        "stage": "plan",
+        "step": "plan_sujets",
+        "kind": "retry_succeeded",
+        "cause": "provider_outage",
+        "attempt": 2,
+        "delaySeconds": null,
+        "timeLimit": false,
+        "document": null,
+        "image": null,
+        "location": null
+      }
+    ],
+    "omitted": 0,
+    "retry": null
+  },
+  "error": null
+}

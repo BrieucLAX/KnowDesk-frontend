@@ -22,6 +22,7 @@ import { AuditSource } from '../audit/AuditSource';
 import { AudienceTag } from './Audience';
 import { matchesAudience, type AudienceFilter as Filter } from '../../lib/audience';
 import { BuildArticles, BuildEntry, BuildProgress } from './BuildView';
+import { AiActivity } from '../AiActivity';
 import { editCountLabel, PLAN_EDIT_CONFLICT, type PlanEditOp, type PlanEditsState } from '../../lib/planEdits';
 import { EditsPanel, GoneSection, ModifiedTag, useEditDialogs, type PlanEditor } from './PlanEditing';
 import { KnowDeskMention } from '../../../../shared/components/ui/Origin';
@@ -106,6 +107,8 @@ export function PlanTab({ projectId, analysisId, audit, cards, onGoToClarify, kn
   const [editing,  setEditing]  = useState(false);
   const [editBusy, setEditBusy] = useState(false);
   const [showProposed, setShowProposed] = useState(false);
+  const [relaunchingPlan, setRelaunchingPlan] = useState(false);
+  const [relaunchingBuild, setRelaunchingBuild] = useState(false);
 
   const refresh = useCallback(async () => {
     const res = await onboardingApi.listPlans(projectId, analysisId);
@@ -190,6 +193,31 @@ export function PlanTab({ projectId, analysisId, audit, cards, onGoToClarify, kn
   }
 
   const showProgress = latest !== null && latest.status !== 'succeeded';
+  /** KD-68 : « Relancer la rédaction » relance la rédaction du même plan, directement. */
+  const relaunchBuild = async () => {
+    if (latestBuild === null) return;
+    setRelaunchingBuild(true);
+    try {
+      await onboardingApi.launchBuild(projectId, latestBuild.planId);
+    } catch (err) {
+      toast.error(getErrorMessage(err));
+    } finally {
+      await refreshBuilds().catch(() => {});
+      setRelaunchingBuild(false);
+    }
+  };
+  /** KD-68 : « Relancer la préparation » relance le plan directement, comme la correction et les mises à jour. */
+  const relaunchPlan = async () => {
+    setRelaunchingPlan(true);
+    try {
+      await onboardingApi.launchPlan(projectId, analysisId);
+    } catch (err) {
+      toast.error(getErrorMessage(err));
+    } finally {
+      await refresh().catch(() => {});
+      setRelaunchingPlan(false);
+    }
+  };
   const supported = content !== null && content.planId === shownId && SUPPORTED_PLAN_SCHEMAS.includes(content.schemaVersion);
   const shownEdits = edits !== null && edits.planId === shownId ? edits : null;
   const proposed = supported ? readPlan(content.plan) : null;
@@ -255,7 +283,7 @@ export function PlanTab({ projectId, analysisId, audit, cards, onGoToClarify, kn
     onGoToClarify,
   };
   const buildProgress = latestBuild !== null && latestBuild.status !== 'succeeded'
-    ? <BuildProgress build={latestBuild} onBackToPlan={() => onOpenView('plan')} /> : null;
+    ? <BuildProgress build={latestBuild} projectId={projectId} onBackToPlan={() => onOpenView('plan')} onRelaunch={relaunchBuild} relaunching={relaunchingBuild} /> : null;
   const noArticles = (
     <EmptyState
       title="Aucun article rédigé pour l'instant"
@@ -302,7 +330,7 @@ export function PlanTab({ projectId, analysisId, audit, cards, onGoToClarify, kn
   if (view === 'plan' && shownId !== null && (content === null || content.planId !== shownId)) {
     return (
       <>
-        {showProgress && <PlanProgress plan={latest} onGoToClarify={onGoToClarify} />}
+        {showProgress && <PlanProgress plan={latest} projectId={projectId} onGoToClarify={onGoToClarify} onRelaunch={relaunchPlan} relaunching={relaunchingPlan} />}
         <Skeleton className="obp-skeleton-block" />
         <ActionBarContent hidden />
       </>
@@ -312,7 +340,11 @@ export function PlanTab({ projectId, analysisId, audit, cards, onGoToClarify, kn
   if (view === 'plan' && content !== null && content.planId === shownId && content.schemaVersion === BOARD_PLAN_SCHEMA) {
     return (
       <>
-        {showProgress && <PlanProgress plan={latest} onGoToClarify={onGoToClarify} />}
+        {showProgress && <PlanProgress plan={latest} projectId={projectId} onGoToClarify={onGoToClarify} onRelaunch={relaunchPlan} relaunching={relaunchingPlan} />}
+        {/* KD-68 : un plan réussi après un incident garde son journal lisible. */}
+        {!showProgress && latest !== null && (
+          <AiActivity projectId={projectId} taskId={latest.id} status={latest.status} what="la préparation du plan" />
+        )}
         <PlanBoardView
           projectId={projectId} planId={content.planId} onLead={onLead}
           onValidated={async () => { await refreshBuilds().catch(() => {}); onOpenView('articles'); }}
@@ -324,8 +356,11 @@ export function PlanTab({ projectId, analysisId, audit, cards, onGoToClarify, kn
 
   return (
     <>
-      {view === 'plan' && showProgress && <PlanProgress plan={latest} onGoToClarify={onGoToClarify} />}
+      {view === 'plan' && showProgress && <PlanProgress plan={latest} projectId={projectId} onGoToClarify={onGoToClarify} onRelaunch={relaunchPlan} relaunching={relaunchingPlan} />}
       {view === 'articles' && succeeded.length === 0 && noArticles}
+      {view === 'articles' && latestBuild?.status === 'succeeded' && (
+        <AiActivity projectId={projectId} taskId={latestBuild.id} status={latestBuild.status} what="la rédaction" />
+      )}
 
       {view === 'plan' && succeeded.length > 0 && (
         <div className="obp-audit-head">
@@ -414,9 +449,18 @@ export function PlanTab({ projectId, analysisId, audit, cards, onGoToClarify, kn
 /**
  * Préparation du plan : étapes, avancement i/n, ou l'échec en clair. Aucune action dans la barre
  * pendant ce temps, pas même « Continuer vers … » (retours du test du 29/11) : le plan prêt y
- * place « Valider le plan et rédiger les articles ».
+ * place « Valider le plan et rédiger les articles ». KD-68 : pendant un nouvel essai, le bandeau le
+ * dit (« Mistral ne répond pas, nouvel essai dans 30 s ») ; « Voir le détail » ouvre le journal des
+ * appels à l'IA ; en échec, « Relancer la préparation » relance directement, sauf quand ce sont des
+ * réponses à préciser (`answers_unclear`) : « Aller à « Questions » ».
  */
-export function PlanProgress({ plan, onGoToClarify }: { plan: OnboardingPlan; onGoToClarify: (cardId?: string) => void }) {
+export function PlanProgress({ plan, projectId, onGoToClarify, onRelaunch, relaunching = false }: {
+  plan:          OnboardingPlan;
+  projectId:     string;
+  onGoToClarify: (cardId?: string) => void;
+  onRelaunch:    () => void;
+  relaunching?:  boolean;
+}) {
   const states = planStepStates(plan);
   return (
     <section className="obp-analysis" aria-labelledby="obp-plan-progress-title">
@@ -448,11 +492,17 @@ export function PlanProgress({ plan, onGoToClarify }: { plan: OnboardingPlan; on
         <p className="obp-analysis__note">Vous pouvez fermer cette page : la préparation continue, et vous la retrouverez ici.</p>
       )}
       {plan.status === 'failed' && (
-        <>
-          <p className="obp-analysis__error" role="alert">{planFailureMessage(plan.errorCode)}</p>
-          <Button variant="secondary" size="md" onClick={() => onGoToClarify()}>Aller à « Questions »</Button>
-        </>
+        <p className="obp-analysis__error" role="alert">{planFailureMessage(plan.errorCode)}</p>
       )}
+      <AiActivity
+        projectId={projectId} taskId={plan.id} status={plan.status} what="la préparation du plan"
+        errorCode={plan.errorCode} finishedAt={plan.finishedAt}
+      />
+      {plan.status === 'failed' && (plan.errorCode === 'answers_unclear' ? (
+        <Button variant="secondary" size="md" onClick={() => onGoToClarify()}>Aller à « Questions »</Button>
+      ) : (
+        <Button variant="primary" size="md" loading={relaunching} onClick={onRelaunch}>Relancer la préparation</Button>
+      ))}
     </section>
   );
 }

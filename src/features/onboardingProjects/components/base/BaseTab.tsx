@@ -19,6 +19,7 @@ import type { OnboardingProject } from '../../types';
 import { AuditImagesContext, type AuditImages } from '../audit/AuditSource';
 import { BaseReviewView } from './BaseReviewView';
 import { CorrectionProgress } from './CorrectionProgress';
+import { AiActivity } from '../AiActivity';
 import { ValidationPanel } from './ValidationPanel';
 
 /** Intervalle de relecture d'une préparation en cours. */
@@ -222,8 +223,13 @@ export function BaseTab({ project, onGoToClarify, onOpenValidation, onOpenKnowle
   // Étape 4, mode correction : la préparation de la base corrigée ; prête, la suite est à l'étape 5.
   if (view === 'plan') {
     return showProgress
-      ? <CorrectionProgress correction={latest} onRetry={latest.status === 'failed' ? retry : undefined} retrying={retrying} />
-      : <p className="obp-muted" role="status">La base corrigée est prête : relisez-la à l'étape suivante.</p>;
+      ? <CorrectionProgress correction={latest} projectId={project.id} onRetry={latest.status === 'failed' ? retry : undefined} retrying={retrying} />
+      : (
+        <>
+          <p className="obp-muted" role="status">La base corrigée est prête : relisez-la à l'étape suivante.</p>
+          {latest && <AiActivity projectId={project.id} taskId={latest.id} status={latest.status} what="la préparation de la base" />}
+        </>
+      );
   }
   if (succeeded.length === 0) {
     return (

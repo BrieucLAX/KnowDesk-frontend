@@ -308,7 +308,7 @@ export function OnboardingProjectPage({
             onBackToQuestions={() => onTabChange('audit')}
           />
         )}
-        {tab === 'audit' && (project.status === 'analyse_en_cours' ? <AnalysisWaiting /> : (
+        {tab === 'audit' && (project.status === 'analyse_en_cours' ? <AnalysisWaiting projectId={project.id} /> : (
           <AuditTab
             project={project}
             onGoToAnalysis={() => onTabChange('cadrage')}
