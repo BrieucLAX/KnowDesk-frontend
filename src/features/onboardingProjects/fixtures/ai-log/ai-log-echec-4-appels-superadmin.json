@@ -1,6 +1,6 @@
 {
   "data": {
-    "taskId": "500d7f3f-9cbe-4797-aa50-095afc3b7683",
+    "taskId": "1a0638cc-2ead-4bae-ace0-0fba57a3d18a",
     "task": "plan",
     "events": [
       {
@@ -15,6 +15,7 @@
         "document": "Guide.docx",
         "image": "schema-circuit.png",
         "location": null,
+        "count": null,
         "httpStatus": null,
         "errorClass": null
       },
@@ -30,6 +31,7 @@
         "document": null,
         "image": null,
         "location": null,
+        "count": null,
         "httpStatus": 502,
         "errorClass": "TransientProviderError"
       },
@@ -45,6 +47,7 @@
         "document": null,
         "image": null,
         "location": null,
+        "count": null,
         "httpStatus": 502,
         "errorClass": "TransientProviderError"
       },
@@ -60,6 +63,7 @@
         "document": null,
         "image": null,
         "location": null,
+        "count": null,
         "httpStatus": 502,
         "errorClass": "TransientProviderError"
       },
@@ -75,6 +79,7 @@
         "document": null,
         "image": null,
         "location": null,
+        "count": null,
         "httpStatus": 502,
         "errorClass": "TransientProviderError"
       }

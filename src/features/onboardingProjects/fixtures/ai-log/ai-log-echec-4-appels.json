@@ -14,7 +14,8 @@
         "timeLimit": false,
         "document": "Guide.docx",
         "image": "schema-circuit.png",
-        "location": null
+        "location": null,
+        "count": null
       },
       {
         "at": "2026-12-14T19:45:27Z",
@@ -27,7 +28,8 @@
         "timeLimit": false,
         "document": null,
         "image": null,
-        "location": null
+        "location": null,
+        "count": null
       },
       {
         "at": "2026-12-14T19:45:57Z",
@@ -40,7 +42,8 @@
         "timeLimit": false,
         "document": null,
         "image": null,
-        "location": null
+        "location": null,
+        "count": null
       },
       {
         "at": "2026-12-14T19:46:57Z",
@@ -53,7 +56,8 @@
         "timeLimit": false,
         "document": null,
         "image": null,
-        "location": null
+        "location": null,
+        "count": null
       },
       {
         "at": "2026-12-14T19:45:27Z",
@@ -66,7 +70,8 @@
         "timeLimit": false,
         "document": null,
         "image": null,
-        "location": null
+        "location": null,
+        "count": null
       }
     ],
     "omitted": 0,

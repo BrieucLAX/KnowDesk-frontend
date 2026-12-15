@@ -142,3 +142,41 @@ describe('KD-68 — écrans', () => {
     expect(await screen.findByRole('button', { name: 'Voir le détail' })).toBeTruthy();
   });
 });
+
+// KD-68, suite (Q2 du PO) : réponses réelles du back local (même test, même dossier).
+import OUTPUTS from '../fixtures/ai-log/ai-log-sorties-hors-format.json';
+import PREFILL from '../fixtures/ai-log/ai-log-prefill-fiche-vide.json';
+import { PrefillActivity } from './AiActivity';
+
+describe('KD-68, suite — sorties inexploitables et passages non placés', () => {
+  it('contenu d\'origine gardé, puis passages non placés, dits en clair', () => {
+    expect(aiLogLines(logOf(OUTPUTS)).map(l => l.text)).toEqual([
+      'Rédaction des questions : la réponse de Mistral était inexploitable (2 essais). Rien n\'est perdu : les questions gardent leur texte par défaut.',
+      'Placement des passages restants : 3 passages de « Note de service.docx » n\'ont été placés dans aucun article (Mistral ne les a pas repris). Ils ne figurent pas dans les mises à jour.',
+    ]);
+    expect(showsDetail(logOf(OUTPUTS), 'succeeded')).toBe(true);
+  });
+
+  it('tableau d\'un PDF illisible : l\'endroit est nommé, puis l\'arrêt', () => {
+    const log: AiLog = { taskId: null, task: 'analysis', omitted: 0, retry: null, events: [{
+      at: '2026-12-15T09:00:00Z', stage: 'images', step: 'transcribe_table', kind: 'gave_up', cause: 'output_invalid',
+      attempt: 1, delaySeconds: null, timeLimit: false, document: 'Grille.pdf', image: null, location: 'page 3',
+    }] };
+    expect(aiLogLines(log, { errorCode: 'model_output_invalid', finishedAt: null }).map(l => l.text)).toEqual([
+      'Lecture des tableaux (Grille.pdf, page 3) : la réponse de Mistral était inexploitable. Échec après 1 essai.',
+      'Arrêt : la réponse de Mistral était inexploitable.',
+    ]);
+  });
+
+  it('Contexte métier : « Voir le détail » dit que la fiche n\'a pas été pré-remplie', async () => {
+    (api as unknown as { getPrefillAiLog: ReturnType<typeof vi.fn> }).getPrefillAiLog = vi.fn().mockResolvedValue(logOf(PREFILL));
+    render(<PrefillActivity projectId="p1" status="termine" />);
+    fireEvent.click(await screen.findByRole('button', { name: 'Voir le détail' }));
+    expect(screen.getByRole('dialog').textContent).toMatch(/Préparation du contexte métier : la réponse de Mistral était inexploitable \(2 essais\)\. Rien n'est perdu : la fiche n'a pas été pré-remplie/);
+  });
+
+  it('Contexte métier en cours de préparation : rien', () => {
+    const { container } = render(<PrefillActivity projectId="p1" status="en_cours" />);
+    expect(container.textContent).toBe('');
+  });
+});

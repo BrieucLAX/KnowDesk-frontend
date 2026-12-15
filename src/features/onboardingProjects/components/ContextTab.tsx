@@ -1,3 +1,4 @@
+import { PrefillActivity } from './AiActivity';
 import React, { useCallback, useEffect, useState } from 'react';
 import {
   ArrowDown, ArrowUp, Building2, CalendarClock, FileStack, Package, Pencil, Plus, Trash2, Users,
@@ -184,6 +185,8 @@ export function ContextTab({
           Nous n'avons pas pu préparer la fiche à partir de vos documents. Complétez-la vous-même, rubrique par rubrique.
         </Alert>
       )}
+      {/* KD-68 : le journal du pré-remplissage (panne, réponse inexploitable qui laisse la fiche vide). */}
+      <PrefillActivity projectId={project.id} status={sheet.prefill.status} />
 
       <div className="obp-context-progress">
         <span className="obp-context-progress__segments" aria-hidden="true">

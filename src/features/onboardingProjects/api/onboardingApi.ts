@@ -127,6 +127,9 @@ export const onboardingApi = {
   /** KD-68 : le journal des appels à l'IA d'une tâche (analyse, plan, rédaction, correction, mises à jour). */
   getAiLog: (projectId: string, taskId: string) =>
     apiClient.get<AiLog>(`${BASE}/projects/${projectId}/ai-log/${taskId}`),
+  /** KD-68, suite : le dernier journal du pré-remplissage de la fiche (Contexte métier). */
+  getPrefillAiLog: (projectId: string) =>
+    apiClient.get<AiLog>(`${BASE}/projects/${projectId}/ai-log/latest/prefill`),
   listAnalyses:   (projectId: string) =>
     apiClient.getWithMeta<OnboardingAnalysis[], { quota: AnalysisQuota }>(`${BASE}/projects/${projectId}/analyses`),
   getAnalysis:    (projectId: string, analysisId: string) =>
