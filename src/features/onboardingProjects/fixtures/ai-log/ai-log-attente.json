@@ -14,7 +14,8 @@
         "timeLimit": false,
         "document": null,
         "image": null,
-        "location": null
+        "location": null,
+        "count": null
       }
     ],
     "omitted": 0,

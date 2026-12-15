@@ -22,6 +22,8 @@ export interface AiLogEvent {
   document:     string | null;
   image:        string | null;
   location:     string | null;
+  /** `passages_not_placed` : les lignes du document placées nulle part. */
+  count?:       number | null;
   /** Superadmin seulement. */
   httpStatus?:  number | null;
   errorClass?:  string | null;
@@ -77,6 +79,16 @@ const CAUSE_TEXT: Record<string, string> = {
   provider_outage: 'Mistral n\'a pas répondu (panne de leur côté)',
   network:         'la connexion avec Mistral a été coupée (de leur côté ou sur le réseau)',
   rate_limited:    'Mistral a reçu trop de demandes en même temps',
+  output_invalid:  'la réponse de Mistral était inexploitable',
+  image_refused:   'Mistral a refusé de lire l\'image',
+};
+
+/** KD-68, suite (Q2 du PO) : ce que le code a gardé quand la réponse de Mistral était inexploitable. */
+const KEPT_TEXT: Record<string, string> = {
+  questions_cartes:     'les questions gardent leur texte par défaut.',
+  prefill_context:      'la fiche n\'a pas été pré-remplie : complétez-la vous-même.',
+  redaction_correction: 'un article de votre base est resté tel quel, sans la mise à jour prévue.',
+  redaction_reponse:    'votre réponse est reprise telle que vous l\'avez saisie.',
 };
 
 const IMAGE_REASON: Record<string, string> = {
@@ -111,7 +123,10 @@ const nth = (n: number) => (n === 1 ? '1er' : `${n}e`);
 
 /** Une ligne du journal, sans l'heure. */
 export function eventText(e: AiLogEvent): string {
-  const label = stepLabel(e.step);
+  // Un appel qui porte sur un endroit d'un document (un tableau d'un PDF) le dit.
+  const where = e.kind !== 'image_skipped' && e.document
+    ? ` (${[e.document, e.location].filter(Boolean).join(', ')})` : '';
+  const label = `${stepLabel(e.step)}${where}`;
   const cause = CAUSE_TEXT[e.cause] ?? 'Mistral n\'a pas répondu';
   switch (e.kind) {
     case 'retry_scheduled':
@@ -122,6 +137,15 @@ export function eventText(e: AiLogEvent): string {
       return e.timeLimit
         ? `${label} : ${cause}. Arrêt après ${e.attempt ?? 1} essai${(e.attempt ?? 1) > 1 ? 's' : ''} : la durée maximale de la tâche ne laissait pas le temps d'un nouvel essai.`
         : `${label} : ${cause}. Échec après ${e.attempt ?? 1} essai${(e.attempt ?? 1) > 1 ? 's' : ''}.`;
+    case 'kept_original': {
+      const essais = (e.attempt ?? 1) > 1 ? ` (${e.attempt} essais)` : '';
+      return `${stepLabel(e.step)} : la réponse de Mistral était inexploitable${essais}. Rien n'est perdu : ${KEPT_TEXT[e.step] ?? 'le contenu d\'origine est gardé.'}`;
+    }
+    case 'passages_not_placed': {
+      const n = e.count ?? 0;
+      const passages = n > 1 ? `${n} passages` : '1 passage';
+      return `${stepLabel(e.step)} : ${passages} de « ${e.document ?? 'un document'} » ${n > 1 ? 'n\'ont été placés' : 'n\'a été placé'} dans aucun article (Mistral ne ${n > 1 ? 'les a' : 'l\'a'} pas repris). ${n > 1 ? 'Ils ne figurent' : 'Il ne figure'} pas dans les mises à jour.`;
+    }
     case 'image_skipped': {
       const where = [e.document, e.location].filter(Boolean).join(', ');
       const name = e.image ?? 'Une image';
@@ -170,7 +194,7 @@ export function aiLogLines(log: AiLog, end?: { errorCode: string | null; finishe
     technical: technicalText(e),
     tone:      e.kind === 'retry_succeeded' ? 'success'
       : e.kind === 'gave_up' ? 'danger'
-      : e.kind === 'image_skipped' ? 'warning' : 'info',
+      : e.kind === 'image_skipped' || e.kind === 'kept_original' || e.kind === 'passages_not_placed' ? 'warning' : 'info',
   }));
   if (end?.errorCode) {
     lines.push({

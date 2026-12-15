@@ -1,0 +1,25 @@
+{
+  "data": {
+    "taskId": null,
+    "task": "prefill",
+    "events": [
+      {
+        "at": "2026-12-14T19:45:27Z",
+        "stage": "prefill",
+        "step": "prefill_context",
+        "kind": "kept_original",
+        "cause": "output_invalid",
+        "attempt": 2,
+        "delaySeconds": null,
+        "timeLimit": false,
+        "document": null,
+        "image": null,
+        "location": null,
+        "count": null
+      }
+    ],
+    "omitted": 0,
+    "retry": null
+  },
+  "error": null
+}

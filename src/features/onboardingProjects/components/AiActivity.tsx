@@ -29,6 +29,30 @@ export function useAiLog(projectId: string, taskId: string | null, active: boole
   return log;
 }
 
+/**
+ * KD-68, suite : « Voir le détail » du pré-remplissage de la fiche (Contexte métier), lu une fois
+ * qu'il est fini (réussi ou en échec) ; rien s'il ne s'est rien passé.
+ */
+export function PrefillActivity({ projectId, status }: { projectId: string; status: string }) {
+  const [log, setLog] = useState<AiLog>(EMPTY_AI_LOG);
+  const ended = status === 'termine' || status === 'echec';
+  useEffect(() => {
+    if (!ended) return;
+    let cancelled = false;
+    // Un back d'avant (ou un test sans cette route) : rien ne s'affiche.
+    Promise.resolve().then(() => onboardingApi.getPrefillAiLog(projectId))
+      .then(l => { if (!cancelled && l) setLog(l); })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, [projectId, ended]);
+  if (!ended) return null;
+  return (
+    <div className="ai-activity">
+      <AiDetailButton log={log} status={status === 'echec' ? 'failed' : 'succeeded'} what="la préparation du contexte métier" />
+    </div>
+  );
+}
+
 /** « Mistral ne répond pas, nouvel essai dans 30 s » : le compte à rebours, seconde par seconde. */
 export function AiRetryNotice({ log }: { log: AiLog }) {
   const [now, setNow] = useState(() => Date.now());

@@ -1,0 +1,39 @@
+{
+  "data": {
+    "taskId": null,
+    "task": "plan",
+    "events": [
+      {
+        "at": "2026-12-14T19:45:27Z",
+        "stage": "reading",
+        "step": "questions_cartes",
+        "kind": "kept_original",
+        "cause": "output_invalid",
+        "attempt": 2,
+        "delaySeconds": null,
+        "timeLimit": false,
+        "document": null,
+        "image": null,
+        "location": null,
+        "count": null
+      },
+      {
+        "at": "2026-12-14T19:45:27Z",
+        "stage": "complement",
+        "step": "plan_complement",
+        "kind": "passages_not_placed",
+        "cause": "omitted",
+        "attempt": null,
+        "delaySeconds": null,
+        "timeLimit": false,
+        "document": "Note de service.docx",
+        "image": null,
+        "location": null,
+        "count": 3
+      }
+    ],
+    "omitted": 0,
+    "retry": null
+  },
+  "error": null
+}
