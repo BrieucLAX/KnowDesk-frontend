@@ -1,3 +1,4 @@
+import { AiActivity } from '../AiActivity';
 import React, { useCallback, useContext, useEffect, useId, useState } from 'react';
 import { ArrowRight, Check, ChevronDown, ChevronRight, Loader2, RefreshCw } from 'lucide-react';
 import { ActionBarContent } from '../../../../shared/components/ui/ActionBar';
@@ -115,6 +116,12 @@ export function UpdatesStep({ projectId, onContinue }: UpdatesStepProps) {
             ce qui doit changer. Vous accepterez, refuserez ou modifierez chaque mise à jour avant de publier.
           </p>
           {state.run?.status === 'failed' && <Alert tone="danger">{state.run.message}</Alert>}
+          {state.run && (
+            <AiActivity
+              projectId={projectId} taskId={state.run.id} status={state.run.status} what="la préparation des mises à jour"
+              errorCode={state.run.errorCode} finishedAt={state.run.finishedAt}
+            />
+          )}
         </section>
         <ActionBarContent note={!state.launch.allowed ? state.launch.message : 'La préparation prend quelques minutes.'}>
           <Button variant="primary" size="md" loading={busy} disabled={!state.launch.allowed} onClick={() => { void prepare(false); }}>
@@ -133,6 +140,7 @@ export function UpdatesStep({ projectId, onContinue }: UpdatesStepProps) {
           <Loader2 size={32} aria-hidden="true" className="up-intro__icon up-spin" />
           <h2 className="up-intro__title">{stageLabel(state.run.stage)}</h2>
           <p className="rv-muted">KnowDesk prépare les mises à jour de votre base. Cela prend quelques minutes ; vous pouvez quitter cette page.</p>
+          <AiActivity projectId={projectId} taskId={state.run.id} status={state.run.status} what="la préparation des mises à jour" />
         </section>
         <ActionBarContent hidden />
       </>
@@ -156,6 +164,8 @@ export function UpdatesStep({ projectId, onContinue }: UpdatesStepProps) {
           <span className="rv-progress__label">{progressLabel(state.progress)}</span>
         </div>
       </div>
+      {/* KD-68 : réussie après un incident (nouvel essai, image ignorée), le journal reste lisible. */}
+      {state.run && <AiActivity projectId={projectId} taskId={state.run.id} status={state.run.status} what="la préparation des mises à jour" />}
 
       {state.answersChanged && !state.published && (
         <Alert tone="warning" className="up-changed">

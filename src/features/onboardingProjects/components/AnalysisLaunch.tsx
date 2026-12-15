@@ -6,6 +6,7 @@ import { ActionBarContent } from '../../../shared/components/ui/ActionBar';
 import { useToast } from '../../../shared/lib/useToast';
 import { ApiError } from '../../../shared/lib/apiClient';
 import { onboardingApi } from '../api/onboardingApi';
+import { AiActivity } from './AiActivity';
 import { analysisFailureMessage, isAnalysisActive } from '../lib/analysisStatus';
 import { isCorpusTooLarge } from '../lib/volume';
 import { ANALYSIS_NOTE, type ContextSectionKey, type ContextSheet } from '../lib/context';
@@ -116,9 +117,16 @@ export function AnalysisLaunch({ project, sheet, onBlocked, onLater, onRefused, 
   return (
     <>
       {latest?.status === 'failed' && (
-        <p className="obp-alert" role="alert">
-          La dernière analyse n'a pas abouti. {analysisFailureMessage(latest.errorCode)} {failureNote(latest.errorCode)}
-        </p>
+        <>
+          <p className="obp-alert" role="alert">
+            La dernière analyse n'a pas abouti. {analysisFailureMessage(latest.errorCode)} {failureNote(latest.errorCode)}
+          </p>
+          {/* KD-68 : le journal des appels à l'IA de l'analyse en échec ; la relance est le bouton de la barre. */}
+          <AiActivity
+            projectId={project.id} taskId={latest.id} status={latest.status} what="l'analyse"
+            errorCode={latest.errorCode} finishedAt={latest.finishedAt}
+          />
+        </>
       )}
       {launchError && <p className="obp-alert" role="alert">{launchError}</p>}
       <ActionBarContent note={blocker ?? ANALYSIS_NOTE}>

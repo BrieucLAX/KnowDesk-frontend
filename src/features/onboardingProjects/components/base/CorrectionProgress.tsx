@@ -1,4 +1,5 @@
 import React from 'react';
+import { AiActivity } from '../AiActivity';
 import { Button } from '../../../../shared/components/ui/Button';
 import {
   CORRECTION_STEPS, correctionFailureMessage, correctionStepStates, isCorrectionActive, type OnboardingCorrection,
@@ -8,13 +9,14 @@ const STEP_STATE_LABEL = { done: 'terminée', current: 'en cours', pending: 'à 
 
 interface CorrectionProgressProps {
   correction: OnboardingCorrection;
+  projectId:  string;
   /** Relancer après un échec ; absent si ce n'est pas possible ici. */
   onRetry?:   () => void;
   retrying?:  boolean;
 }
 
 /** Préparation de la nouvelle base : étapes, avancement i/n, ou l'échec en clair. */
-export function CorrectionProgress({ correction, onRetry, retrying }: CorrectionProgressProps) {
+export function CorrectionProgress({ correction, projectId, onRetry, retrying }: CorrectionProgressProps) {
   const states = correctionStepStates(correction);
   const active = isCorrectionActive(correction);
   return (
@@ -48,10 +50,15 @@ export function CorrectionProgress({ correction, onRetry, retrying }: Correction
         </p>
       )}
       {correction.status === 'failed' && (
-        <>
-          <p className="obp-analysis__error" role="alert">{correctionFailureMessage(correction.errorCode)}</p>
-          {onRetry && <Button variant="primary" size="md" loading={retrying} onClick={onRetry}>Relancer la préparation</Button>}
-        </>
+        <p className="obp-analysis__error" role="alert">{correctionFailureMessage(correction.errorCode)}</p>
+      )}
+      {/* KD-68 : bandeau pendant un nouvel essai, journal des appels à l'IA. */}
+      <AiActivity
+        projectId={projectId} taskId={correction.id} status={correction.status} what="la préparation de la base"
+        errorCode={correction.errorCode} finishedAt={correction.finishedAt}
+      />
+      {correction.status === 'failed' && onRetry && (
+        <Button variant="primary" size="md" loading={retrying} onClick={onRetry}>Relancer la préparation</Button>
       )}
     </section>
   );

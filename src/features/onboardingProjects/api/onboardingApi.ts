@@ -1,6 +1,7 @@
 import { apiClient } from '../../../shared/lib/apiClient';
 import type { QuestionAnswer, QuestionsState } from '../lib/questions';
 import type { UpdatesState } from '../lib/updates';
+import type { AiLog } from '../lib/aiLog';
 import type { InvitationsResult, PublicationState, ReviewerInvitation } from '../lib/publication';
 import type { ContextSectionKey, ContextSheet, DocumentRule, OfferInput } from '../lib/context';
 import type {
@@ -123,6 +124,9 @@ export const onboardingApi = {
   answersCount: (projectId: string) =>
     apiClient.get<{ analysisId: string | null; answers: number }>(`${BASE}/projects/${projectId}/questions/answers-count`),
   /** La plus récente d'abord ; le quota de l'organisation en meta. */
+  /** KD-68 : le journal des appels à l'IA d'une tâche (analyse, plan, rédaction, correction, mises à jour). */
+  getAiLog: (projectId: string, taskId: string) =>
+    apiClient.get<AiLog>(`${BASE}/projects/${projectId}/ai-log/${taskId}`),
   listAnalyses:   (projectId: string) =>
     apiClient.getWithMeta<OnboardingAnalysis[], { quota: AnalysisQuota }>(`${BASE}/projects/${projectId}/analyses`),
   getAnalysis:    (projectId: string, analysisId: string) =>

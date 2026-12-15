@@ -1,0 +1,46 @@
+/* KD-68 : bandeau d'attente d'un nouvel essai et journal « Voir le détail ». */
+.ai-activity {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+.ai-activity:empty { display: none; }
+
+.ai-retry {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--info-soft);
+  color: var(--info);
+}
+.ai-retry__icon { flex-shrink: 0; }
+
+.ai-detail__task { margin: 0 0 var(--space-4); color: var(--ink-muted); }
+.ai-detail__task code { font-family: var(--font-mono); }
+
+.ai-detail__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.ai-detail__line {
+  display: grid;
+  grid-template-columns: 5.5em 1fr;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border-left: 3px solid var(--info);
+  border-radius: var(--radius-sm);
+}
+.ai-detail__line--success { border-left-color: var(--success); }
+.ai-detail__line--warning { border-left-color: var(--warning); }
+.ai-detail__line--danger  { border-left-color: var(--danger); }
+.ai-detail__time { color: var(--ink-muted); white-space: nowrap; }
+.ai-detail__tech { color: var(--ink-muted); font-family: var(--font-mono); font-size: 0.85em; }

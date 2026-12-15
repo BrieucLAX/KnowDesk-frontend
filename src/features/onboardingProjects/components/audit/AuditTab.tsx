@@ -1,3 +1,4 @@
+import { AiActivity } from '../AiActivity';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { isQuestionsAudit } from '../../lib/questions';
 import { QuestionsStep } from '../questions/QuestionsStep';
@@ -163,6 +164,8 @@ export function AuditTab({ project, onGoToAnalysis, onOpenBase, onOpenReview, op
             </Select>
           </label>
         )}
+        {/* KD-68 : une analyse réussie après un incident (nouvel essai, image ignorée) garde son journal. */}
+        <AiActivity projectId={project.id} taskId={current.id} status={current.status} what="l'analyse" />
         <QuestionsStep
           projectId={project.id}
           analysisId={current.id}
