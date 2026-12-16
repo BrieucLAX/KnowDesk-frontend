@@ -1,0 +1,21 @@
+{
+  "id": "ec2ff15a-0d63-40e2-ba6f-229300276511",
+  "org_id": "223f84c2-bde7-4666-af10-a8c18d00e61f",
+  "category_id": null,
+  "title": "facture",
+  "content": {
+    "html": "<p>Le client transmet son relevé.</p>"
+  },
+  "status": "in_review",
+  "version": 2,
+  "author_id": "8bb348a7-4645-4a73-9aa1-feeb86a7f983",
+  "search_vec": "'factur':1",
+  "updated_at": "2026-12-16T15:42:45.799Z",
+  "deleted_at": null,
+  "visibility": "internal",
+  "ai_quality": null,
+  "ai_quality_checked_at": null,
+  "ai_quality_version": null,
+  "ai_quality_dismissed": {},
+  "content_updated_at": "2026-12-16T15:42:45.789Z"
+}

@@ -13,7 +13,7 @@ import { trackEvent }           from '../../../shared/lib/trackEvent';
 import { linkedArticleId, sanitizeArticleHtml } from '../../../shared/lib/sanitize';
 import { useAuthStore, selectUserRole } from '../../../store/authStore';
 import { formatRelative }       from '../../../shared/lib/formatDate';
-import { ArrowLeft, Copy } from 'lucide-react';
+import { ArrowLeft, ChevronLeft, ChevronRight, Copy } from 'lucide-react';
 import { Alert } from '../../../shared/components/ui/Alert';
 import { InternalCard } from '../../../shared/components/ui/Origin';
 import { Button } from '../../../shared/components/ui/Button';
@@ -21,11 +21,20 @@ import { Input } from '../../../shared/components/ui/Input';
 import { getErrorMessage } from '../../../shared/lib/apiErrors';
 import { RichTextEditor } from '../../editor/components/RichTextEditor';
 import { reviewApi } from '../api/reviewApi';
-import { ArticleStatusBadge, ReviewState } from './ReviewMarks';
+import { ArticleMarks, ArticleStatusBadge, ReviewState } from './ReviewMarks';
+import { PublicationNotice } from './PublicationNotice';
+import { ArticleTimeline } from './ArticleTimeline';
+import { ActionBar } from '../../../shared/components/ui/ActionBar';
+import { usePublish, useSendToReview } from '../hooks/usePublish';
+import { publicationApi, type PublishedArticle } from '../api/publicationApi';
+import { usePublicationNotice } from '../lib/publicationNotice';
+import { candidatesAfter, ensureSequence, positionOf, setSequenceStatus, type Position } from '../lib/sequence';
+import { canReviewArticles, isEmptyHtml, isMissingTitle, isUnpublished, mayPublish, maySendToReview, missingSentence } from '../lib/states';
 import { McpDraftNote } from './McpDraftMarks';
 import { ArticleComments } from './ArticleComments';
 import { ReportDialog } from '../../reports/components/ReportDialog';
 import { ArticleEssentiel } from './ArticleEssentiel';
+import type { ArticleStatus } from '../types';
 
 interface ArticlePageProps {
   articleId: string;
@@ -33,18 +42,20 @@ interface ArticlePageProps {
   onEdit?:   (articleId: string) => void;
   /** Un lien du texte vers un autre article de la base. */
   onOpenArticle?: (articleId: string) => void;
+  /** Retour à la liste des articles, une fois le dernier publié (KD-74). */
+  onBackToList?: () => void;
 }
 
-export function ArticlePage({ articleId, onBack, onEdit, onOpenArticle }: ArticlePageProps) {
+export function ArticlePage({ articleId, onBack, onEdit, onOpenArticle, onBackToList }: ArticlePageProps) {
   const role    = useAuthStore(selectUserRole);
   const isAdmin = role === 'admin' || role === 'manager';
-  const { state, reload } = useArticle(articleId);
+  const { state, reload, refresh } = useArticle(articleId);
   // Administrateurs et responsables : eux seuls restaurent.
   const versions = useArticleHistory(articleId, state.status === 'success' ? state.data.version : null, isAdmin);
   const [toRestore, setToRestore] = useState<number | null>(null);
   const [restoring, setRestoring] = useState(false);
   const toast = useToast();
-  /** Lot 5b : un relecteur modifie sur place le titre et le texte d'un article en relecture. */
+  /** Un relecteur modifie sur place le titre et le texte d'un article pas encore publié. */
   const [draft, setDraft] = useState<{ title: string; html: string } | null>(null);
   const [saving, setSaving] = useState(false);
   const [reporting, setReporting] = useState(false);
@@ -67,6 +78,46 @@ export function ArticlePage({ articleId, onBack, onEdit, onOpenArticle }: Articl
     }
   }, [articleId, reload, toast]);
 
+  // ── États et publication (KD-80, KD-74) ───────────────────────
+  const status = state.status === 'success' ? state.data.status : null;
+  const [position, setPosition] = useState<Position | null>(null);
+  const undone = usePublicationNotice(s => s.undone);
+
+  // « Article 13 sur 31 » : la suite posée par la liste, sinon celle du back (lien direct).
+  useEffect(() => {
+    if (!status || !canReviewArticles(role)) return;
+    let alive = true;
+    setPosition(positionOf(articleId));
+    ensureSequence({ id: articleId, status }).then(() => { if (alive) setPosition(positionOf(articleId)); }).catch(() => {});
+    return () => { alive = false; };
+  }, [articleId, status, role, undone]);
+
+  // « Annuler » : l'article montré reprend son état d'avant.
+  const undoneHere = undone?.articleId === articleId ? undone.at : null;
+  useEffect(() => { if (undoneHere) refresh(); }, [undoneHere, refresh]);
+
+  const goToNext = useCallback(async () => {
+    for (const id of candidatesAfter(articleId)) {
+      try {
+        const current = await publicationApi.prefetch(id);
+        // Publié, archivé ou renvoyé en brouillon par quelqu'un d'autre : on passe au suivant.
+        setSequenceStatus(id, current);
+        if (current !== 'in_review' && current !== 'validated') continue;
+      } catch { setSequenceStatus(id, 'archived'); continue; }
+      window.scrollTo(0, 0);
+      onOpenArticle?.(id);
+      return;
+    }
+    usePublicationNotice.getState().setNothingLeft(true);
+    (onBackToList ?? onBack)?.();
+  }, [articleId, onOpenArticle, onBackToList, onBack]);
+
+  const handlePublished = useCallback((_: PublishedArticle, next: boolean) => {
+    if (next) void goToNext(); else refresh();
+  }, [goToNext, refresh]);
+  const { publish, publishing, alertDialog } = usePublish({ onPublished: handlePublished, onStale: refresh });
+  const { send, sending } = useSendToReview();
+
   const handleCopyLink = useCallback(() => {
     navigator.clipboard?.writeText(window.location.href);
   }, []);
@@ -74,6 +125,7 @@ export function ArticlePage({ articleId, onBack, onEdit, onOpenArticle }: Articl
   if (state.status === 'idle' || state.status === 'loading') {
     return (
       <div className="article-page article-page--loading" aria-busy="true">
+        <PublicationNotice currentArticleId={articleId} />
         <div className="article-page__back-row">
           <Skeleton className="sk-back" />
         </div>
@@ -103,16 +155,26 @@ if (state.status === 'error') {
 
 
   const article = state.data;
-  const canReviewEdit = role === 'reviewer' && article.review?.inReview === true;
+  const canReviewEdit = role === 'reviewer' && isUnpublished(article.status);
+  const empty = article.missing.length > 0;
+  const canPublish = mayPublish(role, article);
+  const canSend = maySendToReview(role, article);
+  const target = { id: article.id, title: article.title, status: article.status };
+  const marks = { status: article.status, review: article.review, missing: article.missing, toCompleteCount: article.toComplete.length };
 
-  const saveDraft = async () => {
+  const saveDraft = async (thenSend = false) => {
     if (!draft) return;
     if (!draft.title.trim()) { toast.error('Le titre est requis.'); return; }
+    if (thenSend && (isMissingTitle(draft.title) || isEmptyHtml(draft.html))) {
+      toast.error(missingSentence([...(isMissingTitle(draft.title) ? ['title' as const] : []), ...(isEmptyHtml(draft.html) ? ['content' as const] : [])]));
+      return;
+    }
     setSaving(true);
     try {
       await reviewApi.saveText(article.id, draft.title.trim(), draft.html);
       setDraft(null);
-      toast.success('Article enregistré.');
+      if (!thenSend) toast.success('Article enregistré.');
+      else await send(article.id);
       reload();
     } catch (err) {
       toast.error(getErrorMessage(err));
@@ -123,6 +185,8 @@ if (state.status === 'error') {
 
   return (
     <article className="article-page" aria-labelledby="article-title">
+      {alertDialog}
+      <PublicationNotice currentArticleId={article.id} />
 
       {/* Breadcrumb + actions */}
       <div className="article-page__topbar">
@@ -137,6 +201,13 @@ if (state.status === 'error') {
         </nav>
 
         <div className="article-page__actions">
+          {position && onOpenArticle && (
+            <div className="article-position" role="group" aria-label="Position dans la liste">
+              <button type="button" aria-label="Article précédent" disabled={!position.previous} onClick={() => onOpenArticle(position.previous!)}><ChevronLeft size={20} /></button>
+              <span>{position.label}</span>
+              <button type="button" aria-label="Article suivant" disabled={!position.next} onClick={() => onOpenArticle(position.next!)}><ChevronRight size={20} /></button>
+            </div>
+          )}
           <button
             className="article-page__action-btn"
             onClick={handleCopyLink}
@@ -171,7 +242,8 @@ if (state.status === 'error') {
       {/* Header */}
       <header className="article-page__header">
         <div className="article-page__header-meta">
-          <ArticleStatusBadge status={article.status} review={article.review} />
+          <ArticleStatusBadge status={article.status} />
+          {article.status === 'draft' && <ArticleMarks {...marks} comments={false} />}
           <span className="article-page__version">v{article.version}</span>
         </div>
         <h1 id="article-title" className="article-page__title">
@@ -196,13 +268,13 @@ if (state.status === 'error') {
             <p className="article-page__internal-text">Cet article n'est visible que par votre équipe.</p>
           </InternalCard>
         )}
-        <ReviewState review={article.review} />
+        <ReviewState {...marks} />
         <McpDraftNote trace={article.mcpDraft} status={article.status} onOpenArticle={onOpenArticle} />
         {/* KD-49 : « L'essentiel », en haut de l'article publié. */}
         {article.status === 'published' && draft === null && (
           <ArticleEssentiel articleId={article.id} essentiel={article.essentiel ?? null} canEdit={isAdmin} />
         )}
-        {isOlderThan(article.updatedAt, 90) && !article.review?.inReview && (
+        {isOlderThan(article.updatedAt, 90) && !isUnpublished(article.status) && (
           <Alert tone="warning" role="note" className="article-page__stale-warning">
             Cet article n'a pas été mis à jour depuis plus de 90 jours. Vérifiez les informations avant de les communiquer.
           </Alert>
@@ -219,6 +291,7 @@ if (state.status === 'error') {
           <RichTextEditor value={draft.html} onChange={html => setDraft(d => d && { ...d, html })} toolbar="review" />
           <div className="article-review-edit__actions">
             <Button variant="secondary" size="md" onClick={() => setDraft(null)} disabled={saving}>Annuler</Button>
+            {canSend && <Button variant="secondary" size="md" onClick={() => { void saveDraft(true); }} disabled={saving}>Enregistrer et envoyer en relecture</Button>}
             <Button variant="primary" size="md" onClick={() => { void saveDraft(); }} loading={saving}>Enregistrer</Button>
           </div>
         </div>
@@ -237,8 +310,10 @@ if (state.status === 'error') {
 />
       )}
 
-      {/* Lot 5b : commentaires d'un article publié pour relecture */}
-      {article.review && <ArticleComments articleId={article.id} />}
+      {/* Commentaires : tout article à relire, et ceux qui en ont déjà. */}
+      {(article.review || isUnpublished(article.status)) && <ArticleComments articleId={article.id} count={article.review?.comments ?? 0} />}
+
+      {canReviewArticles(role) && <ArticleTimeline articleId={article.id} version={`${article.status}-${article.version}`} />}
 
       {/* FAQ section */}
       <ArticleFaqSection faqs={article.faqs ?? []} />
@@ -272,9 +347,40 @@ if (state.status === 'error') {
       )}
       {reporting && <ReportDialog article={article} onClose={() => setReporting(false)} />}
 
+      {/* KD-74 : publier sans passer par l'éditeur. Un article vide ne se publie pas : la barre dit ce qui manque. */}
+      {draft === null && (canPublish || canSend) && (
+        <ActionBar note={empty ? `${missingSentence(article.missing)} Complétez l'article avant de ${canPublish ? 'le publier' : 'l\'envoyer en relecture'}.` : canPublish ? PUBLISH_NOTE[article.status] : undefined}>
+          {canPublish && (
+            <Button
+              variant="secondary" size="md" disabled={empty || sending || publishing === 'next'} loading={publishing === 'publish'}
+              onClick={() => { void publish(target); }}
+            >Publier</Button>
+          )}
+          {canPublish && article.status !== 'draft' && (
+            <Button
+              variant="primary" size="md" disabled={empty || publishing === 'publish'} loading={publishing === 'next'}
+              onClick={() => { void publish(target, { next: true }); }}
+            >Publier et passer au suivant</Button>
+          )}
+          {canSend && (
+            <Button
+              variant="primary" size="md" disabled={empty || publishing !== null} loading={sending}
+              onClick={() => { void send(article.id).then(sent => { if (sent) refresh(); }); }}
+            >Envoyer en relecture</Button>
+          )}
+        </ActionBar>
+      )}
+
     </article>
   );
 }
+
+/** Ce que « Publier » veut dire selon l'état (maquettes 12, 12b et 12d). */
+const PUBLISH_NOTE: Partial<Record<ArticleStatus, string>> = {
+  draft:     'Publier met l\'article en ligne sans relecture.',
+  in_review: 'Publier vaut validation.',
+  validated: 'Déjà validé par votre équipe.',
+};
 
 function isOlderThan(isoString: string, days: number): boolean {
   if (!isoString) return false;

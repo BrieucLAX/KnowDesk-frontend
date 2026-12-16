@@ -118,8 +118,8 @@ describe('aide filtrée selon les modules', () => {
 
   it('publier : « retiré … du chatbot » seulement avec le chatbot', () => {
     const text = (mods: string[]) => visibleHelp({ enabledModules: mods }).flatMap(s => s.articles).find(a => a.id === 'publish')!.content;
-    expect(text(PRODUCTION)).toContain('- Retiré des articles publiés et de la recherche');
-    expect(text([...PRODUCTION, 'chatbot'])).toContain('- Retiré des articles publiés, de la recherche et du chatbot');
+    expect(text(PRODUCTION)).toContain('est retiré des articles publiés et de la recherche');
+    expect(text([...PRODUCTION, 'chatbot'])).toContain('est retiré des articles publiés, de la recherche et du chatbot');
   });
 
   it('cas d\'usage saisonnier : étapes numérotées sans trou dans les deux cas', () => {

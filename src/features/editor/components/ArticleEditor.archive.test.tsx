@@ -79,7 +79,7 @@ describe('ArticleEditor : Archiver et Désarchiver (plan-articles-v1, lot 0)', (
     expect(await screen.findByRole('button', { name: 'Archiver' })).toBeTruthy();
     expect(apiClient.put).toHaveBeenCalledWith(`/articles/${archivedId}/unarchive`);
     expect(UNARCHIVE.data.status).toBe('draft');
-    expect(toasts).toContain('Article désarchivé : il est de nouveau en brouillon.');
+    expect(toasts).toContain('Article désarchivé : il est de nouveau « Brouillon ».');
   });
 
   it('un nouvel article n\'a pas de bouton Archiver', async () => {

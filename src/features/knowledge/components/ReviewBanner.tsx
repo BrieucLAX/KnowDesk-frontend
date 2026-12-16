@@ -10,12 +10,12 @@ import '../../articles/components/review.css';
 
 const plural = (n: number, one: string, many: string) => `${n} ${n > 1 ? many : one}`;
 
-/** « N articles en relecture · N non relus · N à compléter · N commentaires ». */
+/** « N articles de la base initiale en relecture · N non relus · N vides · N commentaires » : ceux que « Ouvrir la base » publie. */
 export function reviewCountsLine(s: ReviewSummary): string {
   return [
-    plural(s.inReview, 'article en relecture', 'articles en relecture'),
+    plural(s.inReview, 'article de la base initiale en relecture', 'articles de la base initiale en relecture'),
     plural(s.notReviewed, 'non relu', 'non relus'),
-    `${s.toComplete} à compléter`,
+    `${s.toComplete} vide${s.toComplete > 1 ? 's' : ''}`,
     commentsLabel(s.comments),
   ].join(' · ');
 }
@@ -25,7 +25,7 @@ export function openBaseText(s: ReviewSummary): string {
   const toOpen = s.inReview - s.toComplete;
   const opened = `${plural(toOpen, 'article', 'articles')}, relus ou non, ${toOpen > 1 ? 'seront publiés' : 'sera publié'} et visibles de vos conseillers, et de vos clients selon leur usage.`;
   const kept = s.toComplete > 0
-    ? ` ${plural(s.toComplete, 'article à compléter', 'articles à compléter')}, encore ${s.toComplete > 1 ? 'vides, restent' : 'vide, reste'} en relecture.`
+    ? ` ${plural(s.toComplete, 'article vide reste', 'articles vides restent')} en relecture.`
     : '';
   return `${opened}${kept}`;
 }

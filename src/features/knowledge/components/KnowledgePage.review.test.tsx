@@ -14,7 +14,7 @@ import type { AuthSession } from '../../auth/types';
 import type { UserRole } from '../../../shared/types';
 import { KnowledgePage } from './KnowledgePage';
 // Réponses réelles du back local (KnowDesk feat/parcours-publication, tests/integration/onboarding-publication.test.ts,
-// 2026-11-29) : GET /articles?relecture=1 après « Publier pour relecture » (9 articles, 8 non relus, 1 à compléter)
+// réenregistrées le 2026-12-16, KD-73) : GET /articles?relecture=1 après « Publier pour relecture » (9 articles, 8 non relus, 1 à compléter)
 // et POST /articles/review/open. Le résumé GET /articles/review est celui que ce même test vérifie.
 import LIST from '../../articles/components/fixtures/review-base-en-relecture.response.json';
 import OPENED from '../../articles/components/fixtures/review-base-ouverte.response.json';
@@ -52,11 +52,11 @@ describe('KnowledgePage : base en relecture (lot 5b, US 6.1 et 6.2, réponses r�
   it('bandeau « Votre base est en relecture » avec ses nombres, onglet « En relecture », badges et signalements', async () => {
     renderPage();
     expect(await screen.findByText('Votre base est en relecture')).toBeTruthy();
-    expect(screen.getByText('9 articles en relecture · 8 non relus · 1 à compléter · 0 commentaire')).toBeTruthy();
+    expect(screen.getByText('9 articles de la base initiale en relecture · 8 non relus · 1 vide · 0 commentaire')).toBeTruthy();
     await waitFor(() => expect(tabCount('En relecture')).toBe('9'));
     expect(screen.getAllByText('En relecture', { selector: '.badge' })).toHaveLength(9);
     expect(screen.getAllByText('Non relu', { selector: '.badge' })).toHaveLength(8);
-    expect(screen.getAllByText('À compléter', { selector: '.badge' })).toHaveLength(1);
+    expect(screen.getAllByText('Vide', { selector: '.badge' })).toHaveLength(1);
     // Un article en relecture n'affiche plus « Brouillon », et n'est pas compté dans « Brouillons ».
     expect(screen.queryAllByText('Brouillon', { selector: '.badge' })).toHaveLength(0);
     expect(tabCount('Brouillons')).toBe('0');
@@ -87,7 +87,7 @@ describe('KnowledgePage : base en relecture (lot 5b, US 6.1 et 6.2, réponses r�
     fireEvent.click(await screen.findByRole('button', { name: 'Ouvrir la base' }));
     const dialog = await screen.findByRole('dialog');
     expect(within(dialog).getByText('Ouvrir la base à vos conseillers ?')).toBeTruthy();
-    expect(within(dialog).getByText('8 articles, relus ou non, seront publiés et visibles de vos conseillers, et de vos clients selon leur usage. 1 article à compléter, encore vide, reste en relecture.')).toBeTruthy();
+    expect(within(dialog).getByText('8 articles, relus ou non, seront publiés et visibles de vos conseillers, et de vos clients selon leur usage. 1 article vide reste en relecture.')).toBeTruthy();
     expect(apiClient.post).not.toHaveBeenCalled();
     mockBack(OPENED.summary);
     fireEvent.click(within(dialog).getByRole('button', { name: 'Ouvrir la base' }));
@@ -124,7 +124,7 @@ describe('KnowledgePage : base en relecture (lot 5b, US 6.1 et 6.2, réponses r�
     fireEvent.click(within(row).getByRole('button', { name: 'Actions' }));
     fireEvent.click(screen.getByRole('menuitem', { name: 'Archiver' }));
     fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: "Archiver l'article" }));
-    expect(await screen.findByText(/^8 articles en relecture ·/)).toBeTruthy();
+    expect(await screen.findByText(/^8 articles de la base initiale en relecture ·/)).toBeTruthy();
     expect(tabCount('En relecture')).toBe('8');
     expect(screen.getAllByText('En relecture', { selector: '.badge' })).toHaveLength(8);
   });

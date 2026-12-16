@@ -72,7 +72,7 @@ export function InviteModal({ onInvite, onClose, isLoading }: InviteModalProps) 
           onChange={e => setForm(f => ({ ...f, role: e.target.value as InviteFormState['role'] }))}
         >
           <option value="advisor">Conseiller — lecture seule</option>
-          <option value="reviewer">Relecteur — lit, commente et modifie les articles en relecture</option>
+          <option value="reviewer">Relecteur — lit, commente et modifie les articles pas encore publiés</option>
           <option value="manager">Manager — peut modifier les articles</option>
           <option value="admin">Administrateur — accès complet</option>
         </select>
@@ -80,7 +80,7 @@ export function InviteModal({ onInvite, onClose, isLoading }: InviteModalProps) 
           {form.role === 'advisor'
             ? 'Peut rechercher et lire tous les articles publiés.'
             : form.role === 'reviewer'
-            ? 'Peut lire, commenter et modifier les articles en relecture, avant l\'ouverture de la base.'
+            ? 'Peut lire, commenter et modifier les articles pas encore publiés, et envoyer un brouillon en relecture. Ne publie pas.'
             : form.role === 'manager'
             ? 'Peut créer et modifier des articles, mais pas gérer l\'équipe.'
             : 'Accès complet : contenu, équipe et facturation.'}

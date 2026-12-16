@@ -1,7 +1,7 @@
 import { apiClient } from '../../../shared/lib/apiClient';
 
 export type AuditAction =
-  | 'article.published' | 'article.deleted' | 'article.restored' | 'article.archived'
+  | 'article.published' | 'article.publication_undone' | 'article.sent_to_review' | 'article.deleted' | 'article.restored' | 'article.archived'
   | 'member.invited' | 'member.role_changed' | 'member.disabled' | 'member.reactivated'
   | 'org.settings_updated' | 'org.general_updated' | 'org.chat_settings_updated' | 'org.chat_model.changed' | 'org.ai_settings_updated'
   | 'account.password_changed' | 'account.email_change_requested' | 'account.email_change_confirmed'

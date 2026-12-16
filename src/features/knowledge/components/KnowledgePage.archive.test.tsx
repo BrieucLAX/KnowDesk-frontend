@@ -48,7 +48,11 @@ const replay = (body: Body, status: number) => async () => {
   return body.data as never;
 };
 
-describe('KnowledgePage : Archiver, onglet Archivés, Désarchiver (plan-articles-v1, lot 0)', () => {
+/** KD-80 : « Archivés » est un filtre à part, sans nombre ; on compte les lignes qu'il montre. */
+const showArchived = () => fireEvent.click(screen.getByRole('button', { name: 'Archivés' }));
+const rows = () => screen.getAllByRole('button', { name: 'Actions' }).length;
+
+describe('KnowledgePage : Archiver, filtre Archivés, Désarchiver (plan-articles-v1, lot 0 ; KD-80)', () => {
   beforeEach(() => {
     toasts.length = 0;
     useAuthStore.setState({ session, isLoaded: true, onboardingDone: true, sessionEndedReason: null, impersonating: null });
@@ -62,9 +66,8 @@ describe('KnowledgePage : Archiver, onglet Archivés, Désarchiver (plan-article
     await waitFor(() => expect(tabCount('Tous')).toBe('2'));
   };
 
-  it('« Tous » ne compte pas l\'archivé ; l\'onglet Archivés le montre seul', async () => {
+  it('« Tous » ne compte pas l\'archivé ; le filtre Archivés le montre seul', async () => {
     await renderPage();
-    expect(tabCount('Archivés')).toBe('1');
     expect(screen.queryByText('Grille tarifaire 2024')).toBeNull();
 
     fireEvent.click(screen.getByRole('button', { name: /^Archivés/ }));
@@ -80,9 +83,10 @@ describe('KnowledgePage : Archiver, onglet Archivés, Désarchiver (plan-article
     expect(apiClient.put).not.toHaveBeenCalled();
     fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: "Archiver l'article" }));
 
-    await waitFor(() => expect(tabCount('Archivés')).toBe('2'));
+    await waitFor(() => expect(tabCount('Tous')).toBe('1'));
+    showArchived();
+    expect(rows()).toBe(2);
     expect(apiClient.put).toHaveBeenCalledWith(`/articles/${(ARCHIVE.data as { id: string }).id}/archive`);
-    expect(tabCount('Tous')).toBe('1');
     expect(toasts).toContain('Article archivé.');
   });
 
@@ -93,29 +97,32 @@ describe('KnowledgePage : Archiver, onglet Archivés, Désarchiver (plan-article
 
     rowAction('Grille tarifaire 2024', 'Désarchiver');
 
-    await waitFor(() => expect(tabCount('Archivés')).toBe('0'));
+    await waitFor(() => expect(tabCount('Tous')).toBe('3'));
     expect(apiClient.put).toHaveBeenCalledWith(`/articles/${(UNARCHIVE.data as { id: string }).id}/unarchive`);
     expect(tabCount('Brouillons')).toBe('2');
-    expect(toasts).toContain('Article désarchivé : il est de nouveau en brouillon.');
+    expect(toasts).toContain('Article désarchivé : il est de nouveau « Brouillon ».');
   });
 
   it('limite atteinte : le message du back s\'affiche et l\'article reste archivé', async () => {
     vi.mocked(apiClient.getWithMeta).mockImplementation(async (path: string) => respond(path) as never);
     vi.mocked(apiClient.put).mockImplementation(replay(UNARCHIVE_403, 403));
     render(<MemoryRouter><KnowledgePage onOpenArticle={() => {}} /></MemoryRouter>);
-    await waitFor(() => expect(tabCount('Archivés')).toBe('2'));
-    fireEvent.click(screen.getByRole('button', { name: /^Archivés/ }));
+    await waitFor(() => expect(tabCount('Tous')).toBe('203'));
+    showArchived();
+    expect(rows()).toBe(2);
 
     const archived = (respond('/articles?page=2').data as Array<{ title: string; status: string }>).filter(a => a.status === 'archived');
     rowAction(archived[0].title, 'Désarchiver');
 
     await waitFor(() => expect(toasts).toContain('Limite de 50 articles atteinte. Passez au plan Pro.'));
-    expect(tabCount('Archivés')).toBe('2');
+    expect(rows()).toBe(2);
   });
 
-  it('un conseiller ne voit ni Archiver ni Désarchiver', async () => {
+  it('un conseiller ne voit ni Archiver, ni le filtre Archivés, ni les onglets', async () => {
     useAuthStore.setState({ session: { ...session, user: { ...session.user, role: 'advisor' } } });
-    await renderPage();
+    render(<MemoryRouter><KnowledgePage onOpenArticle={() => {}} /></MemoryRouter>);
+    await screen.findByText('Résiliation infra-annuelle');
+    for (const name of [/^Archivés/, /^Tous/, /^Brouillons/]) expect(screen.queryByRole('button', { name })).toBeNull();
     const row = screen.getByText('Résiliation infra-annuelle').closest('tr, li, [role="row"], .entity-row') as HTMLElement;
     const trigger = within(row).queryByRole('button', { name: 'Actions' });
     if (trigger) fireEvent.click(trigger);

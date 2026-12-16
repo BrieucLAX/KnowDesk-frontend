@@ -31,6 +31,7 @@ function mockArticle(article: ReturnType<typeof detail>, comments: unknown[] = [
   vi.mocked(apiClient.get).mockImplementation(async (path: string) => {
     if (path === `/articles/${article.id}`) return article as never;
     if (path === `/articles/${article.id}/comments`) return comments as never;
+    if (path === `/articles/${article.id}/history`) return [] as never;
     throw new Error(`inattendu : ${path}`);
   });
 }
@@ -43,13 +44,12 @@ describe('ArticlePage : article en relecture (lot 5b, US 6.2, réponses réelles
     useAuthStore.setState({ session: sessionAs('reviewer'), isLoaded: true, onboardingDone: true, sessionEndedReason: null, impersonating: null });
   });
 
-  it('état « En relecture » et signalement : « À compléter : cet article est vide. »', async () => {
+  it('état « En relecture », repère « Vide » et ce qui manque', async () => {
     mockArticle(detail(EMPTY, ''));
     render(<ArticlePage articleId={EMPTY.id} />);
-    expect(await screen.findByText('À compléter : cet article est vide.')).toBeTruthy();
+    expect(await screen.findByText('Cet article est vide. Il manque le contenu.')).toBeTruthy();
     expect(screen.getByText('En relecture', { selector: '.badge' })).toBeTruthy();
-    expect(screen.getByText('À compléter', { selector: '.badge' })).toBeTruthy();
-    // En relecture, l'article est un brouillon pour le back, mais l'écran ne dit pas « Brouillon ».
+    expect(screen.getByText('Vide', { selector: '.badge' })).toBeTruthy();
     expect(screen.queryByText('Brouillon')).toBeNull();
   });
 
@@ -99,7 +99,7 @@ describe('ArticlePage : article en relecture (lot 5b, US 6.2, réponses réelles
     expect((body.content as { html: string }).html).toContain('La souscription en ligne prend 5 jours.');
   });
 
-  it('un conseiller ne voit pas « Modifier » ; un relecteur non plus hors relecture', async () => {
+  it('un conseiller ne voit pas « Modifier » ; un relecteur non plus sur un article publié', async () => {
     useAuthStore.setState({ session: sessionAs('advisor') });
     mockArticle(detail(NOT_REVIEWED, '<p>x</p>'));
     const { unmount } = render(<ArticlePage articleId={NOT_REVIEWED.id} />);
@@ -107,7 +107,7 @@ describe('ArticlePage : article en relecture (lot 5b, US 6.2, réponses réelles
     expect(screen.queryByRole('button', { name: 'Modifier cet article' })).toBeNull();
     unmount();
     useAuthStore.setState({ session: sessionAs('reviewer') });
-    mockArticle({ ...detail(NOT_REVIEWED, '<p>x</p>'), review: { ...NOT_REVIEWED.review, inReview: false, signal: null } });
+    mockArticle({ ...detail(NOT_REVIEWED, '<p>x</p>'), status: 'published', review: { ...NOT_REVIEWED.review, inReview: false, signal: null } });
     render(<ArticlePage articleId={NOT_REVIEWED.id} />);
     await screen.findByText('Comment souscrire en ligne ?');
     expect(screen.queryByRole('button', { name: 'Modifier cet article' })).toBeNull();

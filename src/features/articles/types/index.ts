@@ -1,16 +1,18 @@
 import type { Essentiel } from '../lib/essentiel';
 import type { McpDraftTrace } from '../lib/mcpDraft';
-export type ArticleStatus  = 'draft' | 'published' | 'archived';
+import type { MissingPart, ToCompletePassage } from '../lib/states';
+
+/** Un article non archivé a un seul état (KD-80, `lib/states.ts`). */
+export type ArticleStatus  = 'draft' | 'in_review' | 'validated' | 'published' | 'archived';
 
 /** Ce qui est signalé aux relecteurs (lot 5b) ; null : relu par le chargé qualité. */
 export type ArticleReviewSignal = 'non_relu' | 'a_completer';
 
 /**
- * La relecture d'un article publié pour relecture (lot 5b, US 6.1 et 6.2), telle que le back la
- * rend ; null : jamais publié pour relecture (un conseiller ne voit pas ces articles).
+ * La relecture d'un article (onboarding, lot 5b) et ses commentaires, telle que le back la rend ;
+ * null : ni passé par l'onboarding, ni envoyé en relecture, ni commenté. L'état est dans `status`.
  */
 export interface ArticleReview {
-  /** Vrai tant que la base n'est pas ouverte : invisible des conseillers et des clients. */
   inReview: boolean;
   signal:   ArticleReviewSignal | null;
   /** Article déjà dans la base, mis à jour par la publication. */
@@ -42,6 +44,9 @@ export interface Article {
   /** 'internal' : réservé à l'équipe (carte « Interne · réservé aux agents ») ; absent d'une réponse ancienne. */
   visibility?: 'internal' | 'public';
   review?:     ArticleReview | null;
+  /** Ce qui manque à un article pas encore publié (KD-74) : vide, ou passages « à compléter ». */
+  missing:     MissingPart[];
+  toComplete:  ToCompletePassage[];
   /** « L'essentiel » d'un article publié (KD-49) ; null sans résumé, absent d'un back d'avant. */
   essentiel?:  Essentiel | null;
   /** Brouillon créé par un assistant IA par le connecteur MCP (KD-45) ; null sinon, absent d'un back d'avant. */
@@ -65,16 +70,14 @@ export interface ArticleListItem {
   authorName:   string;
   updatedAt:    string;
   tags?:        string[];
-  /** Article publié non modifié depuis > 6 mois. Calculé à la volée
-   *  backend (cf articles.repository.findMany). Pas de
-   *  `last_reviewed_at` séparé pour l'instant — si on veut un bouton
-   *  « C'est à jour » à la FAQ, faudra une migration. */
-  isStale:      boolean;
   /** Nombre d'events `article.view` sur les 30 derniers jours. */
   viewsCount:   number;
   /** 'internal' (défaut) ou 'public' — gouvernance visibilité chatbot. */
   visibility:   'internal' | 'public';
   review?:      ArticleReview | null;
+  /** « Vide » et « N infos à compléter » (KD-74), avant la publication seulement. */
+  missing:         MissingPart[];
+  toCompleteCount: number;
   /** KD-45 : brouillon créé par un assistant IA (pastille « Créé par Claude »). */
   mcpDraft?:    McpDraftTrace | null;
 }

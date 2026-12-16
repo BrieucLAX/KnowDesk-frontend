@@ -273,6 +273,13 @@
 .knowledge-list__filters-extra {
   display: flex; flex-direction: column; gap: 8px; width: 100%;
 }
+.knowledge-list__archived {
+  align-self: flex-start; min-height: 32px; padding: 0 var(--space-2); border: 0; border-radius: var(--radius-sm); background: none;
+  font: inherit; font-size: 13px; color: var(--ink-muted); text-decoration: underline; cursor: pointer;
+}
+.knowledge-list__archived:hover { color: var(--ink); }
+.knowledge-list__archived:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.knowledge-list__archived[aria-pressed="true"] { background: var(--primary-soft); color: var(--primary); font-weight: 600; text-decoration: none; }
 .knowledge-list__title-cell {
   display: flex; flex-direction: column; gap: 4px; min-width: 0;
 }

@@ -1,3 +1,4 @@
+import type { ArticleStatus } from '../../articles/types';
 import type { UserRole } from '../../../shared/types';
 
 export interface DashboardStats {
@@ -11,7 +12,7 @@ export interface RecentArticle {
   id:        string;
   title:     string;
   category:  string;
-  status:    'draft' | 'published' | 'archived';
+  status:    ArticleStatus;
   updatedAt: string; // ISO string
   version:   number;
   authorName: string;

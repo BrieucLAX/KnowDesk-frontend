@@ -315,12 +315,12 @@ Vous pouvez combiner plusieurs tags pour retrouver rapidement un ensemble d'arti
 
 **Filtrer**
 1. Ouvrez **Articles**.
-2. Sous les onglets **Tous**, **Publiés** et **Brouillons**, une rangée affiche les tags de l'organisation avec leur nombre d'articles.
+2. Sous les onglets **Tous**, **Brouillons**, **En relecture**, **Validés** et **Publiés**, une rangée affiche les tags de l'organisation avec leur nombre d'articles.
 3. Cliquez sur un tag pour l'activer (il devient bleu).
 4. Cliquez sur d'autres tags pour les combiner : seuls les articles qui portent **tous** les tags sélectionnés apparaissent.
 5. Cliquez sur **Effacer** pour retirer le filtre.
 
-Le filtre par tag se combine avec le filtre par catégorie du panneau de gauche et avec le filtre par statut. Vous pouvez par exemple n'afficher que les *brouillons* qui portent le tag *Black Friday* dans la catégorie *Facturation*.
+Le filtre par tag se combine avec le filtre par catégorie du panneau de gauche et avec l'onglet choisi. Vous pouvez par exemple n'afficher que les *brouillons* qui portent le tag *Black Friday* dans la catégorie *Facturation*.
 
 > 💡 **Astuce** : Pour chercher par tag depuis n'importe quelle page, utilisez plutôt la barre de recherche (\`Cmd+K\`). Consultez la rubrique **Recherche**.
         `.trim(),
@@ -377,35 +377,43 @@ Quand un conseiller clique sur un lien interne dans un article, il ouvre directe
       },
       {
         id:    'publish',
-        title: 'Publier ou garder en brouillon',
+        title: 'Relire et publier un article',
         modules: ['knowledge'],
         content: `
-## Publier ou garder en brouillon
+## Relire et publier un article
 
-Un article a l'un de ces trois statuts :
+Un article est toujours dans un seul de ces états :
 
-**Brouillon**
-- Visible uniquement par les administrateurs et les managers
-- Utile pour préparer un contenu avant de le rendre disponible
-- Enregistré automatiquement
+- **Brouillon** : en cours d'écriture. C'est l'état d'un article que vous venez de créer.
+- **En relecture** : prêt à être relu par votre équipe. Les articles préparés pendant l'onboarding arrivent dans cet état.
+- **Validé** : relu, pas encore publié.
+- **Publié** : visible par vos conseillers et présent dans la recherche.
 
-**Publié**
-- Visible par tous les membres de l'équipe
-- Présent dans les résultats de recherche
-- Modifiable à tout moment
+Tant qu'un article n'est pas publié, seuls les administrateurs, les managers et les relecteurs le voient. Les conseillers ne voient que les articles publiés.
 
-**Archivé**
-- Retiré des articles publiés[[if chatbot]], de la recherche et du chatbot[[else]] et de la recherche[[/if]]
-- Rangé dans l'onglet **Archivés** de la liste des articles
-- Non compté dans la limite d'articles de l'organisation
+**Retrouver les articles à relire**
+Dans **Articles**, chaque onglet affiche son nombre d'articles. Si vous choisissez une catégorie, les nombres suivent.
 
-**Publier un article**
-Dans l'éditeur, cliquez sur **Publier** en haut à droite. Si l'article est déjà publié, le bouton devient **Mettre à jour**.
+**Envoyer un brouillon en relecture** (administrateurs, managers et relecteurs)
+Cliquez sur **Envoyer en relecture**, sur la page de l'article, dans le menu **···** de la liste ou dans l'éditeur. L'article doit avoir un titre et un contenu.
 
-**Archiver un article**
-Dans le menu **···** de la ligne, ou dans l'éditeur, cliquez sur **Archiver**. Pour le retrouver, ouvrez l'onglet **Archivés** et cliquez sur **Désarchiver** : l'article revient en brouillon et devra être publié de nouveau.
+**Publier** (administrateurs et managers)
+1. Ouvrez l'article et relisez-le.
+2. Cliquez sur **Publier et passer au suivant** pour enchaîner les relectures, ou sur **Publier** pour rester sur la page.
 
-> 💡 **Astuce** : Publiez même si l'article n'est pas parfait. Un contenu imparfait mais disponible sert davantage qu'un contenu parfait resté en brouillon.
+Vous pouvez aussi publier depuis le menu **···** de la liste ou depuis l'éditeur. Passer par l'éditeur n'est pas nécessaire si le texte vous convient.
+
+**Annuler une publication**
+Après une publication, **Annuler** s'affiche pendant 10 secondes. L'article reprend son état d'avant et disparaît de la recherche. Si quelqu'un l'a modifié entre-temps, l'annulation est refusée.
+
+**Vide ou à compléter**
+- **Vide** : l'article n'a pas de titre ou pas de contenu. Il ne peut pas être publié.
+- **Info à compléter** : le texte contient la mention *à compléter*. KnowDesk vous montre le passage avant de publier ; vous pouvez revenir à l'article ou publier quand même.
+
+**Archiver un article** (administrateurs et managers)
+Dans le menu **···** de la ligne, ou dans l'éditeur, cliquez sur **Archiver**. L'article est retiré des articles publiés[[if chatbot]], de la recherche et du chatbot[[else]] et de la recherche[[/if]]. Pour le retrouver, cliquez sur le filtre **Archivés** de la liste, puis sur **Désarchiver** : il devra être publié de nouveau.
+
+> 💡 **Astuce** : L'**Historique**, en bas de la page d'un article, dit qui l'a envoyé en relecture ou publié, et quand.
         `.trim(),
       },
       {
@@ -425,7 +433,7 @@ KnowDesk conserve toutes les versions publiées de vos articles.
 **Restaurer une version** (administrateurs et managers)
 1. Dans l'historique, repérez la version souhaitée.
 2. Cliquez sur **Restaurer**.
-3. L'article reprend le contenu de cette version et repasse en brouillon.
+3. L'article reprend le contenu de cette version. S'il était publié, il repasse en brouillon.
 4. Vérifiez le contenu, puis cliquez sur **Publier** pour rendre la version restaurée disponible aux conseillers.
 
 > 💡 **Astuce** : La restauration ne publie rien automatiquement : vous pouvez relire et ajuster avant de remettre l'article en ligne.

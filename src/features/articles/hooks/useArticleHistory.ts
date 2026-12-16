@@ -12,7 +12,8 @@ export function useArticleHistory(articleId: string, currentVersion: number | nu
   const [versions, setVersions] = useState<ArticleVersion[]>([]);
 
   useEffect(() => {
-    if (!enabled || currentVersion === null) { setVersions([]); return; }
+    // Version 1 : jamais publié depuis sa création, aucune version gardée.
+    if (!enabled || currentVersion === null || currentVersion <= 1) { setVersions([]); return; }
     let current = true;
     apiClient.get<RawVersion[]>(`/articles/${articleId}/versions`)
       .then(rows => {
