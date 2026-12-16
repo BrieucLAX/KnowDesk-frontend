@@ -221,6 +221,19 @@ describe('FaqEditor : relire, publier, passer au suivant (KD-73, lot 2)', () => 
     expect(positionOf('article-1')?.label).toBe('Article 1 sur 1');
   });
 
+  it('précédente et suivante : bloquées tant qu\'une saisie n\'est pas enregistrée', async () => {
+    back = [row('a', 'in_review'), row('b', 'in_review')];
+    saveSequence([{ id: 'a', status: 'in_review' }, { id: 'b', status: 'in_review' }], 'faq');
+    const { onOpenFaq } = edit('a');
+    const field = await question();
+    await waitFor(() => expect(button('FAQ suivante')).toBeEnabled());
+    fireEvent.change(field, { target: { value: 'Autre ?' } });
+    expect(button('FAQ suivante')).toBeDisabled();
+    fireEvent.change(field, { target: { value: 'Q a' } });
+    fireEvent.click(button('FAQ suivante')!);
+    expect(onOpenFaq).toHaveBeenCalledWith('b');
+  });
+
   it('la dernière : retour à la liste, « Plus aucune FAQ à publier. »', async () => {
     back = [row('a', 'in_review')];
     saveSequence([{ id: 'article-1', status: 'in_review' }]);

@@ -118,6 +118,9 @@ export function FaqEditor({ faqId, initialQuestion, onSaved, onCancel, onOpenFaq
   const metaChanged = !faq || visibility !== faq.visibility || (categoryId || null) !== faq.category_id || (linkedArticleId || null) !== faq.linked_article_id;
   const tagsChanged = !faq || [...tags].sort().join('\n') !== [...faq.tags].sort().join('\n');
 
+  /** Une saisie non enregistrée : passer à une autre FAQ la perdrait. */
+  const unsaved = textChanged || (manages && (metaChanged || tagsChanged));
+
   /** Enregistre ce qui a changé et rend l'identifiant ; une nouvelle FAQ est créée en brouillon, une seule fois. */
   const save = async (withdraw = false): Promise<string | null> => {
     if (!isValid) {
@@ -202,10 +205,10 @@ export function FaqEditor({ faqId, initialQuestion, onSaved, onCancel, onOpenFaq
         <button type="button" className="faq-editor__back icon-label" onClick={onCancel}><ArrowLeft size={16} />Annuler</button>
         <h1 className="faq-editor__heading">{!faq ? 'Nouvelle FAQ' : canEdit ? 'Modifier la FAQ' : 'FAQ'}</h1>
         {position && onOpenFaq && (
-          <div className="article-position" role="group" aria-label="Position dans la liste">
-            <button type="button" aria-label="FAQ précédente" disabled={!position.previous || busy} onClick={() => onOpenFaq(position.previous!)}><ChevronLeft size={20} /></button>
+          <div className="article-position" role="group" aria-label="Position dans la liste" title={unsaved ? 'Enregistrez vos modifications avant de changer de FAQ.' : undefined}>
+            <button type="button" aria-label="FAQ précédente" disabled={!position.previous || busy || unsaved} onClick={() => onOpenFaq(position.previous!)}><ChevronLeft size={20} /></button>
             <span>{position.label}</span>
-            <button type="button" aria-label="FAQ suivante" disabled={!position.next || busy} onClick={() => onOpenFaq(position.next!)}><ChevronRight size={20} /></button>
+            <button type="button" aria-label="FAQ suivante" disabled={!position.next || busy || unsaved} onClick={() => onOpenFaq(position.next!)}><ChevronRight size={20} /></button>
           </div>
         )}
         {canEdit && (
