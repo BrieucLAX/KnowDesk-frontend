@@ -1,12 +1,4 @@
 {
-  "inReview": 1,
-  "notReviewed": 1,
-  "toComplete": 0,
-  "comments": 0,
-  "faqs": {
-    "inReview": 1,
-    "toComplete": 0
-  },
   "progress": {
     "visible": true,
     "articles": {

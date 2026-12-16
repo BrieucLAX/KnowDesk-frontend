@@ -1,6 +1,6 @@
 import React from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 
 vi.mock('../../../shared/lib/apiClient', () => ({
@@ -42,6 +42,9 @@ describe('FaqsPage : toutes les FAQ, au-delà de 100 (réponses réelles du back
   it('les FAQ de la deuxième page sont dans la liste', async () => {
     render(<MemoryRouter><FaqsPage onNewFaq={() => {}} onEditFaq={() => {}} /></MemoryRouter>);
     const page2 = (respond('/faqs?page=2').data as Array<{ question: string }>).map(f => f.question);
+    // L'écran montre 50 FAQ à la fois (KD-73, lot 4) : les plus anciennes sont sur la dernière page.
+    await screen.findByText('Page 1 / 3');
+    for (let i = 0; i < 2; i++) fireEvent.click(screen.getByRole('button', { name: 'Suivant' }));
     for (const question of page2) expect(await screen.findByText(question)).toBeTruthy();
   });
 });

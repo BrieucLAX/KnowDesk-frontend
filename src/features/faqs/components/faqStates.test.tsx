@@ -289,7 +289,7 @@ describe('FaqEditor : relire, publier, passer au suivant (KD-73, lot 2)', () => 
     expect(await buttons(row('d', 'draft'))).toEqual(['Enregistrer le brouillon', 'Envoyer en relecture', 'Publier']);
     expect(await buttons(row('r', 'in_review'))).toEqual(['Enregistrer', 'Valider', 'Publier', 'Publier et passer au suivant']);
     expect(await buttons(row('v', 'validated'))).toEqual(['Enregistrer', 'Remettre en relecture', 'Publier', 'Publier et passer au suivant']);
-    expect(await buttons(row('p', 'published'))).toEqual(['Enregistrer le brouillon', 'Publier les modifications']);
+    expect(await buttons(row('p', 'published'))).toEqual(['Enregistrer', 'Publier les modifications']);
     await buttons(row('e', 'in_review', { answer: '', missing: ['answer'] }));
     expect(button('Publier')).toBeDisabled();
     expect(button('Publier et passer au suivant')).toBeDisabled();
@@ -307,7 +307,8 @@ describe('FaqEditor : relire, publier, passer au suivant (KD-73, lot 2)', () => 
     back = [row('p', 'published')];
     edit('p');
     fireEvent.change(await question(), { target: { value: 'Corrigée ?' } });
-    fireEvent.click(button('Enregistrer le brouillon')!);
+    expect(button('Enregistrer le brouillon')).toBeNull();
+    fireEvent.click(button('Enregistrer')!);
     await waitFor(() => expect(apiClient.patch).toHaveBeenLastCalledWith('/faqs/p', { question: 'Corrigée ?', answer: 'Réponse.', expectedStatus: 'published' }));
     await waitFor(() => expect(toasts).toContain('FAQ enregistrée. Elle reste publiée, avec vos modifications.'));
   });
@@ -328,7 +329,7 @@ describe('FaqEditor : relire, publier, passer au suivant (KD-73, lot 2)', () => 
     back = [row('p', 'published')];
     edit('p');
     expect((await question()).readOnly).toBe(true);
-    for (const n of ['Enregistrer le brouillon', 'Publier les modifications', 'Publier']) expect(button(n)).toBeNull();
+    for (const n of ['Enregistrer', 'Enregistrer le brouillon', 'Publier les modifications', 'Publier']) expect(button(n)).toBeNull();
   });
 
   it('historique : le panneau se charge à l\'ouverture', async () => {

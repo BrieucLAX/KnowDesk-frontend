@@ -244,7 +244,7 @@ export function FaqEditor({ faqId, initialQuestion, onSaved, onCancel, onOpenFaq
         {canEdit && (
           <div className="faq-editor__topbar-actions">
             <Button variant="ghost" size="sm" onClick={() => { void handleSave(); }} disabled={busy}>
-              {status === 'in_review' || status === 'validated' ? 'Enregistrer' : 'Enregistrer le brouillon'}
+              {status === 'draft' ? 'Enregistrer le brouillon' : 'Enregistrer'}
             </Button>
             {canSend && (
               <Button variant="secondary" size="sm" onClick={() => { void handleSend(); }} loading={sending} disabled={!isValid || (busy && !sending)}>Envoyer en relecture</Button>

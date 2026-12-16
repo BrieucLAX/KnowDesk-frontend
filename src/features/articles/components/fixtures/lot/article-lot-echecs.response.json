@@ -1,0 +1,52 @@
+{
+  "ids": {
+    "ok": "d1fec907-a1b3-4567-bcf1-7dd42e23747c",
+    "modified": "3a81d653-8ff1-4b29-9ceb-37db5ff481c8",
+    "renamed": "98860a3b-09cc-4790-9d38-152f8dc62c30",
+    "returned": "3d22b1b5-dbef-40e7-aacf-eda37439ab82",
+    "published": "311db42c-5b0c-42e5-ae37-97e8be625cd4",
+    "draft": "4fc0d14b-2d0c-444e-a543-374ab4702328",
+    "deleted": "90d89ea1-91ae-4441-adfa-5c9354ca3be5",
+    "tagged": "75e1df29-f485-4226-a228-cca50a2bac0f"
+  },
+  "published": [
+    "d1fec907-a1b3-4567-bcf1-7dd42e23747c"
+  ],
+  "failed": [
+    {
+      "id": "75e1df29-f485-4226-a228-cca50a2bac0f",
+      "code": "ARTICLE_STATE_CHANGED",
+      "message": "Cet article vient d'être modifié."
+    },
+    {
+      "id": "90d89ea1-91ae-4441-adfa-5c9354ca3be5",
+      "code": "NOT_FOUND",
+      "message": "Article introuvable."
+    },
+    {
+      "id": "4fc0d14b-2d0c-444e-a543-374ab4702328",
+      "code": "ARTICLE_STATE_CHANGED",
+      "message": "Cet article vient de repasser en brouillon."
+    },
+    {
+      "id": "311db42c-5b0c-42e5-ae37-97e8be625cd4",
+      "code": "ARTICLE_ALREADY_PUBLISHED",
+      "message": "Cet article vient d'être publié par Julien P."
+    },
+    {
+      "id": "3d22b1b5-dbef-40e7-aacf-eda37439ab82",
+      "code": "ARTICLE_STATE_CHANGED",
+      "message": "Cet article vient d'être remis en relecture."
+    },
+    {
+      "id": "98860a3b-09cc-4790-9d38-152f8dc62c30",
+      "code": "ARTICLE_STATE_CHANGED",
+      "message": "Cet article vient d'être modifié."
+    },
+    {
+      "id": "3a81d653-8ff1-4b29-9ceb-37db5ff481c8",
+      "code": "ARTICLE_STATE_CHANGED",
+      "message": "Cet article vient d'être modifié."
+    }
+  ]
+}

@@ -103,6 +103,8 @@ describe('ArticleEditor : publier et envoyer en relecture (KD-74, KD-80)', () =>
     article = { ...article, status: 'published' };
     render(<ArticleEditor articleId="a" onSaved={() => {}} onCancel={() => {}} />);
     expect(await screen.findByRole('button', { name: 'Publier les modifications' })).toBeTruthy();
+    // Un article en ligne n'est pas un brouillon (KD-73, lot 4).
+    expect([!!button('Enregistrer'), button('Enregistrer le brouillon')]).toEqual([true, null]);
     expect(button('Envoyer en relecture')).toBeNull();
   });
 
