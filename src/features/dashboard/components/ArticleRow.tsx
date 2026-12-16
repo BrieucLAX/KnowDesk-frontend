@@ -1,5 +1,6 @@
 import React from 'react';
-import { StatusBadge } from '../../../shared/components/ui/StatusBadge';
+import { ArticleStatusBadge } from '../../articles/components/ReviewMarks';
+import { STATE_LABEL } from '../../articles/lib/states';
 import { formatRelative } from '../../../shared/lib/formatDate';
 import type { RecentArticle } from '../types';
 
@@ -16,7 +17,7 @@ export function ArticleRow({ article, onClick }: ArticleRowProps) {
       tabIndex={0}
       onClick={() => onClick(article.id)}
       onKeyDown={e => e.key === 'Enter' && onClick(article.id)}
-      aria-label={`${article.title}, ${article.status}, version ${article.version}`}
+      aria-label={`${article.title}, ${STATE_LABEL[article.status]}, version ${article.version}`}
     >
       <div className="article-row__main">
         <span className="article-row__title">{article.title}</span>
@@ -32,7 +33,7 @@ export function ArticleRow({ article, onClick }: ArticleRowProps) {
         )}
       </div>
       <div className="article-row__right">
-        <StatusBadge status={article.status} />
+        <ArticleStatusBadge status={article.status} />
         <time
           className="article-row__time"
           dateTime={article.updatedAt}

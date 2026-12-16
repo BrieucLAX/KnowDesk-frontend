@@ -1,55 +1,64 @@
 import React from 'react';
 import { MessageSquare } from 'lucide-react';
-import { Badge, StatusBadge } from '../../../shared/components/ui/StatusBadge';
-import type { ArticleReview, ArticleReviewSignal, ArticleStatus } from '../types';
+import { Badge, type BadgeTone } from '../../../shared/components/ui/StatusBadge';
+import type { ArticleReview, ArticleStatus } from '../types';
+import { missingSentence, STATE_LABEL, toCompleteLabel, type MissingPart } from '../lib/states';
 import './review.css';
 
-/** Libellés de la base en relecture (lot 5b, US 6.1 et 6.2). */
-export const IN_REVIEW_LABEL = 'En relecture';
-export const SIGNAL_LABEL: Readonly<Record<ArticleReviewSignal, string>> = {
-  non_relu:    'Non relu',
-  a_completer: 'À compléter',
-};
-export const SIGNAL_SENTENCE: Readonly<Record<ArticleReviewSignal, string>> = {
-  non_relu:    'Signalé aux relecteurs : pas encore relu par le chargé qualité.',
-  a_completer: 'À compléter : cet article est vide.',
-};
-export const IN_REVIEW_SENTENCE = 'Cet article est en relecture : vos conseillers et vos clients ne le voient pas encore.';
+export const NOT_REVIEWED_SENTENCE = 'Signalé aux relecteurs : pas encore relu par le chargé qualité.';
+export const HIDDEN_SENTENCE = 'Vos conseillers et vos clients ne voient pas encore cet article.';
 
 export const commentsLabel = (n: number) => `${n} commentaire${n > 1 ? 's' : ''}`;
 
-/**
- * Le statut d'un article (« Publié », « Brouillon », « Archivé »), sauf en relecture : l'article y
- * est un brouillon, mais seuls « En relecture » et son signalement (`ReviewBadges`) sont montrés.
- */
-export function ArticleStatusBadge({ status, review }: { status: ArticleStatus; review?: ArticleReview | null }) {
-  if (review?.inReview) return null;
-  return <StatusBadge status={status} />;
+/** Validé porte la coche verte ; Publié, la teinte de l'app (maquette 11). */
+const TONE: Readonly<Record<ArticleStatus, BadgeTone>> = {
+  draft: 'neutral', in_review: 'info', validated: 'success', published: 'primary', archived: 'neutral',
+};
+
+/** L'état d'un article (KD-80) : un seul, toujours écrit. */
+export function ArticleStatusBadge({ status }: { status: ArticleStatus }) {
+  return <Badge tone={TONE[status]}>{STATE_LABEL[status]}</Badge>;
 }
 
-/** Les marques d'un article en relecture sur une ligne de la liste ; rien hors relecture. */
-export function ReviewBadges({ review }: { review?: ArticleReview | null }) {
-  if (!review?.inReview) return null;
+interface MarksProps {
+  status:          ArticleStatus;
+  review?:         ArticleReview | null;
+  missing:         readonly MissingPart[];
+  toCompleteCount: number;
+  /** Absent : sans le nombre de commentaires (page de lecture, qui les montre). */
+  comments?:       boolean;
+}
+
+/** Les repères d'un article : « Vide », « N infos à compléter », « Non relu », commentaires. */
+export function ArticleMarks({ status, review, missing, toCompleteCount, comments = true }: MarksProps) {
+  const empty = missing.length > 0;
+  const notReviewed = status === 'in_review' && !empty && review?.signal === 'non_relu';
+  const count = comments && status !== 'published' ? review?.comments ?? 0 : 0;
+  if (!empty && toCompleteCount === 0 && !notReviewed && count === 0) return null;
   return (
     <span className="review-badges">
-      <Badge tone="info">{IN_REVIEW_LABEL}</Badge>
-      {review.signal && <Badge tone="warning">{SIGNAL_LABEL[review.signal]}</Badge>}
-      {review.comments > 0 && (
-        <span className="review-badges__comments" aria-label={commentsLabel(review.comments)}>
-          <MessageSquare size={14} aria-hidden="true" />{review.comments}
+      {empty && <Badge tone="warning" title={missingSentence(missing)}>Vide</Badge>}
+      {toCompleteCount > 0 && <Badge tone="warning">{toCompleteLabel(toCompleteCount)}</Badge>}
+      {notReviewed && <Badge tone="warning">Non relu</Badge>}
+      {count > 0 && (
+        <span className="review-badges__comments" aria-label={commentsLabel(count)}>
+          <MessageSquare size={14} aria-hidden="true" />{count}
         </span>
       )}
     </span>
   );
 }
 
-/** L'état de relecture en haut d'un article : « En relecture » et, s'il y en a un, le signalement. */
-export function ReviewState({ review }: { review?: ArticleReview | null }) {
-  if (!review?.inReview) return null;
+/** En haut d'un article en relecture ou validé : qui ne le voit pas encore, et ce qui est signalé. */
+export function ReviewState({ status, review, missing, toCompleteCount }: MarksProps) {
+  if (status !== 'in_review' && status !== 'validated') return null;
+  const notReviewed = status === 'in_review' && missing.length === 0 && review?.signal === 'non_relu';
   return (
     <div className="review-state" role="note">
-      <ReviewBadges review={{ ...review, comments: 0 }} />
-      <p className="review-state__text">{review.signal ? SIGNAL_SENTENCE[review.signal] : IN_REVIEW_SENTENCE}</p>
+      <ArticleMarks status={status} review={review} missing={missing} toCompleteCount={toCompleteCount} comments={false} />
+      <p className="review-state__text">
+        {missing.length > 0 ? `Cet article est vide. ${missingSentence(missing)}` : notReviewed ? NOT_REVIEWED_SENTENCE : HIDDEN_SENTENCE}
+      </p>
     </div>
   );
 }

@@ -542,6 +542,7 @@ if (!isLoggedIn) {
               articleId={shown.articleId}
               onBack={goBack}
               onOpenArticle={id => go({ screen: 'article', articleId: id, from: shown.from })}
+              onBackToList={() => go({ screen: 'knowledge' })}
               onEdit={id => go({ screen: 'editor', articleId: id, from: 'article' })}
             />
           )}

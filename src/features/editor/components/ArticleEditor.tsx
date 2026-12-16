@@ -17,6 +17,10 @@ import { useAuthStore, selectUserRole } from '../../../store/authStore';
 import { hasModule } from '../../../shared/lib/modules';
 import { ConfirmDialog } from '../../../shared/components/ui/ConfirmDialog';
 import { archiveApi }    from '../../articles/api/archiveApi';
+import { usePublish, useSendToReview } from '../../articles/hooks/usePublish';
+import { ALREADY_PUBLISHED } from '../../articles/api/publicationApi';
+import { readMcpDraft } from '../../articles/lib/mcpDraft';
+import { isEmptyHtml, isMissingTitle, isUnpublished, STATE_LABEL } from '../../articles/lib/states';
 import { ArrowLeft } from 'lucide-react';
 
 interface ArticleEditorProps {
@@ -31,13 +35,23 @@ interface Category {
   children: Category[];
 }
 
-function validateForm(form: EditorFormState): EditorErrors {
+/** Publier demande aussi une catégorie ; envoyer en relecture, seulement un titre et un contenu (KD-80). */
+function validateForm(form: EditorFormState, action: 'publish' | 'review' = 'publish'): EditorErrors {
   const errors: EditorErrors = {};
-  if (!form.title.trim())                        errors.title      = 'Le titre est requis pour publier.';
-  if (!form.categoryId)                          errors.categoryId = 'Sélectionnez une catégorie.';
-  if (!form.content.trim() || form.content === '<br>') errors.content = 'Le contenu ne peut pas être vide.';
+  if (isMissingTitle(form.title)) errors.title = action === 'publish' ? 'Le titre est requis pour publier.' : 'Le titre est requis pour envoyer en relecture.';
+  if (action === 'publish' && !form.categoryId) errors.categoryId = 'Sélectionnez une catégorie.';
+  if (isEmptyHtml(form.content))  errors.content = 'Le contenu ne peut pas être vide.';
   return errors;
 }
+
+/** Ce que l'éditeur enregistre ; `expectedStatus` : rien n'est écrit si l'article a été publié entre-temps. */
+const patchOf = (form: EditorFormState) => ({
+  title:          form.title,
+  content:        { html: form.content },
+  categoryId:     form.categoryId || undefined,
+  visibility:     form.visibility,
+  expectedStatus: form.status,
+});
 
 function flattenCategories(cats: Category[], depth = 0): { id: string; name: string; depth: number }[] {
   return cats.flatMap(c => [
@@ -47,7 +61,6 @@ function flattenCategories(cats: Category[], depth = 0): { id: string; name: str
 }
 
 export function ArticleEditor({ articleId, onSaved, onCancel }: ArticleEditorProps) {
-  const isEdit  = !!articleId;
   const role    = useAuthStore(selectUserRole);
   // Qualité des articles : rôle et module (vérifié aussi par le back).
   const qualityModule = hasModule(useAuthStore(s => s.session?.organization), 'article_quality');
@@ -59,6 +72,10 @@ export function ArticleEditor({ articleId, onSaved, onCancel }: ArticleEditorPro
   const [confirmArchive, setConfirmArchive] = useState(false);
   const [isArchiving,    setIsArchiving]    = useState(false);
   const [currentArticleId, setCurrentArticleId] = useState<string | undefined>(articleId);
+  // Un nouvel article déjà enregistré (image ajoutée, publication interrompue par l'alerte) est modifié, jamais recréé.
+  const isEdit  = !!currentArticleId;
+  /** Brouillon « [Correction] » : ni « Publier » ni « Envoyer en relecture ». */
+  const [correction, setCorrection] = useState(false);
   const titleId = useId();
 
   const [form, setForm] = useState<EditorFormState>({
@@ -71,6 +88,11 @@ export function ArticleEditor({ articleId, onSaved, onCancel }: ArticleEditorPro
   const [errors,       setErrors]       = useState<EditorErrors>({});
   const [isPublishing, setIsPublishing] = useState(false);
   const [isSavingDraft, setIsSavingDraft] = useState(false);
+  const [isSending, setIsSending] = useState(false);
+  /** Un enregistrement automatique ne part pas pendant une publication ou un envoi. */
+  const busy = isPublishing || isSavingDraft || isSending;
+  const busyRef = useRef(busy);
+  busyRef.current = busy;
   const toast = useToast();
   const ensureArticleExists = useCallback(async (): Promise<string | null> => {
   if (currentArticleId) return currentArticleId;
@@ -102,6 +124,7 @@ export function ArticleEditor({ articleId, onSaved, onCancel }: ArticleEditorPro
     apiClient.get<any>(`/articles/${articleId}`)
       .then(article => {
         const tags = Array.isArray(article.tags) ? article.tags : [];
+        setCorrection(readMcpDraft(article.mcpDraft)?.isCorrection === true);
         lastSavedTagsRef.current = tags;
         setForm({
           title:      article.title ?? '',
@@ -131,16 +154,17 @@ export function ArticleEditor({ articleId, onSaved, onCancel }: ArticleEditorPro
   // Autosave — uniquement en mode édition
   const { saveStatus, lastSavedAt, saveNow } = useAutoSave({
     data:    form,
-    enabled: isEdit,
+    enabled: isEdit && !busy,
     saveFn:  async (data) => {
-      if (!articleId) return;
-      await apiClient.patch(`/articles/${articleId}`, {
-        title:      data.title,
-        content:    { html: data.content },
-        categoryId: data.categoryId || undefined,
-        visibility: data.visibility,
-      });
-      await syncTagsIfChanged(articleId, data.tags);
+      if (!currentArticleId) return;
+      try {
+        await apiClient.patch(`/articles/${currentArticleId}`, patchOf(data));
+      } catch (err) {
+        // Publié par quelqu'un d'autre pendant qu'on écrit : rien n'est parti en ligne, et on le dit.
+        if (err instanceof ApiError && err.code === ALREADY_PUBLISHED && !busyRef.current) toast.error(`${err.message} Vos modifications ne sont pas enregistrées.`);
+        throw err;
+      }
+      await syncTagsIfChanged(currentArticleId, data.tags);
     },
   });
 
@@ -165,74 +189,69 @@ export function ArticleEditor({ articleId, onSaved, onCancel }: ArticleEditorPro
     }
   }, [errors]);
 
+  /** Enregistre l'article et rend son identifiant ; un nouvel article est créé en brouillon (KD-80). */
+  const save = useCallback(async (): Promise<string> => {
+    let id = currentArticleId;
+    if (id) {
+      await apiClient.patch(`/articles/${id}`, patchOf(form));
+    } else {
+      const { expectedStatus: _, ...body } = patchOf(form);
+      id = (await apiClient.post<{ id: string }>('/articles', { ...body, title: form.title || 'Sans titre' })).id;
+      setCurrentArticleId(id);
+    }
+    await syncTagsIfChanged(id, form.tags);
+    return id;
+  }, [currentArticleId, form, syncTagsIfChanged]);
+
   const handleSaveDraft = useCallback(async () => {
     setIsSavingDraft(true);
     try {
-      if (isEdit) {
-        await apiClient.patch(`/articles/${articleId}`, {
-          title:      form.title,
-          content:    { html: form.content },
-          categoryId: form.categoryId || undefined,
-          visibility: form.visibility,
-        });
-        await syncTagsIfChanged(articleId!, form.tags);
-        toast.success("Brouillon enregistré."); onSaved(articleId!);
-      } else {
-        const article = await apiClient.post<any>('/articles', {
-          title:      form.title || 'Sans titre',
-          content:    { html: form.content },
-          categoryId: form.categoryId || undefined,
-          visibility: form.visibility,
-        });
-        await syncTagsIfChanged(article.id, form.tags);
-        toast.success("Brouillon enregistré."); onSaved(article.id);
-      }
+      const id = await save();
+      toast.success(form.status === 'in_review' || form.status === 'validated' ? 'Article enregistré.' : 'Brouillon enregistré.');
+      onSaved(id);
     } catch (err) {
       toast.error(err instanceof ApiError ? err.message : 'Enregistrement du brouillon impossible. Réessayez dans un instant.');
     } finally {
       setIsSavingDraft(false);
     }
-  }, [form, isEdit, articleId, onSaved, syncTagsIfChanged, toast]);
+  }, [form.status, onSaved, save, toast]);
+
+  // L'alerte « à compléter », « Annuler » et les refus du back sont ceux de la page de lecture (KD-74).
+  const { publish, alertDialog } = usePublish({
+    onPublished: article => {
+      if (!isUnpublished(form.status)) toast.success('Article publié.');
+      onSaved(article.id);
+    },
+  });
+  const { send } = useSendToReview();
 
   const handlePublish = useCallback(async () => {
     const errs = validateForm(form);
     if (Object.keys(errs).length > 0) { setErrors(errs); return; }
-
     setIsPublishing(true);
     try {
-      let id = articleId;
-
-      // Créer d'abord si nouvel article
-if (!isEdit) {
-  const article = await apiClient.post<any>('/articles', {
-    title:      form.title,
-    content:    { html: form.content },
-    categoryId: form.categoryId || undefined,
-    status:     'published',
-    visibility: form.visibility,
-  });
-  await syncTagsIfChanged(article.id, form.tags);
-  toast.success('Article publié.');
-  onSaved(article.id);
-  return;
-} else {
-        await apiClient.patch(`/articles/${articleId}`, {
-          title:      form.title,
-          content:    { html: form.content },
-          categoryId: form.categoryId || undefined,
-          visibility: form.visibility,
-        });
-        await syncTagsIfChanged(articleId!, form.tags);
-      }
-
-      await apiClient.put(`/articles/${id}/publish`, { summary: 'Publication' });
-      toast.success('Article publié.'); onSaved(id!);
+      const id = await save();
+      await publish({ id, title: form.title, status: form.status }, { summary: 'Publication' });
     } catch (err) {
       toast.error(err instanceof ApiError ? err.message : 'Publication impossible. Réessayez dans un instant.');
     } finally {
       setIsPublishing(false);
     }
-  }, [form, isEdit, articleId, onSaved, syncTagsIfChanged, toast]);
+  }, [form, publish, save, toast]);
+
+  const handleSendToReview = useCallback(async () => {
+    const errs = validateForm(form, 'review');
+    if (Object.keys(errs).length > 0) { setErrors(errs); return; }
+    setIsSending(true);
+    try {
+      const id = await save();
+      if (await send(id)) onSaved(id);
+    } catch (err) {
+      toast.error(err instanceof ApiError ? err.message : 'Envoi en relecture impossible. Réessayez dans un instant.');
+    } finally {
+      setIsSending(false);
+    }
+  }, [form, onSaved, save, send, toast]);
 
   // Archiver retire l'article des publiés et de la recherche ; désarchiver le remet en brouillon.
   const handleArchive = async () => {
@@ -256,7 +275,7 @@ if (!isEdit) {
     try {
       const updated = await archiveApi.unarchive(currentArticleId);
       setForm(f => ({ ...f, status: updated.status }));
-      toast.success('Article désarchivé : il est de nouveau en brouillon.');
+      toast.success(`Article désarchivé : il est de nouveau « ${STATE_LABEL[updated.status]} ».`);
     } catch (err) {
       toast.error(err instanceof ApiError ? err.message : 'Désarchivage impossible. Réessayez dans un instant.');
     } finally {
@@ -268,10 +287,11 @@ if (!isEdit) {
 
   return (
     <div className="article-editor">
+      {alertDialog}
       {confirmArchive && (
         <ConfirmDialog
           title="Archiver cet article ?"
-          description={`« ${form.title} » ne sera plus visible des conseillers${chatbotModule ? ' ni du chatbot' : ''}. Vous pourrez le désarchiver ; il reviendra en brouillon.`}
+          description={`« ${form.title} » ne sera plus visible des conseillers${chatbotModule ? ' ni du chatbot' : ''}. Vous pourrez le désarchiver.`}
           confirmLabel="Archiver l'article"
           loading={isArchiving}
           onConfirm={handleArchive}
@@ -302,11 +322,18 @@ if (!isEdit) {
             </Button>
           )}
           <Button variant="ghost" size="sm" onClick={handleSaveDraft} loading={isSavingDraft}>
-            Enregistrer le brouillon
+            {form.status === 'in_review' || form.status === 'validated' ? 'Enregistrer' : 'Enregistrer le brouillon'}
           </Button>
-          <Button variant="primary" size="sm" loading={isPublishing} onClick={handlePublish}>
-            {form.status === 'published' ? 'Publier les modifications' : 'Publier l\'article'}
-          </Button>
+          {form.status === 'draft' && !correction && (
+            <Button variant="secondary" size="sm" onClick={handleSendToReview} loading={isSending} disabled={busy && !isSending}>
+              Envoyer en relecture
+            </Button>
+          )}
+          {!correction && (
+            <Button variant="primary" size="sm" loading={isPublishing} disabled={busy && !isPublishing} onClick={handlePublish}>
+              {form.status === 'published' ? 'Publier les modifications' : 'Publier l\'article'}
+            </Button>
+          )}
         </div>
       </div>
 

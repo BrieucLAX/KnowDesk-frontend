@@ -1,10 +1,11 @@
+import type { ArticleStatus } from '../../articles/types';
 export type EditorMode = 'create' | 'edit';
 
 export interface EditorFormState {
   title:       string;
   categoryId:  string;
   content:     string;   // HTML from the rich editor
-  status:      'draft' | 'published' | 'archived';
+  status:      ArticleStatus;
   visibility:  'internal' | 'public';
   tags:        string[]; // display_names
 }

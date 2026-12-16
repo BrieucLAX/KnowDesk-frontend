@@ -5,6 +5,7 @@ import {
   MCP_CORRECTION_HOWTO, MCP_CORRECTION_SOURCE_GONE, MCP_DRAFT_REVIEW, mcpDraftBadge, mcpDraftOrigin, mcpDraftTitle,
   type McpDraftTrace,
 } from '../lib/mcpDraft';
+import { isUnpublished } from '../lib/states';
 import './review.css';
 
 /**
@@ -28,7 +29,7 @@ export function McpDraftNote({ trace, status, onOpenArticle }: {
   onOpenArticle?: (articleId: string) => void;
 }) {
   if (!trace) return null;
-  const draft = status === 'draft';
+  const draft = isUnpublished(status);
   const source = trace.sourceArticle;
   return (
     <div className="mcp-draft-note" role="note" aria-label={mcpDraftTitle(trace)}>

@@ -12,7 +12,12 @@ export const COMMENT_REQUIRED = 'Écrivez votre commentaire.';
  * Commentaires d'un article (lot 5b, US 6.2) : relecteurs et chargé qualité ; le chargé qualité est
  * prévenu par e-mail à chaque commentaire (par le back). Un texte vide est refusé sans appel.
  */
-export function ArticleComments({ articleId, onAdded }: { articleId: string; onAdded?: () => void }) {
+export function ArticleComments({ articleId, count, onAdded }: {
+  articleId: string;
+  /** Le nombre rendu avec l'article ; à 0, rien à demander au back. */
+  count?: number;
+  onAdded?: () => void;
+}) {
   const toast = useToast();
   const inputId = useId();
   const [comments, setComments] = useState<ArticleComment[] | null>(null);
@@ -21,12 +26,13 @@ export function ArticleComments({ articleId, onAdded }: { articleId: string; onA
   const [sending, setSending] = useState(false);
 
   useEffect(() => {
+    if (count === 0) { setComments(c => c ?? []); return; }
     let alive = true;
     reviewApi.listComments(articleId)
       .then(c => { if (alive) setComments(c); })
       .catch(() => { if (alive) setComments([]); });
     return () => { alive = false; };
-  }, [articleId]);
+  }, [articleId, count]);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();

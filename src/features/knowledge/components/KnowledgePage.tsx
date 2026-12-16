@@ -32,13 +32,21 @@ import { hasModule }        from '../../../shared/lib/modules';
 import { formatRelative }   from '../../../shared/lib/formatDate';
 import { ImportModal }      from '../../imports/components/ImportModal';
 import type { Category }    from '../types';
+import type { UserRole }    from '../../../shared/types';
 import type { ArticleListItem } from '../../articles/types';
 import { readReview, reviewApi, type ReviewSummary } from '../../articles/api/reviewApi';
-import { ArticleStatusBadge, ReviewBadges } from '../../articles/components/ReviewMarks';
+import { ArticleMarks, ArticleStatusBadge } from '../../articles/components/ReviewMarks';
+import { PublicationNotice } from '../../articles/components/PublicationNotice';
+import { usePublish, useSendToReview } from '../../articles/hooks/usePublish';
+import { usePublicationNotice } from '../../articles/lib/publicationNotice';
+import { saveSequence } from '../../articles/lib/sequence';
+import {
+  ARTICLE_TABS, canReviewArticles, matchesFilter, mayPublish, maySendToReview, readMissing, STATE_LABEL, tabCounts, type ArticleFilter,
+} from '../../articles/lib/states';
+import { Alert } from '../../../shared/components/ui/Alert';
 import { McpDraftBadge } from '../../articles/components/McpDraftMarks';
 import { readMcpDraft } from '../../articles/lib/mcpDraft';
 import { OpenedNotice, ReviewBanner } from './ReviewBanner';
-import { StatusIcon } from '../../../shared/components/ui/StatusIcon';
 import { Lock, Plus } from 'lucide-react';
 
 interface KnowledgePageProps {
@@ -48,24 +56,9 @@ interface KnowledgePageProps {
 
 type SortKey = 'updated' | 'alpha' | 'popular';
 
-/** Onglet de statut. « Tous » et « À réviser » ne montrent pas les archivés, qui ont leur onglet. */
-type ArticleFilter = 'all' | 'published' | 'draft' | 'stale' | 'archived' | 'review';
-
 const FILTER_PLURAL: Record<Exclude<ArticleFilter, 'all'>, string> = {
-  published: 'publiés', draft: 'brouillons', stale: 'articles à réviser', archived: 'archivés',
-  review: 'articles en relecture',
+  draft: 'brouillons', in_review: 'articles en relecture', validated: 'validés', published: 'publiés', archived: 'archivés',
 };
-
-function matchesFilter(a: ArticleListItem, filter: ArticleFilter): boolean {
-  if (filter === 'archived') return a.status === 'archived';
-  if (a.status === 'archived') return false;
-  if (filter === 'stale') return a.isStale;
-  // Lot 5b : les articles publiés pour relecture, pas encore ouverts.
-  if (filter === 'review') return a.review?.inReview === true;
-  // Un article en relecture n'est pas un brouillon pour l'utilisateur (badge « En relecture »).
-  if (filter === 'draft') return a.status === 'draft' && a.review?.inReview !== true;
-  return filter === 'all' || a.status === filter;
-}
 
 const SIDEBAR_MIN     = 180;
 const SIDEBAR_MAX     = 360;
@@ -74,7 +67,7 @@ const SIDEBAR_DEFAULT = 220;
 /** Une ligne de GET /articles, telle que le back la rend. */
 interface ArticleListRow {
   id: string; title: string; status: ArticleListItem['status']; category_id: string; category_name?: string | null;
-  version: number; author_email?: string | null; updated_at: string; tags?: unknown; is_stale?: boolean;
+  version: number; author_email?: string | null; updated_at: string; tags?: unknown; missing?: unknown; toCompleteCount?: number;
   views_30d?: number | string | null; visibility?: string; review?: unknown; mcpDraft?: unknown;
 }
 
@@ -100,7 +93,8 @@ async function loadArticles(categoryId: string | null, sort: SortKey): Promise<A
     authorName:   a.author_email ?? '',
     updatedAt:    a.updated_at,
     tags:         Array.isArray(a.tags) ? a.tags : [],
-    isStale:      a.is_stale === true,
+    missing:         readMissing(a.missing),
+    toCompleteCount: Number(a.toCompleteCount ?? 0),
     viewsCount:   Number(a.views_30d ?? 0),
     visibility:   a.visibility === 'public' ? 'public' : 'internal',
     review:       readReview(a.review),
@@ -141,7 +135,7 @@ export function KnowledgePage({ onOpenArticle, onNewArticle }: KnowledgePageProp
   const [moveLoading,      setMoveLoading]      = useState(false);
   // Le lien de relecture (lot 5b) : /knowledge?relecture=1 ouvre l'onglet « En relecture ».
   const [filter,           setFilter]         = useState<ArticleFilter>(
-    () => (new URLSearchParams(location.search).get('relecture') === '1' ? 'review' : 'all'));
+    () => (new URLSearchParams(location.search).get('relecture') === '1' ? 'in_review' : 'all'));
   const [reviewSummary,    setReviewSummary]  = useState<ReviewSummary | null>(null);
   const [openedCount,      setOpenedCount]    = useState<number | null>(null);
   const [orgTags,        setOrgTags]        = useState<OrgTag[]>([]);
@@ -263,6 +257,14 @@ export function KnowledgePage({ onOpenArticle, onNewArticle }: KnowledgePageProp
         setLoadingArticles(false);
       });
   }, [selectedCatId, sort, toast, reloadCounter]);
+
+  // KD-72 : « En relecture » dépend du statut, et c'est le back qui le dit. Après un archivage, un
+  // désarchivage ou une suppression depuis la liste, on relit les articles et le bandeau, sans
+  // écran de chargement ; en cas d'échec, la liste déjà affichée reste.
+  const refreshReview = useCallback(() => {
+    loadArticles(selectedCatId, sort).then(setArticles).catch(() => {});
+    reviewApi.getReviewSummary().then(setReviewSummary).catch(() => {});
+  }, [selectedCatId, sort]);
 
   const toggleTag = useCallback((tag: string) => {
     setActiveTags(prev => prev.includes(tag) ? prev.filter(t => t !== tag) : [...prev, tag]);
@@ -424,6 +426,7 @@ export function KnowledgePage({ onOpenArticle, onNewArticle }: KnowledgePageProp
         articles={articles}
         setArticles={setArticles}
         onReload={() => setReloadCounter(c => c + 1)}
+        onStatusChanged={refreshReview}
         reviewBanner={(
           <>
             {openedCount !== null && <OpenedNotice opened={openedCount} />}
@@ -431,8 +434,8 @@ export function KnowledgePage({ onOpenArticle, onNewArticle }: KnowledgePageProp
               <ReviewBanner
                 summary={reviewSummary}
                 canOpen={role === 'admin'}
-                filtered={filter === 'review'}
-                onFilter={() => setFilter('review')}
+                filtered={filter === 'in_review'}
+                onFilter={() => setFilter('in_review')}
                 onOpened={n => { setOpenedCount(n); setFilter('all'); setReloadCounter(c => c + 1); }}
               />
             )}
@@ -597,7 +600,7 @@ export function KnowledgePage({ onOpenArticle, onNewArticle }: KnowledgePageProp
                 </select>
               </label>
               <div className="knowledge-page__filters" role="tablist" aria-label="Filtrer les articles">
-                {(['all', 'published', 'draft', 'stale', 'archived'] as const).map(f => (
+                {(canReviewArticles(role) ? [...ARTICLE_TABS, { id: 'archived' as const, label: 'Archivés' }] : []).map(({ id: f, label }) => (
                   <button
                     key={f}
                     role="tab"
@@ -605,11 +608,7 @@ export function KnowledgePage({ onOpenArticle, onNewArticle }: KnowledgePageProp
                     className={`knowledge-filter ${filter === f ? 'knowledge-filter--active' : ''}`}
                     onClick={() => setFilter(f)}
                   >
-                    {f === 'all' ? 'Tous' :
-                     f === 'published' ? 'Publiés' :
-                     f === 'draft' ? 'Brouillons' :
-                     f === 'stale' ? 'À réviser' :
-                     'Archivés'}
+                    {label}
                   </button>
                 ))}
               </div>
@@ -729,9 +728,9 @@ export function KnowledgePage({ onOpenArticle, onNewArticle }: KnowledgePageProp
                       <time dateTime={article.updatedAt}>{formatRelative(article.updatedAt)}</time>
                     </>
                   )}
-                  meta={<ArticleStatusBadge status={article.status} review={article.review} />}
-                  onClick={() => onOpenArticle(article.id)}
-                  ariaLabel={`${article.title}, ${article.status}, version ${article.version}`}
+                  meta={<ArticleStatusBadge status={article.status} />}
+                  onClick={() => { saveSequence(filteredArticles); onOpenArticle(article.id); }}
+                  ariaLabel={`${article.title}, ${STATE_LABEL[article.status]}, version ${article.version}`}
                 />
               </li>
             ))}
@@ -924,13 +923,15 @@ function flattenForSelect(cats: Category[], depth = 0): Array<{ id: string; inde
 
 interface KnowledgeListViewProps {
   isAdmin:         boolean;
-  role:            string | null;
+  role:            UserRole | null;
   /** Lot 5b : bandeau de la base en relecture (et message après « Ouvrir la base »). */
   reviewBanner?:   React.ReactNode;
   articles:        ArticleListItem[];
   setArticles:     React.Dispatch<React.SetStateAction<ArticleListItem[]>>;
   /** Force le parent à refetcher la liste depuis le backend (post bulk delete). */
   onReload:        () => void;
+  /** Relit la liste et le bandeau après un changement de statut, sans écran de chargement. */
+  onStatusChanged: () => void;
   categories:      Category[];
   filter:          ArticleFilter;
   setFilter:       (f: ArticleFilter) => void;
@@ -949,6 +950,9 @@ interface KnowledgeListViewProps {
   importModal:     React.ReactNode;
 }
 
+/** Tri de la colonne « État » : dans l'ordre du travail, pas par ordre alphabétique. */
+const STATE_ORDER: ArticleListItem['status'][] = ['draft', 'in_review', 'validated', 'published', 'archived'];
+
 type ArticleSortKey = 'title' | 'category' | 'status' | 'views' | 'updated_at';
 
 function KnowledgeListView(props: KnowledgeListViewProps) {
@@ -956,7 +960,7 @@ function KnowledgeListView(props: KnowledgeListViewProps) {
     isAdmin, role, articles, setArticles, categories, filter, setFilter,
     searchQuery, setSearchQuery, activeTags, setActiveTags, selectedCatId,
     setSelectedCatId, loadingArticles, orgTags, onOpenArticle, onNewArticle,
-    onOpenImport, importModal, onReload, reviewBanner,
+    onOpenImport, importModal, onReload, onStatusChanged, reviewBanner,
   } = props;
 
   const navigate = useNavigate();
@@ -1018,6 +1022,7 @@ function KnowledgeListView(props: KnowledgeListViewProps) {
       setArticles(prev => prev.map(a => a.id === updated.id ? { ...a, status: updated.status } : a));
       toast.success('Article archivé.');
       setConfirmArchive(null);
+      if (confirmArchive.review) onStatusChanged();
     } catch (err) {
       toast.error(err instanceof ApiError ? err.message : 'Archivage impossible. Réessayez dans un instant.');
     } finally {
@@ -1029,7 +1034,8 @@ function KnowledgeListView(props: KnowledgeListViewProps) {
     try {
       const updated = await archiveApi.unarchive(article.id);
       setArticles(prev => prev.map(a => a.id === updated.id ? { ...a, status: updated.status } : a));
-      toast.success('Article désarchivé : il est de nouveau en brouillon.');
+      toast.success(`Article désarchivé : il est de nouveau « ${STATE_LABEL[updated.status]} ».`);
+      if (article.review) onStatusChanged();
     } catch (err) {
       toast.error(err instanceof ApiError ? err.message : 'Désarchivage impossible. Réessayez dans un instant.');
     }
@@ -1043,6 +1049,7 @@ function KnowledgeListView(props: KnowledgeListViewProps) {
       setArticles(prev => prev.filter(a => a.id !== confirmDelete.id));
       toast.success('Article supprimé.');
       setConfirmDelete(null);
+      if (confirmDelete.review) onStatusChanged();
     } catch (err) {
       toast.error(err instanceof ApiError ? err.message : 'Suppression impossible. Réessayez dans un instant.');
     } finally {
@@ -1050,15 +1057,11 @@ function KnowledgeListView(props: KnowledgeListViewProps) {
     }
   };
 
-  // Compteurs onglets — sur articles raw, pas filtrés.
-  const counts = useMemo(() => ({
-    all:       articles.filter(a => matchesFilter(a, 'all')).length,
-    published: articles.filter(a => matchesFilter(a, 'published')).length,
-    draft:     articles.filter(a => matchesFilter(a, 'draft')).length,
-    stale:     articles.filter(a => matchesFilter(a, 'stale')).length,
-    archived:  articles.filter(a => matchesFilter(a, 'archived')).length,
-    review:    articles.filter(a => matchesFilter(a, 'review')).length,
-  }), [articles]);
+  // Nombres des onglets (KD-80) : toute la base, ou la catégorie choisie et ses sous-catégories.
+  const counts = useMemo(() => {
+    const inCategory = selectedCatId ? collectDescendantIds(categories, selectedCatId) : null;
+    return tabCounts(articles.filter(a => !inCategory || a.categoryId === selectedCatId || inCategory.has(a.categoryId)));
+  }, [articles, categories, selectedCatId]);
 
   // Filtre les articles selon onglet + cat + search + tags
   const filtered = useMemo(() => {
@@ -1081,23 +1084,38 @@ function KnowledgeListView(props: KnowledgeListViewProps) {
     return [...filtered].sort((a, b) => {
       if (sortBy === 'title')    return sign * a.title.localeCompare(b.title, 'fr');
       if (sortBy === 'category') return sign * (a.categoryName ?? '').localeCompare(b.categoryName ?? '', 'fr');
-      if (sortBy === 'status')   return sign * a.status.localeCompare(b.status);
+      if (sortBy === 'status')   return sign * (STATE_ORDER.indexOf(a.status) - STATE_ORDER.indexOf(b.status));
       if (sortBy === 'views')    return sign * (a.viewsCount - b.viewsCount);
       return sign * (new Date(a.updatedAt).getTime() - new Date(b.updatedAt).getTime());
     });
   }, [filtered, sortBy, sortDir]);
 
+  // La suite de « Publier et passer au suivant » : l'ordre et les filtres de la liste (KD-74).
+  const open = (a: ArticleListItem) => { saveSequence(sorted); onOpenArticle(a.id); };
+
+  const { publish, alertDialog } = usePublish({ onPublished: onStatusChanged, onStale: onStatusChanged });
+  const { send } = useSendToReview();
+  const undoneAt = usePublicationNotice(s => s.undone?.at ?? null);
+  const firstUndone = useRef(undoneAt);
+  useEffect(() => { if (undoneAt !== firstUndone.current) onStatusChanged(); }, [undoneAt, onStatusChanged]);
+  // « Plus aucun article à publier. » : dit une fois, au retour du dernier article.
+  const [nothingLeft] = useState(() => usePublicationNotice.getState().nothingLeft);
+  useEffect(() => { usePublicationNotice.getState().setNothingLeft(false); }, []);
+
   const handleSortChange = (key: string, dir: SortDir) => {
     setSortBy(key as ArticleSortKey); setSortDir(dir);
   };
 
-  // Counts catégorie agrégés (cat + descendants) — sur articles raw
+  // Les archivés ne sont dans aucun nombre, sauf quand on les regarde (filtre « Archivés »).
+  const listed = useMemo(() => articles.filter(a => matchesFilter(a, filter === 'archived' ? 'archived' : 'all')), [articles, filter]);
+
+  // Counts catégorie agrégés (cat + descendants)
   const categoryCounts = useMemo(
     () => aggregateCountsWithDescendants(
       categories,
-      articles.map(a => ({ category_id: a.categoryId })),
+      listed.map(a => ({ category_id: a.categoryId })),
     ),
-    [categories, articles],
+    [categories, listed],
   );
 
   // Counts tags locaux : nb d'articles taggés `name` dans la liste filtrée
@@ -1105,8 +1123,7 @@ function KnowledgeListView(props: KnowledgeListViewProps) {
   const baseForTags = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return articles.filter(a => {
-      if (filter === 'stale' || filter === 'review') { if (!matchesFilter(a, filter)) return false; }
-      else if (filter !== 'all' && a.status !== filter) return false;
+      if (!matchesFilter(a, filter)) return false;
       if (selectedCatId && a.categoryId !== selectedCatId) {
         const desc = collectDescendantIds(categories, selectedCatId);
         if (!desc.has(a.categoryId)) return false;
@@ -1138,7 +1155,9 @@ function KnowledgeListView(props: KnowledgeListViewProps) {
   const renderRowActions = (a: ArticleListItem) => (
     <ActionMenu
       items={[
-        { label: 'Ouvrir',   onClick: () => onOpenArticle(a.id) },
+        { label: 'Ouvrir',   onClick: () => open(a) },
+        { label: 'Publier',  onClick: () => { void publish(a); }, hidden: !mayPublish(role, a) },
+        { label: 'Envoyer en relecture', onClick: () => { void send(a.id).then(sent => { if (sent) onStatusChanged(); }); }, hidden: !maySendToReview(role, a) },
         { label: 'Modifier', onClick: () => navigate(`/articles/${a.id}/edit`), hidden: !isAdmin },
         { label: 'Archiver',    onClick: () => setConfirmArchive(a),  hidden: !isAdmin || a.status === 'archived' },
         { label: 'Désarchiver', onClick: () => handleUnarchive(a),     hidden: !isAdmin || a.status !== 'archived' },
@@ -1163,6 +1182,7 @@ function KnowledgeListView(props: KnowledgeListViewProps) {
   return (
     <div className="knowledge-page-wrap">
       {importModal}
+      {alertDialog}
       <BulkActionBar
         count={selectedIds.size}
         label={n => `${n} article${n > 1 ? 's' : ''} sélectionné${n > 1 ? 's' : ''}`}
@@ -1186,7 +1206,7 @@ function KnowledgeListView(props: KnowledgeListViewProps) {
       {confirmArchive && (
         <ConfirmDialog
           title="Archiver cet article ?"
-          description={`« ${confirmArchive.title} » ne sera plus visible des conseillers${hasModule(useAuthStore.getState().session?.organization, 'chatbot') ? ' ni du chatbot' : ''}. Vous pourrez le désarchiver depuis l'onglet Archivés ; il reviendra en brouillon.`}
+          description={`« ${confirmArchive.title} » ne sera plus visible des conseillers${hasModule(useAuthStore.getState().session?.organization, 'chatbot') ? ' ni du chatbot' : ''}. Vous pourrez le désarchiver depuis le filtre « Archivés ».`}
           confirmLabel="Archiver l'article"
           loading={archiving}
           onConfirm={handleArchive}
@@ -1215,24 +1235,21 @@ function KnowledgeListView(props: KnowledgeListViewProps) {
         )}
       />
 
+      <PublicationNotice />
+      {nothingLeft && <Alert tone="success" className="review-banner__done">Plus aucun article à publier.</Alert>}
       {reviewBanner}
 
       <PageToolbar
         left={(
-          <FilterTabs
-            options={[
-              { id: 'all',       label: 'Tous',       count: counts.all },
-              { id: 'published', label: 'Publiés',    count: counts.published },
-              { id: 'draft',     label: 'Brouillons', count: counts.draft },
-              { id: 'stale',     label: 'À réviser',  count: counts.stale },
-              { id: 'archived',  label: 'Archivés',   count: counts.archived },
-              ...(counts.review > 0 || filter === 'review'
-                ? [{ id: 'review' as const, label: 'En relecture', count: counts.review }] : []),
-            ]}
-            value={filter}
-            onChange={setFilter}
-            ariaLabel="Filtrer par statut"
-          />
+          // Un conseiller ne voit que les articles publiés : aucun onglet à choisir.
+          canReviewArticles(role) && (
+            <FilterTabs<ArticleFilter>
+              options={ARTICLE_TABS.map(t => ({ ...t, count: counts[t.id] }))}
+              value={filter}
+              onChange={setFilter}
+              ariaLabel="Filtrer par état"
+            />
+          )
         )}
         right={(
           <div className="knowledge-list__toolbar-right">
@@ -1253,13 +1270,21 @@ function KnowledgeListView(props: KnowledgeListViewProps) {
               value={selectedCatId}
               onChange={setSelectedCatId}
               counts={categoryCounts}
-              totalCount={articles.length}
+              totalCount={listed.length}
             />
             <TagsFilter
               available={tagOptions}
               active={activeTags}
               onChange={setActiveTags}
             />
+            {canReviewArticles(role) && (
+              <button
+                type="button" className="knowledge-list__archived" aria-pressed={filter === 'archived'}
+                onClick={() => setFilter(filter === 'archived' ? 'all' : 'archived')}
+              >
+                Archivés
+              </button>
+            )}
           </div>
         )}
       />
@@ -1289,12 +1314,11 @@ function KnowledgeListView(props: KnowledgeListViewProps) {
             },
             { key: 'category',   label: 'Catégorie', sortable: true,
               render: a => a.categoryName || <span className="knowledge-list__muted">—</span> },
-            { key: 'status',     label: 'Statut',     sortable: true,
+            { key: 'status',     label: 'État',       sortable: true,
               render: a => (
                 <div className="knowledge-list__status-cell">
-                  <ArticleStatusBadge status={a.status} review={a.review} />
-                  {a.isStale && <span className="badge badge--warning" title="Non modifié depuis plus de 6 mois"><StatusIcon tone="warning" size={14} className="badge__icon" />À réviser</span>}
-                  <ReviewBadges review={a.review} />
+                  <ArticleStatusBadge status={a.status} />
+                  <ArticleMarks {...a} />
                   <McpDraftBadge trace={a.mcpDraft} />
                 </div>
               ),
@@ -1310,8 +1334,8 @@ function KnowledgeListView(props: KnowledgeListViewProps) {
           sortBy={sortBy}
           sortDir={sortDir}
           onSortChange={handleSortChange}
-          onRowClick={a => onOpenArticle(a.id)}
-          rowActions={isAdmin ? renderRowActions : undefined}
+          onRowClick={open}
+          rowActions={canReviewArticles(role) ? renderRowActions : undefined}
           emptyState={emptyState}
           selectable={isAdmin}
           selectedIds={selectedIds}
@@ -1341,14 +1365,13 @@ function KnowledgeListView(props: KnowledgeListViewProps) {
                 )}
                 meta={(
                   <>
-                    <ArticleStatusBadge status={a.status} review={a.review} />
-                    {a.isStale && <span className="badge badge--warning"><StatusIcon tone="warning" size={14} className="badge__icon" />À réviser</span>}
-                    <ReviewBadges review={a.review} />
+                    <ArticleStatusBadge status={a.status} />
+                    <ArticleMarks {...a} />
                     <McpDraftBadge trace={a.mcpDraft} />
                   </>
                 )}
-                onClick={() => onOpenArticle(a.id)}
-                ariaLabel={`${a.title}, ${a.status}, version ${a.version}`}
+                onClick={() => open(a)}
+                ariaLabel={`${a.title}, ${STATE_LABEL[a.status]}, version ${a.version}`}
               />
             </li>
           ))}

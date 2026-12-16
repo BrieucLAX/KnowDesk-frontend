@@ -16,6 +16,8 @@ const PER_PAGE = 30;
 // Labels lisibles pour les actions, regroupés par domaine.
 const ACTION_LABEL: Record<AuditAction, string> = {
   'article.published':        'Article — publié',
+  'article.publication_undone': 'Article — publication annulée',
+  'article.sent_to_review':   'Article — envoyé en relecture',
   'article.deleted':          'Article — supprimé',
   'article.restored':         'Article — restauré',
   'article.archived':         'Article — archivé',

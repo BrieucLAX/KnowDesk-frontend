@@ -45,8 +45,8 @@ export const mcpDraftTitle = (trace: McpDraftTrace) =>
 export const mcpDraftOrigin = (trace: McpDraftTrace) =>
   `À la demande de ${requesterOf(trace)}, le ${WHEN.format(new Date(trace.createdAt))}, depuis ${trace.clientName} (connecteur MCP).`;
 
-/** Ce qu'il reste à faire, tant que l'article est un brouillon. */
+/** Ce qu'il reste à faire, tant que l'article n'est pas publié. */
 export const MCP_DRAFT_REVIEW = 'Relisez-le avant de le publier : l’assistant ne publie jamais.';
 export const MCP_CORRECTION_HOWTO =
-  'L’article publié n’a pas été modifié. Pour appliquer la correction, reportez ce texte dans l’article publié, puis supprimez ce brouillon. Publier ce brouillon tel quel créerait un second article.';
+  'L’article publié n’a pas été modifié. Pour appliquer la correction, reportez ce texte dans l’article publié, puis supprimez ce brouillon. Il ne peut être ni publié, ni envoyé en relecture.';
 export const MCP_CORRECTION_SOURCE_GONE = 'L’article qu’il corrigeait a été supprimé depuis.';

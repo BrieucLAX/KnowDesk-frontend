@@ -1,0 +1,26 @@
+{
+  "id": "0ddc8691-3254-428f-acec-6ac90c79dbce",
+  "org_id": "a3b5590a-8bae-47e6-9538-c4fa42798518",
+  "category_id": null,
+  "title": "Relevé de compteur",
+  "content": {
+    "html": "<p>Le client transmet son relevé.</p>"
+  },
+  "status": "published",
+  "version": 2,
+  "author_id": "341c9c64-37f2-4f54-96ce-da61ba5c4b4e",
+  "search_vec": "'compteur':3 'relev':1",
+  "updated_at": "2026-12-16T15:42:45.653Z",
+  "deleted_at": null,
+  "visibility": "internal",
+  "ai_quality": null,
+  "ai_quality_checked_at": null,
+  "ai_quality_version": null,
+  "ai_quality_dismissed": {},
+  "content_updated_at": "2026-12-16T15:42:45.650Z",
+  "publication": {
+    "id": "1648c41c-319f-41ae-913a-7c5c84d3348e",
+    "previousStatus": "in_review",
+    "undoSeconds": 30
+  }
+}

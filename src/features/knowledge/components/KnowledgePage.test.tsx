@@ -34,11 +34,10 @@ describe('KnowledgePage : tous les articles, au-delà de 200 (réponses réelles
   it('charge les deux pages et compte les 205 articles, sans bannière de limite', async () => {
     render(<MemoryRouter><KnowledgePage onOpenArticle={() => {}} /></MemoryRouter>);
 
-    // « Tous » ne compte pas les 2 archivés, qui ont leur onglet.
+    // « Tous » ne compte pas les 2 archivés, qui ont leur filtre.
     await waitFor(() => expect(tabCount('Tous')).toBe('203'));
     expect(tabCount('Publiés')).toBe('201');
     expect(tabCount('Brouillons')).toBe('2');
-    expect(tabCount('Archivés')).toBe('2');
     expect(screen.queryByText(/Affichage des 200 articles/)).toBeNull();
 
     const pages = vi.mocked(apiClient.getWithMeta).mock.calls.map(c => new URLSearchParams(c[0].split('?')[1]).get('page'));

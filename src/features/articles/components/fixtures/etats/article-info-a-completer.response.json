@@ -1,0 +1,39 @@
+{
+  "id": "0a6fa64e-07eb-43a0-a045-4b0dd29fa265",
+  "org_id": "d0b7ee71-091f-4c20-b28c-df2127452ff1",
+  "category_id": null,
+  "title": "Comment souscrire un contrat en ligne ?",
+  "content": {
+    "html": "<h2>À savoir</h2><p>Logement neuf sans numéro de compteur : à compléter</p>"
+  },
+  "status": "in_review",
+  "version": 1,
+  "author_id": "7432858a-e7db-40ab-beb2-0a4c1748c606",
+  "search_vec": "'comment':1 'contrat':4 'lign':6 'souscrir':2",
+  "updated_at": "2026-12-16T15:42:45.587Z",
+  "deleted_at": null,
+  "visibility": "public",
+  "ai_quality": null,
+  "ai_quality_checked_at": null,
+  "ai_quality_version": null,
+  "ai_quality_dismissed": {},
+  "content_updated_at": "2026-12-16T15:42:45.587Z",
+  "author_email": "user-1797435765558-8z4gi@test.local",
+  "category_name": null,
+  "tags": [],
+  "review": {
+    "inReview": true,
+    "signal": null,
+    "replaced": false,
+    "comments": 0
+  },
+  "mcpDraft": null,
+  "missing": [],
+  "toComplete": [
+    {
+      "section": "À savoir",
+      "text": "Logement neuf sans numéro de compteur"
+    }
+  ],
+  "essentiel": null
+}
