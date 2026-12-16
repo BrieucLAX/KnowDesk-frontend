@@ -42,7 +42,7 @@ describe('KnowledgePage : états et publication depuis la liste (KD-80, KD-74)',
   beforeEach(() => {
     toasts.length = 0;
     sessionStorage.clear();
-    usePublicationNotice.setState({ notice: null, undone: null, nothingLeft: false });
+    usePublicationNotice.setState({ notice: null, undone: null, nothingLeft: {} });
     as('admin');
     vi.mocked(apiClient.put).mockReset();
     vi.mocked(apiClient.get).mockImplementation(async (path: string) => (path === '/articles/review'
@@ -163,9 +163,9 @@ describe('KnowledgePage : états et publication depuis la liste (KD-80, KD-74)',
 
   it('au retour du dernier article : « Plus aucun article à publier. », une seule fois', async () => {
     rows = [row('p', 'published')];
-    usePublicationNotice.getState().setNothingLeft(true);
+    usePublicationNotice.getState().setNothingLeft('article', 'publish');
     open();
     expect(await screen.findByText('Plus aucun article à publier.')).toBeTruthy();
-    expect(usePublicationNotice.getState().nothingLeft).toBe(false);
+    expect(usePublicationNotice.getState().nothingLeft.article).toBeUndefined();
   });
 });

@@ -1,0 +1,60 @@
+{
+  "states": [
+    {
+      "id": "f059e88b-b75f-45f4-aadd-ee05315bca2a",
+      "type": "returned_to_review",
+      "at": "2026-12-16T20:25:20.054Z",
+      "by": "Sophie Martin",
+      "withoutValidation": false,
+      "reason": "modification",
+      "changed": [
+        "question",
+        "answer"
+      ]
+    },
+    {
+      "id": "84ca3493-e73c-47d5-ade2-7f211a9b661f",
+      "type": "validated",
+      "at": "2026-12-16T20:25:20.050Z",
+      "by": "Camille Roux",
+      "withoutValidation": false,
+      "reason": null,
+      "changed": []
+    },
+    {
+      "id": "b4d5ac95-5ed0-49d6-bcc6-2b2017148288",
+      "type": "returned_to_review",
+      "at": "2026-12-16T20:25:20.047Z",
+      "by": "Sophie Martin",
+      "withoutValidation": false,
+      "reason": null,
+      "changed": []
+    },
+    {
+      "id": "3c073b8f-9ef1-4f46-baa7-b0e354ae2fc7",
+      "type": "validated",
+      "at": "2026-12-16T20:25:20.043Z",
+      "by": "Camille Roux",
+      "withoutValidation": false,
+      "reason": null,
+      "changed": []
+    }
+  ],
+  "creation": {
+    "createdAt": "2026-12-16T20:25:20.040Z",
+    "actorId": null
+  },
+  "entries": [
+    {
+      "id": "3f742100-de34-4096-9755-b61d8b324d86",
+      "action": "faq.updated",
+      "createdAt": "2026-12-16T20:25:20.053Z",
+      "actor": {
+        "id": "4a3ea129-03ee-4728-b4ea-5b4cd71e0b53",
+        "email": "user-1797452719964-skbo7@test.local",
+        "firstName": "Sophie",
+        "lastName": "Martin"
+      }
+    }
+  ]
+}

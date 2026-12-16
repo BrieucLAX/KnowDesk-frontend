@@ -19,6 +19,8 @@ import { ConfirmDialog } from '../../../shared/components/ui/ConfirmDialog';
 import { archiveApi }    from '../../articles/api/archiveApi';
 import { usePublish, useSendToReview } from '../../articles/hooks/usePublish';
 import { ALREADY_PUBLISHED } from '../../articles/api/publicationApi';
+import { KIND } from '../../articles/lib/contentKinds';
+import type { ArticleStatus } from '../../articles/types';
 import { readMcpDraft } from '../../articles/lib/mcpDraft';
 import { isEmptyHtml, isMissingTitle, isUnpublished, STATE_LABEL } from '../../articles/lib/states';
 import { ArrowLeft } from 'lucide-react';
@@ -151,6 +153,14 @@ export function ArticleEditor({ articleId, onSaved, onCancel }: ArticleEditorPro
     }
   }, [toast]);
 
+  /** KD-75 : modifié, un article validé repasse « En relecture » ; le back le dit, l'éditeur suit. */
+  const patchArticle = useCallback(async (id: string, data: EditorFormState): Promise<{ status?: ArticleStatus; backInReview: boolean }> => {
+    const saved = await apiClient.patch<{ status?: ArticleStatus } | undefined>(`/articles/${id}`, patchOf(data));
+    const backInReview = data.status === 'validated' && saved?.status === 'in_review';
+    if (backInReview) setForm(f => ({ ...f, status: 'in_review' }));
+    return { status: saved?.status, backInReview };
+  }, []);
+
   // Autosave — uniquement en mode édition
   const { saveStatus, lastSavedAt, saveNow } = useAutoSave({
     data:    form,
@@ -158,7 +168,7 @@ export function ArticleEditor({ articleId, onSaved, onCancel }: ArticleEditorPro
     saveFn:  async (data) => {
       if (!currentArticleId) return;
       try {
-        await apiClient.patch(`/articles/${currentArticleId}`, patchOf(data));
+        if ((await patchArticle(currentArticleId, data)).backInReview) toast.info(KIND.article.backInReview);
       } catch (err) {
         // Publié par quelqu'un d'autre pendant qu'on écrit : rien n'est parti en ligne, et on le dit.
         if (err instanceof ApiError && err.code === ALREADY_PUBLISHED && !busyRef.current) toast.error(`${err.message} Vos modifications ne sont pas enregistrées.`);
@@ -190,24 +200,25 @@ export function ArticleEditor({ articleId, onSaved, onCancel }: ArticleEditorPro
   }, [errors]);
 
   /** Enregistre l'article et rend son identifiant ; un nouvel article est créé en brouillon (KD-80). */
-  const save = useCallback(async (): Promise<string> => {
+  const save = useCallback(async (): Promise<{ id: string; backInReview: boolean }> => {
     let id = currentArticleId;
+    let backInReview = false;
     if (id) {
-      await apiClient.patch(`/articles/${id}`, patchOf(form));
+      backInReview = (await patchArticle(id, form)).backInReview;
     } else {
       const { expectedStatus: _, ...body } = patchOf(form);
       id = (await apiClient.post<{ id: string }>('/articles', { ...body, title: form.title || 'Sans titre' })).id;
       setCurrentArticleId(id);
     }
     await syncTagsIfChanged(id, form.tags);
-    return id;
-  }, [currentArticleId, form, syncTagsIfChanged]);
+    return { id, backInReview };
+  }, [currentArticleId, form, patchArticle, syncTagsIfChanged]);
 
   const handleSaveDraft = useCallback(async () => {
     setIsSavingDraft(true);
     try {
-      const id = await save();
-      toast.success(form.status === 'in_review' || form.status === 'validated' ? 'Article enregistré.' : 'Brouillon enregistré.');
+      const { id, backInReview } = await save();
+      toast.success(backInReview ? KIND.article.backInReview : form.status === 'in_review' || form.status === 'validated' ? 'Article enregistré.' : 'Brouillon enregistré.');
       onSaved(id);
     } catch (err) {
       toast.error(err instanceof ApiError ? err.message : 'Enregistrement du brouillon impossible. Réessayez dans un instant.');
@@ -230,7 +241,7 @@ export function ArticleEditor({ articleId, onSaved, onCancel }: ArticleEditorPro
     if (Object.keys(errs).length > 0) { setErrors(errs); return; }
     setIsPublishing(true);
     try {
-      const id = await save();
+      const { id } = await save();
       await publish({ id, title: form.title, status: form.status }, { summary: 'Publication' });
     } catch (err) {
       toast.error(err instanceof ApiError ? err.message : 'Publication impossible. Réessayez dans un instant.');
@@ -244,7 +255,7 @@ export function ArticleEditor({ articleId, onSaved, onCancel }: ArticleEditorPro
     if (Object.keys(errs).length > 0) { setErrors(errs); return; }
     setIsSending(true);
     try {
-      const id = await save();
+      const { id } = await save();
       if (await send(id)) onSaved(id);
     } catch (err) {
       toast.error(err instanceof ApiError ? err.message : 'Envoi en relecture impossible. Réessayez dans un instant.');

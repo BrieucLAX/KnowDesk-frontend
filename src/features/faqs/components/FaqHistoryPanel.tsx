@@ -5,7 +5,8 @@ import { ApiError }      from '../../../shared/lib/apiClient';
 import { useToast }      from '../../../shared/lib/useToast';
 import { formatRelative } from '../../../shared/lib/formatDate';
 import type { FaqHistory, FaqHistoryActor, FaqStateEntry } from '../types';
-import { Check, Pencil, Plus, Send, Trash2, Undo2 } from 'lucide-react';
+import { changedLabel } from '../../articles/lib/states';
+import { BadgeCheck, Check, Pencil, Plus, Send, Trash2, Undo2 } from 'lucide-react';
 
 interface FaqHistoryPanelProps {
   faqId: string;
@@ -35,6 +36,14 @@ export function stateLine(e: FaqStateEntry): { icon: React.ReactNode; text: stri
   switch (e.type) {
     case 'created':        return { icon: <Plus size={16} />,   text: 'a créé la FAQ' };
     case 'sent_to_review': return { icon: <Send size={16} />,   text: 'a envoyé la FAQ en relecture' };
+    case 'validated':      return { icon: <BadgeCheck size={16} />, text: 'a validé la FAQ' };
+    case 'returned_to_review': {
+      const what = changedLabel(e.changed);
+      return {
+        icon: <Undo2 size={16} />,
+        text: e.reason === 'modification' ? `a remis la FAQ en relecture en la modifiant après sa validation${what ? ` (${what})` : ''}` : 'a remis la FAQ en relecture',
+      };
+    }
     case 'published':      return { icon: <Check size={16} />,  text: e.withoutValidation ? 'a publié la FAQ sans validation' : 'a publié la FAQ' };
     case 'unpublished':    return { icon: <Undo2 size={16} />,  text: e.reason === 'annulation' ? 'a annulé la publication' : 'a repassé la FAQ en brouillon' };
     case 'deleted':        return { icon: <Trash2 size={16} />, text: 'a supprimé la FAQ' };

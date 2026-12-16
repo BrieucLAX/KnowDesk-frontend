@@ -2,7 +2,7 @@ import React from 'react';
 import { MessageSquare } from 'lucide-react';
 import { Badge, type BadgeTone } from '../../../shared/components/ui/StatusBadge';
 import type { ArticleReview, ArticleStatus } from '../types';
-import { missingSentence, STATE_LABEL, toCompleteLabel, type MissingPart } from '../lib/states';
+import { missingSentence, STATE_LABEL, stateMarkLabel, toCompleteLabel, type MissingPart, type StateMark } from '../lib/states';
 import './review.css';
 
 export const NOT_REVIEWED_SENTENCE = 'Signalé aux relecteurs : pas encore relu par le chargé qualité.';
@@ -18,6 +18,11 @@ const TONE: Readonly<Record<ArticleStatus, BadgeTone>> = {
 /** L'état d'un article (KD-80) : un seul, toujours écrit. */
 export function ArticleStatusBadge({ status }: { status: ArticleStatus }) {
   return <Badge tone={TONE[status]}>{STATE_LABEL[status]}</Badge>;
+}
+
+/** « Camille R., le 15 déc. » : qui a validé ou publié ; rien si on ne le sait pas. */
+export function StateMarkText({ mark }: { mark: StateMark | null | undefined }) {
+  return mark ? <span className="state-mark">{stateMarkLabel(mark)}</span> : null;
 }
 
 interface MarksProps {

@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import type { ArticleStatus } from '../types';
-import type { ContentKind } from './contentKinds';
+import type { ContentKind, Goal } from './contentKinds';
 
 /**
  * « Article publié · Annuler » pendant 10 secondes (KD-74), y compris sur l'article suivant et de
@@ -16,23 +16,20 @@ interface NoticeState {
   notice: PublicationNotice | null;
   /** La dernière annulation : l'écran qui montre cet article, ou la liste, se relit. */
   undone: { articleId: string; status: ArticleStatus; at: number } | null;
-  /** « Plus aucun article à publier. », dit par la liste au retour du dernier article. */
-  nothingLeft: boolean;
-  /** « Plus aucune FAQ à publier. » : les FAQ et les articles ne se suivent jamais. */
-  nothingLeftFaq: boolean;
+  /** « Plus aucun article à publier. » (ou « en relecture »), dit par la liste au retour du dernier ; les FAQ et les articles ne se suivent jamais. */
+  nothingLeft: Partial<Record<ContentKind, Goal>>;
   show:  (n: PublicationNotice) => void;
   hold:  () => void;
   clear: () => void;
   setUndone: (articleId: string, status: ArticleStatus) => void;
-  setNothingLeft: (v: boolean) => void;
-  setNothingLeftFaq: (v: boolean) => void;
+  setNothingLeft: (kind: ContentKind, goal: Goal | undefined) => void;
 }
 
 let timer: ReturnType<typeof setTimeout> | null = null;
 const stop = () => { if (timer) clearTimeout(timer); timer = null; };
 
 export const usePublicationNotice = create<NoticeState>(set => ({
-  notice: null, undone: null, nothingLeft: false, nothingLeftFaq: false,
+  notice: null, undone: null, nothingLeft: {},
   show: notice => {
     stop();
     set({ notice });
@@ -42,6 +39,5 @@ export const usePublicationNotice = create<NoticeState>(set => ({
   hold: stop,
   clear: () => { stop(); set({ notice: null }); },
   setUndone: (articleId, status) => set({ undone: { articleId, status, at: Date.now() } }),
-  setNothingLeft: nothingLeft => set({ nothingLeft }),
-  setNothingLeftFaq: nothingLeftFaq => set({ nothingLeftFaq }),
+  setNothingLeft: (kind, goal) => set(st => ({ nothingLeft: { ...st.nothingLeft, [kind]: goal } })),
 }));

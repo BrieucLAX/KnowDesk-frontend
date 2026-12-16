@@ -1,13 +1,21 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Check } from 'lucide-react';
 import { useToast } from '../../../shared/lib/useToast';
 import { getErrorMessage } from '../../../shared/lib/apiErrors';
 import { publicationApiOf } from '../api/publicationApi';
-import { KIND } from '../lib/contentKinds';
+import { Alert } from '../../../shared/components/ui/Alert';
+import { KIND, type ContentKind } from '../lib/contentKinds';
 import { usePublicationNotice } from '../lib/publicationNotice';
 import { setSequenceStatus } from '../lib/sequence';
 import { STATE_LABEL } from '../lib/states';
 import './publication.css';
+
+/** « Plus aucun article à publier. » ou « … en relecture. » : dit une fois par la liste, au retour du dernier. */
+export function NothingLeft({ kind }: { kind: ContentKind }) {
+  const [goal] = useState(() => usePublicationNotice.getState().nothingLeft[kind]);
+  useEffect(() => { usePublicationNotice.getState().setNothingLeft(kind, undefined); }, [kind]);
+  return goal ? <Alert tone="success" className="review-banner__done">{KIND[kind].nothingLeft[goal]}</Alert> : null;
+}
 
 /** « Article publié · Annuler » (KD-74, maquette 12b), sur la liste, l'article publié et le suivant ; « FAQ publiée » de même. */
 export function PublicationNotice({ currentArticleId }: { currentArticleId?: string }) {

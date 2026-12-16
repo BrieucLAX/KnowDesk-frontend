@@ -1,0 +1,45 @@
+[
+  {
+    "id": "01f09261-ada7-4293-afe8-3776a35b8c03",
+    "type": "returned_to_review",
+    "at": "2026-12-16T20:25:18.823Z",
+    "by": "Sophie Martin",
+    "withoutValidation": false,
+    "republished": false,
+    "reason": "modification",
+    "changed": [
+      "title",
+      "content"
+    ]
+  },
+  {
+    "id": "9c7db4e0-937a-4e70-92b9-1f364864cbed",
+    "type": "validated",
+    "at": "2026-12-16T20:25:18.821Z",
+    "by": "Camille Roux",
+    "withoutValidation": false,
+    "republished": false,
+    "reason": null,
+    "changed": []
+  },
+  {
+    "id": "aec806b9-4ae7-4bb3-ad93-eee171cdebf3",
+    "type": "returned_to_review",
+    "at": "2026-12-16T20:25:18.818Z",
+    "by": "Sophie Martin",
+    "withoutValidation": false,
+    "republished": false,
+    "reason": null,
+    "changed": []
+  },
+  {
+    "id": "be75b59c-78cb-40f5-9869-801d84ed713a",
+    "type": "validated",
+    "at": "2026-12-16T20:25:18.815Z",
+    "by": "Camille Roux",
+    "withoutValidation": false,
+    "republished": false,
+    "reason": null,
+    "changed": []
+  }
+]

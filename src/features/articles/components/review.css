@@ -3,6 +3,10 @@
 .review-badges { display: inline-flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
 .review-badges__comments { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--ink-muted); }
 
+/* « Camille R., le 15 déc. », sous l'état (KD-75). */
+.state-mark { font-size: 13px; line-height: 18px; color: var(--ink-muted); }
+.knowledge-list__status-cell .state-mark, .faqs-cell-status .state-mark { flex-basis: 100%; }
+
 .review-state {
   display: flex; flex-direction: column; gap: var(--space-2);
   padding: 12px var(--space-4); border-radius: var(--radius-md);
@@ -11,14 +15,17 @@
 .review-state__text { margin: 0; font-size: 14px; color: var(--ink); }
 
 .review-banner {
-  display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap;
-  padding: var(--space-4) 20px; margin-bottom: var(--space-4);
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 20px 24px; margin-bottom: var(--space-4);
   background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-lg);
 }
-.review-banner__text { display: flex; flex-direction: column; gap: 2px; }
-.review-banner__title { margin: 0; font-size: 16px; font-weight: 600; color: var(--ink); }
-.review-banner__counts { margin: 0; font-size: 13px; color: var(--ink-muted); }
-.review-banner__actions { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.review-banner__row { display: flex; flex-direction: column; gap: var(--space-2); }
+.review-banner__line { margin: 0; font-size: 15px; line-height: 24px; color: var(--ink-muted); }
+.review-banner__line strong { font-weight: 600; color: var(--ink); }
+.review-banner__bar { height: 8px; border-radius: var(--radius-sm); background: var(--line); overflow: hidden; }
+.review-banner__bar span { display: block; height: 100%; background: var(--success); }
+.review-banner__watch { margin: 0; font-size: 13px; color: var(--ink-muted); }
+.review-banner__actions { display: flex; gap: 12px; flex-wrap: wrap; }
 .review-banner__done { margin: 0 0 var(--space-4); }
 
 .article-comments { display: flex; flex-direction: column; gap: 12px; margin-top: var(--space-8); }

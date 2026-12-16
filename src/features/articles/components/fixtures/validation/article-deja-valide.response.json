@@ -1,0 +1,7 @@
+{
+  "data": null,
+  "error": {
+    "code": "ARTICLE_ALREADY_VALIDATED",
+    "message": "Cet article vient d'être validé par Sophie M."
+  }
+}

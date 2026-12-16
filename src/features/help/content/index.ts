@@ -385,7 +385,7 @@ Un article est toujours dans un seul de ces états :
 
 - **Brouillon** : en cours d'écriture. C'est l'état d'un article que vous venez de créer.
 - **En relecture** : prêt à être relu par votre équipe. Les articles préparés pendant l'onboarding arrivent dans cet état.
-- **Validé** : relu, pas encore publié.
+- **Validé** : relu et approuvé par une personne de votre équipe, pas encore publié.
 - **Publié** : visible par vos conseillers et présent dans la recherche.
 
 Tant qu'un article n'est pas publié, seuls les administrateurs, les managers et les relecteurs le voient. Les conseillers ne voient que les articles publiés.
@@ -398,18 +398,35 @@ Dans **Articles**, chaque onglet affiche son nombre d'articles. Si vous choisiss
 **Envoyer un brouillon en relecture** (administrateurs, managers et relecteurs)
 Cliquez sur **Envoyer en relecture**, sur la page de l'article, dans le menu **···** de la liste ou dans l'éditeur. L'article doit avoir un titre et un contenu.
 
+**Valider** (administrateurs, managers et relecteurs)
+1. Ouvrez un article **En relecture** et relisez-le.
+2. Cliquez sur **Valider et passer au suivant** pour enchaîner les relectures, ou sur **Valider** pour rester sur la page. Les administrateurs et les managers n'ont que **Valider** : pour enchaîner, ils utilisent **Publier et passer au suivant**.
+
+L'article passe **Validé**. Il n'est pas encore en ligne : un administrateur ou un manager le publie. Une seule validation suffit, et vous pouvez valider un article que vous avez écrit. Sous l'état, la liste indique qui a validé ou publié, et quand.
+
+**Remettre en relecture**
+Sur un article validé, cliquez sur **Remettre en relecture**. C'est possible pour la personne qui l'a validé, les administrateurs et les managers. Si quelqu'un change le titre, le texte ou la visibilité d'un article validé, il repasse tout seul **En relecture**. Changer sa catégorie ou ses tags ne change pas son état.
+
 **Publier** (administrateurs et managers)
-1. Ouvrez l'article et relisez-le.
+1. Ouvrez l'article et relisez-le. Il n'a pas besoin d'être validé : publier vaut validation.
 2. Cliquez sur **Publier et passer au suivant** pour enchaîner les relectures, ou sur **Publier** pour rester sur la page.
 
 Vous pouvez aussi publier depuis le menu **···** de la liste ou depuis l'éditeur. Passer par l'éditeur n'est pas nécessaire si le texte vous convient.
 
 **Annuler une publication**
-Après une publication, **Annuler** s'affiche pendant 10 secondes. L'article reprend son état d'avant et disparaît de la recherche. Si quelqu'un l'a modifié entre-temps, l'annulation est refusée.
+Après une publication, **Annuler** s'affiche pendant 10 secondes. L'article reprend son état d'avant, avec sa validation s'il était validé, et disparaît de la recherche. Si quelqu'un l'a modifié entre-temps, l'annulation est refusée.
 
 **Vide ou à compléter**
-- **Vide** : l'article n'a pas de titre ou pas de contenu. Il ne peut pas être publié.
-- **Info à compléter** : le texte contient la mention *à compléter*. KnowDesk vous montre le passage avant de publier ; vous pouvez revenir à l'article ou publier quand même.
+- **Vide** : l'article n'a pas de titre ou pas de contenu. Il ne peut être ni validé, ni publié.
+- **Info à compléter** : le texte contient la mention *à compléter*. KnowDesk vous montre le passage avant de valider ou de publier ; vous pouvez revenir à l'article ou continuer quand même.
+
+**Modifier un article publié** (administrateurs et managers)
+L'article reste en ligne. Vos modifications sont visibles par vos conseillers dès qu'elles sont enregistrées, y compris avec **Enregistrer le brouillon**. **Publier les modifications** garde en plus une version dans l'historique.
+
+**Suivre l'avancement** (administrateurs, managers et relecteurs)
+Tant qu'il reste des contenus de votre base initiale à publier, un bandeau s'affiche en haut de la page **Articles**[[if faqs]] et de la page **FAQ**[[/if]]. Il dit combien de contenus restent à publier, combien sont validés et combien sont en relecture, et signale ceux qui sont vides ou à compléter.
+- **Voir les articles en relecture** ouvre l'onglet **En relecture**.
+- **Ouvrir la base** (administrateurs et managers) publie en une fois les contenus de votre base initiale, validés ou non, sauf ceux qui sont vides. Les contenus ajoutés ensuite ne sont pas concernés.
 
 **Archiver un article** (administrateurs et managers)
 Dans le menu **···** de la ligne, ou dans l'éditeur, cliquez sur **Archiver**. L'article est retiré des articles publiés[[if chatbot]], de la recherche et du chatbot[[else]] et de la recherche[[/if]]. Pour le retrouver, cliquez sur le filtre **Archivés** de la liste, puis sur **Désarchiver** : il devra être publié de nouveau.
@@ -417,16 +434,14 @@ Dans le menu **···** de la ligne, ou dans l'éditeur, cliquez sur **Archiver*
 **Relire et publier une FAQ**
 Dans **FAQ**, vous retrouvez les onglets **Tous**, **Brouillons**, **En relecture**, **Validés** et **Publiés**, avec leur nombre.
 1. Cliquez sur une FAQ : elle s'ouvre dans l'éditeur, où vous la relisez.
-2. Cliquez sur **Publier et passer au suivant** pour enchaîner les FAQ, ou sur **Publier** pour revenir à la liste. Le passage au suivant reste dans les FAQ : il n'ouvre jamais un article.
+2. Cliquez sur **Valider et passer au suivant** ou **Publier et passer au suivant**, selon votre rôle, pour enchaîner les FAQ. **Valider** vous laisse sur la FAQ, **Publier** vous ramène à la liste. Ce que vous venez de saisir est enregistré avant. Le passage au suivant reste dans les FAQ : il n'ouvre jamais un article.
 
 Vous pouvez aussi publier une FAQ, ou l'envoyer en relecture, depuis le menu **···** de la liste. **Annuler** s'affiche de la même façon pendant 10 secondes.
-- **Vide** : la FAQ n'a pas de question ou pas de réponse. Elle ne peut pas être publiée.
-- **Retirer une FAQ publiée** : ouvrez-la, puis cliquez sur **Enregistrer le brouillon**. Une FAQ ne s'archive pas.
-
-**Ouvrir la base** (administrateurs)
-Tant qu'il reste des articles ou des FAQ de votre base initiale à publier, un bandeau l'indique en haut de la page **Articles**, avec les deux nombres. **Ouvrir la base** les publie tous, sauf ceux qui sont vides. Les contenus que vous avez envoyés en relecture vous-même ne sont pas concernés.
+- **Vide** : la FAQ n'a pas de question ou pas de réponse. Elle ne peut être ni validée, ni publiée.
+- **Modifier une FAQ publiée** : elle reste en ligne, et vos modifications sont visibles dès l'enregistrement, comme pour un article.
+- **Retirer une FAQ publiée** : supprimez-la. Une FAQ ne s'archive pas.
 [[/if]]
-> 💡 **Astuce** : L'**Historique**, en bas de la page d'un article[[if faqs]] ou dans l'éditeur d'une FAQ[[/if]], dit qui l'a envoyé en relecture ou publié, et quand.
+> 💡 **Astuce** : L'**Historique**, en bas de la page d'un article[[if faqs]] ou dans l'éditeur d'une FAQ[[/if]], dit qui l'a envoyé en relecture, validé, remis en relecture ou publié, et quand.
         `.trim(),
       },
       {
@@ -552,7 +567,7 @@ Si vous pouvez répondre en moins de 3 phrases, c'est une FAQ. S'il vous faut pl
 
 **Brouillon ou publiée :**
 
-Une FAQ en *brouillon*, *en relecture* ou *validée* est invisible pour les conseillers. Elle n'apparaît dans la barre de recherche qu'une fois **publiée**. Vous pouvez la dépublier à tout moment.[[if knowledge]] Pour en savoir plus, consultez l'article **Relire et publier un article** de la rubrique **Articles**.[[/if]]
+Une FAQ en *brouillon*, *en relecture* ou *validée* est invisible pour les conseillers. Elle n'apparaît dans la barre de recherche qu'une fois **publiée**. Pour retirer une FAQ publiée, supprimez-la.[[if knowledge]] Pour en savoir plus, consultez l'article **Relire et publier un article** de la rubrique **Articles**.[[/if]]
 
 > 💡 **Astuce** : Avant de publier, demandez-vous : *« Est-ce que je collerais cette réponse telle quelle dans une conversation client ? »*. Si ce n'est pas le cas, retravaillez-la.
         `.trim(),
@@ -649,7 +664,7 @@ Chaque FAQ affiche son score (en % et en nombre de votes) dans la liste et dans 
 
 ### [[if search_insights]]3[[else]]2[[/if]]. Historique
 
-Dans l'éditeur, ouvrez le panneau **Historique** pour voir qui a modifié, envoyé en relecture ou publié la FAQ, et quand. Utile pour comprendre l'évolution d'une réponse contestée ou retrouver la dernière personne à l'avoir modifiée.
+Dans l'éditeur, ouvrez le panneau **Historique** pour voir qui a modifié, envoyé en relecture, validé ou publié la FAQ, et quand. Utile pour comprendre l'évolution d'une réponse contestée ou retrouver la dernière personne à l'avoir modifiée.
 
 > 💡 **Astuce** : Prévoyez chaque mois quelques minutes pour passer en revue :
 [[if search_insights]]> 1. Les suggestions « FAQ à créer » de la page Recherches

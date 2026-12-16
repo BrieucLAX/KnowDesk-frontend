@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { publicationApi, type TimelineEntry } from '../api/publicationApi';
+import { changedLabel } from '../lib/states';
 import './publication.css';
 
 const WHEN = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
@@ -9,6 +10,11 @@ export function timelineText(e: TimelineEntry): string {
   switch (e.type) {
     case 'created':        return `Créé par ${e.by}`;
     case 'sent_to_review': return `Envoyé en relecture par ${e.by}`;
+    case 'validated':      return `Validé par ${e.by}`;
+    case 'returned_to_review': {
+      const what = changedLabel(e.changed);
+      return `Remis en relecture par ${e.by}${e.reason === 'modification' ? ` : modifié après la validation${what ? ` (${what})` : ''}` : e.reason === 'publication_relecture' ? ' : nouvelle publication pour relecture' : ''}`;
+    }
     case 'published':      return e.republished ? `Modifications publiées par ${e.by}` : `${e.withoutValidation ? 'Publié sans validation' : 'Publié'} par ${e.by}`;
     case 'unpublished':    return e.reason === 'annulation' ? `Publication annulée par ${e.by}`
       : e.reason === 'publication_relecture' ? `Repassé en relecture par ${e.by}` : `Retiré de la publication par ${e.by}`;

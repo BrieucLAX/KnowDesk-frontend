@@ -53,7 +53,7 @@ beforeEach(() => {
   toasts.length = 0;
   sessionStorage.clear();
   window.scrollTo = vi.fn() as never;
-  usePublicationNotice.setState({ notice: null, undone: null, nothingLeft: false, nothingLeftFaq: false });
+  usePublicationNotice.setState({ notice: null, undone: null, nothingLeft: {} });
   as('admin');
   back = [];
   for (const fn of [apiClient.put, apiClient.post, apiClient.patch, apiClient.getWithMeta, apiClient.get]) vi.mocked(fn).mockReset();
@@ -190,10 +190,10 @@ describe('FaqsPage : états et publication depuis la liste (KD-73, lot 2)', () =
   });
 
   it('au retour de la dernière : « Plus aucune FAQ à publier. », une seule fois', async () => {
-    usePublicationNotice.getState().setNothingLeftFaq(true);
+    usePublicationNotice.getState().setNothingLeft('faq', 'publish');
     open();
     expect(await screen.findByText('Plus aucune FAQ à publier.')).toBeTruthy();
-    expect(usePublicationNotice.getState().nothingLeftFaq).toBe(false);
+    expect(usePublicationNotice.getState().nothingLeft.faq).toBeUndefined();
   });
 });
 
@@ -242,7 +242,7 @@ describe('FaqEditor : relire, publier, passer au suivant (KD-73, lot 2)', () => 
     fireEvent.click(button('Publier et passer au suivant')!);
     await waitFor(() => expect(onSaved).toHaveBeenCalledWith('a'));
     expect(onOpenFaq).not.toHaveBeenCalled();
-    expect(usePublicationNotice.getState()).toMatchObject({ nothingLeftFaq: true, nothingLeft: false });
+    expect(usePublicationNotice.getState().nothingLeft).toEqual({ faq: 'publish' });
   });
 
   it('un texte modifié est enregistré puis publié ; publiée entre-temps par quelqu\'un d\'autre, rien ne part', async () => {
@@ -284,11 +284,11 @@ describe('FaqEditor : relire, publier, passer au suivant (KD-73, lot 2)', () => 
     const buttons = async (faq: Row) => {
       document.body.innerHTML = ''; sessionStorage.clear();
       back = [faq]; edit(faq.id); await question();
-      return ['Enregistrer', 'Enregistrer le brouillon', 'Envoyer en relecture', 'Publier', 'Publier et passer au suivant', 'Publier les modifications'].filter(n => button(n));
+      return ['Enregistrer', 'Enregistrer le brouillon', 'Envoyer en relecture', 'Remettre en relecture', 'Valider', 'Valider et passer au suivant', 'Publier', 'Publier et passer au suivant', 'Publier les modifications'].filter(n => button(n));
     };
     expect(await buttons(row('d', 'draft'))).toEqual(['Enregistrer le brouillon', 'Envoyer en relecture', 'Publier']);
-    expect(await buttons(row('r', 'in_review'))).toEqual(['Enregistrer', 'Publier', 'Publier et passer au suivant']);
-    expect(await buttons(row('v', 'validated'))).toEqual(['Enregistrer', 'Publier', 'Publier et passer au suivant']);
+    expect(await buttons(row('r', 'in_review'))).toEqual(['Enregistrer', 'Valider', 'Publier', 'Publier et passer au suivant']);
+    expect(await buttons(row('v', 'validated'))).toEqual(['Enregistrer', 'Remettre en relecture', 'Publier', 'Publier et passer au suivant']);
     expect(await buttons(row('p', 'published'))).toEqual(['Enregistrer le brouillon', 'Publier les modifications']);
     await buttons(row('e', 'in_review', { answer: '', missing: ['answer'] }));
     expect(button('Publier')).toBeDisabled();
@@ -296,7 +296,7 @@ describe('FaqEditor : relire, publier, passer au suivant (KD-73, lot 2)', () => 
     expect(screen.getByText('Vide', { selector: '.badge' })).toBeTruthy();
   });
 
-  it('enregistrer : une FAQ en relecture garde son état, une FAQ publiée repasse en brouillon comme avant', async () => {
+  it('enregistrer : une FAQ en relecture garde son état ; une FAQ publiée reste en ligne, même libellé que pour un article (KD-75)', async () => {
     vi.mocked(apiClient.patch).mockImplementation(async () => back[0] as never);
     back = [row('r', 'in_review')];
     edit('r');
@@ -306,9 +306,10 @@ describe('FaqEditor : relire, publier, passer au suivant (KD-73, lot 2)', () => 
     document.body.innerHTML = '';
     back = [row('p', 'published')];
     edit('p');
-    await question();
+    fireEvent.change(await question(), { target: { value: 'Corrigée ?' } });
     fireEvent.click(button('Enregistrer le brouillon')!);
-    await waitFor(() => expect(apiClient.patch).toHaveBeenLastCalledWith('/faqs/p', { status: 'draft', expectedStatus: 'published' }));
+    await waitFor(() => expect(apiClient.patch).toHaveBeenLastCalledWith('/faqs/p', { question: 'Corrigée ?', answer: 'Réponse.', expectedStatus: 'published' }));
+    await waitFor(() => expect(toasts).toContain('FAQ enregistrée. Elle reste publiée, avec vos modifications.'));
   });
 
   it('relecteur : question et réponse seulement, envoie en relecture, ne publie pas ; une FAQ publiée est en lecture seule', async () => {

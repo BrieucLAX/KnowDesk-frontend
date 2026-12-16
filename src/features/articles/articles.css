@@ -159,7 +159,6 @@
   color: var(--neutral-900); line-height: 1.25;
 }
 .article-page__meta { font-size: 13px; color: var(--ink-muted); }
-.article-page__stale-warning { margin-top: var(--space-4); }
 
 /* Article body — styles for rich text content */
 .article-content {

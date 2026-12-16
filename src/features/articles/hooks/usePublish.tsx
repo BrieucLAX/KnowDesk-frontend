@@ -62,7 +62,7 @@ export function usePublish({ kind = 'article', onPublished, onStale }: UsePublis
     <PublishAlert
       kind={kind} passages={alert.passages} isPublic={alert.isPublic} loading={publishing !== null}
       onBack={() => setAlert(null)}
-      onPublish={() => { void publish(alert.target, { next: alert.next, accept: true, summary: alert.summary }); }}
+      onConfirm={() => { void publish(alert.target, { next: alert.next, accept: true, summary: alert.summary }); }}
     />
   );
   return { publish, publishing, alertDialog };

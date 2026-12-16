@@ -1,6 +1,6 @@
 import type { Essentiel } from '../lib/essentiel';
 import type { McpDraftTrace } from '../lib/mcpDraft';
-import type { MissingPart, ToCompletePassage } from '../lib/states';
+import type { MissingPart, StateMark, ToCompletePassage } from '../lib/states';
 
 /** Un article non archivé a un seul état (KD-80, `lib/states.ts`). */
 export type ArticleStatus  = 'draft' | 'in_review' | 'validated' | 'published' | 'archived';
@@ -44,6 +44,8 @@ export interface Article {
   /** 'internal' : réservé à l'équipe (carte « Interne · réservé aux agents ») ; absent d'une réponse ancienne. */
   visibility?: 'internal' | 'public';
   review?:     ArticleReview | null;
+  /** Qui a validé ou publié, et quand (KD-75) ; null : inconnu, ou conseiller. */
+  stateMark?:  StateMark | null;
   /** Ce qui manque à un article pas encore publié (KD-74) : vide, ou passages « à compléter ». */
   missing:     MissingPart[];
   toComplete:  ToCompletePassage[];
@@ -75,6 +77,7 @@ export interface ArticleListItem {
   /** 'internal' (défaut) ou 'public' — gouvernance visibilité chatbot. */
   visibility:   'internal' | 'public';
   review?:      ArticleReview | null;
+  stateMark?:   StateMark | null;
   /** « Vide » et « N infos à compléter » (KD-74), avant la publication seulement. */
   missing:         MissingPart[];
   toCompleteCount: number;
