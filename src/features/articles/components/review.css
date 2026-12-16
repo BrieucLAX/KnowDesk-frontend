@@ -5,6 +5,7 @@
 
 /* « Camille R., le 15 déc. », sous l'état (KD-75). */
 .state-mark { font-size: 13px; line-height: 18px; color: var(--ink-muted); }
+.knowledge-list__status-cell .state-mark, .faqs-cell-status .state-mark { flex-basis: 100%; }
 
 .review-state {
   display: flex; flex-direction: column; gap: var(--space-2);
