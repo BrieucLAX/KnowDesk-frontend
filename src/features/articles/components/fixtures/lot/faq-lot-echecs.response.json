@@ -1,0 +1,52 @@
+{
+  "ids": {
+    "ok": "fe4324cf-92fb-465a-8d43-6c0a7265b5dc",
+    "modified": "eeee4869-39ab-4e88-8063-440ce1ff4dc0",
+    "renamed": "2a906b05-a870-46a6-a108-16e65879ceb0",
+    "returned": "42e08407-2560-437c-af1e-10d2f89b6cba",
+    "published": "95240bf1-49d1-4136-be1f-91138d39c639",
+    "draft": "72f113a9-13f0-4ad7-835d-33fecc6423ea",
+    "deleted": "4efba248-3acf-4399-86ee-2893f561201d",
+    "tagged": "cbfea216-9da3-49ec-843e-bb4b1ec6f549"
+  },
+  "published": [
+    "fe4324cf-92fb-465a-8d43-6c0a7265b5dc"
+  ],
+  "failed": [
+    {
+      "id": "cbfea216-9da3-49ec-843e-bb4b1ec6f549",
+      "code": "FAQ_STATE_CHANGED",
+      "message": "Cette FAQ vient d'être modifiée."
+    },
+    {
+      "id": "4efba248-3acf-4399-86ee-2893f561201d",
+      "code": "NOT_FOUND",
+      "message": "FAQ introuvable."
+    },
+    {
+      "id": "72f113a9-13f0-4ad7-835d-33fecc6423ea",
+      "code": "FAQ_STATE_CHANGED",
+      "message": "Cette FAQ vient de repasser en brouillon."
+    },
+    {
+      "id": "95240bf1-49d1-4136-be1f-91138d39c639",
+      "code": "FAQ_ALREADY_PUBLISHED",
+      "message": "Cette FAQ vient d'être publiée par Julien P."
+    },
+    {
+      "id": "42e08407-2560-437c-af1e-10d2f89b6cba",
+      "code": "FAQ_STATE_CHANGED",
+      "message": "Cette FAQ vient d'être remise en relecture."
+    },
+    {
+      "id": "2a906b05-a870-46a6-a108-16e65879ceb0",
+      "code": "FAQ_STATE_CHANGED",
+      "message": "Cette FAQ vient d'être modifiée."
+    },
+    {
+      "id": "eeee4869-39ab-4e88-8063-440ce1ff4dc0",
+      "code": "FAQ_STATE_CHANGED",
+      "message": "Cette FAQ vient d'être modifiée."
+    }
+  ]
+}

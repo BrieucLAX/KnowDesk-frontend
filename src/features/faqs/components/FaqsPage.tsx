@@ -5,6 +5,7 @@ import '../faqs.css';
 import { Button }         from '../../../shared/components/ui/Button';
 import { EmptyState }     from '../../../shared/components/ui/EmptyState';
 import { ConfirmDialog }  from '../../../shared/components/ui/ConfirmDialog';
+import { Pager }          from '../../../shared/components/ui/Pager';
 import { BulkActionBar }  from '../../../shared/components/ui/BulkActionBar';
 import { ActionMenu }     from '../../../shared/components/ui/ActionMenu';
 import { FilterTabs }     from '../../../shared/components/ui/FilterTabs';
@@ -15,6 +16,7 @@ import { PageHeader }     from '../../../shared/components/layout/PageHeader';
 import { PageToolbar, PageToolbarSearch } from '../../../shared/components/layout/PageToolbar';
 import { formatRelative } from '../../../shared/lib/formatDate';
 import { apiClient, ApiError } from '../../../shared/lib/apiClient';
+import { usePagedSelection } from '../../../shared/lib/usePagedSelection';
 import { useToast }       from '../../../shared/lib/useToast';
 import { useAuthStore, selectUserRole } from '../../../store/authStore';
 import { hasModule }      from '../../../shared/lib/modules';
@@ -25,6 +27,8 @@ import { ReviewBanner } from '../../knowledge/components/ReviewBanner';
 import { ArticleMarks, ArticleStatusBadge, StateMarkText } from '../../articles/components/ReviewMarks';
 import { NothingLeft, PublicationNotice } from '../../articles/components/PublicationNotice';
 import { usePublish, useSendToReview } from '../../articles/hooks/usePublish';
+import { PublishSelectionDialog } from '../../articles/components/BulkPublishDialogs';
+import { selectedLabel, selectFilterLabel } from '../../articles/lib/bulkPublish';
 import { usePublicationNotice } from '../../articles/lib/publicationNotice';
 import { saveSequence } from '../../articles/lib/sequence';
 import { ARTICLE_TABS, canReviewArticles, matchesFilter, mayPublish, maySendToReview, tabCounts } from '../../articles/lib/states';
@@ -84,7 +88,7 @@ export function FaqsPage({ onNewFaq, onEditFaq }: FaqsPageProps) {
   const [categories, setCategories] = useState<Category[]>([]);
 
   // Bulk selection (admin/manager only)
-  const [selectedIds,     setSelectedIds]     = useState<Set<string>>(new Set());
+  const [publishingIds,   setPublishingIds]   = useState<string[] | null>(null);
   const [bulkConfirmOpen, setBulkConfirmOpen] = useState(false);
   const [bulkDeleting,    setBulkDeleting]    = useState(false);
 
@@ -128,6 +132,12 @@ export function FaqsPage({ onNewFaq, onEditFaq }: FaqsPageProps) {
   // Filtre statut côté frontend (pour préserver les compteurs cohérents)
   const items = useMemo(() => rawItems.filter(f => matchesFilter(f, tab)), [rawItems, tab]);
   const counts = useMemo(() => tabCounts(scope), [scope]);
+
+  // Pages et sélection (KD-77) : vidée quand l'onglet ou un filtre change, pas au tri. La FAQ d'un
+  // lien `?focus=` est montrée sur sa page.
+  const [startId] = useState(focusId);
+  const paged = usePagedSelection({ items, scopeKey: JSON.stringify([tab, categoryId, search.trim(), activeTags]), startId });
+  const { selectedIds } = paged;
 
   // ── Publier sans modifier : les gestes des articles (KD-73, lot 2) ──
   // La suite de « Publier et passer au suivant » : l'ordre et les filtres de la liste.
@@ -208,7 +218,7 @@ export function FaqsPage({ onNewFaq, onEditFaq }: FaqsPageProps) {
     try {
       await bulkRemove([...selectedIds]);
       setBannerVersion(v => v + 1);
-      setSelectedIds(new Set());
+      paged.clear();
       setBulkConfirmOpen(false);
     } finally {
       setBulkDeleting(false);
@@ -233,11 +243,18 @@ export function FaqsPage({ onNewFaq, onEditFaq }: FaqsPageProps) {
       )}
       <BulkActionBar
         count={selectedIds.size}
-        label={n => `${n} FAQ sélectionnée${n > 1 ? 's' : ''}`}
+        label={n => selectedLabel('faq', n)}
         onDelete={() => setBulkConfirmOpen(true)}
-        onClear={() => setSelectedIds(new Set())}
+        onPublish={() => setPublishingIds([...selectedIds])}
+        onClear={paged.clear}
         loading={bulkDeleting}
       />
+      {publishingIds && (
+        <PublishSelectionDialog
+          kind="faq" ids={publishingIds} onClose={() => setPublishingIds(null)}
+          onDone={() => { paged.clear(); refresh(); }}
+        />
+      )}
       {bulkConfirmOpen && (
         <ConfirmDialog
           title={`Supprimer ${selectedIds.size} FAQ ?`}
@@ -269,7 +286,7 @@ export function FaqsPage({ onNewFaq, onEditFaq }: FaqsPageProps) {
           page="faq" version={bannerVersion}
           // Le nombre du bouton est celui de l'onglet sans autre filtre : on les retire.
           onShow={() => { setTab('in_review'); setCategoryId(null); setSearch(''); setActiveTags([]); }}
-          onOpened={() => { setTab('all'); refreshList(); }}
+          onPublished={refresh}
         />
 
         <PageToolbar
@@ -307,6 +324,12 @@ export function FaqsPage({ onNewFaq, onEditFaq }: FaqsPageProps) {
             </div>
           )}
         />
+
+        {paged.canSelectAll && (
+          <p className="bulk-publish__select-filter">
+            <button type="button" onClick={paged.selectAll}>{selectFilterLabel('faq')}</button> ({items.length})
+          </p>
+        )}
 
         <DataTable<FaqListItem>
           columns={[
@@ -360,7 +383,7 @@ export function FaqsPage({ onNewFaq, onEditFaq }: FaqsPageProps) {
             { key: 'updated_at', label: 'Mis à jour', sortable: true, width: '120px',
               render: faq => formatRelative(faq.updated_at) },
           ]}
-          data={items}
+          data={paged.rows}
           rowKey={faq => faq.id}
           loading={loading}
           sortBy={SORT_TO_COL[sortBy]}
@@ -372,13 +395,15 @@ export function FaqsPage({ onNewFaq, onEditFaq }: FaqsPageProps) {
           emptyState={emptyState}
           selectable={canEdit}
           selectedIds={selectedIds}
-          onSelectionChange={setSelectedIds}
+          onSelectionChange={paged.setSelected}
+          keepOtherPages
           mobile={{ primary: 'question', hidden: ['views'] }}
           rowClassName={faq => faq.id === highlightedId ? 'faqs-row--focused' : undefined}
           rowRef={(faq, el) => {
             if (faq.id === focusId) focusedRowRef.current = el;
           }}
         />
+        {!loading && <Pager page={paged.page} totalPages={paged.totalPages} onChange={paged.setPage} />}
       </div>
     </>
   );

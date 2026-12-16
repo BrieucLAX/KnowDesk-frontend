@@ -1,0 +1,45 @@
+{
+  "items": [
+    {
+      "id": "b270e31b-3987-4d46-8ff8-e375e20682ae",
+      "title": "D",
+      "status": "in_review",
+      "isPublic": true,
+      "toComplete": true,
+      "stamp": "aa8f3197ed7e8476394c57692933735bbd5a17b13dbb285ebeee2787fd38086c"
+    },
+    {
+      "id": "40dd27b5-983b-41f0-8f4c-473124bd1fb3",
+      "title": "C",
+      "status": "validated",
+      "isPublic": false,
+      "toComplete": false,
+      "stamp": "e087724212cdb551de1144d7357cad87bcaa846037fba05dbf8832062552d814"
+    },
+    {
+      "id": "c029afac-f80c-455c-bd38-23c4f5cac0a5",
+      "title": "B",
+      "status": "validated",
+      "isPublic": true,
+      "toComplete": false,
+      "stamp": "50abdbc4b6fcbe3ba9c85dbf47c34c98c9b4858793378d549a7d973cf3597feb"
+    },
+    {
+      "id": "749b2488-b779-4f56-a2a1-56a35c8c6059",
+      "title": "A",
+      "status": "validated",
+      "isPublic": false,
+      "toComplete": false,
+      "stamp": "cbad12dee8060e712337c9d9fd96f75da6bf84d9461c425b8e7c247c704104b2"
+    }
+  ],
+  "ignored": {
+    "published": 0,
+    "draft": 0,
+    "correction": 0,
+    "empty": 0,
+    "archived": 0,
+    "missing": 0
+  },
+  "drafts": 0
+}

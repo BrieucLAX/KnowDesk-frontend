@@ -64,7 +64,7 @@ beforeEach(() => {
   usePublicationNotice.setState({ notice: null, undone: null, nothingLeft: {} });
   as('reviewer');
   back = {};
-  summary = { inReview: 0, toComplete: 0, progress: { visible: false, articles: NONE, faqs: NONE } };
+  summary = { progress: { visible: false, articles: NONE, faqs: NONE } };
   for (const fn of [apiClient.put, apiClient.post, apiClient.patch, apiClient.get, apiClient.getWithMeta]) vi.mocked(fn).mockReset();
   vi.mocked(apiClient.getWithMeta).mockImplementation(async (path: string) => {
     const status = new URLSearchParams(path.split('?')[1]).get('status');
@@ -339,12 +339,12 @@ describe('Bandeau d\'avancement (KD-76)', () => {
     expect(b.textContent).toContain('3 articles restent à publier · 1 validé sur 3 · 2 en relecture');
     expect(b.textContent).toContain('2 FAQ restent à publier · 1 validée sur 2 · 1 en relecture');
     expect(within(b).getAllByRole('progressbar').map(x => [x.getAttribute('aria-valuenow'), x.getAttribute('aria-valuemax')])).toEqual([['1', '3'], ['1', '2']]);
-    // Un relecteur ne peut pas ouvrir la base.
+    // Un relecteur ne publie rien (KD-78).
     expect(within(b).getAllByRole('button').map(x => x.textContent)).toEqual(['Voir les 2 articles en relecture', 'Voir la FAQ en relecture']);
   });
 
   it('les boutons ouvrent l\'onglet « En relecture » de la bonne page ; masqués s\'il n\'y en a aucun', async () => {
-    summary = { inReview: 1, toComplete: 0, progress: { visible: true, articles: p(0, 3), faqs: p(8, 4) } };
+    summary = { progress: { visible: true, articles: p(0, 3), faqs: p(8, 4) } };
     back = { a: row('article', 'a', 'in_review') };
     const view = page('article');
     const b = await banner();
@@ -361,13 +361,13 @@ describe('Bandeau d\'avancement (KD-76)', () => {
     expect(screen.getByLabelText('Filtrer les FAQ')).toHaveProperty('value', '');
   });
 
-  it('un seul type : une seule ligne ; `visible` faux, ou un back d\'avant : pas de bandeau', async () => {
-    summary = { inReview: 1, toComplete: 0, progress: { visible: true, articles: p(1, 0), faqs: NONE } };
+  it('un seul type : une seule ligne ; `visible` faux, ou plus rien à publier : pas de bandeau', async () => {
+    summary = { progress: { visible: true, articles: p(1, 0), faqs: NONE } };
     const view = page('article');
     expect(within(await banner()).getAllByRole('progressbar')).toHaveLength(1);
     view.unmount();
-    for (const none of [{ inReview: 3, toComplete: 0 }, { inReview: 0, toComplete: 0, progress: { visible: false, articles: p(2, 0), faqs: NONE } }]) {
-      summary = none;
+    for (const progress of [{ visible: true, articles: NONE, faqs: NONE }, { visible: false, articles: p(2, 0), faqs: NONE }]) {
+      summary = { progress };
       const v = page('faq');
       await waitFor(() => expect(apiClient.get).toHaveBeenCalledWith('/articles/review'));
       await screen.findByText('Aucune FAQ pour l\'instant');

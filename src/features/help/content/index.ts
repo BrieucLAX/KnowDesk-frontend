@@ -413,20 +413,32 @@ Sur un article validé, cliquez sur **Remettre en relecture**. C'est possible po
 
 Vous pouvez aussi publier depuis le menu **···** de la liste ou depuis l'éditeur. Passer par l'éditeur n'est pas nécessaire si le texte vous convient.
 
+**Publier une sélection** (administrateurs et managers)
+1. Dans la liste des articles[[if faqs]] ou des FAQ[[/if]], cochez les contenus à publier. La case du haut coche toute la page. Le lien qui apparaît alors sélectionne tout ce que montre le filtre, sur toutes les pages. Changer d'onglet ou de filtre vide la sélection.
+2. Cliquez sur **Publier la sélection**.
+3. KnowDesk résume ce qui va partir : contenus validés, encore en relecture, avec une information à compléter, visibles par vos clients. Il indique aussi ce qui est laissé de côté : déjà en ligne, brouillon ou vide.
+4. Cliquez sur **Publier** pour confirmer.
+
+Un contenu modifié ou remis en relecture pendant que la fenêtre est ouverte n'est pas publié : KnowDesk le nomme et dit pourquoi. Une publication de plusieurs contenus ne s'annule pas.
+
 **Annuler une publication**
-Après une publication, **Annuler** s'affiche pendant 10 secondes. L'article reprend son état d'avant, avec sa validation s'il était validé, et disparaît de la recherche. Si quelqu'un l'a modifié entre-temps, l'annulation est refusée.
+Après la publication d'un seul article, **Annuler** s'affiche pendant 10 secondes. L'article reprend son état d'avant, avec sa validation s'il était validé, et disparaît de la recherche. Si quelqu'un l'a modifié entre-temps, l'annulation est refusée.
 
 **Vide ou à compléter**
 - **Vide** : l'article n'a pas de titre ou pas de contenu. Il ne peut être ni validé, ni publié.
 - **Info à compléter** : le texte contient la mention *à compléter*. KnowDesk vous montre le passage avant de valider ou de publier ; vous pouvez revenir à l'article ou continuer quand même.
 
 **Modifier un article publié** (administrateurs et managers)
-L'article reste en ligne. Vos modifications sont visibles par vos conseillers dès qu'elles sont enregistrées, y compris avec **Enregistrer le brouillon**. **Publier les modifications** garde en plus une version dans l'historique.
+L'article reste en ligne. Vos modifications sont visibles par vos conseillers dès que vous cliquez sur **Enregistrer**. **Publier les modifications** garde en plus une version dans l'historique.
 
 **Suivre l'avancement** (administrateurs, managers et relecteurs)
 Tant qu'il reste des contenus de votre base initiale à publier, un bandeau s'affiche en haut de la page **Articles**[[if faqs]] et de la page **FAQ**[[/if]]. Il dit combien de contenus restent à publier, combien sont validés et combien sont en relecture, et signale ceux qui sont vides ou à compléter.
 - **Voir les articles en relecture** ouvre l'onglet **En relecture**.
-- **Ouvrir la base** (administrateurs et managers) publie en une fois les contenus de votre base initiale, validés ou non, sauf ceux qui sont vides. Les contenus ajoutés ensuite ne sont pas concernés.
+- **Publier les articles restants** (administrateurs et managers) vous laisse choisir : seulement les articles validés, ou tous les articles en relecture et validés. Les brouillons et les articles vides ne sont jamais publiés.[[if faqs]]
+- **Publier les FAQ restantes** fait la même chose pour les FAQ. Les articles et les FAQ se publient séparément.[[/if]]
+
+**La date « Mis à jour »**
+Elle change quand le contenu change : titre, texte, visibilité, catégorie ou tags. Valider, publier ou remettre en relecture ne la modifie pas.
 
 **Archiver un article** (administrateurs et managers)
 Dans le menu **···** de la ligne, ou dans l'éditeur, cliquez sur **Archiver**. L'article est retiré des articles publiés[[if chatbot]], de la recherche et du chatbot[[else]] et de la recherche[[/if]]. Pour le retrouver, cliquez sur le filtre **Archivés** de la liste, puis sur **Désarchiver** : il devra être publié de nouveau.

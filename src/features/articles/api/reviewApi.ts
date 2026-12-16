@@ -5,26 +5,10 @@ import type { ArticleReview, ArticleStatus } from '../types';
 export interface KindProgress { inReview: number; validated: number; incomplete: number; empty: number }
 
 /**
- * Ce que « Ouvrir la base » publie (la base initiale encore à publier ; `toComplete` : contenus vides),
- * et `progress`, le bandeau, qui compte tout ce qui est en relecture ou validé. Tout à 0 pour un conseiller.
+ * Le bandeau d'avancement : tout ce qui est en relecture ou validé, quelle que soit l'origine ; à 0 pour un
+ * conseiller, et les FAQ à 0 sans leur module. `visible` : il reste un contenu de la base initiale à publier.
  */
-export interface ReviewSummary {
-  inReview:    number;
-  toComplete:  number;
-  /** Absent d'un back d'avant le lot 3 : pas de bandeau. `visible` : il reste un contenu de la base initiale à publier. */
-  progress?:   { visible: boolean; articles: KindProgress; faqs: KindProgress };
-  /** Absent d'une réponse d'avant le lot 2 ; à 0 sans le module FAQ. `toComplete` : sans question ou sans réponse. */
-  faqs?:       { inReview: number; toComplete: number };
-}
-
-export interface OpenBaseResult {
-  /** Articles publiés. */
-  opened:     number;
-  /** Articles encore vides, restés en relecture « À compléter ». */
-  toComplete: number;
-  faqs?:      { opened: number; toComplete: number };
-  summary:    ReviewSummary;
-}
+export interface ReviewSummary { progress: { visible: boolean; articles: KindProgress; faqs: KindProgress } }
 
 export interface ArticleComment {
   id:         string;
@@ -47,10 +31,9 @@ export function readReview(raw: unknown): ArticleReview | null {
   };
 }
 
-/** Base en relecture (lot 5b, US 6.1 et 6.2) : nombres, « Ouvrir la base », commentaires d'article. */
+/** Base en relecture (lot 5b, US 6.1 et 6.2) : avancement, commentaires d'article. */
 export const reviewApi = {
   getReviewSummary: () => apiClient.get<ReviewSummary>('/articles/review'),
-  openBase:         () => apiClient.post<OpenBaseResult>('/articles/review/open', {}),
   listComments:     (articleId: string) => apiClient.get<ArticleComment[]>(`/articles/${articleId}/comments`),
   addComment:       (articleId: string, body: string) => apiClient.post<ArticleComment[]>(`/articles/${articleId}/comments`, { body }),
   /** Un relecteur ne modifie que le titre et le texte d'un article en relecture (le back refuse le reste : 422). */

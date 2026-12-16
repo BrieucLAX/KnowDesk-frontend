@@ -59,6 +59,8 @@ interface DataTableProps<T> {
   selectable?:   boolean;
   selectedIds?:  ReadonlySet<string>;
   onSelectionChange?: (ids: Set<string>) => void;
+  /** La liste n'est qu'une page : tout cocher ou décocher ne touche pas aux lignes des autres pages. */
+  keepOtherPages?: boolean;
   /** Optionnel : empêche la sélection d'une ligne (ex: row.status === 'protected'). */
   isRowSelectable?: (row: T) => boolean;
   /** Sous 768 px : colonne principale et colonnes masquées des cartes. */
@@ -88,6 +90,7 @@ export function DataTable<T>({
   selectable,
   selectedIds,
   onSelectionChange,
+  keepOtherPages,
   isRowSelectable,
   mobile,
 }: DataTableProps<T>) {
@@ -177,7 +180,8 @@ export function DataTable<T>({
   };
   const toggleAll = () => {
     if (!onSelectionChange) return;
-    onSelectionChange(allSelected ? new Set() : new Set(allSelectableIds));
+    const others = keepOtherPages ? [...(selectedIds ?? [])].filter(id => !allSelectableIds.includes(id)) : [];
+    onSelectionChange(new Set(allSelected ? others : [...others, ...allSelectableIds]));
     anchorIdRef.current = null;
   };
 

@@ -48,6 +48,9 @@ describe('KnowledgePage : tous les articles, au-delà de 200 (réponses réelles
     render(<MemoryRouter><KnowledgePage onOpenArticle={() => {}} /></MemoryRouter>);
     // Les 5 plus anciens, rendus seulement par la page 2 du back : les archivés sous leur onglet.
     const page2 = respond('/articles?page=2').data as Array<{ title: string; status: string }>;
+    // L'écran montre 50 articles à la fois (KD-73, lot 4) : les plus anciens sont sur la dernière page.
+    await screen.findByText('Page 1 / 5');
+    for (let i = 0; i < 4; i++) fireEvent.click(screen.getByRole('button', { name: 'Suivant' }));
     for (const a of page2.filter(a => a.status !== 'archived')) expect(await screen.findByText(a.title)).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: /^Archivés/ }));
     for (const a of page2.filter(a => a.status === 'archived')) expect(await screen.findByText(a.title)).toBeTruthy();

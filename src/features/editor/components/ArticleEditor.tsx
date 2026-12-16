@@ -333,7 +333,7 @@ export function ArticleEditor({ articleId, onSaved, onCancel }: ArticleEditorPro
             </Button>
           )}
           <Button variant="ghost" size="sm" onClick={handleSaveDraft} loading={isSavingDraft}>
-            {form.status === 'in_review' || form.status === 'validated' ? 'Enregistrer' : 'Enregistrer le brouillon'}
+            {form.status === 'draft' || form.status === 'archived' ? 'Enregistrer le brouillon' : 'Enregistrer'}
           </Button>
           {form.status === 'draft' && !correction && (
             <Button variant="secondary" size="sm" onClick={handleSendToReview} loading={isSending} disabled={busy && !isSending}>

@@ -40,6 +40,19 @@
   border-color: color-mix(in srgb, var(--danger) 85%, var(--ink));
 }
 
+/* Action principale sur fond foncé : la couleur de marque, en plein. */
+.bulk-action-bar__actions .btn-primary,
+.bulk-action-bar__actions .btn-primary:hover:not(:disabled) {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+
+@media (max-width: 767px) {
+  .bulk-action-bar { flex-wrap: wrap; justify-content: center; width: calc(100% - 32px); }
+  .bulk-action-bar__actions { flex-wrap: wrap; justify-content: center; }
+}
+
 @keyframes bulk-bar-in {
   from { opacity: 0; transform: translate(-50%, 8px); }
   to   { opacity: 1; transform: translate(-50%, 0); }

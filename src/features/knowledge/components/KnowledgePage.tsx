@@ -15,6 +15,7 @@ import { Modal }            from '../../../shared/components/ui/Modal';
 import { Button }           from '../../../shared/components/ui/Button';
 import { Input }            from '../../../shared/components/ui/Input';
 import { ConfirmDialog }    from '../../../shared/components/ui/ConfirmDialog';
+import { Pager }            from '../../../shared/components/ui/Pager';
 import { BulkActionBar }    from '../../../shared/components/ui/BulkActionBar';
 import { bulkDeleteInChunks } from '../../../shared/lib/bulkDelete';
 import { EntityRow }        from '../../../shared/components/ui/EntityRow';
@@ -23,6 +24,7 @@ import { knowledgeApi } from '../api/knowledgeApi';
 import { apiClient, ApiError } from '../../../shared/lib/apiClient';
 import { fetchAllPages }    from '../../../shared/lib/fetchAllPages';
 import { useToast }     from '../../../shared/lib/useToast';
+import { usePagedSelection } from '../../../shared/lib/usePagedSelection';
 import { useLocalStorageState } from '../../../shared/lib/useLocalStorageState';
 import { tagsApi, type OrgTag } from '../../articles/api/tagsApi';
 import { archiveApi }       from '../../articles/api/archiveApi';
@@ -38,6 +40,8 @@ import { readReview } from '../../articles/api/reviewApi';
 import { ArticleMarks, ArticleStatusBadge, StateMarkText } from '../../articles/components/ReviewMarks';
 import { NothingLeft, PublicationNotice } from '../../articles/components/PublicationNotice';
 import { usePublish, useSendToReview } from '../../articles/hooks/usePublish';
+import { PublishSelectionDialog } from '../../articles/components/BulkPublishDialogs';
+import { selectedLabel, selectFilterLabel } from '../../articles/lib/bulkPublish';
 import { usePublicationNotice } from '../../articles/lib/publicationNotice';
 import { saveSequence } from '../../articles/lib/sequence';
 import {
@@ -427,7 +431,7 @@ export function KnowledgePage({ onOpenArticle, onNewArticle }: KnowledgePageProp
             page="article" version={bannerVersion + reloadCounter}
             // Le nombre du bouton est celui de l'onglet sans autre filtre : on les retire.
             onShow={() => { setFilter('in_review'); setSelectedCatId(null); setSearchQuery(''); setActiveTags([]); }}
-            onOpened={() => { setFilter('all'); setReloadCounter(c => c + 1); }}
+            onPublished={refreshReview}
           />
         )}
         categories={categories}
@@ -913,7 +917,7 @@ function flattenForSelect(cats: Category[], depth = 0): Array<{ id: string; inde
 interface KnowledgeListViewProps {
   isAdmin:         boolean;
   role:            UserRole | null;
-  /** Lot 5b : bandeau de la base en relecture (et message après « Ouvrir la base »). */
+  /** Lot 5b : bandeau de la base en relecture. */
   reviewBanner?:   React.ReactNode;
   articles:        ArticleListItem[];
   setArticles:     React.Dispatch<React.SetStateAction<ArticleListItem[]>>;
@@ -964,43 +968,9 @@ function KnowledgeListView(props: KnowledgeListViewProps) {
   const [archiving, setArchiving] = useState(false);
 
   // ── Bulk selection ────────────────────────────────────────────
-  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const [publishingIds, setPublishingIds] = useState<string[] | null>(null);
   const [bulkConfirmOpen, setBulkConfirmOpen] = useState(false);
   const [bulkDeleting, setBulkDeleting] = useState(false);
-
-  const handleBulkDelete = useCallback(async () => {
-    setBulkDeleting(true);
-    try {
-      const res = await bulkDeleteInChunks('/articles/bulk-delete', [...selectedIds]);
-
-      // Retire les articles bien supprimés du state local
-      const deletedSet = new Set(res.deleted);
-      setArticles(prev => prev.filter(a => !deletedSet.has(a.id)));
-      setSelectedIds(new Set());
-      setBulkConfirmOpen(false);
-
-      // Refetch : la liste affichée doit refléter ce que le back a vraiment
-      // supprimé (les articles bloqués par Learning restent).
-      if (res.deleted.length > 0) {
-        onReload();
-      }
-
-      // Toast récap : succès + (éventuel) résumé des bloqués
-      if (res.deleted.length > 0 && res.blocked.length === 0) {
-        toast.success(`${res.deleted.length} article${res.deleted.length > 1 ? 's' : ''} supprimé${res.deleted.length > 1 ? 's' : ''}.`);
-      } else if (res.deleted.length > 0 && res.blocked.length > 0) {
-        toast.success(
-          `${res.deleted.length} article${res.deleted.length > 1 ? 's' : ''} supprimé${res.deleted.length > 1 ? 's' : ''}. ${res.blocked.length} article${res.blocked.length > 1 ? 's' : ''} utilisé${res.blocked.length > 1 ? 's' : ''} dans des parcours ${res.blocked.length > 1 ? 'sont conservés : retirez-les' : 'est conservé : retirez-le'} d'abord de ces parcours.`,
-        );
-      } else {
-        toast.error(`Aucun article supprimé : ${res.blocked.length > 1 ? 'ils sont utilisés' : 'il est utilisé'} dans des parcours. Retirez-${res.blocked.length > 1 ? 'les' : 'le'} d'abord de ces parcours.`);
-      }
-    } catch (err) {
-      toast.error(err instanceof ApiError ? err.message : 'Suppression en masse impossible. Réessayez dans un instant.');
-    } finally {
-      setBulkDeleting(false);
-    }
-  }, [selectedIds, toast]);
 
   // Archiver retire l'article des publiés et de la recherche ; désarchiver le remet en brouillon.
   const handleArchive = async () => {
@@ -1078,6 +1048,46 @@ function KnowledgeListView(props: KnowledgeListViewProps) {
       return sign * (new Date(a.updatedAt).getTime() - new Date(b.updatedAt).getTime());
     });
   }, [filtered, sortBy, sortDir]);
+
+  // ── Pages et sélection (KD-77) : vidée quand l'onglet, un filtre ou la vue change, pas au tri ──
+  const paged = usePagedSelection({ items: sorted, scopeKey: JSON.stringify([filter, selectedCatId, searchQuery.trim(), activeTags, view]) });
+  const { selectedIds } = paged;
+  /** Pas de cases dans « Archivés » : rien ne s'y publie. */
+  const selectable = isAdmin && filter !== 'archived';
+
+  const handleBulkDelete = async () => {
+    setBulkDeleting(true);
+    try {
+      const res = await bulkDeleteInChunks('/articles/bulk-delete', [...selectedIds]);
+
+      // Retire les articles bien supprimés du state local
+      const deletedSet = new Set(res.deleted);
+      setArticles(prev => prev.filter(a => !deletedSet.has(a.id)));
+      paged.clear();
+      setBulkConfirmOpen(false);
+
+      // Refetch : la liste affichée doit refléter ce que le back a vraiment
+      // supprimé (les articles bloqués par Learning restent).
+      if (res.deleted.length > 0) {
+        onReload();
+      }
+
+      // Toast récap : succès + (éventuel) résumé des bloqués
+      if (res.deleted.length > 0 && res.blocked.length === 0) {
+        toast.success(`${res.deleted.length} article${res.deleted.length > 1 ? 's' : ''} supprimé${res.deleted.length > 1 ? 's' : ''}.`);
+      } else if (res.deleted.length > 0 && res.blocked.length > 0) {
+        toast.success(
+          `${res.deleted.length} article${res.deleted.length > 1 ? 's' : ''} supprimé${res.deleted.length > 1 ? 's' : ''}. ${res.blocked.length} article${res.blocked.length > 1 ? 's' : ''} utilisé${res.blocked.length > 1 ? 's' : ''} dans des parcours ${res.blocked.length > 1 ? 'sont conservés : retirez-les' : 'est conservé : retirez-le'} d'abord de ces parcours.`,
+        );
+      } else {
+        toast.error(`Aucun article supprimé : ${res.blocked.length > 1 ? 'ils sont utilisés' : 'il est utilisé'} dans des parcours. Retirez-${res.blocked.length > 1 ? 'les' : 'le'} d'abord de ces parcours.`);
+      }
+    } catch (err) {
+      toast.error(err instanceof ApiError ? err.message : 'Suppression en masse impossible. Réessayez dans un instant.');
+    } finally {
+      setBulkDeleting(false);
+    }
+  };
 
   // La suite de « Publier et passer au suivant » : l'ordre et les filtres de la liste (KD-74).
   const open = (a: ArticleListItem) => { saveSequence(sorted); onOpenArticle(a.id); };
@@ -1171,11 +1181,19 @@ function KnowledgeListView(props: KnowledgeListViewProps) {
       {alertDialog}
       <BulkActionBar
         count={selectedIds.size}
-        label={n => `${n} article${n > 1 ? 's' : ''} sélectionné${n > 1 ? 's' : ''}`}
-        onDelete={() => setBulkConfirmOpen(true)}
-        onClear={() => setSelectedIds(new Set())}
+        label={n => selectedLabel('article', n)}
+        // Comme la suppression d'un seul article : administrateur seulement.
+        onDelete={canDelete ? () => setBulkConfirmOpen(true) : undefined}
+        onPublish={() => setPublishingIds([...selectedIds])}
+        onClear={paged.clear}
         loading={bulkDeleting}
       />
+      {publishingIds && (
+        <PublishSelectionDialog
+          kind="article" ids={publishingIds} onClose={() => setPublishingIds(null)}
+          onDone={() => { paged.clear(); onStatusChanged(); }}
+        />
+      )}
       {bulkConfirmOpen && (
         <ConfirmDialog
           title={`Supprimer ${selectedIds.size} article${selectedIds.size > 1 ? 's' : ''} ?`}
@@ -1275,6 +1293,12 @@ function KnowledgeListView(props: KnowledgeListViewProps) {
         )}
       />
 
+      {paged.canSelectAll && view === 'table' && (
+        <p className="bulk-publish__select-filter">
+          <button type="button" onClick={paged.selectAll}>{selectFilterLabel('article')}</button> ({sorted.length})
+        </p>
+      )}
+
       {view === 'table' ? (
         <DataTable<ArticleListItem>
           columns={[
@@ -1315,7 +1339,7 @@ function KnowledgeListView(props: KnowledgeListViewProps) {
             { key: 'updated_at', label: 'Mis à jour', sortable: true, width: '140px',
               render: a => formatRelative(a.updatedAt) },
           ]}
-          data={sorted}
+          data={paged.rows}
           rowKey={a => a.id}
           loading={loadingArticles}
           sortBy={sortBy}
@@ -1324,9 +1348,10 @@ function KnowledgeListView(props: KnowledgeListViewProps) {
           onRowClick={open}
           rowActions={canReviewArticles(role) ? renderRowActions : undefined}
           emptyState={emptyState}
-          selectable={isAdmin}
+          selectable={selectable}
           selectedIds={selectedIds}
-          onSelectionChange={setSelectedIds}
+          onSelectionChange={paged.setSelected}
+          keepOtherPages
           mobile={{ primary: 'title', hidden: ['views'] }}
         />
       ) : loadingArticles ? (
@@ -1337,7 +1362,7 @@ function KnowledgeListView(props: KnowledgeListViewProps) {
         </ul>
       ) : sorted.length === 0 ? emptyState : (
         <ul className="knowledge-article-list" role="list">
-          {sorted.map(a => (
+          {paged.rows.map(a => (
             <li key={a.id}>
               <EntityRow
                 title={a.title}
@@ -1365,6 +1390,7 @@ function KnowledgeListView(props: KnowledgeListViewProps) {
           ))}
         </ul>
       )}
+      {!loadingArticles && <Pager page={paged.page} totalPages={paged.totalPages} onChange={paged.setPage} />}
     </div>
   );
 }

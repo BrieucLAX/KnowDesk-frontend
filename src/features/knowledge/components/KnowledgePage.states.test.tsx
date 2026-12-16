@@ -46,7 +46,7 @@ describe('KnowledgePage : états et publication depuis la liste (KD-80, KD-74)',
     as('admin');
     vi.mocked(apiClient.put).mockReset();
     vi.mocked(apiClient.get).mockImplementation(async (path: string) => (path === '/articles/review'
-      ? { inReview: 0, notReviewed: 0, toComplete: 0, comments: 0 } : path === '/categories' ? CATS : []) as never);
+      ? { progress: { visible: false, articles: {}, faqs: {} } } : path === '/categories' ? CATS : []) as never);
     // Comme le back : la catégorie demandée et ses sous-catégories.
     vi.mocked(apiClient.getWithMeta).mockImplementation(async (path: string) => {
       const cat = new URLSearchParams(path.split('?')[1]).get('categoryId');
