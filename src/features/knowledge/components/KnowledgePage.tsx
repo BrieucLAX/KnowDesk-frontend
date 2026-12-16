@@ -46,7 +46,7 @@ import {
 import { Alert } from '../../../shared/components/ui/Alert';
 import { McpDraftBadge } from '../../articles/components/McpDraftMarks';
 import { readMcpDraft } from '../../articles/lib/mcpDraft';
-import { OpenedNotice, ReviewBanner } from './ReviewBanner';
+import { hasBaseToPublish, OpenedNotice, ReviewBanner, type Opened } from './ReviewBanner';
 import { Lock, Plus } from 'lucide-react';
 
 interface KnowledgePageProps {
@@ -137,7 +137,7 @@ export function KnowledgePage({ onOpenArticle, onNewArticle }: KnowledgePageProp
   const [filter,           setFilter]         = useState<ArticleFilter>(
     () => (new URLSearchParams(location.search).get('relecture') === '1' ? 'in_review' : 'all'));
   const [reviewSummary,    setReviewSummary]  = useState<ReviewSummary | null>(null);
-  const [openedCount,      setOpenedCount]    = useState<number | null>(null);
+  const [opened,           setOpened]         = useState<Opened | null>(null);
   const [orgTags,        setOrgTags]        = useState<OrgTag[]>([]);
   const [activeTags,     setActiveTags]     = useState<string[]>([]);
   const [tagsExpanded,   setTagsExpanded]   = useState(false);
@@ -429,14 +429,15 @@ export function KnowledgePage({ onOpenArticle, onNewArticle }: KnowledgePageProp
         onStatusChanged={refreshReview}
         reviewBanner={(
           <>
-            {openedCount !== null && <OpenedNotice opened={openedCount} />}
-            {reviewSummary && reviewSummary.inReview > 0 && (
+            {opened && <OpenedNotice opened={opened} />}
+            {reviewSummary && hasBaseToPublish(reviewSummary) && (
               <ReviewBanner
                 summary={reviewSummary}
                 canOpen={role === 'admin'}
                 filtered={filter === 'in_review'}
                 onFilter={() => setFilter('in_review')}
-                onOpened={n => { setOpenedCount(n); setFilter('all'); setReloadCounter(c => c + 1); }}
+                onShowFaqs={() => navigate('/faqs?relecture=1')}
+                onOpened={o => { setOpened(o); setFilter('all'); setReloadCounter(c => c + 1); }}
               />
             )}
           </>

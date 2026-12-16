@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useMemo } from 'react';
+import React, { useCallback, useEffect, useState, useMemo } from 'react';
 import { useLocation }  from 'react-router-dom';
 import '../faqs.css';
 import { useFaq }       from '../hooks/useFaq';
@@ -12,11 +12,19 @@ import { formatRelative }    from '../../../shared/lib/formatDate';
 import { apiClient, ApiError } from '../../../shared/lib/apiClient';
 import { useToast }     from '../../../shared/lib/useToast';
 import { cn }           from '../../../shared/lib/cn';
-import type { FaqVisibility } from '../types';
-import { ArrowLeft } from 'lucide-react';
+import { mayEditFaq } from '../lib/rights';
+import type { FaqStatus, FaqVisibility } from '../types';
+import { ArrowLeft, ChevronLeft, ChevronRight } from 'lucide-react';
 import { RichTextEditor } from '../../editor/components/RichTextEditor';
-import { Alert } from '../../../shared/components/ui/Alert';
-import { useAuthStore } from '../../../store/authStore';
+import { useAuthStore, selectUserRole } from '../../../store/authStore';
+import { usePublish, useSendToReview } from '../../articles/hooks/usePublish';
+import { PublicationNotice } from '../../articles/components/PublicationNotice';
+import { ArticleMarks, ArticleStatusBadge } from '../../articles/components/ReviewMarks';
+import { ensureSequence, positionOf, type Position } from '../../articles/lib/sequence';
+import { nextToPublish } from '../../articles/lib/nextToPublish';
+import { usePublicationNotice } from '../../articles/lib/publicationNotice';
+import { canPublishArticles, canReviewArticles, isEmptyHtml, isUnpublished, mayPublish, maySendToReview } from '../../articles/lib/states';
+import type { PublishedArticle } from '../../articles/api/publicationApi';
 import { hasModule } from '../../../shared/lib/modules';
 
 interface Category {
@@ -39,14 +47,26 @@ interface FaqEditorProps {
   initialQuestion?: string;
   onSaved:  (id: string) => void;
   onCancel: () => void;
+  /** Précédente, suivante, « Publier et passer au suivant » : l'éditeur d'une autre FAQ. */
+  onOpenFaq?: (id: string) => void;
 }
 
 const QUESTION_MAX = 200;
 const ANSWER_MAX   = 2000;
 const ANSWER_SOFT  = 500;
 
-export function FaqEditor({ faqId, initialQuestion, onSaved, onCancel }: FaqEditorProps) {
-  const { faq, loading, saving, create, update, setTags, markReviewed } = useFaq(faqId);
+/**
+ * L'éditeur d'une FAQ, et le seul écran où elle se lit en entier : pas de page de lecture. Les gestes
+ * des articles y sont donc (KD-73, lot 2) : publier, publier et passer au suivant, envoyer en relecture.
+ * Publier sans rien avoir changé n'enregistre rien : le texte part tel qu'il a été relu.
+ */
+export function FaqEditor({ faqId, initialQuestion, onSaved, onCancel, onOpenFaq }: FaqEditorProps) {
+  const { faq, loading, saving, create, update, setTags, reload } = useFaq(faqId);
+  const role = useAuthStore(selectUserRole);
+  /** Administrateur et responsable : tout ; relecteur : la question et la réponse d'une FAQ pas encore publiée. */
+  const manages = canPublishArticles(role);
+  const status: FaqStatus = faq?.status ?? 'draft';
+  const canEdit = faq ? mayEditFaq(role, faq) : manages;
   const toast = useToast();
   const location = useLocation();
 
@@ -89,39 +109,81 @@ export function FaqEditor({ faqId, initialQuestion, onSaved, onCancel }: FaqEdit
 
   const flatCats = useMemo(() => flattenCategories(categories), [categories]);
 
-  const isValid = question.trim().length > 0 && answer.trim().length > 0;
-  const canPublish = isValid;
   const htmlAnswer = faq?.answer_format === 'html';
+  const isValid = question.trim().length > 0 && (htmlAnswer ? !isEmptyHtml(answer) : answer.trim().length > 0);
   const answerCharCount = answer.length;
   const answerOverSoft  = answerCharCount > ANSWER_SOFT;
 
-  const buildPayload = (status: 'draft' | 'published') => ({
-    question:        question.trim(),
-    answer:          answer.trim(),
-    status,
-    visibility,
-    categoryId:      categoryId       || null,
-    linkedArticleId: linkedArticleId  || null,
-  });
+  const textChanged = !faq || question.trim() !== faq.question || answer.trim() !== faq.answer.trim();
+  const metaChanged = !faq || visibility !== faq.visibility || (categoryId || null) !== faq.category_id || (linkedArticleId || null) !== faq.linked_article_id;
+  const tagsChanged = !faq || [...tags].sort().join('\n') !== [...faq.tags].sort().join('\n');
 
-  const handleSave = async (status: 'draft' | 'published') => {
+  /** Enregistre ce qui a changé et rend l'identifiant ; une nouvelle FAQ est créée en brouillon, une seule fois. */
+  const save = async (withdraw = false): Promise<string | null> => {
     if (!isValid) {
       toast.error('Saisissez une question et une réponse avant d\'enregistrer.');
-      return;
+      return null;
     }
-    if (faqId) {
-      const updated = await update(faqId, buildPayload(status));
-      if (updated) {
-        await setTags(faqId, tags);
-        onSaved(faqId);
-      }
-    } else {
-      const created = await create({ ...buildPayload(status), tags });
-      if (created) {
-        onSaved(created.id);
-      }
+    const text = { question: question.trim(), answer: answer.trim() };
+    const meta = { visibility, categoryId: categoryId || null, linkedArticleId: linkedArticleId || null };
+    if (!faq) return (await create({ ...text, ...meta, tags }))?.id ?? null;
+    if (textChanged || (manages && metaChanged) || withdraw) {
+      const saved = await update(faq.id, {
+        ...(textChanged && text), ...(manages && metaChanged && meta), ...(withdraw && { status: 'draft' as const }), expectedStatus: status,
+      });
+      if (!saved) return null;
     }
+    if (manages && tagsChanged && !await setTags(faq.id, tags)) return null;
+    return faq.id;
   };
+
+  /** Une FAQ en ligne enregistrée en brouillon n'est plus en ligne, comme avant ; les autres gardent leur état. */
+  const handleSave = async () => {
+    const id = await save(status === 'published');
+    if (!id) return;
+    toast.success(status === 'in_review' || status === 'validated' ? 'FAQ enregistrée.' : 'FAQ enregistrée en brouillon.');
+    onSaved(id);
+  };
+  const handleSaveOnline = async () => {
+    const id = await save();
+    if (id) { toast.success('FAQ mise à jour.'); onSaved(id); }
+  };
+
+  // ── États et publication : les règles et les messages des articles ──
+  const id = faq?.id;
+  const [position, setPosition] = useState<Position | null>(null);
+  const undone = usePublicationNotice(n => n.undone);
+  useEffect(() => {
+    if (!id || !canReviewArticles(role)) return;
+    let alive = true;
+    setPosition(positionOf(id, 'faq'));
+    ensureSequence({ id, status }, 'faq').then(() => { if (alive) setPosition(positionOf(id, 'faq')); }).catch(() => {});
+    return () => { alive = false; };
+  }, [id, status, role, undone]);
+
+  const onPublished = useCallback(async (published: PublishedArticle, next: boolean) => {
+    const following = next ? await nextToPublish(published.id, 'faq') : null;
+    if (following && onOpenFaq) { window.scrollTo(0, 0); onOpenFaq(following); return; }
+    if (next) usePublicationNotice.getState().setNothingLeftFaq(true);
+    onSaved(published.id);
+  }, [onOpenFaq, onSaved]);
+  const { publish, publishing, alertDialog } = usePublish({
+    kind: 'faq', onPublished: (p, next) => { void onPublished(p, next); }, onStale: () => { if (id) void reload(id); },
+  });
+  const { send, sending } = useSendToReview('faq');
+  const busy = saving || sending || publishing !== null;
+
+  const handlePublish = async (next = false) => {
+    const saved = await save();
+    if (saved) await publish({ id: saved, title: question.trim(), status }, { next });
+  };
+  const handleSend = async () => {
+    const saved = await save();
+    if (saved && await send(saved)) onSaved(saved);
+  };
+  const actionable = { status };
+  const canSend = canEdit && maySendToReview(role, actionable);
+  const canPublish = mayPublish(role, actionable);
 
   if (faqId && loading) {
     return (
@@ -134,35 +196,52 @@ export function FaqEditor({ faqId, initialQuestion, onSaved, onCancel }: FaqEdit
 
   return (
     <div className="faq-editor">
+      {alertDialog}
+      <PublicationNotice currentArticleId={id} />
       <div className="faq-editor__topbar">
         <button type="button" className="faq-editor__back icon-label" onClick={onCancel}><ArrowLeft size={16} />Annuler</button>
-        <h1 className="faq-editor__heading">{faqId ? 'Modifier la FAQ' : 'Nouvelle FAQ'}</h1>
-        <div className="faq-editor__topbar-actions">
-          <Button variant="ghost" size="sm" onClick={() => handleSave('draft')} loading={saving}>
-            Enregistrer le brouillon
-          </Button>
-          <Button variant="primary" size="sm" onClick={() => handleSave('published')} loading={saving} disabled={!canPublish}>
-            {faq?.status === 'published' ? 'Publier les modifications' : 'Publier la FAQ'}
-          </Button>
-        </div>
+        <h1 className="faq-editor__heading">{!faq ? 'Nouvelle FAQ' : canEdit ? 'Modifier la FAQ' : 'FAQ'}</h1>
+        {position && onOpenFaq && (
+          <div className="article-position" role="group" aria-label="Position dans la liste">
+            <button type="button" aria-label="FAQ précédente" disabled={!position.previous || busy} onClick={() => onOpenFaq(position.previous!)}><ChevronLeft size={20} /></button>
+            <span>{position.label}</span>
+            <button type="button" aria-label="FAQ suivante" disabled={!position.next || busy} onClick={() => onOpenFaq(position.next!)}><ChevronRight size={20} /></button>
+          </div>
+        )}
+        {canEdit && (
+          <div className="faq-editor__topbar-actions">
+            <Button variant="ghost" size="sm" onClick={() => { void handleSave(); }} disabled={busy}>
+              {status === 'in_review' || status === 'validated' ? 'Enregistrer' : 'Enregistrer le brouillon'}
+            </Button>
+            {canSend && (
+              <Button variant="secondary" size="sm" onClick={() => { void handleSend(); }} loading={sending} disabled={!isValid || (busy && !sending)}>Envoyer en relecture</Button>
+            )}
+            {canPublish && (
+              <Button
+                variant={status === 'draft' ? 'primary' : 'secondary'} size="sm" onClick={() => { void handlePublish(); }}
+                loading={publishing === 'publish'} disabled={!isValid || (busy && publishing !== 'publish')}
+              >Publier</Button>
+            )}
+            {canPublish && status !== 'draft' && onOpenFaq && (
+              <Button
+                variant="primary" size="sm" onClick={() => { void handlePublish(true); }}
+                loading={publishing === 'next'} disabled={!isValid || (busy && publishing !== 'next')}
+              >Publier et passer au suivant</Button>
+            )}
+            {status === 'published' && (
+              <Button variant="primary" size="sm" onClick={() => { void handleSaveOnline(); }} disabled={!isValid || busy}>Publier les modifications</Button>
+            )}
+          </div>
+        )}
       </div>
 
       <div className="faq-editor__body">
-        {faq?.is_stale && (
-          <Alert tone="warning" className="faq-editor__stale-banner">
-            <div>
-              <strong>Cette FAQ n'a pas été révisée depuis plus de 6 mois.</strong>
-              <p>Vérifiez que la réponse est toujours d'actualité, puis corrigez-la ou confirmez qu'elle est à jour.</p>
-            </div>
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={() => markReviewed(faq.id)}
-              loading={saving}
-            >
-              Confirmer qu'elle est à jour
-            </Button>
-          </Alert>
+        {faq && (
+          <div className="faq-editor__state">
+            <ArticleStatusBadge status={status} />
+            <ArticleMarks status={status} missing={faq.missing ?? []} toCompleteCount={faq.toComplete?.length ?? 0} />
+            {isUnpublished(status) && <span className="faq-editor__state-text">Vos conseillers et vos clients ne voient pas encore cette FAQ.</span>}
+          </div>
         )}
 
         {faq && (faq.views > 0 || (faq.helpful_yes + faq.helpful_no) > 0) && (
@@ -196,6 +275,7 @@ export function FaqEditor({ faqId, initialQuestion, onSaved, onCancel }: FaqEdit
           maxLength={QUESTION_MAX}
           placeholder="Comment retourner un produit ?"
           value={question}
+          readOnly={!canEdit}
           onChange={e => setQuestion(e.target.value)}
           helperText={`${question.length} / ${QUESTION_MAX} caractères`}
         />
@@ -207,7 +287,7 @@ export function FaqEditor({ faqId, initialQuestion, onSaved, onCancel }: FaqEdit
           </label>
           {htmlAnswer ? (
             // KD-20 : la réponse d'une FAQ importée garde sa mise en forme, ses liens et ses images.
-            <RichTextEditor value={answer} onChange={setAnswer} toolbar="faq" labelledBy="faq-answer-label" />
+            <RichTextEditor value={answer} onChange={setAnswer} toolbar="faq" labelledBy="faq-answer-label" readOnly={!canEdit} />
           ) : (
             <>
               <textarea
@@ -217,6 +297,7 @@ export function FaqEditor({ faqId, initialQuestion, onSaved, onCancel }: FaqEdit
                 maxLength={ANSWER_MAX}
                 placeholder="Donnez la réponse la plus directe possible. Visez 1 à 3 phrases."
                 value={answer}
+                readOnly={!canEdit}
                 onChange={e => setAnswer(e.target.value)}
               />
               <p className={cn('field-helper', answerOverSoft && 'field-helper--warning')}>
@@ -227,7 +308,7 @@ export function FaqEditor({ faqId, initialQuestion, onSaved, onCancel }: FaqEdit
           )}
         </div>
 
-        <div className="field">
+        {manages && <><div className="field">
           <label htmlFor="faq-category" className="field-label">Catégorie</label>
           <select
             id="faq-category"
@@ -248,11 +329,11 @@ export function FaqEditor({ faqId, initialQuestion, onSaved, onCancel }: FaqEdit
           <label htmlFor="faq-tags" className="field-label">Tags</label>
           <TagsInput id="faq-tags" describedBy="faq-tags-helper" value={tags} onChange={setLocalTags} max={10} />
           <p id="faq-tags-helper" className="field-helper">Appuyez sur Entrée ou tapez une virgule après chaque tag (10 au maximum).</p>
-        </div>
+        </div></>}
 
-        {faqId && <FaqHistoryPanel faqId={faqId} />}
+        {id && canReviewArticles(role) && <FaqHistoryPanel faqId={id} version={`${status}-${faq?.updated_at}`} />}
 
-        {chatbotModule && <div className="field">
+        {manages && chatbotModule && <div className="field">
           <label className="field-label">Visibilité</label>
           <div className="faq-editor__visibility">
             <label className={cn('faq-editor__radio', visibility === 'internal' && 'faq-editor__radio--active')}>

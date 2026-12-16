@@ -19,9 +19,17 @@ import { useToast }       from '../../../shared/lib/useToast';
 import { useAuthStore, selectUserRole } from '../../../store/authStore';
 import { hasModule }      from '../../../shared/lib/modules';
 import { tagsApi, type OrgTag } from '../../articles/api/tagsApi';
-import type { FaqListItem, FaqStatus, FaqSortBy, FaqSortDir } from '../types';
+import type { FaqListItem, FaqSortBy, FaqSortDir } from '../types';
 import type { Category }  from '../../knowledge/types';
-import { StatusIcon } from '../../../shared/components/ui/StatusIcon';
+import { Alert } from '../../../shared/components/ui/Alert';
+import { ArticleMarks, ArticleStatusBadge } from '../../articles/components/ReviewMarks';
+import { PublicationNotice } from '../../articles/components/PublicationNotice';
+import { usePublish, useSendToReview } from '../../articles/hooks/usePublish';
+import { KIND } from '../../articles/lib/contentKinds';
+import { usePublicationNotice } from '../../articles/lib/publicationNotice';
+import { saveSequence } from '../../articles/lib/sequence';
+import { ARTICLE_TABS, canReviewArticles, matchesFilter, mayPublish, maySendToReview, tabCounts } from '../../articles/lib/states';
+import { mayEditFaq } from '../lib/rights';
 import { Lock, Plus, ThumbsDown, ThumbsUp } from 'lucide-react';
 
 interface FaqsPageProps {
@@ -29,7 +37,8 @@ interface FaqsPageProps {
   onEditFaq: (id: string) => void;
 }
 
-type FilterTab = 'all' | FaqStatus | 'stale';
+/** Les onglets des articles ; une FAQ ne s'archive pas : pas de filtre « Archivés ». */
+type FilterTab = typeof ARTICLE_TABS[number]['id'];
 
 /** Map clé colonne DataTable → clé sortBy backend FAQ. */
 const COL_TO_SORT: Record<string, FaqSortBy> = {
@@ -50,6 +59,8 @@ export function FaqsPage({ onNewFaq, onEditFaq }: FaqsPageProps) {
   // Cadenas « Interne — non utilisée par le chatbot » : sans le chatbot, il ne dit rien d'utile.
   const chatbotModule = hasModule(useAuthStore(s => s.session?.organization), 'chatbot');
   const canEdit = role === 'admin' || role === 'manager';
+  /** Voir les FAQ non publiées ; un conseiller ne reçoit que les publiées, aucun onglet à choisir. */
+  const canReview = canReviewArticles(role);
   const toast   = useToast();
   const location = useLocation();
   const navigate = useNavigate();
@@ -61,7 +72,9 @@ export function FaqsPage({ onNewFaq, onEditFaq }: FaqsPageProps) {
   const [highlightedId, setHighlightedId] = useState<string | null>(focusId);
   const focusedRowRef = useRef<HTMLElement | null>(null);
 
-  const [tab,        setTab]        = useState<FilterTab>('all');
+  const [tab,        setTab]        = useState<FilterTab>(
+    // `?relecture=1` : le lien du bandeau de la base initiale.
+    () => (canReview && new URLSearchParams(location.search).get('relecture') === '1' ? 'in_review' : 'all'));
   const [search,     setSearch]     = useState('');
   const [activeTags, setActiveTags] = useState<string[]>([]);
   const [categoryId, setCategoryId] = useState<string | null>(null);
@@ -76,11 +89,8 @@ export function FaqsPage({ onNewFaq, onEditFaq }: FaqsPageProps) {
   const [bulkConfirmOpen, setBulkConfirmOpen] = useState(false);
   const [bulkDeleting,    setBulkDeleting]    = useState(false);
 
-  // Stratégie : pas de filtre statut/staleOnly envoyé au backend — on charge
-  // tout (page après page, cf useFaqs) et on filtre/compte localement. Permet
-  // d'avoir des compteurs cohérents sur les onglets (Toutes / Publiées /
-  // Brouillons / À réviser) qui ne s'effondrent pas à 0 quand on change
-  // d'onglet.
+  // Pas de filtre d'état envoyé au back : on charge tout (page après page, cf useFaqs), et les
+  // onglets filtrent et comptent ici. Leurs nombres ne changent qu'avec la catégorie.
   const filterPayload = useMemo(() => ({
     q:                    search.trim() || undefined,
     tags:                 activeTags.length > 0 ? activeTags : undefined,
@@ -90,7 +100,7 @@ export function FaqsPage({ onNewFaq, onEditFaq }: FaqsPageProps) {
     sortDir,
   }), [search, activeTags, categoryId, sortBy, sortDir]);
 
-  const { items: rawItems, loading, setFilters, remove, bulkRemove } = useFaqs(filterPayload);
+  const { items: rawItems, scope, loading, setFilters, refresh, remove, bulkRemove } = useFaqs(filterPayload);
 
   useEffect(() => { setFilters(filterPayload); }, [filterPayload, setFilters]);
 
@@ -114,21 +124,20 @@ export function FaqsPage({ onNewFaq, onEditFaq }: FaqsPageProps) {
   }, [focusId, focusedRowRef.current]);
 
   // Filtre statut côté frontend (pour préserver les compteurs cohérents)
-  const items = useMemo(() => {
-    return rawItems.filter(f => {
-      if (tab === 'stale')              return f.is_stale;
-      if (tab === 'all')                return true;
-      return f.status === tab;
-    });
-  }, [rawItems, tab]);
+  const items = useMemo(() => rawItems.filter(f => matchesFilter(f, tab)), [rawItems, tab]);
+  const counts = useMemo(() => tabCounts(scope), [scope]);
 
-  // Compteurs par onglet — sur rawItems (avant filter statut)
-  const counts = useMemo(() => ({
-    all:       rawItems.length,
-    published: rawItems.filter(f => f.status === 'published').length,
-    draft:     rawItems.filter(f => f.status === 'draft').length,
-    stale:     rawItems.filter(f => f.is_stale).length,
-  }), [rawItems]);
+  // ── Publier sans modifier : les gestes des articles (KD-73, lot 2) ──
+  // La suite de « Publier et passer au suivant » : l'ordre et les filtres de la liste.
+  const open = (faq: FaqListItem) => { saveSequence(items, 'faq'); onEditFaq(faq.id); };
+  const { publish, alertDialog } = usePublish({ kind: 'faq', onPublished: refresh, onStale: refresh });
+  const { send } = useSendToReview('faq');
+  const undoneAt = usePublicationNotice(n => n.undone?.at ?? null);
+  const firstUndone = useRef(undoneAt);
+  useEffect(() => { if (undoneAt !== firstUndone.current) refresh(); }, [undoneAt, refresh]);
+  // « Plus aucune FAQ à publier. » : dit une fois, au retour de la dernière.
+  const [nothingLeft] = useState(() => usePublicationNotice.getState().nothingLeftFaq);
+  useEffect(() => { usePublicationNotice.getState().setNothingLeftFaq(false); }, []);
 
   // Counts catégorie agrégés (cat + descendants), basés sur rawItems
   const categoryCounts = useMemo(
@@ -169,25 +178,17 @@ export function FaqsPage({ onNewFaq, onEditFaq }: FaqsPageProps) {
     setSortDir(dir);
   };
 
-  const renderRowActions = (faq: FaqListItem) => canEdit ? (
+  const renderRowActions = (faq: FaqListItem) => canReview ? (
     <ActionMenu
       items={[
-        { label: 'Modifier',  onClick: () => onEditFaq(faq.id) },
-        { type: 'separator' },
-        { label: 'Supprimer', onClick: () => setConfirmDelete(faq), variant: 'danger' },
+        { label: 'Modifier',  onClick: () => open(faq), hidden: !mayEditFaq(role, faq) },
+        { label: 'Publier',   onClick: () => { void publish({ id: faq.id, title: faq.question, status: faq.status }); }, hidden: !mayPublish(role, faq) },
+        { label: 'Envoyer en relecture', onClick: () => { void send(faq.id).then(sent => { if (sent) refresh(); }); }, hidden: !maySendToReview(role, faq) },
+        { type: 'separator', hidden: !canEdit },
+        { label: 'Supprimer', onClick: () => setConfirmDelete(faq), variant: 'danger', hidden: !canEdit },
       ]}
     />
   ) : null;
-
-  /** Badge statut éditorial pur (publié / brouillon). La visibilité
-   *  interne/public est rendue à part via l'icône 🕵️ inline dans la
-   *  colonne Question — séparation des 2 axes orthogonaux. */
-  const renderStatusBadge = (faq: FaqListItem) => {
-    if (faq.status === 'draft') {
-      return <span className="badge badge--secondary">Brouillon</span>;
-    }
-    return <span className="badge badge--success"><StatusIcon tone="success" size={14} className="badge__icon" />Publié</span>;
-  };
 
   const hasActiveFilters = !!search || activeTags.length > 0 || !!categoryId || tab !== 'all';
   const emptyState = (
@@ -216,6 +217,7 @@ export function FaqsPage({ onNewFaq, onEditFaq }: FaqsPageProps) {
 
   return (
     <>
+      {alertDialog}
       {confirmDelete && (
         <ConfirmDialog
           title="Supprimer cette FAQ ?"
@@ -261,18 +263,16 @@ export function FaqsPage({ onNewFaq, onEditFaq }: FaqsPageProps) {
           )}
         />
 
+        <PublicationNotice />
+        {nothingLeft && <Alert tone="success" className="review-banner__done">{KIND.faq.nothingLeft}</Alert>}
+
         <PageToolbar
-          left={(
+          left={canReview && (
             <FilterTabs<FilterTab>
-              options={[
-                { id: 'all',       label: 'Toutes',     count: counts.all },
-                { id: 'published', label: 'Publiées',   count: counts.published },
-                { id: 'draft',     label: 'Brouillons', count: counts.draft },
-                { id: 'stale',     label: 'À réviser',  count: counts.stale },
-              ]}
+              options={ARTICLE_TABS.map(t => ({ ...t, count: counts[t.id] }))}
               value={tab}
               onChange={setTab}
-              ariaLabel="Filtrer par statut"
+              ariaLabel="Filtrer par état"
             />
           )}
           right={(
@@ -326,13 +326,11 @@ export function FaqsPage({ onNewFaq, onEditFaq }: FaqsPageProps) {
             },
             { key: 'category',   label: 'Catégorie', sortable: true,
               render: faq => faq.category_name ?? <span className="faqs-cell-muted">—</span> },
-            { key: 'status',     label: 'Statut',
+            { key: 'status',     label: 'État',
               render: faq => (
                 <div className="faqs-cell-status">
-                  {renderStatusBadge(faq)}
-                  {faq.is_stale && (
-                    <span className="badge badge--warning" title="Dernière révision il y a plus de 6 mois"><StatusIcon tone="warning" size={14} className="badge__icon" />À réviser</span>
-                  )}
+                  <ArticleStatusBadge status={faq.status} />
+                  <ArticleMarks status={faq.status} missing={faq.missing ?? []} toCompleteCount={faq.toCompleteCount ?? 0} />
                 </div>
               ),
             },
@@ -361,7 +359,8 @@ export function FaqsPage({ onNewFaq, onEditFaq }: FaqsPageProps) {
           sortBy={SORT_TO_COL[sortBy]}
           sortDir={sortDir}
           onSortChange={handleSortChange}
-          onRowClick={canEdit ? faq => onEditFaq(faq.id) : undefined}
+          // Un relecteur lit une FAQ publiée dans l'éditeur, sans pouvoir la modifier.
+          onRowClick={canReview ? open : undefined}
           rowActions={renderRowActions}
           emptyState={emptyState}
           selectable={canEdit}

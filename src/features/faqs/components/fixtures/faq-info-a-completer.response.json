@@ -1,0 +1,29 @@
+{
+  "id": "858747c8-0d7f-4750-a476-95e93e87579d",
+  "question": "Quel est le délai ?",
+  "answer": "Dix jours.\nDélai en <zone> rurale : À COMPLÉTER",
+  "status": "in_review",
+  "visibility": "public",
+  "category_id": null,
+  "category_name": null,
+  "linked_article_id": null,
+  "position": 0,
+  "views": 0,
+  "helpful_yes": 0,
+  "helpful_no": 0,
+  "last_reviewed_at": null,
+  "created_by": null,
+  "created_at": "2026-12-16T18:13:37.550Z",
+  "updated_at": "2026-12-16T18:13:37.550Z",
+  "is_stale": false,
+  "answer_format": "text",
+  "views_30d": 0,
+  "tags": [],
+  "missing": [],
+  "toComplete": [
+    {
+      "section": null,
+      "text": "Délai en <zone> rurale"
+    }
+  ]
+}

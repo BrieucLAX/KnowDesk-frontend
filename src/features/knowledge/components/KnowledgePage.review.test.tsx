@@ -12,12 +12,17 @@ import { apiClient } from '../../../shared/lib/apiClient';
 import { useAuthStore } from '../../../store/authStore';
 import type { AuthSession } from '../../auth/types';
 import type { UserRole } from '../../../shared/types';
+import type { ReviewSummary } from '../../articles/api/reviewApi';
 import { KnowledgePage } from './KnowledgePage';
+import { hasBaseToPublish, openBaseText, openedLine, reviewCountsLine } from './ReviewBanner';
 // Réponses réelles du back local (KnowDesk feat/parcours-publication, tests/integration/onboarding-publication.test.ts,
 // réenregistrées le 2026-12-16, KD-73) : GET /articles?relecture=1 après « Publier pour relecture » (9 articles, 8 non relus, 1 à compléter)
 // et POST /articles/review/open. Le résumé GET /articles/review est celui que ce même test vérifie.
 import LIST from '../../articles/components/fixtures/review-base-en-relecture.response.json';
 import OPENED from '../../articles/components/fixtures/review-base-ouverte.response.json';
+// Réponses réelles du back (KD-73, lot 2, tests/integration/faqs-states.test.ts, 2026-12-16).
+import BOTH from '../../faqs/components/fixtures/bandeau-articles-et-faq.response.json';
+import BOTH_OPENED from '../../faqs/components/fixtures/base-ouverte.response.json';
 
 const SUMMARY = { inReview: 9, notReviewed: 8, toComplete: 1, comments: 0 };
 
@@ -26,7 +31,7 @@ const sessionAs = (role: UserRole): AuthSession => ({
   organization: { id: 'o1', name: 'Org A', slug: 'org-a', plan: 'free', enabledModules: ['knowledge'] },
 });
 
-function mockBack(summary = SUMMARY) {
+function mockBack(summary: ReviewSummary = SUMMARY) {
   vi.mocked(apiClient.get).mockImplementation(async (path: string) => {
     if (path === '/articles/review') return summary as never;
     if (path.startsWith('/categories')) return [] as never;
@@ -127,5 +132,45 @@ describe('KnowledgePage : base en relecture (lot 5b, US 6.1 et 6.2, réponses r�
     expect(await screen.findByText(/^8 articles de la base initiale en relecture ·/)).toBeTruthy();
     expect(tabCount('En relecture')).toBe('8');
     expect(screen.getAllByText('En relecture', { selector: '.badge' })).toHaveLength(8);
+  });
+});
+
+describe('Bandeau de la base initiale : articles et FAQ comptés séparément (KD-73, lot 2)', () => {
+  const sum = (articles: number, faqs: number, over: Partial<ReviewSummary> = {}): ReviewSummary =>
+    ({ inReview: articles, notReviewed: 0, toComplete: 0, comments: 0, faqs: { inReview: faqs, toComplete: 0 }, ...over });
+
+  it('les deux, un seul type, plus rien', () => {
+    expect(reviewCountsLine(sum(30, 12, { notReviewed: 4, toComplete: 1, comments: 3, faqs: { inReview: 12, toComplete: 1 } })))
+      .toBe('30 articles et 12 FAQ restent à publier · 4 non relus · 2 vides · 3 commentaires');
+    expect(reviewCountsLine(sum(0, 12))).toBe('12 FAQ restent à publier');
+    expect(reviewCountsLine(sum(0, 1, { faqs: { inReview: 1, toComplete: 1 } }))).toBe('1 FAQ reste à publier · 1 vide');
+    // Articles seuls, ou organisation sans le module FAQ : la phrase du lot 1.
+    expect(reviewCountsLine(sum(9, 0, { notReviewed: 8, toComplete: 1 }))).toBe('9 articles de la base initiale en relecture · 8 non relus · 1 vide · 0 commentaire');
+    expect(reviewCountsLine({ inReview: 9, notReviewed: 8, toComplete: 1, comments: 0 })).toBe('9 articles de la base initiale en relecture · 8 non relus · 1 vide · 0 commentaire');
+    expect([sum(1, 1), sum(1, 0), sum(0, 1), sum(0, 0), { inReview: 0, notReviewed: 0, toComplete: 0, comments: 0 }].map(hasBaseToPublish)).toEqual([true, true, true, false, false]);
+  });
+
+  it('confirmation et message : les deux nombres, et l\'accord', () => {
+    expect(openBaseText(sum(30, 12, { toComplete: 2, faqs: { inReview: 12, toComplete: 1 } }))).toBe(
+      '28 articles et 11 FAQ, relus ou non, seront publiés et visibles de vos conseillers, et de vos clients selon leur usage. 2 articles vides et 1 FAQ vide restent en relecture.');
+    expect(openBaseText(sum(0, 12))).toBe('12 FAQ, relues ou non, seront publiées et visibles de vos conseillers, et de vos clients selon leur usage.');
+    expect(openBaseText(sum(0, 1, { faqs: { inReview: 1, toComplete: 1 } }))).toBe('Aucun contenu à publier pour le moment. 1 FAQ vide reste en relecture.');
+    expect(openedLine({ articles: 28, faqs: 12 })).toBe('Base ouverte : 28 articles et 12 FAQ publiés.');
+    expect(openedLine({ articles: 0, faqs: 1 })).toBe('Base ouverte : 1 FAQ publiée.');
+  });
+
+  it('FAQ seules : le bandeau et « Ouvrir la base » restent ; puis plus rien (réponses réelles)', async () => {
+    useAuthStore.setState({ session: sessionAs('admin') });
+    mockBack({ ...BOTH, inReview: 0, notReviewed: 0 });
+    renderPage();
+    expect(await screen.findByText('2 FAQ restent à publier')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Voir les FAQ en relecture' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Voir les articles en relecture' })).toBeNull();
+    vi.mocked(apiClient.post).mockResolvedValueOnce(BOTH_OPENED as never);
+    fireEvent.click(screen.getByRole('button', { name: 'Ouvrir la base' }));
+    mockBack({ inReview: 0, notReviewed: 0, toComplete: 0, comments: 0, faqs: { inReview: 0, toComplete: 0 } });
+    fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Ouvrir la base' }));
+    expect(await screen.findByText('Base ouverte : 1 article et 2 FAQ publiés.')).toBeTruthy();
+    await waitFor(() => expect(screen.queryByText('Votre base est en relecture')).toBeNull());
   });
 });

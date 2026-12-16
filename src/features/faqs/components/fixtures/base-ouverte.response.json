@@ -1,0 +1,18 @@
+{
+  "opened": 1,
+  "toComplete": 0,
+  "faqs": {
+    "opened": 2,
+    "toComplete": 1
+  },
+  "summary": {
+    "inReview": 0,
+    "notReviewed": 0,
+    "toComplete": 0,
+    "comments": 0,
+    "faqs": {
+      "inReview": 1,
+      "toComplete": 1
+    }
+  }
+}

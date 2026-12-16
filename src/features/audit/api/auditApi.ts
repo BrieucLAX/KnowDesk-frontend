@@ -7,7 +7,7 @@ export type AuditAction =
   | 'account.password_changed' | 'account.email_change_requested' | 'account.email_change_confirmed'
   | 'apikey.created' | 'apikey.revoked'
   | 'tag.deleted' | 'synonym.deleted'
-  | 'faq.created' | 'faq.updated' | 'faq.deleted'
+  | 'faq.created' | 'faq.updated' | 'faq.deleted' | 'faq.published' | 'faq.publication_undone' | 'faq.sent_to_review'
   | 'tree.created' | 'tree.deleted' | 'tree.archived'
   | 'category.created' | 'category.deleted' | 'category.moved'
   | 'learning.path.created' | 'learning.path.updated' | 'learning.path.deleted'

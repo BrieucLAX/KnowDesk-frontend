@@ -26,9 +26,10 @@ import { PublicationNotice } from './PublicationNotice';
 import { ArticleTimeline } from './ArticleTimeline';
 import { ActionBar } from '../../../shared/components/ui/ActionBar';
 import { usePublish, useSendToReview } from '../hooks/usePublish';
-import { publicationApi, type PublishedArticle } from '../api/publicationApi';
+import type { PublishedArticle } from '../api/publicationApi';
+import { nextToPublish } from '../lib/nextToPublish';
 import { usePublicationNotice } from '../lib/publicationNotice';
-import { candidatesAfter, ensureSequence, positionOf, setSequenceStatus, type Position } from '../lib/sequence';
+import { ensureSequence, positionOf, type Position } from '../lib/sequence';
 import { canReviewArticles, isEmptyHtml, isMissingTitle, isUnpublished, mayPublish, maySendToReview, missingSentence } from '../lib/states';
 import { McpDraftNote } from './McpDraftMarks';
 import { ArticleComments } from './ArticleComments';
@@ -97,13 +98,8 @@ export function ArticlePage({ articleId, onBack, onEdit, onOpenArticle, onBackTo
   useEffect(() => { if (undoneHere) refresh(); }, [undoneHere, refresh]);
 
   const goToNext = useCallback(async () => {
-    for (const id of candidatesAfter(articleId)) {
-      try {
-        const current = await publicationApi.prefetch(id);
-        // Publié, archivé ou renvoyé en brouillon par quelqu'un d'autre : on passe au suivant.
-        setSequenceStatus(id, current);
-        if (current !== 'in_review' && current !== 'validated') continue;
-      } catch { setSequenceStatus(id, 'archived'); continue; }
+    const id = await nextToPublish(articleId);
+    if (id) {
       window.scrollTo(0, 0);
       onOpenArticle?.(id);
       return;

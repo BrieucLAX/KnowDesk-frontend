@@ -1,10 +1,12 @@
 import React from 'react';
 import { Modal } from '../../../shared/components/ui/Modal';
 import { Button } from '../../../shared/components/ui/Button';
+import { KIND, type ContentKind } from '../lib/contentKinds';
 import type { ToCompletePassage } from '../lib/states';
 import './publication.css';
 
 interface PublishAlertProps {
+  kind:      ContentKind;
   passages:  ToCompletePassage[];
   /** Visible des clients aussi (« Public »), ou des conseillers seulement. */
   isPublic:  boolean;
@@ -14,7 +16,7 @@ interface PublishAlertProps {
 }
 
 /** Ce qui reste à compléter, avant de publier (KD-74, maquette 12c) : le passage, et qui verra l'article. */
-export function PublishAlert({ passages, isPublic, loading, onBack, onPublish }: PublishAlertProps) {
+export function PublishAlert({ kind, passages, isPublic, loading, onBack, onPublish }: PublishAlertProps) {
   const many = passages.length > 1;
   return (
     <Modal
@@ -23,7 +25,7 @@ export function PublishAlert({ passages, isPublic, loading, onBack, onPublish }:
       footer={(
         <>
           <Button variant="secondary" size="md" loading={loading} onClick={onPublish}>Publier quand même</Button>
-          <Button variant="primary" size="md" disabled={loading} onClick={onBack} autoFocus>Revenir à l'article</Button>
+          <Button variant="primary" size="md" disabled={loading} onClick={onBack} autoFocus>{KIND[kind].backTo}</Button>
         </>
       )}
     >
@@ -36,7 +38,7 @@ export function PublishAlert({ passages, isPublic, loading, onBack, onPublish }:
         ))}
       </ul>
       <p className="publish-alert__who">
-        Cet article sera visible par vos conseillers{isPublic ? ' et par vos clients' : ''} dès sa publication.
+        {KIND[kind].willBeVisible} par vos conseillers{isPublic ? ' et par vos clients' : ''} dès sa publication.
       </p>
     </Modal>
   );

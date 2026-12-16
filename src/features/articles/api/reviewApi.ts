@@ -1,12 +1,14 @@
 import { apiClient } from '../../../shared/lib/apiClient';
 import type { ArticleReview } from '../types';
 
-/** Ce que la base a en relecture (lot 5b) ; tout à 0 pour un conseiller. */
+/** Ce que la base initiale a encore à publier (lot 5b) ; tout à 0 pour un conseiller. Les nombres d'articles, puis les FAQ à part (KD-73, lot 2). */
 export interface ReviewSummary {
   inReview:    number;
   notReviewed: number;
   toComplete:  number;
   comments:    number;
+  /** Absent d'une réponse d'avant le lot 2 ; à 0 sans le module FAQ. `toComplete` : sans question ou sans réponse. */
+  faqs?:       { inReview: number; toComplete: number };
 }
 
 export interface OpenBaseResult {
@@ -14,6 +16,7 @@ export interface OpenBaseResult {
   opened:     number;
   /** Articles encore vides, restés en relecture « À compléter ». */
   toComplete: number;
+  faqs?:      { opened: number; toComplete: number };
   summary:    ReviewSummary;
 }
 
