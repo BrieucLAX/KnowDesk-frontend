@@ -111,4 +111,21 @@ describe('KnowledgePage : base en relecture (lot 5b, US 6.1 et 6.2, réponses r�
     expect(screen.queryByText('Votre base est en relecture')).toBeNull();
     expect(screen.queryByRole('button', { name: /^En relecture/ })).toBeNull();
   });
+
+  it('KD-72 : archiver un article en relecture depuis la liste met à jour l\'onglet et le bandeau', async () => {
+    vi.mocked(apiClient.put).mockResolvedValueOnce({ id: LIST[0].id, status: 'archived' } as never);
+    renderPage();
+    await waitFor(() => expect(tabCount('En relecture')).toBe('9'));
+    // Ce que le back répond ensuite : l'article archivé n'est plus en relecture.
+    const after = LIST.map((a, i) => i === 0 ? { ...a, status: 'archived', review: { ...a.review, inReview: false, signal: null } } : a);
+    mockBack({ ...SUMMARY, inReview: 8, notReviewed: 7 });
+    vi.mocked(apiClient.getWithMeta).mockImplementation(async () => ({ data: after, meta: { total: after.length } }) as never);
+    const row = screen.getByText(LIST[0].title).closest('tr') as HTMLElement;
+    fireEvent.click(within(row).getByRole('button', { name: 'Actions' }));
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Archiver' }));
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: "Archiver l'article" }));
+    expect(await screen.findByText(/^8 articles en relecture ·/)).toBeTruthy();
+    expect(tabCount('En relecture')).toBe('8');
+    expect(screen.getAllByText('En relecture', { selector: '.badge' })).toHaveLength(8);
+  });
 });

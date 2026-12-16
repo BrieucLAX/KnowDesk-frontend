@@ -264,6 +264,14 @@ export function KnowledgePage({ onOpenArticle, onNewArticle }: KnowledgePageProp
       });
   }, [selectedCatId, sort, toast, reloadCounter]);
 
+  // KD-72 : « En relecture » dépend du statut, et c'est le back qui le dit. Après un archivage, un
+  // désarchivage ou une suppression depuis la liste, on relit les articles et le bandeau, sans
+  // écran de chargement ; en cas d'échec, la liste déjà affichée reste.
+  const refreshReview = useCallback(() => {
+    loadArticles(selectedCatId, sort).then(setArticles).catch(() => {});
+    reviewApi.getReviewSummary().then(setReviewSummary).catch(() => {});
+  }, [selectedCatId, sort]);
+
   const toggleTag = useCallback((tag: string) => {
     setActiveTags(prev => prev.includes(tag) ? prev.filter(t => t !== tag) : [...prev, tag]);
   }, []);
@@ -424,6 +432,7 @@ export function KnowledgePage({ onOpenArticle, onNewArticle }: KnowledgePageProp
         articles={articles}
         setArticles={setArticles}
         onReload={() => setReloadCounter(c => c + 1)}
+        onStatusChanged={refreshReview}
         reviewBanner={(
           <>
             {openedCount !== null && <OpenedNotice opened={openedCount} />}
@@ -931,6 +940,8 @@ interface KnowledgeListViewProps {
   setArticles:     React.Dispatch<React.SetStateAction<ArticleListItem[]>>;
   /** Force le parent à refetcher la liste depuis le backend (post bulk delete). */
   onReload:        () => void;
+  /** Relit la liste et le bandeau après un changement de statut, sans écran de chargement. */
+  onStatusChanged: () => void;
   categories:      Category[];
   filter:          ArticleFilter;
   setFilter:       (f: ArticleFilter) => void;
@@ -956,7 +967,7 @@ function KnowledgeListView(props: KnowledgeListViewProps) {
     isAdmin, role, articles, setArticles, categories, filter, setFilter,
     searchQuery, setSearchQuery, activeTags, setActiveTags, selectedCatId,
     setSelectedCatId, loadingArticles, orgTags, onOpenArticle, onNewArticle,
-    onOpenImport, importModal, onReload, reviewBanner,
+    onOpenImport, importModal, onReload, onStatusChanged, reviewBanner,
   } = props;
 
   const navigate = useNavigate();
@@ -1018,6 +1029,7 @@ function KnowledgeListView(props: KnowledgeListViewProps) {
       setArticles(prev => prev.map(a => a.id === updated.id ? { ...a, status: updated.status } : a));
       toast.success('Article archivé.');
       setConfirmArchive(null);
+      if (confirmArchive.review) onStatusChanged();
     } catch (err) {
       toast.error(err instanceof ApiError ? err.message : 'Archivage impossible. Réessayez dans un instant.');
     } finally {
@@ -1030,6 +1042,7 @@ function KnowledgeListView(props: KnowledgeListViewProps) {
       const updated = await archiveApi.unarchive(article.id);
       setArticles(prev => prev.map(a => a.id === updated.id ? { ...a, status: updated.status } : a));
       toast.success('Article désarchivé : il est de nouveau en brouillon.');
+      if (article.review) onStatusChanged();
     } catch (err) {
       toast.error(err instanceof ApiError ? err.message : 'Désarchivage impossible. Réessayez dans un instant.');
     }
@@ -1043,6 +1056,7 @@ function KnowledgeListView(props: KnowledgeListViewProps) {
       setArticles(prev => prev.filter(a => a.id !== confirmDelete.id));
       toast.success('Article supprimé.');
       setConfirmDelete(null);
+      if (confirmDelete.review) onStatusChanged();
     } catch (err) {
       toast.error(err instanceof ApiError ? err.message : 'Suppression impossible. Réessayez dans un instant.');
     } finally {
