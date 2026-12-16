@@ -1,0 +1,53 @@
+{
+  "states": [
+    {
+      "id": "77062c98-4215-449a-97e3-ece63170e470",
+      "type": "unpublished",
+      "at": "2026-12-16T18:13:38.243Z",
+      "by": "Sophie martin",
+      "withoutValidation": false,
+      "reason": "annulation"
+    },
+    {
+      "id": "87a011b7-7c9e-4453-97c0-274b9dd4d774",
+      "type": "published",
+      "at": "2026-12-16T18:13:38.238Z",
+      "by": "Sophie martin",
+      "withoutValidation": true,
+      "reason": null
+    },
+    {
+      "id": "4afad513-a462-4a26-9626-65c453e69b4b",
+      "type": "sent_to_review",
+      "at": "2026-12-16T18:13:38.229Z",
+      "by": "Camille Roux",
+      "withoutValidation": false,
+      "reason": null
+    },
+    {
+      "id": "13f4945a-6827-49d5-9fa1-91f6ed1063ba",
+      "type": "created",
+      "at": "2026-12-16T18:13:38.225Z",
+      "by": "Sophie martin",
+      "withoutValidation": false,
+      "reason": null
+    }
+  ],
+  "creation": {
+    "createdAt": "2026-12-16T18:13:38.224Z",
+    "actorId": "c3b1c391-b829-489d-b7d8-52aa6e9e5bf3"
+  },
+  "entries": [
+    {
+      "id": "3c0a059b-597c-4d1c-a865-cfc13a78c3b2",
+      "action": "faq.updated",
+      "createdAt": "2026-12-16T18:13:38.232Z",
+      "actor": {
+        "id": "5eae7247-afb9-4a5a-bc51-b97cf324116f",
+        "email": "user-1797444818201-5faz8@test.local",
+        "firstName": "Camille",
+        "lastName": "Roux"
+      }
+    }
+  ]
+}

@@ -8,7 +8,6 @@ function buildQuery(filters: FaqListFilters): string {
   if (filters.categoryId)        p.set('categoryId', filters.categoryId);
   if (filters.includeSubcategories) p.set('includeSubcategories', 'true');
   if (filters.q?.trim())         p.set('q',          filters.q.trim());
-  if (filters.staleOnly)         p.set('staleOnly',  '1');
   if (filters.tags?.length)      p.set('tags',       filters.tags.join(','));
   if (filters.sortBy)            p.set('sortBy',     filters.sortBy);
   if (filters.sortDir)           p.set('sortDir',    filters.sortDir);
@@ -43,9 +42,6 @@ export const faqsApi = {
 
   vote: (id: string, vote: 'yes' | 'no', undo?: boolean) =>
     apiClient.post<{ helpful_yes: number; helpful_no: number }>(`/faqs/${id}/helpful`, { vote, undo }),
-
-  markReviewed: (id: string) =>
-    apiClient.post<FaqDetail>(`/faqs/${id}/mark-reviewed`, {}),
 
   getHistory: (id: string) =>
     apiClient.get<FaqHistory>(`/faqs/${id}/history`),

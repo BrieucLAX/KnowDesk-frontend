@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ApiError }     from '../../../shared/lib/apiClient';
 import { useToast }     from '../../../shared/lib/useToast';
+import { KIND }         from '../../articles/lib/contentKinds';
 import { faqsApi }      from '../api/faqsApi';
 import type { FaqDetail, FaqInput } from '../types';
 
+/** Une FAQ dans l'éditeur : lue, créée, enregistrée. Les messages de réussite sont ceux de l'écran. */
 export function useFaq(faqId?: string) {
   const [faq,     setFaq]     = useState<FaqDetail | null>(null);
   const [loading, setLoading] = useState(!!faqId);
@@ -32,7 +34,7 @@ export function useFaq(faqId?: string) {
     setSaving(true);
     try {
       const created = await faqsApi.create(data);
-      toast.success(data.status === 'published' ? 'FAQ publiée.' : 'FAQ enregistrée en brouillon.');
+      setFaq(created);
       return created;
     } catch (err) {
       toast.error(err instanceof ApiError ? err.message : 'Création de la FAQ impossible. Réessayez dans un instant.');
@@ -47,30 +49,21 @@ export function useFaq(faqId?: string) {
     try {
       const updated = await faqsApi.update(id, data);
       setFaq(updated);
-      toast.success('FAQ mise à jour.');
       return updated;
     } catch (err) {
-      toast.error(err instanceof ApiError ? err.message : 'Mise à jour de la FAQ impossible. Réessayez dans un instant.');
+      const message = err instanceof ApiError ? err.message : 'Mise à jour de la FAQ impossible. Réessayez dans un instant.';
+      // Publiée par quelqu'un d'autre pendant qu'on écrit : rien n'est parti en ligne, et on le dit.
+      toast.error(err instanceof ApiError && err.code === KIND.faq.alreadyPublished ? `${message} Vos modifications ne sont pas enregistrées.` : message);
       return null;
     } finally {
       setSaving(false);
     }
   }, [toast]);
 
-  const markReviewed = useCallback(async (id: string): Promise<boolean> => {
-    setSaving(true);
-    try {
-      const updated = await faqsApi.markReviewed(id);
-      setFaq(updated);
-      toast.success('FAQ marquée comme à jour.');
-      return true;
-    } catch (err) {
-      toast.error(err instanceof ApiError ? err.message : 'La FAQ n\'a pas pu être marquée comme à jour. Réessayez dans un instant.');
-      return false;
-    } finally {
-      setSaving(false);
-    }
-  }, [toast]);
+  /** Relit la FAQ (publiée ou supprimée par quelqu'un d'autre). */
+  const reload = useCallback(async (id: string): Promise<void> => {
+    try { setFaq(await faqsApi.get(id, { noTrack: true })); } catch { /* le message du refus est déjà affiché */ }
+  }, []);
 
   const setTags = useCallback(async (id: string, tags: string[]): Promise<boolean> => {
     try {
@@ -83,5 +76,5 @@ export function useFaq(faqId?: string) {
     }
   }, [toast]);
 
-  return { faq, loading, saving, create, update, setTags, markReviewed };
+  return { faq, loading, saving, create, update, setTags, reload };
 }

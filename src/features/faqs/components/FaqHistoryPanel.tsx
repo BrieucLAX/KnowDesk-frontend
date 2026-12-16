@@ -4,11 +4,13 @@ import { faqsApi }       from '../api/faqsApi';
 import { ApiError }      from '../../../shared/lib/apiClient';
 import { useToast }      from '../../../shared/lib/useToast';
 import { formatRelative } from '../../../shared/lib/formatDate';
-import type { FaqHistory, FaqHistoryActor } from '../types';
-import { Pencil, Plus, Trash2 } from 'lucide-react';
+import type { FaqHistory, FaqHistoryActor, FaqStateEntry } from '../types';
+import { Check, Pencil, Plus, Send, Trash2, Undo2 } from 'lucide-react';
 
 interface FaqHistoryPanelProps {
   faqId: string;
+  /** Relu quand la FAQ change d'état ou de texte. */
+  version: string;
 }
 
 function actorLabel(actor: FaqHistoryActor | null, fallback: string): string {
@@ -26,27 +28,56 @@ function actionLabel(action: 'faq.updated' | 'faq.deleted'): { icon: React.React
   }
 }
 
+interface Line { key: string; at: string; icon: React.ReactNode; who: string | null; text: string }
+
+/** Un changement d'état, dit comme pour un article : « Sophie Martin a publié la FAQ sans validation ». */
+export function stateLine(e: FaqStateEntry): { icon: React.ReactNode; text: string } {
+  switch (e.type) {
+    case 'created':        return { icon: <Plus size={16} />,   text: 'a créé la FAQ' };
+    case 'sent_to_review': return { icon: <Send size={16} />,   text: 'a envoyé la FAQ en relecture' };
+    case 'published':      return { icon: <Check size={16} />,  text: e.withoutValidation ? 'a publié la FAQ sans validation' : 'a publié la FAQ' };
+    case 'unpublished':    return { icon: <Undo2 size={16} />,  text: e.reason === 'annulation' ? 'a annulé la publication' : 'a repassé la FAQ en brouillon' };
+    case 'deleted':        return { icon: <Trash2 size={16} />, text: 'a supprimé la FAQ' };
+  }
+}
+
+/** États et modifications, du plus récent au plus ancien ; la création d'une FAQ d'avant le journal est en bas. */
+export function historyLines(h: FaqHistory): Line[] {
+  const states = h.states ?? [];
+  // Une suppression est dans les deux journaux : l'état la dit.
+  const edits = h.entries.filter(e => e.action === 'faq.updated' || !states.some(s => s.type === 'deleted'));
+  const lines: Line[] = [
+    ...states.map(s => ({ key: s.id, at: s.at, who: s.by.charAt(0).toUpperCase() + s.by.slice(1), ...stateLine(s) })),
+    ...edits.map(e => ({ key: e.id, at: e.createdAt, who: actorLabel(e.actor, 'Quelqu\'un'), ...actionLabel(e.action) })),
+  ].sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
+  if (!states.some(s => s.type === 'created')) {
+    lines.push({ key: 'creation', at: h.creation.createdAt, icon: <Plus size={16} />, who: null, text: 'FAQ créée' });
+  }
+  return lines;
+}
+
 /**
- * Historique des modifications d'une FAQ. Pliable (details/summary natifs).
+ * Historique d'une FAQ : ses états (qui, quoi, quand ; KD-73) et ses modifications. Pliable (details/summary natifs).
  * Visible uniquement en mode édition (faqId présent).
  *
  * Limites assumées :
- * - La création n'apparaît pas dans audit_logs (le middleware tourne avant
- *   le handler donc resource_id=null sur faq.created). On la synthétise
- *   depuis created_at + created_by_id de la FAQ.
+ * - Une FAQ créée avant le journal des états n'a pas d'auteur de création : on
+ *   la synthétise depuis la date de création de la FAQ.
  * - On ne stocke pas le diff des modifications — juste « Marie a modifié
  *   la FAQ il y a 3 jours ». Pour le diff, il faudrait un système de
  *   versioning à la articles.
  */
-export function FaqHistoryPanel({ faqId }: FaqHistoryPanelProps) {
+export function FaqHistoryPanel({ faqId, version }: FaqHistoryPanelProps) {
   const [history, setHistory] = useState<FaqHistory | null>(null);
   const [loading, setLoading] = useState(false);
   const [opened,  setOpened]  = useState(false);
   const toast = useToast();
 
+  useEffect(() => { setHistory(null); }, [version]);
+
   // Lazy-load : on charge seulement quand le panneau est ouvert pour la 1re fois
   useEffect(() => {
-    if (!opened || history || loading) return;
+    if (!opened || history) return;
     let alive = true;
     setLoading(true);
     faqsApi.getHistory(faqId)
@@ -56,15 +87,13 @@ export function FaqHistoryPanel({ faqId }: FaqHistoryPanelProps) {
       })
       .finally(() => { if (alive) setLoading(false); });
     return () => { alive = false; };
-  }, [opened, faqId, history, loading, toast]);
+  // `loading` n'est pas une dépendance : le changer ici annulerait la lecture qu'on vient de lancer.
+  }, [opened, faqId, history, toast]);
 
   return (
     <details className="faq-history" onToggle={(e) => setOpened((e.currentTarget as HTMLDetailsElement).open)}>
       <summary className="faq-history__summary">
-        Historique des modifications
-        {history && history.entries.length > 0 && (
-          <span className="faq-history__count">({history.entries.length})</span>
-        )}
+        Historique
       </summary>
 
       <div className="faq-history__body">
@@ -77,25 +106,14 @@ export function FaqHistoryPanel({ faqId }: FaqHistoryPanelProps) {
 
         {history && (
           <ul className="faq-history__list" role="list">
-            {history.entries.map(entry => {
-              const { icon, text } = actionLabel(entry.action);
-              return (
-                <li key={entry.id} className="faq-history__entry">
-                  <span className="faq-history__icon" aria-hidden="true">{icon}</span>
-                  <span className="faq-history__text">
-                    <strong>{actorLabel(entry.actor, 'Quelqu\'un')}</strong> {text} —{' '}
-                    <time dateTime={entry.createdAt}>{formatRelative(entry.createdAt)}</time>
-                  </span>
-                </li>
-              );
-            })}
-            {/* Entrée synthétique de création — toujours en bas (la plus ancienne) */}
-            <li className="faq-history__entry faq-history__entry--creation">
-              <span className="faq-history__icon" aria-hidden="true"><Plus size={16} /></span>
-              <span className="faq-history__text">
-                FAQ créée — <time dateTime={history.creation.createdAt}>{formatRelative(history.creation.createdAt)}</time>
-              </span>
-            </li>
+            {historyLines(history).map(l => (
+              <li key={l.key} className={`faq-history__entry ${l.who === null ? 'faq-history__entry--creation' : ''}`}>
+                <span className="faq-history__icon" aria-hidden="true">{l.icon}</span>
+                <span className="faq-history__text">
+                  {l.who !== null && <><strong>{l.who}</strong>{' '}</>}{l.text} — <time dateTime={l.at}>{formatRelative(l.at)}</time>
+                </span>
+              </li>
+            ))}
           </ul>
         )}
       </div>

@@ -1,0 +1,29 @@
+{
+  "id": "1eb7a38f-f923-411c-95e6-2eb0cfe8a567",
+  "question": "Comment relever le compteur ?",
+  "answer": "Le client transmet son relevé.",
+  "status": "published",
+  "visibility": "internal",
+  "category_id": null,
+  "category_name": null,
+  "linked_article_id": null,
+  "position": 0,
+  "views": 0,
+  "helpful_yes": 0,
+  "helpful_no": 0,
+  "last_reviewed_at": null,
+  "created_by": null,
+  "created_at": "2026-12-16T18:13:37.594Z",
+  "updated_at": "2026-12-16T18:13:37.598Z",
+  "is_stale": false,
+  "answer_format": "text",
+  "views_30d": 0,
+  "tags": [],
+  "missing": [],
+  "toComplete": [],
+  "publication": {
+    "id": "7bdca24c-51fd-4fd8-b8d7-42c5842287aa",
+    "previousStatus": "in_review",
+    "undoSeconds": 30
+  }
+}

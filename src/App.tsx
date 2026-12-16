@@ -568,8 +568,11 @@ if (!isLoggedIn) {
             />
           )}
           {shown.screen === 'faq-editor' && (
+            // Une FAQ par éditeur : « Publier et passer au suivant » n'emporte rien de la précédente.
             <FaqEditor
+              key={shown.faqId ?? 'new'}
               faqId={shown.faqId}
+              onOpenFaq={id => go({ screen: 'faq-editor', faqId: id })}
               onSaved={() => go({ screen: 'faqs' })}
               onCancel={() => go({ screen: 'faqs' })}
             />

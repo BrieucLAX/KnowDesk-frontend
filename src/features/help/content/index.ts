@@ -80,8 +80,7 @@ Ce qui change pour les conseillers :
 
 Ce qui change pour les administrateurs :
 [[if analytics]]- Page Analyse : un nouvel encart **FAQ à créer** propose automatiquement les questions recherchées sans résultat (au moins 3 fois en 7 jours).
-[[/if]]- Onglet **À réviser** dans la liste : les FAQ publiées et non modifiées depuis plus de 6 mois y sont signalées.
-- L'historique des modifications est visible dans l'éditeur.
+[[/if]]- L'historique est visible dans l'éditeur.
 
 Pour en savoir plus, consultez la rubrique **FAQ**.
 
@@ -390,7 +389,9 @@ Un article est toujours dans un seul de ces états :
 - **Publié** : visible par vos conseillers et présent dans la recherche.
 
 Tant qu'un article n'est pas publié, seuls les administrateurs, les managers et les relecteurs le voient. Les conseillers ne voient que les articles publiés.
-
+[[if faqs]]
+**Les FAQ suivent les mêmes règles** : mêmes états, mêmes droits, mêmes boutons. Ce qui change est indiqué plus bas, dans **Relire et publier une FAQ**.
+[[/if]]
 **Retrouver les articles à relire**
 Dans **Articles**, chaque onglet affiche son nombre d'articles. Si vous choisissez une catégorie, les nombres suivent.
 
@@ -412,8 +413,20 @@ Après une publication, **Annuler** s'affiche pendant 10 secondes. L'article rep
 
 **Archiver un article** (administrateurs et managers)
 Dans le menu **···** de la ligne, ou dans l'éditeur, cliquez sur **Archiver**. L'article est retiré des articles publiés[[if chatbot]], de la recherche et du chatbot[[else]] et de la recherche[[/if]]. Pour le retrouver, cliquez sur le filtre **Archivés** de la liste, puis sur **Désarchiver** : il devra être publié de nouveau.
+[[if faqs]]
+**Relire et publier une FAQ**
+Dans **FAQ**, vous retrouvez les onglets **Tous**, **Brouillons**, **En relecture**, **Validés** et **Publiés**, avec leur nombre.
+1. Cliquez sur une FAQ : elle s'ouvre dans l'éditeur, où vous la relisez.
+2. Cliquez sur **Publier et passer au suivant** pour enchaîner les FAQ, ou sur **Publier** pour revenir à la liste. Le passage au suivant reste dans les FAQ : il n'ouvre jamais un article.
 
-> 💡 **Astuce** : L'**Historique**, en bas de la page d'un article, dit qui l'a envoyé en relecture ou publié, et quand.
+Vous pouvez aussi publier une FAQ, ou l'envoyer en relecture, depuis le menu **···** de la liste. **Annuler** s'affiche de la même façon pendant 10 secondes.
+- **Vide** : la FAQ n'a pas de question ou pas de réponse. Elle ne peut pas être publiée.
+- **Retirer une FAQ publiée** : ouvrez-la, puis cliquez sur **Enregistrer le brouillon**. Une FAQ ne s'archive pas.
+
+**Ouvrir la base** (administrateurs)
+Tant qu'il reste des articles ou des FAQ de votre base initiale à publier, un bandeau l'indique en haut de la page **Articles**, avec les deux nombres. **Ouvrir la base** les publie tous, sauf ceux qui sont vides. Les contenus que vous avez envoyés en relecture vous-même ne sont pas concernés.
+[[/if]]
+> 💡 **Astuce** : L'**Historique**, en bas de la page d'un article[[if faqs]] ou dans l'éditeur d'une FAQ[[/if]], dit qui l'a envoyé en relecture ou publié, et quand.
         `.trim(),
       },
       {
@@ -539,7 +552,7 @@ Si vous pouvez répondre en moins de 3 phrases, c'est une FAQ. S'il vous faut pl
 
 **Brouillon ou publiée :**
 
-Une FAQ en *brouillon* est invisible pour les conseillers. Elle n'apparaît dans la barre de recherche qu'une fois **publiée**. Vous pouvez la dépublier à tout moment.
+Une FAQ en *brouillon*, *en relecture* ou *validée* est invisible pour les conseillers. Elle n'apparaît dans la barre de recherche qu'une fois **publiée**. Vous pouvez la dépublier à tout moment.[[if knowledge]] Pour en savoir plus, consultez l'article **Relire et publier un article** de la rubrique **Articles**.[[/if]]
 
 > 💡 **Astuce** : Avant de publier, demandez-vous : *« Est-ce que je collerais cette réponse telle quelle dans une conversation client ? »*. Si ce n'est pas le cas, retravaillez-la.
         `.trim(),
@@ -595,7 +608,7 @@ Sous chaque réponse de FAQ affichée dans la barre de recherche, vous pouvez vo
 
 | Pour qui | Effet |
 |---|---|
-| Administrateur, manager | Voit le **Score helpful** (en %) de chaque FAQ, dans la liste et dans l'éditeur. Une FAQ sous 60 % est à réviser en priorité. |
+| Administrateur, manager | Voit le **Score helpful** (en %) de chaque FAQ, dans la liste et dans l'éditeur. Une FAQ sous 60 % est à reformuler en priorité. |
 | Conseiller | Améliore la qualité de la base : moins de mauvaises réponses, plus de bonnes. |
 | Vous | Vous ne votez qu'une fois par FAQ dans une même session (le bouton est désactivé après votre vote). |
 
@@ -615,7 +628,7 @@ Votre vote est enregistré dans votre navigateur. Si vous changez de navigateur 
 
 **Réservé aux administrateurs et aux managers.**
 
-Une FAQ publiée doit être entretenue. [[if search_insights]]Quatre[[else]]Trois[[/if]] outils vous y aident :
+Une FAQ publiée doit être entretenue. [[if search_insights]]Trois[[else]]Deux[[/if]] outils vous y aident :
 
 [[if search_insights]]### 1. Suggestions automatiques (page Recherches)
 [[/if]]
@@ -625,17 +638,7 @@ Une FAQ publiée doit être entretenue. [[if search_insights]]Quatre[[else]]Troi
 [[/if]]
 [[if search_insights]]C'est votre meilleur indicateur des sujets que votre base ne couvre pas.
 [[/if]]
-### [[if search_insights]]2[[else]]1[[/if]]. FAQ à réviser (onglet de la liste)
-
-Une FAQ publiée n'expire pas, mais **6 mois sans modification** est un signal d'alerte (politique modifiée, prix changé…).
-
-L'onglet **À réviser** de la liste affiche toutes les FAQ concernées, chacune avec un badge orange « À réviser ».
-
-Quand vous ouvrez une FAQ à réviser, un encart apparaît en haut de l'éditeur :
-- si vous **modifiez** la réponse, la date de révision est mise à jour automatiquement ;
-- si **rien n'est à changer**, cliquez sur **C'est à jour** : la FAQ est marquée comme révisée, sans modifier son contenu.
-
-### [[if search_insights]]3[[else]]2[[/if]]. Score helpful de chaque FAQ
+### [[if search_insights]]2[[else]]1[[/if]]. Score helpful de chaque FAQ
 
 Chaque FAQ affiche son score (en % et en nombre de votes) dans la liste et dans l'éditeur. Quelques repères :
 
@@ -644,13 +647,13 @@ Chaque FAQ affiche son score (en % et en nombre de votes) dans la liste et dans 
 - **Moins de 60 % avec au moins 5 votes** : reformulez-la en priorité, la réponse n'aide pas.
 - **Aucun vote** : pas encore d'avis.
 
-### [[if search_insights]]4[[else]]3[[/if]]. Historique des modifications
+### [[if search_insights]]3[[else]]2[[/if]]. Historique
 
-Dans l'éditeur, ouvrez le panneau **Historique des modifications** pour voir qui a modifié la FAQ et quand. Utile pour comprendre l'évolution d'une réponse contestée ou retrouver la dernière personne à l'avoir modifiée.
+Dans l'éditeur, ouvrez le panneau **Historique** pour voir qui a modifié, envoyé en relecture ou publié la FAQ, et quand. Utile pour comprendre l'évolution d'une réponse contestée ou retrouver la dernière personne à l'avoir modifiée.
 
 > 💡 **Astuce** : Prévoyez chaque mois quelques minutes pour passer en revue :
 [[if search_insights]]> 1. Les suggestions « FAQ à créer » de la page Recherches
-[[/if]]> [[if search_insights]]2[[else]]1[[/if]]. L'onglet « À réviser » de la liste des FAQ
+[[/if]]> [[if search_insights]]2[[else]]1[[/if]]. Les FAQ les plus anciennes : triez la liste par **Mis à jour**
 > [[if search_insights]]3[[else]]2[[/if]]. Les FAQ dont le Score helpful est sous 60 %
 >
 > 30 minutes par mois suffisent à garder une base saine, et votre équipe y gagne tout de suite.
@@ -1406,7 +1409,7 @@ Quand vous avez plus de 50 FAQ avec un Score helpful moyen supérieur à 70 %, [
 [[/if]]
 [[if chatbot]]Ces deux usages démultiplient l'intérêt de vos FAQ, mais ils ne fonctionnent[[else]]Cet usage démultiplie l'intérêt de vos FAQ, mais il ne fonctionne[[/if]] bien qu'avec une base interne de qualité. C'est pourquoi la création et la qualité des FAQ viennent d'abord.
 
-> 💡 **Astuce** : 30 minutes par mois sur l'entretien de vos FAQ ([[if analytics]]suggestions, [[/if]]FAQ à réviser, scores sous 60 %) suffisent à garder la base saine, et votre équipe y gagne tout de suite.
+> 💡 **Astuce** : 30 minutes par mois sur l'entretien de vos FAQ ([[if analytics]]suggestions, [[/if]]FAQ les plus anciennes, scores sous 60 %) suffisent à garder la base saine, et votre équipe y gagne tout de suite.
         `.trim(),
       },
     ],

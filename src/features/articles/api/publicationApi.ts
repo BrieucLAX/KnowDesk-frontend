@@ -1,10 +1,12 @@
 import { apiClient } from '../../../shared/lib/apiClient';
 import type { ArticleStatus } from '../types';
+import { KIND, type ContentKind } from '../lib/contentKinds';
 import { readPassages, type ToCompletePassage } from '../lib/states';
 
 /** Ce que le back rend d'une publication pour proposer « Annuler » ; null si l'article était déjà en ligne. */
 export interface PublicationReceipt { id: string; previousStatus: ArticleStatus; undoSeconds: number }
-export interface PublishedArticle { id: string; title: string; status: ArticleStatus; publication?: PublicationReceipt | null }
+/** L'article publié, ou la FAQ (qui a une question, pas de titre). */
+export interface PublishedArticle { id: string; title?: string; status: ArticleStatus; publication?: PublicationReceipt | null }
 
 /** Une ligne de l'historique d'un article (`GET /articles/:id/history`). */
 export interface TimelineEntry {
@@ -29,22 +31,31 @@ export function takePrefetched(id: string): unknown {
   return hit;
 }
 
+export const publicationApiOf = (kind: ContentKind) => {
+  const { path } = KIND[kind];
+  // Lire une FAQ depuis l'écran de relecture n'est pas une vue.
+  const read = <T>(id: string) => apiClient.get<T>(`${path}/${id}${kind === 'faq' ? '?noTrack=1' : ''}`);
+  return {
+    publish: (id: string, expectedStatus: ArticleStatus, acceptIncomplete: boolean, summary?: string) =>
+      apiClient.put<PublishedArticle>(`${path}/${id}/publish`, { expectedStatus, acceptIncomplete, ...(summary && { summary }) }),
+    undo: (id: string, publicationId: string) =>
+      apiClient.post<PublishedArticle>(`${path}/${id}/publish/undo`, { publicationId }),
+    sendToReview: (id: string) => apiClient.put<PublishedArticle>(`${path}/${id}/send-to-review`),
+    /** L'état actuel du suivant, avant de l'ouvrir : quelqu'un a pu le publier. L'article lu sert aussitôt à l'afficher. */
+    prefetch: async (id: string): Promise<ArticleStatus> => {
+      const raw = await read<{ status: ArticleStatus }>(id);
+      if (kind === 'article') prefetched = { id, raw, at: Date.now() };
+      return raw.status;
+    },
+    /** Les passages à montrer dans l'alerte, et qui verra le contenu. */
+    toComplete: async (id: string): Promise<{ passages: ToCompletePassage[]; isPublic: boolean }> => {
+      const a = await read<{ toComplete?: unknown; visibility?: string }>(id);
+      return { passages: readPassages(a.toComplete), isPublic: a.visibility === 'public' };
+    },
+  };
+};
+
 export const publicationApi = {
-  publish: (id: string, expectedStatus: ArticleStatus, acceptIncomplete: boolean, summary?: string) =>
-    apiClient.put<PublishedArticle>(`/articles/${id}/publish`, { expectedStatus, acceptIncomplete, ...(summary && { summary }) }),
-  undo: (id: string, publicationId: string) =>
-    apiClient.post<PublishedArticle>(`/articles/${id}/publish/undo`, { publicationId }),
-  sendToReview: (id: string) => apiClient.put<PublishedArticle>(`/articles/${id}/send-to-review`),
+  ...publicationApiOf('article'),
   history: (id: string) => apiClient.get<TimelineEntry[]>(`/articles/${id}/history`),
-  /** L'état d'un article avant de l'ouvrir ; sa réponse sert à l'afficher (`takePrefetched`), sans le relire. */
-  prefetch: async (id: string): Promise<ArticleStatus> => {
-    const raw = await apiClient.get<{ status: ArticleStatus }>(`/articles/${id}`);
-    prefetched = { id, raw, at: Date.now() };
-    return raw.status;
-  },
-  /** Les passages à montrer dans l'alerte, et qui verra l'article. */
-  toComplete: async (id: string): Promise<{ passages: ToCompletePassage[]; isPublic: boolean }> => {
-    const a = await apiClient.get<{ toComplete?: unknown; visibility?: string }>(`/articles/${id}`);
-    return { passages: readPassages(a.toComplete), isPublic: a.visibility === 'public' };
-  },
 };

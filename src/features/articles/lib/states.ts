@@ -46,16 +46,18 @@ export function tabCounts(articles: ReadonlyArray<{ status: ArticleStatus }>): R
 
 // ── Ce qui manque ────────────────────────────────────────────
 
-export type MissingPart = 'title' | 'content';
+/** Titre et contenu d'un article ; question et réponse d'une FAQ. */
+export type MissingPart = 'title' | 'content' | 'question' | 'answer';
+const MISSING_LABEL: Readonly<Record<MissingPart, string>> = { title: 'le titre', content: 'le contenu', question: 'la question', answer: 'la réponse' };
 export interface ToCompletePassage { section: string | null; text: string }
 
 /** « Il manque le titre et le contenu. » (même phrase que le back) */
 export const missingSentence = (missing: readonly MissingPart[]): string =>
-  `Il manque ${missing.map(m => (m === 'title' ? 'le titre' : 'le contenu')).join(' et ')}.`;
+  `Il manque ${missing.map(m => MISSING_LABEL[m]).join(' et ')}.`;
 export const toCompleteLabel = (n: number): string => `${n} info${n > 1 ? 's' : ''} à compléter`;
 
 export const readMissing = (raw: unknown): MissingPart[] =>
-  (Array.isArray(raw) ? raw.filter((m): m is MissingPart => m === 'title' || m === 'content') : []);
+  (Array.isArray(raw) ? raw.filter((m): m is MissingPart => typeof m === 'string' && m in MISSING_LABEL) : []);
 export const readPassages = (raw: unknown): ToCompletePassage[] => (Array.isArray(raw) ? raw : [])
   .filter((p): p is { section?: unknown; text: string } => typeof p?.text === 'string')
   .map(p => ({ section: typeof p.section === 'string' ? p.section : null, text: p.text }));

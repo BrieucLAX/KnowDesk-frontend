@@ -33,7 +33,7 @@ describe('FaqsPage : toutes les FAQ, au-delà de 100 (réponses réelles du back
   it('charge les deux pages de 100 et compte les 105 FAQ, sans bannière de limite', async () => {
     render(<MemoryRouter><FaqsPage onNewFaq={() => {}} onEditFaq={() => {}} /></MemoryRouter>);
 
-    await waitFor(() => expect(tabCount('Toutes')).toBe('105'));
+    await waitFor(() => expect(tabCount('Tous')).toBe('105'));
     expect(screen.queryByText(/Affichage des 200 FAQs/)).toBeNull();
     const calls = vi.mocked(apiClient.getWithMeta).mock.calls.map(c => new URLSearchParams(c[0].split('?')[1]));
     expect(calls.map(p => [p.get('perPage'), p.get('page')])).toEqual([['100', '1'], ['100', '2']]);
