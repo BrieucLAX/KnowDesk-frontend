@@ -1,0 +1,25 @@
+{
+  "inReview": 1,
+  "notReviewed": 1,
+  "toComplete": 0,
+  "comments": 0,
+  "faqs": {
+    "inReview": 1,
+    "toComplete": 0
+  },
+  "progress": {
+    "visible": true,
+    "articles": {
+      "inReview": 2,
+      "validated": 1,
+      "incomplete": 1,
+      "empty": 1
+    },
+    "faqs": {
+      "inReview": 1,
+      "validated": 1,
+      "incomplete": 1,
+      "empty": 0
+    }
+  }
+}

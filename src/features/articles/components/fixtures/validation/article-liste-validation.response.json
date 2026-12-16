@@ -1,0 +1,120 @@
+[
+  {
+    "id": "b7bf46c2-2ffe-4b13-b6fd-e781e37a57e0",
+    "title": "Relevé de compteur ?",
+    "status": "published",
+    "visibility": "internal",
+    "version": 2,
+    "updated_at": "2026-12-16T20:25:19.152Z",
+    "category_id": null,
+    "category_name": null,
+    "author_email": "user-1797452719132-bwiq5@test.local",
+    "is_stale": false,
+    "views_30d": 0,
+    "tags": [],
+    "review": null,
+    "mcpDraft": null,
+    "stateMark": {
+      "by": "Julien P.",
+      "at": "2026-12-16T20:25:19.152Z",
+      "mine": false
+    },
+    "missing": [],
+    "toCompleteCount": 0
+  },
+  {
+    "id": "abaa735c-04d4-4acd-809d-35e651d6cb99",
+    "title": "Relevé de compteur ?",
+    "status": "validated",
+    "visibility": "internal",
+    "version": 1,
+    "updated_at": "2026-12-16T20:25:19.149Z",
+    "category_id": null,
+    "category_name": null,
+    "author_email": "user-1797452719132-bwiq5@test.local",
+    "is_stale": false,
+    "views_30d": 0,
+    "tags": [],
+    "review": {
+      "inReview": false,
+      "signal": null,
+      "replaced": false,
+      "comments": 0
+    },
+    "mcpDraft": null,
+    "stateMark": {
+      "by": "Camille R.",
+      "at": "2026-12-16T20:25:19.149Z",
+      "mine": false
+    },
+    "missing": [],
+    "toCompleteCount": 0
+  },
+  {
+    "id": "70346a4a-b06e-4868-add0-d54df938b716",
+    "title": "Relevé de compteur ?",
+    "status": "validated",
+    "visibility": "internal",
+    "version": 1,
+    "updated_at": "2026-12-16T20:25:19.146Z",
+    "category_id": null,
+    "category_name": null,
+    "author_email": "user-1797452719132-bwiq5@test.local",
+    "is_stale": false,
+    "views_30d": 0,
+    "tags": [],
+    "review": {
+      "inReview": false,
+      "signal": null,
+      "replaced": false,
+      "comments": 0
+    },
+    "mcpDraft": null,
+    "stateMark": null,
+    "missing": [],
+    "toCompleteCount": 0
+  },
+  {
+    "id": "a9588a85-98ec-4cab-884c-38d1c0dcaf19",
+    "title": "Relevé de compteur ?",
+    "status": "published",
+    "visibility": "internal",
+    "version": 1,
+    "updated_at": "2026-12-16T20:25:19.146Z",
+    "category_id": null,
+    "category_name": null,
+    "author_email": "user-1797452719132-bwiq5@test.local",
+    "is_stale": false,
+    "views_30d": 0,
+    "tags": [],
+    "review": null,
+    "mcpDraft": null,
+    "stateMark": null,
+    "missing": [],
+    "toCompleteCount": 0
+  },
+  {
+    "id": "5dad0ca6-aa3c-4f6c-a44c-d6e140223be3",
+    "title": "Relevé de compteur ?",
+    "status": "in_review",
+    "visibility": "internal",
+    "version": 1,
+    "updated_at": "2026-12-16T20:25:19.145Z",
+    "category_id": null,
+    "category_name": null,
+    "author_email": "user-1797452719132-bwiq5@test.local",
+    "is_stale": false,
+    "views_30d": 0,
+    "tags": [],
+    "review": {
+      "inReview": true,
+      "signal": null,
+      "replaced": false,
+      "comments": 0
+    },
+    "mcpDraft": null,
+    "stateMark": null,
+    "missing": [],
+    "toCompleteCount": 0
+  }
+]

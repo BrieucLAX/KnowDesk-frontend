@@ -7,16 +7,18 @@ import './publication.css';
 
 interface PublishAlertProps {
   kind:      ContentKind;
+  /** « Publier quand même » ou « Valider quand même ». */
+  action?:   'publish' | 'validate';
   passages:  ToCompletePassage[];
   /** Visible des clients aussi (« Public »), ou des conseillers seulement. */
   isPublic:  boolean;
   loading:   boolean;
   onBack:    () => void;
-  onPublish: () => void;
+  onConfirm: () => void;
 }
 
-/** Ce qui reste à compléter, avant de publier (KD-74, maquette 12c) : le passage, et qui verra l'article. */
-export function PublishAlert({ kind, passages, isPublic, loading, onBack, onPublish }: PublishAlertProps) {
+/** Ce qui reste à compléter, avant de publier ou de valider (KD-74, KD-75, maquette 12c) : le passage, et qui verra l'article. */
+export function PublishAlert({ kind, action = 'publish', passages, isPublic, loading, onBack, onConfirm }: PublishAlertProps) {
   const many = passages.length > 1;
   return (
     <Modal
@@ -24,7 +26,7 @@ export function PublishAlert({ kind, passages, isPublic, loading, onBack, onPubl
       onClose={onBack} showCloseButton={false} closeOnBackdrop={!loading} closeOnEscape={!loading}
       footer={(
         <>
-          <Button variant="secondary" size="md" loading={loading} onClick={onPublish}>Publier quand même</Button>
+          <Button variant="secondary" size="md" loading={loading} onClick={onConfirm}>{action === 'validate' ? 'Valider' : 'Publier'} quand même</Button>
           <Button variant="primary" size="md" disabled={loading} onClick={onBack} autoFocus>{KIND[kind].backTo}</Button>
         </>
       )}

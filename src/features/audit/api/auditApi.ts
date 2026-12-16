@@ -1,13 +1,13 @@
 import { apiClient } from '../../../shared/lib/apiClient';
 
 export type AuditAction =
-  | 'article.published' | 'article.publication_undone' | 'article.sent_to_review' | 'article.deleted' | 'article.restored' | 'article.archived'
+  | 'article.published' | 'article.publication_undone' | 'article.sent_to_review' | 'article.validated' | 'article.returned_to_review' | 'article.deleted' | 'article.restored' | 'article.archived'
   | 'member.invited' | 'member.role_changed' | 'member.disabled' | 'member.reactivated'
   | 'org.settings_updated' | 'org.general_updated' | 'org.chat_settings_updated' | 'org.chat_model.changed' | 'org.ai_settings_updated'
   | 'account.password_changed' | 'account.email_change_requested' | 'account.email_change_confirmed'
   | 'apikey.created' | 'apikey.revoked'
   | 'tag.deleted' | 'synonym.deleted'
-  | 'faq.created' | 'faq.updated' | 'faq.deleted' | 'faq.published' | 'faq.publication_undone' | 'faq.sent_to_review'
+  | 'faq.created' | 'faq.updated' | 'faq.deleted' | 'faq.published' | 'faq.publication_undone' | 'faq.sent_to_review' | 'faq.validated' | 'faq.returned_to_review'
   | 'tree.created' | 'tree.deleted' | 'tree.archived'
   | 'category.created' | 'category.deleted' | 'category.moved'
   | 'learning.path.created' | 'learning.path.updated' | 'learning.path.deleted'

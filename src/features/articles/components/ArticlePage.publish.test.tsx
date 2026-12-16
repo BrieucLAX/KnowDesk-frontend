@@ -39,7 +39,7 @@ describe('ArticlePage : publier sans modifier (KD-74) et envoyer en relecture (K
   beforeEach(() => {
     toasts.length = 0;
     sessionStorage.clear();
-    usePublicationNotice.setState({ notice: null, undone: null, nothingLeft: false });
+    usePublicationNotice.setState({ notice: null, undone: null, nothingLeft: {} });
     window.scrollTo = vi.fn() as never;
     as('admin');
     back = {};
@@ -76,24 +76,22 @@ describe('ArticlePage : publier sans modifier (KD-74) et envoyer en relecture (K
 
   it.each([
     ['admin', 'draft', ['Publier', 'Envoyer en relecture'], 'Publier met l\'article en ligne sans relecture.'],
-    ['manager', 'in_review', ['Publier', 'Publier et passer au suivant'], 'Publier vaut validation.'],
-    ['admin', 'validated', ['Publier', 'Publier et passer au suivant'], 'Déjà validé par votre équipe.'],
+    ['manager', 'in_review', ['Publier', 'Publier et passer au suivant', 'Valider'], 'Publier vaut validation.'],
+    ['admin', 'validated', ['Publier', 'Publier et passer au suivant', 'Remettre en relecture'], 'Déjà validé par votre équipe.'],
     ['reviewer', 'draft', ['Envoyer en relecture'], null],
-    ['reviewer', 'in_review', [], null],
-    ['reviewer', 'validated', [], null],
+    ['reviewer', 'in_review', ['Valider', 'Valider et passer au suivant'], 'L\'article passera « Validé ». Une personne habilitée le publiera.'],
+    ['reviewer', 'validated', [], 'Déjà validé par votre équipe.'],
+    ['advisor', 'published', [], null],
     ['admin', 'published', [], null],
     ['admin', 'archived', [], null],
   ] as const)('%s, article %s : %j', async (role, status, expected, note) => {
     as(role);
     back.a = article('a', status);
     await open('a');
-    for (const name of ['Publier', 'Publier et passer au suivant', 'Envoyer en relecture']) {
+    for (const name of ['Publier', 'Publier et passer au suivant', 'Envoyer en relecture', 'Valider', 'Valider et passer au suivant', 'Remettre en relecture']) {
       expect(!!button(name), name).toBe((expected as readonly string[]).includes(name));
     }
     if (note) expect(screen.getByText(note)).toBeTruthy();
-    // « Valider » et « Remettre en relecture » arrivent au lot 2.
-    expect(button('Valider')).toBeNull();
-    expect(button('Remettre en relecture')).toBeNull();
   });
 
   it('« Publier » : sans confirmation, reste sur la page, « Article publié · Annuler » ; « Annuler » rend l\'état d\'avant', async () => {
@@ -161,7 +159,7 @@ describe('ArticlePage : publier sans modifier (KD-74) et envoyer en relecture (K
     fireEvent.click(button('Publier et passer au suivant')!);
     await waitFor(() => expect(onBackToList).toHaveBeenCalled());
     expect(onOpenArticle).not.toHaveBeenCalled();
-    expect(usePublicationNotice.getState().nothingLeft).toBe(true);
+    expect(usePublicationNotice.getState().nothingLeft).toEqual({ article: 'publish' });
   });
 
   it('information à compléter : le passage, qui verra l\'article ; « Revenir à l\'article » ne publie pas, « Publier quand même » publie', async () => {

@@ -11,12 +11,14 @@ export interface PublishedArticle { id: string; title?: string; status: ArticleS
 /** Une ligne de l'historique d'un article (`GET /articles/:id/history`). */
 export interface TimelineEntry {
   id:   string;
-  type: 'created' | 'sent_to_review' | 'published' | 'unpublished' | 'restored' | 'archived' | 'unarchived';
+  type: 'created' | 'sent_to_review' | 'validated' | 'returned_to_review' | 'published' | 'unpublished' | 'restored' | 'archived' | 'unarchived';
   at:   string;
   by:   string;
   withoutValidation: boolean;
   republished:       boolean;
   reason:            string | null;
+  /** Remis en relecture après une modification : ce qui a changé. */
+  changed?:          string[];
 }
 
 /** Codes de refus du back (`docs/etats-articles.md`). */
@@ -41,6 +43,9 @@ export const publicationApiOf = (kind: ContentKind) => {
     undo: (id: string, publicationId: string) =>
       apiClient.post<PublishedArticle>(`${path}/${id}/publish/undo`, { publicationId }),
     sendToReview: (id: string) => apiClient.put<PublishedArticle>(`${path}/${id}/send-to-review`),
+    /** KD-75 : En relecture → Validé, sans mettre en ligne. */
+    validate: (id: string, acceptIncomplete: boolean) => apiClient.put<PublishedArticle>(`${path}/${id}/validate`, { acceptIncomplete }),
+    returnToReview: (id: string) => apiClient.put<PublishedArticle>(`${path}/${id}/return-to-review`),
     /** L'état actuel du suivant, avant de l'ouvrir : quelqu'un a pu le publier. L'article lu sert aussitôt à l'afficher. */
     prefetch: async (id: string): Promise<ArticleStatus> => {
       const raw = await read<{ status: ArticleStatus }>(id);

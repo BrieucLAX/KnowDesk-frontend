@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useFaqs }        from '../hooks/useFaqs';
 import '../faqs.css';
@@ -21,11 +21,10 @@ import { hasModule }      from '../../../shared/lib/modules';
 import { tagsApi, type OrgTag } from '../../articles/api/tagsApi';
 import type { FaqListItem, FaqSortBy, FaqSortDir } from '../types';
 import type { Category }  from '../../knowledge/types';
-import { Alert } from '../../../shared/components/ui/Alert';
-import { ArticleMarks, ArticleStatusBadge } from '../../articles/components/ReviewMarks';
-import { PublicationNotice } from '../../articles/components/PublicationNotice';
+import { ReviewBanner } from '../../knowledge/components/ReviewBanner';
+import { ArticleMarks, ArticleStatusBadge, StateMarkText } from '../../articles/components/ReviewMarks';
+import { NothingLeft, PublicationNotice } from '../../articles/components/PublicationNotice';
 import { usePublish, useSendToReview } from '../../articles/hooks/usePublish';
-import { KIND } from '../../articles/lib/contentKinds';
 import { usePublicationNotice } from '../../articles/lib/publicationNotice';
 import { saveSequence } from '../../articles/lib/sequence';
 import { ARTICLE_TABS, canReviewArticles, matchesFilter, mayPublish, maySendToReview, tabCounts } from '../../articles/lib/states';
@@ -100,7 +99,10 @@ export function FaqsPage({ onNewFaq, onEditFaq }: FaqsPageProps) {
     sortDir,
   }), [search, activeTags, categoryId, sortBy, sortDir]);
 
-  const { items: rawItems, scope, loading, setFilters, refresh, remove, bulkRemove } = useFaqs(filterPayload);
+  const { items: rawItems, scope, loading, setFilters, refresh: refreshList, remove, bulkRemove } = useFaqs(filterPayload);
+  /** Le bandeau d'avancement se relit quand elle change (KD-76). */
+  const [bannerVersion, setBannerVersion] = useState(0);
+  const refresh = useCallback(() => { refreshList(); setBannerVersion(v => v + 1); }, [refreshList]);
 
   useEffect(() => { setFilters(filterPayload); }, [filterPayload, setFilters]);
 
@@ -135,9 +137,6 @@ export function FaqsPage({ onNewFaq, onEditFaq }: FaqsPageProps) {
   const undoneAt = usePublicationNotice(n => n.undone?.at ?? null);
   const firstUndone = useRef(undoneAt);
   useEffect(() => { if (undoneAt !== firstUndone.current) refresh(); }, [undoneAt, refresh]);
-  // « Plus aucune FAQ à publier. » : dit une fois, au retour de la dernière.
-  const [nothingLeft] = useState(() => usePublicationNotice.getState().nothingLeftFaq);
-  useEffect(() => { usePublicationNotice.getState().setNothingLeftFaq(false); }, []);
 
   // Counts catégorie agrégés (cat + descendants), basés sur rawItems
   const categoryCounts = useMemo(
@@ -208,6 +207,7 @@ export function FaqsPage({ onNewFaq, onEditFaq }: FaqsPageProps) {
     setBulkDeleting(true);
     try {
       await bulkRemove([...selectedIds]);
+      setBannerVersion(v => v + 1);
       setSelectedIds(new Set());
       setBulkConfirmOpen(false);
     } finally {
@@ -226,7 +226,7 @@ export function FaqsPage({ onNewFaq, onEditFaq }: FaqsPageProps) {
           variant="danger"
           onConfirm={async () => {
             const ok = await remove(confirmDelete.id);
-            if (ok) setConfirmDelete(null);
+            if (ok) { setConfirmDelete(null); setBannerVersion(v => v + 1); }
           }}
           onCancel={() => setConfirmDelete(null)}
         />
@@ -264,7 +264,13 @@ export function FaqsPage({ onNewFaq, onEditFaq }: FaqsPageProps) {
         />
 
         <PublicationNotice />
-        {nothingLeft && <Alert tone="success" className="review-banner__done">{KIND.faq.nothingLeft}</Alert>}
+        <NothingLeft kind="faq" />
+        <ReviewBanner
+          page="faq" version={bannerVersion}
+          // Le nombre du bouton est celui de l'onglet sans autre filtre : on les retire.
+          onShow={() => { setTab('in_review'); setCategoryId(null); setSearch(''); setActiveTags([]); }}
+          onOpened={() => { setTab('all'); refreshList(); }}
+        />
 
         <PageToolbar
           left={canReview && (
@@ -330,6 +336,7 @@ export function FaqsPage({ onNewFaq, onEditFaq }: FaqsPageProps) {
               render: faq => (
                 <div className="faqs-cell-status">
                   <ArticleStatusBadge status={faq.status} />
+                  <StateMarkText mark={faq.stateMark} />
                   <ArticleMarks status={faq.status} missing={faq.missing ?? []} toCompleteCount={faq.toCompleteCount ?? 0} />
                 </div>
               ),

@@ -25,6 +25,37 @@ export const mayPublish = (role: UserRole | null | undefined, a: Actionable): bo
 export const maySendToReview = (role: UserRole | null | undefined, a: Actionable): boolean =>
   canReviewArticles(role) && a.status === 'draft' && !isCorrection(a);
 
+/** Valider (KD-75) : ceux qui relisent, un contenu « En relecture » ; l'auteur aussi. */
+export const mayValidate = (role: UserRole | null | undefined, a: { status: ArticleStatus }): boolean =>
+  canReviewArticles(role) && a.status === 'in_review';
+/** Remettre en relecture : administrateur et responsable, et la personne qui a validé. */
+export const mayReturnToReview = (role: UserRole | null | undefined, a: { status: ArticleStatus; stateMark?: StateMark | null }): boolean =>
+  a.status === 'validated' && (canPublishArticles(role) || (role === 'reviewer' && a.stateMark?.mine === true));
+
+// ── Qui, quand ───────────────────────────────────────────────
+
+/** Qui a validé un contenu validé, ou publié un contenu publié, et quand ; null : inconnu. `mine` : la personne connectée. */
+export interface StateMark { by: string; at: string; mine: boolean }
+
+export function readStateMark(raw: unknown): StateMark | null {
+  const m = raw as Partial<StateMark> | null | undefined;
+  return m && typeof m.by === 'string' && typeof m.at === 'string' && !Number.isNaN(Date.parse(m.at)) ? { by: m.by, at: m.at, mine: m.mine === true } : null;
+}
+
+/** « Camille R., le 15 déc. » ; l'année seulement si ce n'est pas l'année en cours. */
+export function stateMarkLabel({ by, at }: StateMark, now = new Date()): string {
+  const date = new Date(at);
+  const day = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', ...(date.getFullYear() !== now.getFullYear() && { year: 'numeric' }) }).format(date);
+  return `${by.charAt(0).toUpperCase()}${by.slice(1)}, le ${day}`;
+}
+
+const CHANGED_LABEL: Readonly<Record<string, string>> = {
+  title: 'titre', content: 'texte', question: 'question', answer: 'réponse', visibility: 'visibilité',
+};
+/** « titre, texte » : ce qui a changé depuis la validation, dit par l'historique. */
+export const changedLabel = (changed: readonly string[] | undefined): string =>
+  (changed ?? []).flatMap(c => CHANGED_LABEL[c] ?? []).join(', ');
+
 // ── Onglets de la liste ──────────────────────────────────────
 
 /** « Archivés » n'est pas un onglet : un filtre à part, sans nombre. */

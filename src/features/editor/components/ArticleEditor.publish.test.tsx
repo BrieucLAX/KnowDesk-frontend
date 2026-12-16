@@ -27,7 +27,7 @@ const type = (label: string, value: string) => fireEvent.change(screen.getByLabe
 
 describe('ArticleEditor : publier et envoyer en relecture (KD-74, KD-80)', () => {
   beforeEach(() => {
-    usePublicationNotice.setState({ notice: null, undone: null, nothingLeft: false });
+    usePublicationNotice.setState({ notice: null, undone: null, nothingLeft: {} });
     useAuthStore.setState({
       session: {
         user: { id: 'u1', email: 'a@fixtures.local', role: 'admin', onboardingDone: true, emailVerified: true },

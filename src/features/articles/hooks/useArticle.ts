@@ -5,7 +5,7 @@ import { readReview } from '../api/reviewApi';
 import { takePrefetched } from '../api/publicationApi';
 import { readEssentiel } from '../lib/essentiel';
 import { readMcpDraft } from '../lib/mcpDraft';
-import { readMissing, readPassages } from '../lib/states';
+import { readMissing, readPassages, readStateMark } from '../lib/states';
 import type { AsyncState } from '../../../shared/types';
 
 type State  = AsyncState<Article>;
@@ -31,6 +31,8 @@ function adaptArticle(raw: any): Article {
       : (raw.content ?? ''),
     // Normaliser les champs de nom
     authorName:   raw.author_email ?? raw.authorName ?? '',
+    updatedAt:    raw.updated_at ?? raw.updatedAt ?? '',
+    stateMark:    readStateMark(raw.stateMark),
     categoryName: raw.category_name ?? raw.categoryName ?? '',
     faqs:         raw.faqs     ?? [],
     versions:     raw.versions ?? [],

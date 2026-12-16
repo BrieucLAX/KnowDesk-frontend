@@ -1,12 +1,18 @@
 import { apiClient } from '../../../shared/lib/apiClient';
-import type { ArticleReview } from '../types';
+import type { ArticleReview, ArticleStatus } from '../types';
 
-/** Ce que la base initiale a encore à publier (lot 5b) ; tout à 0 pour un conseiller. Les nombres d'articles, puis les FAQ à part (KD-73, lot 2). */
+/** Un type dans le bandeau d'avancement (KD-76) : les nombres des onglets, et ce qui est à regarder avant de publier. */
+export interface KindProgress { inReview: number; validated: number; incomplete: number; empty: number }
+
+/**
+ * Ce que « Ouvrir la base » publie (la base initiale encore à publier ; `toComplete` : contenus vides),
+ * et `progress`, le bandeau, qui compte tout ce qui est en relecture ou validé. Tout à 0 pour un conseiller.
+ */
 export interface ReviewSummary {
   inReview:    number;
-  notReviewed: number;
   toComplete:  number;
-  comments:    number;
+  /** Absent d'un back d'avant le lot 3 : pas de bandeau. `visible` : il reste un contenu de la base initiale à publier. */
+  progress?:   { visible: boolean; articles: KindProgress; faqs: KindProgress };
   /** Absent d'une réponse d'avant le lot 2 ; à 0 sans le module FAQ. `toComplete` : sans question ou sans réponse. */
   faqs?:       { inReview: number; toComplete: number };
 }
@@ -49,5 +55,5 @@ export const reviewApi = {
   addComment:       (articleId: string, body: string) => apiClient.post<ArticleComment[]>(`/articles/${articleId}/comments`, { body }),
   /** Un relecteur ne modifie que le titre et le texte d'un article en relecture (le back refuse le reste : 422). */
   saveText:         (articleId: string, title: string, html: string) =>
-    apiClient.patch<unknown>(`/articles/${articleId}`, { title, content: { html } }),
+    apiClient.patch<{ status?: ArticleStatus }>(`/articles/${articleId}`, { title, content: { html } }),
 };

@@ -34,19 +34,18 @@ import { ImportModal }      from '../../imports/components/ImportModal';
 import type { Category }    from '../types';
 import type { UserRole }    from '../../../shared/types';
 import type { ArticleListItem } from '../../articles/types';
-import { readReview, reviewApi, type ReviewSummary } from '../../articles/api/reviewApi';
-import { ArticleMarks, ArticleStatusBadge } from '../../articles/components/ReviewMarks';
-import { PublicationNotice } from '../../articles/components/PublicationNotice';
+import { readReview } from '../../articles/api/reviewApi';
+import { ArticleMarks, ArticleStatusBadge, StateMarkText } from '../../articles/components/ReviewMarks';
+import { NothingLeft, PublicationNotice } from '../../articles/components/PublicationNotice';
 import { usePublish, useSendToReview } from '../../articles/hooks/usePublish';
 import { usePublicationNotice } from '../../articles/lib/publicationNotice';
 import { saveSequence } from '../../articles/lib/sequence';
 import {
-  ARTICLE_TABS, canReviewArticles, matchesFilter, mayPublish, maySendToReview, readMissing, STATE_LABEL, tabCounts, type ArticleFilter,
+  ARTICLE_TABS, canReviewArticles, matchesFilter, mayPublish, maySendToReview, readMissing, readStateMark, STATE_LABEL, tabCounts, type ArticleFilter,
 } from '../../articles/lib/states';
-import { Alert } from '../../../shared/components/ui/Alert';
 import { McpDraftBadge } from '../../articles/components/McpDraftMarks';
 import { readMcpDraft } from '../../articles/lib/mcpDraft';
-import { hasBaseToPublish, OpenedNotice, ReviewBanner, type Opened } from './ReviewBanner';
+import { ReviewBanner } from './ReviewBanner';
 import { Lock, Plus } from 'lucide-react';
 
 interface KnowledgePageProps {
@@ -68,7 +67,7 @@ const SIDEBAR_DEFAULT = 220;
 interface ArticleListRow {
   id: string; title: string; status: ArticleListItem['status']; category_id: string; category_name?: string | null;
   version: number; author_email?: string | null; updated_at: string; tags?: unknown; missing?: unknown; toCompleteCount?: number;
-  views_30d?: number | string | null; visibility?: string; review?: unknown; mcpDraft?: unknown;
+  views_30d?: number | string | null; visibility?: string; review?: unknown; stateMark?: unknown; mcpDraft?: unknown;
 }
 
 /**
@@ -98,6 +97,7 @@ async function loadArticles(categoryId: string | null, sort: SortKey): Promise<A
     viewsCount:   Number(a.views_30d ?? 0),
     visibility:   a.visibility === 'public' ? 'public' : 'internal',
     review:       readReview(a.review),
+    stateMark:    readStateMark(a.stateMark),
     mcpDraft:     readMcpDraft(a.mcpDraft),
   }));
 }
@@ -136,8 +136,8 @@ export function KnowledgePage({ onOpenArticle, onNewArticle }: KnowledgePageProp
   // Le lien de relecture (lot 5b) : /knowledge?relecture=1 ouvre l'onglet « En relecture ».
   const [filter,           setFilter]         = useState<ArticleFilter>(
     () => (new URLSearchParams(location.search).get('relecture') === '1' ? 'in_review' : 'all'));
-  const [reviewSummary,    setReviewSummary]  = useState<ReviewSummary | null>(null);
-  const [opened,           setOpened]         = useState<Opened | null>(null);
+  /** Le bandeau d'avancement se relit quand elle change (KD-76). */
+  const [bannerVersion,    setBannerVersion]  = useState(0);
   const [orgTags,        setOrgTags]        = useState<OrgTag[]>([]);
   const [activeTags,     setActiveTags]     = useState<string[]>([]);
   const [tagsExpanded,   setTagsExpanded]   = useState(false);
@@ -237,11 +237,6 @@ export function KnowledgePage({ onOpenArticle, onNewArticle }: KnowledgePageProp
     }
   }, [location.search, isAdmin, navigate]);
 
-  // Lot 5b : ce que la base a en relecture (tout à 0 pour un conseiller) ; un échec n'affiche rien.
-  useEffect(() => {
-    reviewApi.getReviewSummary().then(setReviewSummary).catch(() => setReviewSummary(null));
-  }, [reloadCounter]);
-
   // Load articles when category or sort changes.
   // Le filtre par tag est appliqué côté client (cf. filteredArticles ci-dessous)
   // pour permettre le calcul des compteurs locaux par tag dans la sélection.
@@ -263,7 +258,7 @@ export function KnowledgePage({ onOpenArticle, onNewArticle }: KnowledgePageProp
   // écran de chargement ; en cas d'échec, la liste déjà affichée reste.
   const refreshReview = useCallback(() => {
     loadArticles(selectedCatId, sort).then(setArticles).catch(() => {});
-    reviewApi.getReviewSummary().then(setReviewSummary).catch(() => {});
+    setBannerVersion(v => v + 1);
   }, [selectedCatId, sort]);
 
   const toggleTag = useCallback((tag: string) => {
@@ -428,19 +423,12 @@ export function KnowledgePage({ onOpenArticle, onNewArticle }: KnowledgePageProp
         onReload={() => setReloadCounter(c => c + 1)}
         onStatusChanged={refreshReview}
         reviewBanner={(
-          <>
-            {opened && <OpenedNotice opened={opened} />}
-            {reviewSummary && hasBaseToPublish(reviewSummary) && (
-              <ReviewBanner
-                summary={reviewSummary}
-                canOpen={role === 'admin'}
-                filtered={filter === 'in_review'}
-                onFilter={() => setFilter('in_review')}
-                onShowFaqs={() => navigate('/faqs?relecture=1')}
-                onOpened={o => { setOpened(o); setFilter('all'); setReloadCounter(c => c + 1); }}
-              />
-            )}
-          </>
+          <ReviewBanner
+            page="article" version={bannerVersion + reloadCounter}
+            // Le nombre du bouton est celui de l'onglet sans autre filtre : on les retire.
+            onShow={() => { setFilter('in_review'); setSelectedCatId(null); setSearchQuery(''); setActiveTags([]); }}
+            onOpened={() => { setFilter('all'); setReloadCounter(c => c + 1); }}
+          />
         )}
         categories={categories}
         filter={filter}
@@ -1099,9 +1087,6 @@ function KnowledgeListView(props: KnowledgeListViewProps) {
   const undoneAt = usePublicationNotice(s => s.undone?.at ?? null);
   const firstUndone = useRef(undoneAt);
   useEffect(() => { if (undoneAt !== firstUndone.current) onStatusChanged(); }, [undoneAt, onStatusChanged]);
-  // « Plus aucun article à publier. » : dit une fois, au retour du dernier article.
-  const [nothingLeft] = useState(() => usePublicationNotice.getState().nothingLeft);
-  useEffect(() => { usePublicationNotice.getState().setNothingLeft(false); }, []);
 
   const handleSortChange = (key: string, dir: SortDir) => {
     setSortBy(key as ArticleSortKey); setSortDir(dir);
@@ -1237,7 +1222,7 @@ function KnowledgeListView(props: KnowledgeListViewProps) {
       />
 
       <PublicationNotice />
-      {nothingLeft && <Alert tone="success" className="review-banner__done">Plus aucun article à publier.</Alert>}
+      <NothingLeft kind="article" />
       {reviewBanner}
 
       <PageToolbar
@@ -1319,6 +1304,7 @@ function KnowledgeListView(props: KnowledgeListViewProps) {
               render: a => (
                 <div className="knowledge-list__status-cell">
                   <ArticleStatusBadge status={a.status} />
+                  <StateMarkText mark={a.stateMark} />
                   <ArticleMarks {...a} />
                   <McpDraftBadge trace={a.mcpDraft} />
                 </div>
@@ -1367,6 +1353,7 @@ function KnowledgeListView(props: KnowledgeListViewProps) {
                 meta={(
                   <>
                     <ArticleStatusBadge status={a.status} />
+                    <StateMarkText mark={a.stateMark} />
                     <ArticleMarks {...a} />
                     <McpDraftBadge trace={a.mcpDraft} />
                   </>

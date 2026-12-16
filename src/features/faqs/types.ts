@@ -1,5 +1,5 @@
 import type { ArticleStatus } from '../articles/types';
-import type { MissingPart, ToCompletePassage } from '../articles/lib/states';
+import type { MissingPart, StateMark, ToCompletePassage } from '../articles/lib/states';
 
 /** Les états d'un article, sans « Archivé » : une FAQ ne s'archive pas (KD-73, lot 2). */
 export type FaqStatus     = Exclude<ArticleStatus, 'archived'>;
@@ -26,6 +26,8 @@ export interface FaqListItem {
   /** Ce qui manque avant la publication : question, réponse (« Vide ») ; mentions « à compléter ». */
   missing?:          MissingPart[];
   toCompleteCount?:  number;
+  /** Qui a validé ou publié, et quand (KD-75) ; null : inconnu. */
+  stateMark?:        StateMark | null;
 }
 
 export interface FaqDetail extends FaqListItem {
@@ -57,8 +59,6 @@ export interface FaqListFilters {
 export interface FaqInput {
   question:         string;
   answer:           string;
-  /** `draft` retire une FAQ en ligne ; publier et envoyer en relecture ont leur route. */
-  status?:          'draft';
   /** L'état affiché : publiée entre-temps par quelqu'un d'autre, rien n'est écrit. */
   expectedStatus?:  FaqStatus;
   visibility?:      FaqVisibility;
@@ -84,11 +84,13 @@ export interface FaqHistoryEntry {
 /** Un changement d'état : qui, quoi, quand (KD-73). */
 export interface FaqStateEntry {
   id:   string;
-  type: 'created' | 'sent_to_review' | 'published' | 'unpublished' | 'deleted';
+  type: 'created' | 'sent_to_review' | 'validated' | 'returned_to_review' | 'published' | 'unpublished' | 'deleted';
   at:   string;
   by:   string;
   withoutValidation: boolean;
   reason:            string | null;
+  /** Remise en relecture après une modification : ce qui a changé. */
+  changed?:          string[];
 }
 
 export interface FaqHistory {

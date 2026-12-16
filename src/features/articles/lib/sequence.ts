@@ -1,6 +1,6 @@
 import { fetchAllPages } from '../../../shared/lib/fetchAllPages';
 import type { ArticleStatus } from '../types';
-import { KIND, type ContentKind } from './contentKinds';
+import { KIND, type ContentKind, type Goal } from './contentKinds';
 import { isUnpublished } from './states';
 
 /**
@@ -35,8 +35,24 @@ const groupOf = (s: ArticleStatus) => (s === 'draft' ? 'draft' : s === 'in_revie
 
 export interface Position { label: string; previous: string | null; next: string | null }
 
-export function positionOf(id: string, kind: ContentKind = 'article'): Position | null {
+/**
+ * La place du contenu dans la suite. `goal` « review » (un relecteur, qui ne publie pas) : parmi les
+ * contenus en relecture seulement ; sur un contenu déjà validé, combien il en reste, et les flèches
+ * mènent aux plus proches.
+ */
+export function positionOf(id: string, kind: ContentKind = 'article', goal: Goal = 'publish'): Position | null {
   const items = read(kind);
+  const here = items.findIndex(i => i.id === id);
+  if (goal === 'review' && (items[here]?.status === 'in_review' || items[here]?.status === 'validated')) {
+    const waiting = items.filter(i => i.status === 'in_review');
+    const before = items.slice(0, here).filter(i => i.status === 'in_review');
+    const after = items.slice(here + 1).filter(i => i.status === 'in_review');
+    if (waiting.length === 0) return null;
+    return {
+      label: items[here].status === 'in_review' ? `${KIND[kind].position} ${before.length + 1} sur ${waiting.length}` : `${waiting.length} en relecture`,
+      previous: before[before.length - 1]?.id ?? null, next: after[0]?.id ?? null,
+    };
+  }
   const group = groupOf(items.find(i => i.id === id)?.status ?? 'published');
   if (!group) return null;
   const same = items.filter(i => groupOf(i.status) === group);
@@ -47,11 +63,11 @@ export function positionOf(id: string, kind: ContentKind = 'article'): Position 
   };
 }
 
-/** À publier après `id`, dans l'ordre ; arrivé au bout, on reprend ceux laissés au début. */
-export function candidatesAfter(id: string, kind: ContentKind = 'article'): string[] {
+/** À publier (ou à valider) après `id`, dans l'ordre ; arrivé au bout, on reprend ceux laissés au début. */
+export function candidatesAfter(id: string, kind: ContentKind = 'article', goal: Goal = 'publish'): string[] {
   const items = read(kind);
   const at = items.findIndex(i => i.id === id);
-  return [...items.slice(at + 1), ...items.slice(0, Math.max(at, 0))].filter(i => groupOf(i.status) === 'review').map(i => i.id);
+  return [...items.slice(at + 1), ...items.slice(0, Math.max(at, 0))].filter(i => (goal === 'review' ? i.status === 'in_review' : groupOf(i.status) === 'review')).map(i => i.id);
 }
 
 /**

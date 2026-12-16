@@ -13,17 +13,19 @@ import { apiClient, ApiError } from '../../../shared/lib/apiClient';
 import { useToast }     from '../../../shared/lib/useToast';
 import { cn }           from '../../../shared/lib/cn';
 import { mayEditFaq } from '../lib/rights';
-import type { FaqStatus, FaqVisibility } from '../types';
+import type { FaqDetail, FaqStatus, FaqVisibility } from '../types';
 import { ArrowLeft, ChevronLeft, ChevronRight } from 'lucide-react';
 import { RichTextEditor } from '../../editor/components/RichTextEditor';
 import { useAuthStore, selectUserRole } from '../../../store/authStore';
 import { usePublish, useSendToReview } from '../../articles/hooks/usePublish';
 import { PublicationNotice } from '../../articles/components/PublicationNotice';
-import { ArticleMarks, ArticleStatusBadge } from '../../articles/components/ReviewMarks';
+import { useValidation } from '../../articles/hooks/useValidation';
+import { KIND, type Goal } from '../../articles/lib/contentKinds';
+import { ArticleMarks, ArticleStatusBadge, StateMarkText } from '../../articles/components/ReviewMarks';
 import { ensureSequence, positionOf, type Position } from '../../articles/lib/sequence';
 import { nextToPublish } from '../../articles/lib/nextToPublish';
 import { usePublicationNotice } from '../../articles/lib/publicationNotice';
-import { canPublishArticles, canReviewArticles, isEmptyHtml, isUnpublished, mayPublish, maySendToReview } from '../../articles/lib/states';
+import { canPublishArticles, canReviewArticles, isEmptyHtml, isUnpublished, mayPublish, mayReturnToReview, maySendToReview, mayValidate } from '../../articles/lib/states';
 import type { PublishedArticle } from '../../articles/api/publicationApi';
 import { hasModule } from '../../../shared/lib/modules';
 
@@ -57,8 +59,9 @@ const ANSWER_SOFT  = 500;
 
 /**
  * L'éditeur d'une FAQ, et le seul écran où elle se lit en entier : pas de page de lecture. Les gestes
- * des articles y sont donc (KD-73, lot 2) : publier, publier et passer au suivant, envoyer en relecture.
- * Publier sans rien avoir changé n'enregistre rien : le texte part tel qu'il a été relu.
+ * des articles y sont donc (KD-73) : publier, valider, passer au suivant, envoyer ou remettre en relecture.
+ * Une saisie non enregistrée est enregistrée d'abord : ce qui est publié ou validé est ce qu'on voit à
+ * l'écran. Publier ou valider sans rien avoir changé n'enregistre rien : le texte part tel qu'il a été relu.
  */
 export function FaqEditor({ faqId, initialQuestion, onSaved, onCancel, onOpenFaq }: FaqEditorProps) {
   const { faq, loading, saving, create, update, setTags, reload } = useFaq(faqId);
@@ -121,72 +124,98 @@ export function FaqEditor({ faqId, initialQuestion, onSaved, onCancel, onOpenFaq
   /** Une saisie non enregistrée : passer à une autre FAQ la perdrait. */
   const unsaved = textChanged || (manages && (metaChanged || tagsChanged));
 
-  /** Enregistre ce qui a changé et rend l'identifiant ; une nouvelle FAQ est créée en brouillon, une seule fois. */
-  const save = async (withdraw = false): Promise<string | null> => {
+  /** Enregistre ce qui a changé et rend la FAQ, à son état d'après ; une nouvelle FAQ est créée en brouillon, une seule fois. */
+  const save = async (): Promise<FaqDetail | null> => {
     if (!isValid) {
       toast.error('Saisissez une question et une réponse avant d\'enregistrer.');
       return null;
     }
     const text = { question: question.trim(), answer: answer.trim() };
     const meta = { visibility, categoryId: categoryId || null, linkedArticleId: linkedArticleId || null };
-    if (!faq) return (await create({ ...text, ...meta, tags }))?.id ?? null;
-    if (textChanged || (manages && metaChanged) || withdraw) {
-      const saved = await update(faq.id, {
-        ...(textChanged && text), ...(manages && metaChanged && meta), ...(withdraw && { status: 'draft' as const }), expectedStatus: status,
-      });
+    if (!faq) return create({ ...text, ...meta, tags });
+    let saved: FaqDetail | null = faq;
+    if (textChanged || (manages && metaChanged)) {
+      saved = await update(faq.id, { ...(textChanged && text), ...(manages && metaChanged && meta), expectedStatus: status });
       if (!saved) return null;
     }
     if (manages && tagsChanged && !await setTags(faq.id, tags)) return null;
-    return faq.id;
+    return saved;
   };
 
-  /** Une FAQ en ligne enregistrée en brouillon n'est plus en ligne, comme avant ; les autres gardent leur état. */
+  /** Une FAQ publiée reste en ligne, comme un article ; une FAQ validée dont le texte change repasse en relecture (le back décide). */
   const handleSave = async () => {
-    const id = await save(status === 'published');
-    if (!id) return;
-    toast.success(status === 'in_review' || status === 'validated' ? 'FAQ enregistrée.' : 'FAQ enregistrée en brouillon.');
-    onSaved(id);
+    const saved = await save();
+    if (!saved) return;
+    toast.success(status === 'published' ? 'FAQ enregistrée. Elle reste publiée, avec vos modifications.'
+      : status === 'validated' && saved.status === 'in_review' ? KIND.faq.backInReview
+      : status === 'draft' ? 'FAQ enregistrée en brouillon.' : 'FAQ enregistrée.');
+    onSaved(saved.id);
   };
   const handleSaveOnline = async () => {
-    const id = await save();
-    if (id) { toast.success('FAQ mise à jour.'); onSaved(id); }
+    const saved = await save();
+    if (saved) { toast.success('FAQ mise à jour.'); onSaved(saved.id); }
   };
 
   // ── États et publication : les règles et les messages des articles ──
   const id = faq?.id;
   const [position, setPosition] = useState<Position | null>(null);
   const undone = usePublicationNotice(n => n.undone);
+  /** Un relecteur valide : sa suite est celle des FAQ en relecture ; qui publie, celle des FAQ à publier. */
+  const goal: Goal = manages ? 'publish' : 'review';
   useEffect(() => {
     if (!id || !canReviewArticles(role)) return;
     let alive = true;
-    setPosition(positionOf(id, 'faq'));
-    ensureSequence({ id, status }, 'faq').then(() => { if (alive) setPosition(positionOf(id, 'faq')); }).catch(() => {});
+    setPosition(positionOf(id, 'faq', goal));
+    ensureSequence({ id, status }, 'faq').then(() => { if (alive) setPosition(positionOf(id, 'faq', goal)); }).catch(() => {});
     return () => { alive = false; };
-  }, [id, status, role, undone]);
+  }, [id, status, role, goal, undone]);
 
-  const onPublished = useCallback(async (published: PublishedArticle, next: boolean) => {
-    const following = next ? await nextToPublish(published.id, 'faq') : null;
+  const goToNext = useCallback(async (from: string) => {
+    const following = await nextToPublish(from, 'faq', goal);
     if (following && onOpenFaq) { window.scrollTo(0, 0); onOpenFaq(following); return; }
-    if (next) usePublicationNotice.getState().setNothingLeftFaq(true);
-    onSaved(published.id);
-  }, [onOpenFaq, onSaved]);
+    usePublicationNotice.getState().setNothingLeft('faq', goal);
+    onSaved(from);
+  }, [goal, onOpenFaq, onSaved]);
+  const onPublished = useCallback((published: PublishedArticle, next: boolean) => {
+    if (next) void goToNext(published.id); else onSaved(published.id);
+  }, [goToNext, onSaved]);
   const { publish, publishing, alertDialog } = usePublish({
-    kind: 'faq', onPublished: (p, next) => { void onPublished(p, next); }, onStale: () => { if (id) void reload(id); },
+    kind: 'faq', onPublished, onStale: () => { if (id) void reload(id); },
   });
   const { send, sending } = useSendToReview('faq');
-  const busy = saving || sending || publishing !== null;
+  const reread = useCallback((faqIdNow: string) => { void reload(faqIdNow); }, [reload]);
+  // « Valider » laisse dans l'éditeur : la FAQ relue porte son nouvel état.
+  const onValidated = useCallback((from: string, next: boolean) => { if (next) void goToNext(from); else reread(from); }, [goToNext, reread]);
+  const { validate, returnToReview, working, alertDialog: validateDialog } = useValidation({ kind: 'faq', onValidated, onChanged: reread });
+  const busy = saving || sending || publishing !== null || working !== null;
 
   const handlePublish = async (next = false) => {
     const saved = await save();
-    if (saved) await publish({ id: saved, title: question.trim(), status }, { next });
+    if (saved) await publish({ id: saved.id, title: question.trim(), status: saved.status }, { next });
   };
   const handleSend = async () => {
     const saved = await save();
-    if (saved && await send(saved)) onSaved(saved);
+    if (saved && await send(saved.id)) onSaved(saved.id);
   };
-  const actionable = { status };
+  const handleValidate = async (next = false) => {
+    const saved = await save();
+    if (saved) await validate({ id: saved.id, title: question.trim() }, { next });
+  };
+  const handleReturn = async () => {
+    const saved = await save();
+    if (!saved) return;
+    // La saisie enregistrée a suffi : modifiée, la FAQ est déjà de nouveau en relecture.
+    if (saved.status === 'in_review') toast.success(KIND.faq.backInReview);
+    else await returnToReview(saved.id);
+  };
+  const actionable = { status, stateMark: faq?.stateMark };
   const canSend = canEdit && maySendToReview(role, actionable);
   const canPublish = mayPublish(role, actionable);
+  const canValidate = mayValidate(role, actionable);
+  const canReturn = mayReturnToReview(role, actionable);
+  const note = !faq || !canReviewArticles(role) ? null
+    : status === 'validated' ? KIND.faq.alreadyValid
+    : status === 'in_review' ? (canPublish ? 'Publier vaut validation.' : KIND.faq.reviewerNote) : null;
 
   if (faqId && loading) {
     return (
@@ -200,6 +229,7 @@ export function FaqEditor({ faqId, initialQuestion, onSaved, onCancel, onOpenFaq
   return (
     <div className="faq-editor">
       {alertDialog}
+      {validateDialog}
       <PublicationNotice currentArticleId={id} />
       <div className="faq-editor__topbar">
         <button type="button" className="faq-editor__back icon-label" onClick={onCancel}><ArrowLeft size={16} />Annuler</button>
@@ -218,6 +248,15 @@ export function FaqEditor({ faqId, initialQuestion, onSaved, onCancel, onOpenFaq
             </Button>
             {canSend && (
               <Button variant="secondary" size="sm" onClick={() => { void handleSend(); }} loading={sending} disabled={!isValid || (busy && !sending)}>Envoyer en relecture</Button>
+            )}
+            {canReturn && (
+              <Button variant={canPublish ? 'ghost' : 'secondary'} size="sm" onClick={() => { void handleReturn(); }} loading={working === 'return'} disabled={!isValid || (busy && working !== 'return')}>Remettre en relecture</Button>
+            )}
+            {canValidate && (
+              <Button variant={canPublish ? 'ghost' : 'secondary'} size="sm" onClick={() => { void handleValidate(); }} loading={working === 'validate'} disabled={!isValid || (busy && working !== 'validate')}>Valider</Button>
+            )}
+            {canValidate && !canPublish && onOpenFaq && (
+              <Button variant="primary" size="sm" onClick={() => { void handleValidate(true); }} loading={working === 'next'} disabled={!isValid || (busy && working !== 'next')}>Valider et passer au suivant</Button>
             )}
             {canPublish && (
               <Button
@@ -242,8 +281,9 @@ export function FaqEditor({ faqId, initialQuestion, onSaved, onCancel, onOpenFaq
         {faq && (
           <div className="faq-editor__state">
             <ArticleStatusBadge status={status} />
+            <StateMarkText mark={faq.stateMark} />
             <ArticleMarks status={status} missing={faq.missing ?? []} toCompleteCount={faq.toComplete?.length ?? 0} />
-            {isUnpublished(status) && <span className="faq-editor__state-text">Vos conseillers et vos clients ne voient pas encore cette FAQ.</span>}
+            {isUnpublished(status) && <span className="faq-editor__state-text">Vos conseillers et vos clients ne voient pas encore cette FAQ.{note && ` ${note}`}</span>}
           </div>
         )}
 
