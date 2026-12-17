@@ -134,7 +134,7 @@ export function boardLead(board: Pick<PlanBoard, 'summary' | 'categories' | 'imp
       ? `${articleCountLabel(board.summary.total)} et ${questionCountLabel(board.summary.faqs)}`
       : articleCountLabel(board.summary.total);
     return `${counted} répartis en ${plural(n, 'catégorie', 'catégories')}, repris de votre base. `
-      + 'Renommez, déplacez ou fusionnez-les si besoin, puis validez le plan pour passer à la relecture.';
+      + 'Renommez, déplacez ou fusionnez-les si besoin, puis validez le plan pour passer à la vérification.';
   }
   return `${articleCountLabel(board.summary.total)} répartis en ${plural(n, 'catégorie', 'catégories')}. `
     + 'Renommez, déplacez, fusionnez ou ajoutez des articles jusqu\'à ce que le plan vous convienne, puis validez-le : '

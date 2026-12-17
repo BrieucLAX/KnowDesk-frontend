@@ -80,6 +80,10 @@
 
 .rv-text { display: flex; flex-direction: column; gap: var(--space-4); }
 .rv-text p, .rv-text ul, .rv-text ol, .rv-text h3, .rv-text h4 { margin: 0; }
+/* Les puces et les numéros, que la remise à zéro des marges cachait. */
+.rv-text ul, .rv-text ol { padding-left: 24px; }
+.rv-text ul { list-style: disc; }
+.rv-text ol { list-style: decimal; }
 .rv-text h3 { font-size: 18px; line-height: 26px; }
 .rv-text h4 { font-size: 15px; line-height: 24px; }
 .rv-text table { border-collapse: collapse; font-size: 14px; }

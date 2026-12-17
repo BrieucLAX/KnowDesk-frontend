@@ -536,7 +536,7 @@ describe('Nouvelle base : relecture', () => {
     render(<BaseTabSteps project={project} onGoToClarify={() => {}} />);
     const m2 = await screen.findByRole('article', { name: /^Modification 2/ });
     fireEvent.click(within(m2).getByRole('button', { name: 'Refuser' }));
-    await waitFor(() => expect(toastAdd).toHaveBeenCalledWith('Cet avis a été modifié entre-temps : la relecture a été rechargée.', 'error', 6000));
+    await waitFor(() => expect(toastAdd).toHaveBeenCalledWith('Cet avis a été modifié entre-temps : la page a été rechargée.', 'error', 6000));
     await waitFor(() => expect(onboardingApi.listReviews).toHaveBeenCalledTimes(2));
   });
 
@@ -572,7 +572,7 @@ describe('Lot 1 « Socle » : un projet en mode correction, rangé aux étapes 4
     unmount();
     mockBase(PILOTE, [correction()]);
     render(<BaseTab project={project} onGoToClarify={() => {}} view="plan" onOpenView={() => {}} />);
-    expect(await screen.findByText('La base corrigée est prête : relisez-la à l\'étape suivante.')).toBeInTheDocument();
+    expect(await screen.findByText('La base corrigée est prête : vérifiez-la à l\'étape suivante.')).toBeInTheDocument();
     expect(onboardingApi.getBase).toHaveBeenCalled();   // lue pour l'étape 5, sans s'afficher ici
     expect(screen.queryByText(/^Nouvelle base du/)).toBeNull();
   });
@@ -730,19 +730,19 @@ describe('« À clarifier » : Préparer la nouvelle base', () => {
 
     vi.mocked(onboardingApi.listCorrections).mockResolvedValue({ data: [correction()], meta: { quota: { used: 1, max: 30 } } });
     entry(decided('accept_side'));
-    expect(await screen.findByRole('button', { name: 'Relire la nouvelle base' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Vérifier la nouvelle base' })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Préparer à nouveau' }));
-    expect(screen.getByText(/La relecture de la version actuelle restera consultable/)).toBeInTheDocument();
+    expect(screen.getByText(/La vérification de la version actuelle restera consultable/)).toBeInTheDocument();
     expect(onboardingApi.launchCorrection).not.toHaveBeenCalled();
   });
 
-  it('lot 1 « Socle » : « Relire la nouvelle base » ouvre l\'étape 5, « Voir l\'avancement » l\'étape 4', async () => {
+  it('lot 1 « Socle » : « Vérifier la nouvelle base » ouvre l\'étape 5, « Voir l\'avancement » l\'étape 4', async () => {
     vi.mocked(onboardingApi.listCorrections).mockResolvedValue({ data: [correction()], meta: { quota: { used: 1, max: 30 } } });
     const onOpenBase = vi.fn();
     const onOpenReview = vi.fn();
     render(<CorrectionEntry projectId="p1" analysisId="a1" schemaVersion="0.9.0" cards={CARDS} current={decided('accept_side')}
       onOpenBase={onOpenBase} onOpenReview={onOpenReview} />);
-    fireEvent.click(await screen.findByRole('button', { name: 'Relire la nouvelle base' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Vérifier la nouvelle base' }));
     expect(onOpenReview).toHaveBeenCalled();
     expect(onOpenBase).not.toHaveBeenCalled();
   });

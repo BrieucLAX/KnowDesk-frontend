@@ -248,7 +248,12 @@ describe('KD-31 : publication', () => {
     expect(screen.getByText('20 repris tels quels')).toBeInTheDocument();
     expect(screen.getByText('1 à vérifier')).toBeInTheDocument();
     expect(screen.getByText('15 FAQ reprises telles quelles')).toBeInTheDocument();
-    expect(screen.getByText(/mises à jour non traitées : non appliquées/)).toBeInTheDocument();
+    // Une mise à jour non traitée et un nouvel article proposé se disent à part ; jamais un nombre nul.
+    const recap = screen.getByRole('region', { name: 'Votre base mise à jour' });
+    expect(within(recap).getAllByRole('listitem').map(li => li.textContent)).toEqual([
+      '2 articles mis à jour', '1 nouvel article ajouté', '1 mise à jour non traitée, non appliquée',
+      '1 nouvel article proposé, pas ajouté à votre base', 'Le reste de votre base est repris tel quel.',
+    ]);
     expect(onHead).toHaveBeenLastCalledWith(expect.objectContaining({ title: 'Vos 25 articles et 15 FAQ sont prêts. Que voulez-vous en faire ?' }));
     fireEvent.click(screen.getByRole('button', { name: 'Revoir l\'article restant' }));
     expect(onGoToUpdates).toHaveBeenCalled();

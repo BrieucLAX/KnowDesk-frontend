@@ -23,7 +23,7 @@ const ERROR_MESSAGES: Record<string, string> = {
   AUDIT_READ_ONLY:       'Cet audit est celui d\'une analyse précédente : il se consulte, mais ne s\'arbitre plus.',
   // Correction de la base (plan-correction-produit.md, lot 3). CARDS_PENDING et
   // CORRECTION_QUOTA_EXCEEDED gardent le message du back, qui donne le nombre.
-  REVIEW_CONFLICT:        'Cet avis a été modifié entre-temps : la relecture a été rechargée.',
+  REVIEW_CONFLICT:        'Cet avis a été modifié entre-temps : la page a été rechargée.',
   BASE_READ_ONLY:         'Cette base est celle d\'une préparation précédente : elle se consulte, mais ne se relit plus.',
   CORRECTION_IN_PROGRESS: 'Une nouvelle base est déjà en préparation pour ce projet. Attendez la fin de sa préparation.',
   ANALYSIS_NOT_LATEST:    'La nouvelle base se prépare sur la dernière analyse du projet.',
@@ -44,7 +44,7 @@ const ERROR_MESSAGES: Record<string, string> = {
   // Relecture (lot 5a). REVIEW_WOULD_BE_ERASED (« Revenir au plan ») et ARTICLE_HAS_ANSWERS gardent le
   // message du back, qui dit ce qui sera effacé ; ADVISORS_PART_MISSING (409 sur l'usage et sur le texte)
   // est le message du back, mot pour mot. ARTICLE_WRITING, ARTICLE_EMPTY, PHRASE_TREATED : message du back.
-  REVIEW_UNAVAILABLE:     'La relecture n\'est pas encore disponible. Réessayez dans quelques minutes.',
+  REVIEW_UNAVAILABLE:     'La vérification n\'est pas encore disponible. Réessayez dans quelques minutes.',
   PLAN_REOPENED:          'Le plan a été rouvert : validez-le pour rédiger à nouveau les articles, puis créez la base.',
   // Lot 5b : fin de l'onboarding (back d'avant la migration 71).
   PUBLICATION_UNAVAILABLE: 'La fin de l\'onboarding n\'est pas encore disponible. Réessayez dans quelques minutes.',

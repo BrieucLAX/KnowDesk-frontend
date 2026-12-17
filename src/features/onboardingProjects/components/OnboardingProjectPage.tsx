@@ -205,7 +205,7 @@ export function OnboardingProjectPage({
       <div className="obp-page">
         <ParcoursHeader
           className="obp-clean-noprint"
-          back={{ label: 'Revenir à la relecture', onClick: () => onTabChange('relecture') }}
+          back={{ label: 'Revenir à la vérification', onClick: () => onTabChange('relecture') }}
           eyebrow={eyebrow}
           title="Version propre"
           lead="La nouvelle base validée, telle qu'elle sera reprise : à lire, imprimer ou exporter en PDF."

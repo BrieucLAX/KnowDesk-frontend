@@ -226,7 +226,7 @@ export function BaseTab({ project, onGoToClarify, onOpenValidation, onOpenKnowle
       ? <CorrectionProgress correction={latest} projectId={project.id} onRetry={latest.status === 'failed' ? retry : undefined} retrying={retrying} />
       : (
         <>
-          <p className="obp-muted" role="status">La base corrigée est prête : relisez-la à l'étape suivante.</p>
+          <p className="obp-muted" role="status">La base corrigée est prête : vérifiez-la à l'étape suivante.</p>
           {latest && <AiActivity projectId={project.id} taskId={latest.id} status={latest.status} what="la préparation de la base" />}
         </>
       );

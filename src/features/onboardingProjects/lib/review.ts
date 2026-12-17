@@ -110,7 +110,7 @@ export interface ReviewState {
 export const REVIEW_NOT_FOUND = 'REVIEW_NOT_FOUND';
 export const REVIEW_UNAVAILABLE = 'REVIEW_UNAVAILABLE';
 export const REVIEW_WOULD_BE_ERASED = 'REVIEW_WOULD_BE_ERASED';
-export const REVIEW_UNAVAILABLE_MESSAGE = 'La relecture n\'est pas encore disponible. Réessayez dans quelques minutes.';
+export const REVIEW_UNAVAILABLE_MESSAGE = 'La vérification n\'est pas encore disponible. Réessayez dans quelques minutes.';
 
 export const USAGE_LABEL: Readonly<Record<ArticleUsage, string>> = {
   clients_conseillers: 'Clients et conseillers',

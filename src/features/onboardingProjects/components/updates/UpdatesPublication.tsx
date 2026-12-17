@@ -7,7 +7,7 @@ import { useToast } from '../../../../shared/lib/useToast';
 import { getErrorMessage } from '../../../../shared/lib/apiErrors';
 import { onboardingApi } from '../../api/onboardingApi';
 import { endingHead, type PublicationState } from '../../lib/publication';
-import { isReady, updatesChips, withArticles, type UpdatesState } from '../../lib/updates';
+import { isReady, recapLines, updatesChips, type UpdatesState } from '../../lib/updates';
 import { NextStepScreen } from '../review/NextStepScreen';
 import { PublishedScreen } from '../review/Publication';
 import '../review/review.css';
@@ -71,19 +71,13 @@ export function UpdatesPublication({ projectId, knowledgeEnabled, onOpenKnowledg
       </>
     );
   }
-  const s = withArticles(updates.summary);
+  const lines = recapLines(updates);
   return (
     <NextStepScreen projectId={projectId} planId={updates.planId} state={publication} onReviewLeft={onGoToUpdates}
       onOpenKnowledge={knowledgeEnabled ? onOpenKnowledge : undefined} onState={setPublication}>
       <section className="up-recap" aria-labelledby="up-recap-title">
         <h2 id="up-recap-title" className="up-intro__title">Votre base mise à jour</h2>
-        <ul className="up-recap__list">
-          <li><strong>{s.accepted}</strong> {s.accepted > 1 ? 'articles mis à jour' : 'article mis à jour'}</li>
-          <li><strong>{s.addedToBase}</strong> {s.addedToBase > 1 ? 'nouveaux articles' : 'nouvel article'}</li>
-          <li><strong>{s.untreated}</strong> {s.untreated > 1 ? 'mises à jour non traitées' : 'mise à jour non traitée'} : non {s.untreated > 1 ? 'appliquées' : 'appliquée'}</li>
-          <li>Tous les autres articles de votre base sont repris tels quels.</li>
-        </ul>
-        {s.untreated > 0 && <button type="button" className="rv-link" onClick={onGoToUpdates}>Revenir aux mises à jour</button>}
+        <ul className="up-recap__list">{lines.map(l => <li key={l}>{l}</li>)}</ul>
       </section>
     </NextStepScreen>
   );

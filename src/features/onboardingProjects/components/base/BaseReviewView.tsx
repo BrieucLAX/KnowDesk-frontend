@@ -246,7 +246,7 @@ export function BaseReviewView({ base, cardTitles, decisions = new Map(), editab
               if (placement.firstSection.get(id) === s.key) return modificationCard(m);
               return (
                 <p key={id} className="obp-base-follow">
-                  Suite de la <a href={`#${anchorOf(id)}`}>{itemLabel(id).toLowerCase()}</a>, à relire plus haut.
+                  Suite de la <a href={`#${anchorOf(id)}`}>{itemLabel(id).toLowerCase()}</a>, à vérifier plus haut.
                 </p>
               );
             })}

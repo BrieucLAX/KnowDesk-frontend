@@ -203,6 +203,23 @@ export function updatesChips(summary: NonNullable<UpdatesState['summary']>) {
   ].filter((c, i) => i === 2 || (i === 0 ? s.accepted : s.addedToBase) > 0);
 }
 
+/**
+ * Ce que deviennent les mises à jour, au-dessus du choix de la suite (parcours 3) ; jamais un nombre nul. Un
+ * nouvel article proposé mais pas ajouté n'entre pas dans la base : il est dit à part, il n'est pas « à vérifier ».
+ */
+export function recapLines(u: Pick<UpdatesState, 'summary' | 'modified' | 'added'>): string[] {
+  const s = withArticles(u.summary!);
+  const untreated = u.modified.filter(m => m.status === 'a_traiter').length;
+  const proposed = u.added.filter(a => a.status === 'a_traiter').length;
+  return [
+    ...(s.accepted > 0 ? [n(s.accepted, 'article mis à jour', 'articles mis à jour')] : []),
+    ...(s.addedToBase > 0 ? [n(s.addedToBase, 'nouvel article ajouté', 'nouveaux articles ajoutés')] : []),
+    ...(untreated > 0 ? [n(untreated, 'mise à jour non traitée, non appliquée', 'mises à jour non traitées, non appliquées')] : []),
+    ...(proposed > 0 ? [n(proposed, 'nouvel article proposé, pas ajouté à votre base', 'nouveaux articles proposés, pas ajoutés à votre base')] : []),
+    'Le reste de votre base est repris tel quel.',
+  ];
+}
+
 /** Les mises à jour d'articles acceptées, sans les questions de FAQ (back d'avant : toutes). */
 export function withArticles<T extends NonNullable<UpdatesState['summary']>>(s: T): T {
   return { ...s, accepted: s.acceptedArticles ?? s.accepted };
@@ -224,7 +241,7 @@ export function answersLeftText(left: NonNullable<UpdatesState['answersLeft']>):
   const none = left.filter(a => a.reason === 'unplaced').map(a => `« ${a.title} »`);
   const parts = [];
   if (said.length) parts.push(`Votre base dit déjà ce que retiennent ${said.length > 1 ? 'les réponses aux questions' : 'la réponse à la question'} ${said.join(', ')} : rien n'y change.`);
-  if (none.length) parts.push(`${none.length > 1 ? 'Les réponses aux questions' : 'La réponse à la question'} ${none.join(', ')} ${none.length > 1 ? 'n\'ont trouvé' : 'n\'a trouvé'} aucun article où s'écrire : ajoutez-la dans un article à la relecture, après la publication.`);
+  if (none.length) parts.push(`${none.length > 1 ? 'Les réponses aux questions' : 'La réponse à la question'} ${none.join(', ')} ${none.length > 1 ? 'n\'ont trouvé' : 'n\'a trouvé'} aucun article où s'écrire : ajoutez-${none.length > 1 ? 'les' : 'la'} dans un article une fois votre base créée.`);
   return parts.join(' ');
 }
 

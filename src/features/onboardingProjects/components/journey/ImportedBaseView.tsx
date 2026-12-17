@@ -66,7 +66,7 @@ export function ImportedBaseView({
       projectId={projectId} planId={planId}
       fallback={(
         <>
-          <p className="obp-muted">La relecture commence une fois le plan validé.</p>
+          <p className="obp-muted">La vérification commence une fois le plan validé.</p>
           <ActionBarContent>
             <Button variant="primary" size="md" onClick={onOpenPlan}>Ouvrir le plan</Button>
           </ActionBarContent>

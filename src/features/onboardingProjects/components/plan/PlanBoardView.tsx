@@ -223,7 +223,7 @@ export function PlanBoardView({ projectId, planId, onLead, onValidated, onOpenAr
           : <span role="status">{board.launch.message}</span>}
         >
           <Button variant="primary" size="md" loading={validating} disabled={!board.launch.allowed || busy} onClick={() => { void validate(); }}>
-            {imported ? 'Valider le plan et passer à la relecture' : 'Valider le plan et rédiger les articles'}
+            {imported ? 'Valider le plan et passer à la vérification' : 'Valider le plan et rédiger les articles'}
           </Button>
         </ActionBarContent>
       ) : (
@@ -232,7 +232,7 @@ export function PlanBoardView({ projectId, planId, onLead, onValidated, onOpenAr
           : board.launch.message}
         >
           {board.reviewStatus === 'valide' && (
-            <Button variant="primary" size="md" onClick={onOpenArticles}>{imported ? 'Voir la relecture' : 'Voir la rédaction'}</Button>
+            <Button variant="primary" size="md" onClick={onOpenArticles}>{imported ? 'Voir la vérification' : 'Voir la rédaction'}</Button>
           )}
         </ActionBarContent>
       )}
@@ -491,7 +491,7 @@ function ArticleRow({ article: a, category, index, ctx }: { article: BoardArticl
         <div className="pb-article__detail" id={panelId}>
           <div className="pb-col">
             <span className="pb-col__title">{a.kind === 'faq' ? 'Réponse' : 'Début du texte'}</span>
-            <p className="pb-muted">{a.empty ? 'Article vide : vous le rédigerez à la relecture.' : a.excerpt}</p>
+            <p className="pb-muted">{a.empty ? 'Article vide : vous le rédigerez à la vérification.' : a.excerpt}</p>
           </div>
         </div>
       )}
@@ -642,7 +642,7 @@ function AddArticleForm({ audiences, busy, onAdd, onCancel, imported = false }: 
         </Select>
       </div>}
       <p className="pb-muted">{imported
-        ? 'L\'article est créé vide : vous le rédigerez à la relecture.'
+        ? 'L\'article est créé vide : vous le rédigerez à la vérification.'
         : 'Nous cherchons ensuite les passages de vos documents qui répondent à cette question. L\'article sera rédigé avec les autres.'}</p>
       <div className="pb-form__actions">
         <Button type="button" variant="ghost" size="md" onClick={onCancel}>Annuler</Button>

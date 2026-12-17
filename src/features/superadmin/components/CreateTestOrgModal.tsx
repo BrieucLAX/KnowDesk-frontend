@@ -17,7 +17,7 @@ const EMAIL_STATUS: Record<TestOrgCreated['email'], string> = {
 };
 
 /**
- * Création d'une organisation de test (module onboarding seul) et invitation
+ * Création d'une organisation de test (onboarding, base de connaissance et FAQ) et invitation
  * de son admin (prérequis 17). Après création, affiche le lien d'invitation
  * renvoyé par le back, à transmettre à la main si l'email n'est pas parti.
  */
@@ -106,7 +106,7 @@ export function CreateTestOrgModal({ onCreate, onClose }: CreateTestOrgModalProp
     >
       <div className="sa-test-org">
         <p className="sa-test-org__desc">
-          L'organisation n'aura que le module Onboarding. Son administrateur reçoit une invitation par le parcours habituel.
+          L'organisation aura l'onboarding, la base de connaissance et la FAQ. Son administrateur reçoit une invitation par le parcours habituel.
         </p>
         <Input
           id="sa-test-org-name"
