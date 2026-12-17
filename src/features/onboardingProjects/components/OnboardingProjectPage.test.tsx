@@ -104,7 +104,7 @@ describe('Page projet : structure d\'écran (lot 1 « Socle », règles transver
   it('les titres des cinq écrans sont ceux des maquettes', async () => {
     const titles: Array<[ProjectTab, string]> = [
       ['documents', 'Importez vos documents'], ['cadrage', 'Votre contexte métier'], ['audit', 'Questions'],
-      ['plan', 'Le plan de votre base'], ['relecture', 'Relisez vos articles'],
+      ['plan', 'Le plan de votre base'], ['relecture', 'Vérifiez vos articles'],
     ];
     for (const [tab, title] of titles) {
       const { unmount } = renderPage(tab);

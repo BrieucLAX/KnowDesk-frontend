@@ -15,7 +15,7 @@ import type { UserRole } from '../../../shared/types';
 import type { ReviewSummary } from '../../articles/api/reviewApi';
 import { KnowledgePage } from './KnowledgePage';
 // Réponses réelles du back local (KnowDesk feat/parcours-publication, tests/integration/onboarding-publication.test.ts,
-// réenregistrées le 2026-12-16, KD-73) : GET /articles?relecture=1 après « Publier pour relecture » (9 articles, 8 non relus, 1 à compléter).
+// réenregistrées le 2026-12-16, KD-73) : GET /articles?relecture=1 après « Envoyer en relecture » (9 articles, 8 non vérifiés, 1 à compléter).
 // Le résumé GET /articles/review est celui que ce même test vérifie.
 import LIST from '../../articles/components/fixtures/review-base-en-relecture.response.json';
 
@@ -55,11 +55,11 @@ describe('KnowledgePage : base en relecture (lot 5b, US 6.1 et 6.2, réponses r�
     renderPage();
     expect((await banner()).textContent).toContain('9 articles restent à publier · 0 validé sur 9 · 9 en relecture');
     expect(screen.getByText('À regarder avant de publier : 1 article vide.')).toBeTruthy();
-    // Le « 0 commentaire » et le compteur « non relu » ont disparu du bandeau (KD-76).
-    expect((await banner()).textContent).not.toMatch(/commentaire|non relu/);
+    // Le « 0 commentaire » et le compteur « non vérifié » ont disparu du bandeau (KD-76).
+    expect((await banner()).textContent).not.toMatch(/commentaire|non vérifié/);
     await waitFor(() => expect(tabCount('En relecture')).toBe('9'));
     expect(screen.getAllByText('En relecture', { selector: '.badge' })).toHaveLength(9);
-    expect(screen.getAllByText('Non relu', { selector: '.badge' })).toHaveLength(8);
+    expect(screen.getAllByText('Non vérifié', { selector: '.badge' })).toHaveLength(8);
     expect(screen.getAllByText('Vide', { selector: '.badge' })).toHaveLength(1);
     // Un article en relecture n'affiche plus « Brouillon », et n'est pas compté dans « Brouillons ».
     expect(screen.queryAllByText('Brouillon', { selector: '.badge' })).toHaveLength(0);

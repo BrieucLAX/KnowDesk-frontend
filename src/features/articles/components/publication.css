@@ -67,3 +67,4 @@
 .bulk-publish__select-filter { margin: 0 0 12px; font-size: 14px; line-height: 20px; color: var(--ink-muted); }
 .bulk-publish__select-filter button { padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--link); text-decoration: underline; cursor: pointer; }
 .bulk-publish__select-filter button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.onboarding-result { margin-bottom: var(--space-4); }

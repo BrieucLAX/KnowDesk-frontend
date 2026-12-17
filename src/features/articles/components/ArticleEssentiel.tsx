@@ -18,7 +18,7 @@ interface Props {
 
 /**
  * « L'essentiel » en haut d'un article publié (KD-49). Rédigé par KnowDesk : encart prune avec sa
- * mention ; écrit ou modifié à la main : « Relu » ; gardé après une nouvelle version : « À revoir ».
+ * mention ; écrit ou modifié à la main : « Vérifié » ; gardé après une nouvelle version : « À revoir ».
  * Un conseiller voit le texte seul, sans origine, comme dans l'extension.
  */
 export function ArticleEssentiel({ articleId, essentiel: initial, canEdit }: Props) {

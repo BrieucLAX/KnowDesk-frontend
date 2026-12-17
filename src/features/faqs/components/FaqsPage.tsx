@@ -360,7 +360,7 @@ export function FaqsPage({ onNewFaq, onEditFaq }: FaqsPageProps) {
                 <div className="faqs-cell-status">
                   <ArticleStatusBadge status={faq.status} />
                   <StateMarkText mark={faq.stateMark} />
-                  <ArticleMarks status={faq.status} missing={faq.missing ?? []} toCompleteCount={faq.toCompleteCount ?? 0} />
+                  <ArticleMarks status={faq.status} missing={faq.missing ?? []} toCompleteCount={faq.toCompleteCount ?? 0} unverified={faq.unverified} />
                 </div>
               ),
             },

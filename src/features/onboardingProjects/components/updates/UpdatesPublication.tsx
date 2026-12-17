@@ -6,18 +6,18 @@ import { Skeleton } from '../../../../shared/components/ui/Skeleton';
 import { useToast } from '../../../../shared/lib/useToast';
 import { getErrorMessage } from '../../../../shared/lib/apiErrors';
 import { onboardingApi } from '../../api/onboardingApi';
-import { FIN_TITLE, finLead, type PublicationState } from '../../lib/publication';
-import { isReady, publicationBanner, updatesChips, withArticles, type UpdatesState } from '../../lib/updates';
-import { PublicationBar, PublishedScreen } from '../review/Publication';
+import { endingHead, type PublicationState } from '../../lib/publication';
+import { isReady, updatesChips, withArticles, type UpdatesState } from '../../lib/updates';
+import { NextStepScreen } from '../review/NextStepScreen';
+import { PublishedScreen } from '../review/Publication';
 import '../review/review.css';
 import './updates.css';
 
 /*
- * KD-20, lot 3b (KD-31) : l'étape « Publication » du parcours 3. La publication et l'écran de fin
- * existants (US 6.1, 6.2) : toute la base, avec les mises à jour acceptées et les nouveaux articles
- * ajoutés ; seuls ceux-là sont signalés aux relecteurs. Le bandeau dit « N articles mis à jour, N
- * nouveaux articles, N mises à jour non traitées (non appliquées) » ; la publication n'est jamais
- * bloquée par une mise à jour non traitée.
+ * KD-20, lot 3b (KD-31) et KD-79 : l'étape « Publication » du parcours 3. L'écran de choix des trois
+ * parcours, sur toute la base : mises à jour acceptées et nouveaux articles ajoutés. Accepter, modifier ou
+ * refuser une mise à jour, c'est avoir vérifié l'article ; une mise à jour non traitée n'est pas appliquée,
+ * et ne bloque rien.
  */
 
 interface Props {
@@ -47,9 +47,9 @@ export function UpdatesPublication({ projectId, knowledgeEnabled, onOpenKnowledg
   const done = publication?.creation?.status === 'succeeded' && publication.summary !== null;
   useEffect(() => {
     if (!onHead) return;
-    onHead(done && publication?.summary ? { title: FIN_TITLE, lead: finLead(publication.summary.total) } : null);
+    onHead(endingHead(publication, true));
     return () => onHead(null);
-  }, [done, publication, onHead]);
+  }, [publication, onHead]);
 
   if (!updates) return <Skeleton className="obp-skeleton-block" />;
   if (!isReady(updates) || !updates.planId || !updates.summary) {
@@ -66,26 +66,25 @@ export function UpdatesPublication({ projectId, knowledgeEnabled, onOpenKnowledg
   if (done && publication.summary) {
     return (
       <>
-        <PublishedScreen projectId={projectId} summary={publication.summary} chips={updatesChips(updates.summary)}
+        <PublishedScreen projectId={projectId} state={publication} chips={publication.summary.tally ? undefined : updatesChips(updates.summary)}
           knowledgeEnabled={knowledgeEnabled} onOpenKnowledge={onOpenKnowledge} />
       </>
     );
   }
   const s = withArticles(updates.summary);
   return (
-    <>
+    <NextStepScreen projectId={projectId} planId={updates.planId} state={publication} onReviewLeft={onGoToUpdates}
+      onOpenKnowledge={knowledgeEnabled ? onOpenKnowledge : undefined} onState={setPublication}>
       <section className="up-recap" aria-labelledby="up-recap-title">
         <h2 id="up-recap-title" className="up-intro__title">Votre base mise à jour</h2>
         <ul className="up-recap__list">
-          <li><strong>{s.accepted}</strong> {s.accepted > 1 ? 'articles mis à jour' : 'article mis à jour'}, signalé{s.accepted > 1 ? 's' : ''} aux relecteurs</li>
-          <li><strong>{s.addedToBase}</strong> {s.addedToBase > 1 ? 'nouveaux articles' : 'nouvel article'}, signalé{s.addedToBase > 1 ? 's' : ''} aux relecteurs</li>
+          <li><strong>{s.accepted}</strong> {s.accepted > 1 ? 'articles mis à jour' : 'article mis à jour'}</li>
+          <li><strong>{s.addedToBase}</strong> {s.addedToBase > 1 ? 'nouveaux articles' : 'nouvel article'}</li>
           <li><strong>{s.untreated}</strong> {s.untreated > 1 ? 'mises à jour non traitées' : 'mise à jour non traitée'} : non {s.untreated > 1 ? 'appliquées' : 'appliquée'}</li>
-          <li>Tous les autres articles de votre base sont publiés tels quels, sans signalement.</li>
+          <li>Tous les autres articles de votre base sont repris tels quels.</li>
         </ul>
         {s.untreated > 0 && <button type="button" className="rv-link" onClick={onGoToUpdates}>Revenir aux mises à jour</button>}
       </section>
-      <PublicationBar projectId={projectId} planId={updates.planId} state={publication} onState={next => { setPublication(next); if (next.creation?.status === 'succeeded') void load(); }}
-        signals={publication.signals} text={publicationBanner(s)} />
-    </>
+    </NextStepScreen>
   );
 }

@@ -6,7 +6,7 @@ describe('étapes du parcours', () => {
   it('cinq étapes dans l\'ordre de la cible ; l\'analyse n\'en est pas une', () => {
     expect(STEPS.map(s => s.label)).toEqual(['Documents', 'Contexte métier', 'Questions', 'Plan', 'Relecture et publication']);
     expect(STEPS.map(s => s.title)).toEqual([
-      'Importez vos documents', 'Votre contexte métier', 'Questions', 'Le plan de votre base', 'Relisez vos articles',
+      'Importez vos documents', 'Votre contexte métier', 'Questions', 'Le plan de votre base', 'Vérifiez vos articles',
     ]);
     expect(STEPS.some(s => /analyse/i.test(s.label))).toBe(false);
   });

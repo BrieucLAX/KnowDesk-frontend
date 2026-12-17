@@ -1,0 +1,93 @@
+{
+  "planId": "68e06d8b-c68d-45d0-ad0c-36221d3c837f",
+  "buildId": "3dfea427-115d-46b7-b2ef-c401314761e5",
+  "signals": {
+    "notReviewed": 7,
+    "toComplete": 1,
+    "reviewed": 1,
+    "writing": 0,
+    "total": 9
+  },
+  "launch": {
+    "allowed": false,
+    "code": "ALREADY_PUBLISHED",
+    "message": "Votre base est déjà créée : retrouvez ses contenus dans « Articles »."
+  },
+  "choice": {
+    "articles": {
+      "total": 9,
+      "verified": 1,
+      "toVerify": 7,
+      "kept": 0,
+      "empty": 1,
+      "publishable": 8,
+      "incomplete": 0,
+      "clients": 7
+    },
+    "faqs": {
+      "total": 0,
+      "verified": 0,
+      "toVerify": 0,
+      "kept": 0,
+      "empty": 0,
+      "publishable": 0,
+      "incomplete": 0,
+      "clients": 0
+    },
+    "canPublish": true,
+    "stamp": "18d5a2ee5db49dc8afe79a37de6634dbbabab35ddd7275047f95f43134fe36a8"
+  },
+  "creation": {
+    "creationId": "7de07cb4-99c7-4989-a287-d63358089887",
+    "status": "succeeded",
+    "progress": {
+      "faqs": 0,
+      "images": 0,
+      "articles": 9,
+      "synonyms": 0,
+      "published": 8,
+      "categories": 3,
+      "synonymsExisting": 0
+    },
+    "errorCode": null,
+    "createdAt": "2026-12-17T05:17:45.279Z",
+    "startedAt": "2026-12-17T05:17:45.290Z",
+    "finishedAt": "2026-12-17T05:17:45.361Z"
+  },
+  "summary": {
+    "total": 9,
+    "replaced": 0,
+    "reviewed": 1,
+    "toComplete": 1,
+    "notReviewed": 7,
+    "tagsSkipped": false,
+    "next": "publish",
+    "tally": {
+      "faqs": {
+        "kept": 0,
+        "empty": 0,
+        "total": 0,
+        "clients": 0,
+        "toVerify": 0,
+        "verified": 0,
+        "incomplete": 0,
+        "publishable": 0
+      },
+      "articles": {
+        "kept": 0,
+        "empty": 1,
+        "total": 9,
+        "clients": 7,
+        "toVerify": 7,
+        "verified": 1,
+        "incomplete": 0,
+        "publishable": 8
+      }
+    }
+  },
+  "result": {
+    "faqs": 0,
+    "failed": [],
+    "articles": 8
+  }
+}

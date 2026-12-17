@@ -1,6 +1,6 @@
 {
-  "planId": "d26ad00e-dab9-4051-8fba-c46aa0585112",
-  "buildId": "3cf3ef0d-93d2-4e81-81f2-6664d8267cbd",
+  "planId": "80b0f6f7-2334-431e-b999-2bd1f1cfed45",
+  "buildId": "287d571a-196c-4cf8-aeef-bf3350f2d364",
   "signals": {
     "notReviewed": 8,
     "toComplete": 1,
@@ -11,14 +11,38 @@
   "launch": {
     "allowed": false,
     "code": "KNOWLEDGE_BASE_CREATION_RUNNING",
-    "message": "La publication est en cours."
+    "message": "La création de votre base est en cours."
+  },
+  "choice": {
+    "articles": {
+      "total": 9,
+      "verified": 0,
+      "toVerify": 8,
+      "kept": 0,
+      "empty": 1,
+      "publishable": 8,
+      "incomplete": 0,
+      "clients": 7
+    },
+    "faqs": {
+      "total": 0,
+      "verified": 0,
+      "toVerify": 0,
+      "kept": 0,
+      "empty": 0,
+      "publishable": 0,
+      "incomplete": 0,
+      "clients": 0
+    },
+    "canPublish": true,
+    "stamp": "c238d006d16a787129f25b61dd2c48a276acce2c24345db3261f8961a551f93f"
   },
   "creation": {
-    "creationId": "d7690d2f-8b48-43c4-bfe9-b09ae823604d",
+    "creationId": "53f5dd0d-7cdc-41fa-bb18-9d3b9da62faf",
     "status": "queued",
     "progress": {},
     "errorCode": null,
-    "createdAt": "2026-11-29T17:04:51.911Z",
+    "createdAt": "2026-12-17T05:17:47.231Z",
     "startedAt": null,
     "finishedAt": null
   },
@@ -28,6 +52,30 @@
     "reviewed": 0,
     "toComplete": 1,
     "notReviewed": 8,
-    "tagsSkipped": false
-  }
+    "tagsSkipped": false,
+    "next": "review",
+    "tally": {
+      "faqs": {
+        "kept": 0,
+        "empty": 0,
+        "total": 0,
+        "clients": 0,
+        "toVerify": 0,
+        "verified": 0,
+        "incomplete": 0,
+        "publishable": 0
+      },
+      "articles": {
+        "kept": 0,
+        "empty": 1,
+        "total": 9,
+        "clients": 7,
+        "toVerify": 8,
+        "verified": 0,
+        "incomplete": 0,
+        "publishable": 8
+      }
+    }
+  },
+  "result": null
 }

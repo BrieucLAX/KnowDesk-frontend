@@ -1,5 +1,5 @@
 {
-  "planId": "0822dd62-00cd-4c7f-bb5f-8cb1e42f7a73",
+  "planId": "d90522f8-e555-4129-b204-5a9ce260671d",
   "buildId": null,
   "signals": {
     "notReviewed": 24,
@@ -11,10 +11,34 @@
   "launch": {
     "allowed": false,
     "code": "ALREADY_PUBLISHED",
-    "message": "Votre base est déjà publiée pour relecture."
+    "message": "Votre base est déjà créée : retrouvez ses contenus dans « Articles »."
+  },
+  "choice": {
+    "articles": {
+      "total": 24,
+      "verified": 0,
+      "toVerify": 24,
+      "kept": 0,
+      "empty": 0,
+      "publishable": 24,
+      "incomplete": 0,
+      "clients": 24
+    },
+    "faqs": {
+      "total": 15,
+      "verified": 0,
+      "toVerify": 15,
+      "kept": 0,
+      "empty": 0,
+      "publishable": 15,
+      "incomplete": 0,
+      "clients": 15
+    },
+    "canPublish": true,
+    "stamp": "853f53446233445cb2ae7e4933272775952206194650cd11b5f287a045c6db4d"
   },
   "creation": {
-    "creationId": "814be3c0-5731-454d-8224-8945e04e293c",
+    "creationId": "6a182b5a-ecd2-414a-853e-4e885860eeb1",
     "status": "succeeded",
     "progress": {
       "faqs": 15,
@@ -25,9 +49,9 @@
       "synonymsExisting": 0
     },
     "errorCode": null,
-    "createdAt": "2026-12-10T14:47:17.876Z",
-    "startedAt": "2026-12-10T14:47:17.882Z",
-    "finishedAt": "2026-12-10T14:47:17.979Z"
+    "createdAt": "2026-12-17T05:17:43.692Z",
+    "startedAt": "2026-12-17T05:17:43.700Z",
+    "finishedAt": "2026-12-17T05:17:43.810Z"
   },
   "summary": {
     "reviewed": 0,
@@ -36,6 +60,30 @@
     "total": 24,
     "replaced": 0,
     "faqs": 15,
-    "tagsSkipped": false
-  }
+    "tagsSkipped": false,
+    "next": "review",
+    "tally": {
+      "faqs": {
+        "kept": 0,
+        "empty": 0,
+        "total": 15,
+        "clients": 15,
+        "toVerify": 15,
+        "verified": 0,
+        "incomplete": 0,
+        "publishable": 15
+      },
+      "articles": {
+        "kept": 0,
+        "empty": 0,
+        "total": 24,
+        "clients": 24,
+        "toVerify": 24,
+        "verified": 0,
+        "incomplete": 0,
+        "publishable": 24
+      }
+    }
+  },
+  "result": null
 }

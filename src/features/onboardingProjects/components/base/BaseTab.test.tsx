@@ -95,7 +95,7 @@ describe('Nouvelle base : relecture', () => {
 
   it('montre chaque modification à sa place, dans l\'ordre du document, sans aucun code', async () => {
     const { container } = render(<BaseTabSteps project={project} onGoToClarify={() => {}} />);
-    expect(await screen.findByText('0 sur 6 relues')).toBeInTheDocument();
+    expect(await screen.findByText('0 sur 6 vérifiées')).toBeInTheDocument();
 
     // Les cartes suivent l'ordre des fiches, pas la numérotation des modifications.
     const titles = screen.getAllByRole('heading', { level: 4 }).map(h => h.textContent);
@@ -138,7 +138,7 @@ describe('Nouvelle base : relecture', () => {
     const base = BASE_PILOTE_02 as unknown as BaseVersion;
     mockBase(base, [correction({ id: base.correctionId })]);
     render(<BaseTabSteps project={project} onGoToClarify={() => {}} />);
-    expect(await screen.findByText('0 sur 6 relues')).toBeInTheDocument();
+    expect(await screen.findByText('0 sur 6 vérifiées')).toBeInTheDocument();
     expect(screen.queryByText(/ne sait pas afficher/)).not.toBeInTheDocument();
     expect(screen.getAllByRole('heading', { level: 4 }).length).toBe(base.base.modifications.length + base.base.conventions.length);
   });
@@ -151,7 +151,7 @@ describe('Nouvelle base : relecture', () => {
     }));
     vi.mocked(onboardingApi.getAudit).mockResolvedValue({ schemaVersion: '0.8.0', reading: { cards } } as unknown as AuditResponse);
     const { container } = render(<BaseTabSteps project={project} onGoToClarify={() => {}} />);
-    await screen.findByText('0 sur 6 relues');
+    await screen.findByText('0 sur 6 vérifiées');
     expect(screen.queryByText(/ne sait pas afficher/)).not.toBeInTheDocument();
 
     // Le pipeline a réservé M4 à la carte qui demande un chapitre : aucune modification ne le porte.
@@ -212,7 +212,7 @@ describe('Nouvelle base : relecture', () => {
     const base = BASE_BANC_04 as unknown as BaseVersion;
     mockBase(base, [correction({ id: base.correctionId })]);
     const { container } = render(<BaseTabSteps project={project} onGoToClarify={() => {}} />);
-    await screen.findByText('0 sur 6 relues');
+    await screen.findByText('0 sur 6 vérifiées');
     expect(screen.queryByText(/ne sait pas afficher/)).not.toBeInTheDocument();
 
     // Le chapitre créé : une modification ordinaire, avec ses trois boutons d'avis.
@@ -255,7 +255,7 @@ describe('Nouvelle base : relecture', () => {
 
   it('point 9 : « Corriger cette section » est un bouton secondaire, sur chaque section, modifiée ou non', async () => {
     const { container } = render(<BaseTabSteps project={project} onGoToClarify={() => {}} />);
-    await screen.findByText('0 sur 6 relues');
+    await screen.findByText('0 sur 6 vérifiées');
     const sections = container.querySelectorAll('.obp-base-section');
     const buttons = [...container.querySelectorAll('.obp-base-section-fix button')].filter(b => b.textContent === 'Corriger cette section');
     expect(sections.length).toBeGreaterThan(1);
@@ -323,13 +323,13 @@ describe('Nouvelle base : relecture', () => {
       })) })),
     } });
     render(<BaseTabSteps project={project} onGoToClarify={() => {}} />);
-    await screen.findByText(/sur \d+ relues?/);
+    await screen.findByText(/sur \d+ vérifiées?/);
     expect(screen.queryByRole('heading', { name: /de vos réponses ne figur/ })).not.toBeInTheDocument();
   });
 
   it('titre chaque fiche par son premier titre, et chaque section une seule fois (Essai 5)', async () => {
     const { container } = render(<BaseTabSteps project={project} onGoToClarify={() => {}} />);
-    await screen.findByText('0 sur 6 relues');
+    await screen.findByText('0 sur 6 vérifiées');
     // Les fiches seulement : l'encart des réponses non appliquées (C-Q11) n'est pas une fiche.
     const chapters = [...container.querySelectorAll('.obp-base-chapter:not(.obp-base-uncovered) > .obp-base-chapter__title')].map(h => h.textContent);
     expect(chapters[0]).toBe('Base de connaissance interne — Alviva Mutuelle');
@@ -356,7 +356,7 @@ describe('Nouvelle base : relecture', () => {
     };
     mockBase(edited);
     const { container } = render(<BaseTabSteps project={project} onGoToClarify={() => {}} />);
-    await screen.findByText('0 sur 6 relues');
+    await screen.findByText('0 sur 6 vérifiées');
     const removed = container.querySelector('.obp-base-change--delete');
     const added = container.querySelector('.obp-base-change--insert');
     expect(removed).toHaveTextContent(old);
@@ -433,7 +433,7 @@ describe('Nouvelle base : relecture', () => {
     await waitFor(() => expect(onboardingApi.review).toHaveBeenCalledWith('p1', PILOTE.correctionId, {
       itemId: 'M1', expectedCurrentId: null, verdict: 'accept', correctedText: null, correctedTexts: null, comment: null,
     }));
-    expect(await screen.findByText('1 sur 6 relues')).toBeInTheDocument();
+    expect(await screen.findByText('1 sur 6 vérifiées')).toBeInTheDocument();
     expect(within(m1).getByRole('button', { name: 'Accepter' })).toHaveAttribute('aria-pressed', 'true');
 
     const comment = within(m1).getByLabelText('Un commentaire ? (facultatif)');
@@ -484,7 +484,7 @@ describe('Nouvelle base : relecture', () => {
     vi.mocked(onboardingApi.fixSection).mockResolvedValue(saved);
     vi.mocked(onboardingApi.cancelSectionFix).mockResolvedValue({ cancelled: saved, current: null });
     const { container } = render(<BaseTabSteps project={project} onGoToClarify={() => {}} />);
-    await screen.findByText('0 sur 6 relues');
+    await screen.findByText('0 sur 6 vérifiées');
     const folded = [...container.querySelectorAll('details.obp-base-section--unchanged')]
       .find(d => d.querySelector('textarea, button') && within(d as HTMLElement).queryByRole('button', { name: 'Corriger cette section' })) as HTMLElement;
     fireEvent.click(within(folded).getByRole('button', { name: 'Corriger cette section' }));
@@ -511,7 +511,7 @@ describe('Nouvelle base : relecture', () => {
   it('un back sans « Corriger cette section » (avant la migration 57) : la relecture se charge quand même', async () => {
     vi.mocked(onboardingApi.listSectionFixes).mockRejectedValue(new ApiError('NOT_FOUND', 'Introuvable.', 404));
     render(<BaseTabSteps project={project} onGoToClarify={() => {}} />);
-    expect(await screen.findByText('0 sur 6 relues')).toBeInTheDocument();
+    expect(await screen.findByText('0 sur 6 vérifiées')).toBeInTheDocument();
   });
 
   it('commente une section inchangée, à sa place', async () => {
@@ -519,7 +519,7 @@ describe('Nouvelle base : relecture', () => {
       id: 'c1', sectionKey: body.sectionKey, comment: body.comment, supersedesId: null, authorName: 'Camille Martin', createdAt: '', cancellation: null,
     }));
     const { container } = render(<BaseTabSteps project={project} onGoToClarify={() => {}} />);
-    await screen.findByText('0 sur 6 relues');
+    await screen.findByText('0 sur 6 vérifiées');
     const folded = container.querySelector('details.obp-base-section--unchanged') as HTMLDetailsElement;
     const field = within(folded).getByLabelText(/^Un commentaire sur la section/);
     fireEvent.focus(field);

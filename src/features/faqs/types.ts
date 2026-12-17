@@ -26,6 +26,8 @@ export interface FaqListItem {
   /** Ce qui manque avant la publication : question, réponse (« Vide ») ; mentions « à compléter ». */
   missing?:          MissingPart[];
   toCompleteCount?:  number;
+  /** En relecture, et pas vérifiée pendant l'onboarding (KD-79). */
+  unverified?:       boolean;
   /** Qui a validé ou publié, et quand (KD-75) ; null : inconnu. */
   stateMark?:        StateMark | null;
 }
@@ -84,7 +86,9 @@ export interface FaqHistoryEntry {
 /** Un changement d'état : qui, quoi, quand (KD-73). */
 export interface FaqStateEntry {
   id:   string;
-  type: 'created' | 'sent_to_review' | 'validated' | 'returned_to_review' | 'published' | 'unpublished' | 'deleted';
+  type: 'created' | 'sent_to_review' | 'validated' | 'returned_to_review' | 'published' | 'unpublished' | 'deleted'
+    /** Contrôlée pendant l'onboarding (KD-79) : une trace, pas un état. */
+    | 'verified';
   at:   string;
   by:   string;
   withoutValidation: boolean;

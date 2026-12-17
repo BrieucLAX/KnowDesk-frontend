@@ -1,7 +1,8 @@
+import { chips, choiceTitle, the, type Chip, type EndingChoice, type EndingTallies, type NextStep, type PublicationResult } from './ending';
+
 /**
- * Publication pour relecture et écran de fin (lot 5b, US 6.1 et 6.2 ; maquettes Relecture.dc.html
- * et Fin.dc.html). Le back décide de tout (ce qui sera signalé, le lancement, le bilan) ; ici,
- * seulement les phrases.
+ * La création de la base à la fin de l'onboarding et l'écran qui suit « Envoyer en relecture » (lot 5b,
+ * US 6.2 ; KD-79). Le back décide de tout (nombres, lancement, bilan) ; ici, seulement les phrases.
  */
 
 export interface PublicationSignals {
@@ -16,12 +17,16 @@ export interface PublicationSummary {
   reviewed: number; notReviewed: number; toComplete: number; total: number; replaced: number; tagsSkipped: boolean;
   /** KD-20, base importée : les questions de FAQ publiées avec la base, comptées à part (`total` : les articles). */
   faqs?: number;
+  /** Ce que la personne a choisi. */
+  next:  NextStep;
+  /** null : base créée avant KD-79. */
+  tally: EndingTallies | null;
 }
 
 export interface PublicationCreation {
   creationId: string;
   status:     'previewed' | 'queued' | 'running' | 'succeeded' | 'failed';
-  progress:   { articles?: number; categories?: number } | null;
+  progress:   { articles?: number; categories?: number; published?: number } | null;
   errorCode:  string | null;
   createdAt:  string;
   startedAt:  string | null;
@@ -30,11 +35,15 @@ export interface PublicationCreation {
 
 export interface PublicationState {
   planId:  string;
-  buildId: string;
+  buildId: string | null;
   signals: PublicationSignals;
   launch:  { allowed: boolean; code?: string; message?: string };
+  /** KD-79 : ce que montre l'écran de choix. */
+  choice:  EndingChoice;
   creation: PublicationCreation | null;
   summary:  PublicationSummary | null;
+  /** Avec « Les publier maintenant », une fois terminé. */
+  result:   PublicationResult | null;
 }
 
 export interface ReviewerInvitation { id: string; email: string; sentAt: string; status: 'envoyee' | 'acceptee' | 'expiree' }
@@ -45,7 +54,7 @@ export interface InvitationsResult {
 
 export const PUBLICATION_POLL_MS = 1500;
 export const PUBLICATION_UNAVAILABLE = 'PUBLICATION_UNAVAILABLE';
-export const PUBLICATION_UNAVAILABLE_MESSAGE = 'La publication pour relecture n\'est pas encore disponible. Réessayez dans quelques minutes.';
+export const PUBLICATION_UNAVAILABLE_MESSAGE = 'La fin de l\'onboarding n\'est pas encore disponible. Réessayez dans quelques minutes.';
 
 /** Le lien de relecture : la base, filtrée sur les articles en relecture ; réservé aux membres de l'organisation. */
 export const reviewLink = (origin: string) => `${origin}/knowledge?relecture=1`;
@@ -54,42 +63,41 @@ export const REVIEW_LINK_NOTICE = 'Seules les personnes de votre organisation pe
 const n = (count: number, one: string, many: string) => `${count} ${count > 1 ? many : one}`;
 
 /**
- * Le texte court du bandeau de l'étape 5 (US 6.1, réduit à une ligne après le test du 29/11) :
- * « 5 articles non relus et 1 à compléter seront signalés aux relecteurs. », « Tous les articles
- * sont relus. » quand rien n'est signalé.
+ * Les pastilles du bilan (US 6.2) ; jamais un nombre nul. `tally` absent : une base créée avant KD-79, dont
+ * le back n'a gardé que trois nombres.
  */
-export function bannerText(s: Pick<PublicationSignals, 'notReviewed' | 'toComplete'>): string {
-  const { notReviewed: nr, toComplete: tc } = s;
-  if (nr === 0 && tc === 0) return 'Tous les articles sont relus.';
-  const signalled = nr + tc > 1 ? 'seront signalés aux relecteurs.' : 'sera signalé aux relecteurs.';
-  if (nr > 0 && tc > 0) return `${n(nr, 'article non relu', 'articles non relus')} et ${tc} à compléter ${signalled}`;
-  if (nr > 0) return `${n(nr, 'article non relu', 'articles non relus')} ${signalled}`;
-  return `${n(tc, 'article à compléter', 'articles à compléter')} ${signalled}`;
-}
-
-/** Le titre du bandeau : la maquette. */
-export const BANNER_TITLE = 'Prêt à partager avec vos équipes ?';
-export const allReviewed = (s: Pick<PublicationSignals, 'notReviewed' | 'toComplete'>) => s.notReviewed === 0 && s.toComplete === 0;
-
-/** Les pastilles du bilan (US 6.2) ; une pastille qui vaut 0 n'est pas montrée (retours du test du 29/11). */
-export function summaryChips(s: Pick<PublicationSummary, 'reviewed' | 'notReviewed' | 'toComplete'>) {
-  const counts = { reviewed: s.reviewed, notReviewed: s.notReviewed, toComplete: s.toComplete };
+export function summaryChips(s: PublicationSummary): Chip[] {
+  if (s.tally) return [...chips('article', s.tally.articles), ...(s.tally.faqs.total > 0 ? chips('faq', s.tally.faqs) : [])].map(c => ({ ...c, key: `${c.key}-${c.label}` }));
   return [
-    { key: 'reviewed', tone: 'success' as const, label: `${s.reviewed} relu${s.reviewed > 1 ? 's' : ''} par vous` },
-    { key: 'notReviewed', tone: 'warning' as const, label: `${s.notReviewed} non relu${s.notReviewed > 1 ? 's' : ''} · signalé${s.notReviewed > 1 ? 's' : ''}` },
-    { key: 'toComplete', tone: 'warning' as const, label: `${s.toComplete} à compléter · signalé${s.toComplete > 1 ? 's' : ''}` },
-  ].filter(c => counts[c.key as keyof typeof counts] > 0);
+    { key: 'verified', tone: 'success' as const, n: s.reviewed, label: `${n(s.reviewed, 'article vérifié', 'articles vérifiés')}` },
+    { key: 'toVerify', tone: 'warning' as const, n: s.notReviewed, label: `${s.notReviewed} à vérifier` },
+    { key: 'empty', tone: 'warning' as const, n: s.toComplete, label: n(s.toComplete, 'vide', 'vides') },
+  ].filter(c => c.n > 0).map(({ n: _, ...c }) => c);
 }
 
-export const FIN_TITLE = 'Votre base est publiée pour relecture';
-export const finLead = (total: number) =>
-  `${n(total, 'article est prêt', 'articles sont prêts')} à être relu${total > 1 ? 's' : ''} par vos équipes. `
-  + 'Ils peuvent les lire, les commenter et les modifier ; vous êtes prévenu à chaque commentaire.';
+export const FIN_TITLE = 'Votre base est en relecture';
+export const finLead = (s: Pick<PublicationSummary, 'total' | 'faqs'>) => {
+  const faqs = s.faqs ?? 0;
+  return `Vos relecteurs peuvent lire, commenter et modifier ${the(s.total, faqs)} ; `
+    + 'vous êtes prévenu à chaque commentaire. Vos conseillers ne voient encore rien.';
+};
+const ONLINE = { title: 'Votre base est en ligne', lead: 'Vos conseillers voient les contenus publiés.' };
+
+/** L'en-tête de la page à la fin de l'onboarding : le choix, la création, puis la base créée ; null : celui de l'étape. */
+export function endingHead(state: PublicationState | null, choosing: boolean): { title: string; lead: string } | null {
+  if (!state) return null;
+  const { creation, summary } = state;
+  if (!creation) return choosing ? { title: choiceTitle(state.choice), lead: 'Faites-les relire par votre équipe, ou mettez-les en ligne tout de suite.' } : null;
+  if (!summary) return null;
+  const publish = summary.next === 'publish';
+  if (creation.status === 'succeeded') return publish ? ONLINE : { title: FIN_TITLE, lead: finLead(summary) };
+  return { title: publish ? 'Publication de votre base' : 'Envoi de votre base en relecture', lead: 'KnowDesk crée les catégories et les contenus de votre base.' };
+}
 
 export const NEXT_STEPS = [
-  { title: 'Vos équipes relisent', text: 'Elles commentent les articles, en priorité ceux qui sont signalés.' },
+  { title: 'Vos équipes relisent', text: 'Elles commentent et valident les contenus, en priorité ceux que vous n\'avez pas vérifiés.' },
   { title: 'Vous corrigez', text: 'Vous traitez les commentaires et complétez ce qui manque.' },
-  { title: 'Vous ouvrez la base', text: 'Quand la relecture est terminée, vos conseillers y ont accès.' },
+  { title: 'Vous publiez', text: 'Un par un ou en lot, depuis « Articles ». Vos conseillers voient ce que vous publiez.' },
 ] as const;
 
 /** Le message d'une adresse à corriger (US 6.2, scénario « adresse invalide »). */

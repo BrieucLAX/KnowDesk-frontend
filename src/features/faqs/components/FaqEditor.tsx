@@ -282,7 +282,7 @@ export function FaqEditor({ faqId, initialQuestion, onSaved, onCancel, onOpenFaq
           <div className="faq-editor__state">
             <ArticleStatusBadge status={status} />
             <StateMarkText mark={faq.stateMark} />
-            <ArticleMarks status={status} missing={faq.missing ?? []} toCompleteCount={faq.toComplete?.length ?? 0} />
+            <ArticleMarks status={status} missing={faq.missing ?? []} toCompleteCount={faq.toComplete?.length ?? 0} unverified={faq.unverified} />
             {isUnpublished(status) && <span className="faq-editor__state-text">Vos conseillers et vos clients ne voient pas encore cette FAQ.{note && ` ${note}`}</span>}
           </div>
         )}

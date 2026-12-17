@@ -508,9 +508,9 @@ export function outcomeLabel(m: Modification): string {
   return m.origin.action_type === 'other_answer' ? 'Réglée sans modification' : 'Non appliquée';
 }
 
-/** Progression de la relecture : « 3 sur 12 relues ». */
+/** Progression de la relecture : « 3 sur 12 vérifiées ». */
 export function reviewProgressLabel(reviewed: number, total: number): string {
-  return `${reviewed} sur ${total} ${total > 1 ? 'relues' : 'relue'}`;
+  return `${reviewed} sur ${total} ${total > 1 ? 'vérifiées' : 'vérifiée'}`;
 }
 
 /**

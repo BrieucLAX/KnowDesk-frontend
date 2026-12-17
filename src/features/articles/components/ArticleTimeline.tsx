@@ -13,7 +13,7 @@ export function timelineText(e: TimelineEntry): string {
     case 'validated':      return `Validé par ${e.by}`;
     case 'returned_to_review': {
       const what = changedLabel(e.changed);
-      return `Remis en relecture par ${e.by}${e.reason === 'modification' ? ` : modifié après la validation${what ? ` (${what})` : ''}` : e.reason === 'publication_relecture' ? ' : nouvelle publication pour relecture' : ''}`;
+      return `Remis en relecture par ${e.by}${e.reason === 'modification' ? ` : modifié après la validation${what ? ` (${what})` : ''}` : e.reason === 'publication_relecture' ? ' : nouvelle base envoyée en relecture' : ''}`;
     }
     case 'published':      return e.republished ? `Modifications publiées par ${e.by}` : `${e.withoutValidation ? 'Publié sans validation' : 'Publié'} par ${e.by}`;
     case 'unpublished':    return e.reason === 'annulation' ? `Publication annulée par ${e.by}`
@@ -21,6 +21,7 @@ export function timelineText(e: TimelineEntry): string {
     case 'restored':       return `Ancienne version restaurée par ${e.by}`;
     case 'archived':       return `Archivé par ${e.by}`;
     case 'unarchived':     return `Désarchivé par ${e.by}`;
+    case 'verified':       return `Vérifié par ${e.by}, pendant l'onboarding`;
   }
 }
 

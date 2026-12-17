@@ -192,21 +192,7 @@ export function writtenFrom(documents: readonly string[]): string {
   return `Rédigé par KnowDesk à partir de ${n(documents.length, 'document', 'documents')}`;
 }
 
-/**
- * Le bandeau avant publication (KD-31) : « N articles mis à jour, N nouveaux articles, N mises à
- * jour non traitées (non appliquées). »
- */
-export function publicationBanner(summary: NonNullable<UpdatesState['summary']>): string {
-  const s = withArticles(summary);
-  const untreated = s.untreated;
-  return [
-    n(s.accepted, 'article mis à jour', 'articles mis à jour'),
-    n(s.addedToBase, 'nouvel article', 'nouveaux articles'),
-    `${n(untreated, 'mise à jour non traitée', 'mises à jour non traitées')} (non ${untreated > 1 ? 'appliquées' : 'appliquée'})`,
-  ].join(', ') + '.';
-}
-
-/** Les pastilles du bilan de fin (parcours 3) : ce qui est signalé aux relecteurs. */
+/** Les pastilles d'une base du parcours 3 créée avant KD-79 : ce qui était signalé aux relecteurs. */
 export function updatesChips(summary: NonNullable<UpdatesState['summary']>) {
   const s = withArticles(summary);
   return [

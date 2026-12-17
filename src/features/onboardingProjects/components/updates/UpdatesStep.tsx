@@ -15,6 +15,7 @@ import { ApiError } from '../../../../shared/lib/apiClient';
 import { cn } from '../../../../shared/lib/cn';
 import { RichTextEditor } from '../../../editor/components/RichTextEditor';
 import { onboardingApi } from '../../api/onboardingApi';
+import { draftStore, phraseDraftKey, RESTORED_NOTICE, textDraftKey, useDraftText } from '../../lib/drafts';
 import { ProjectRefreshContext } from '../../lib/steps';
 import { ALL_AUDIENCES } from '../../lib/planBoard';
 import { USAGE_LABEL, type ReviewPhrase } from '../../lib/review';
@@ -72,6 +73,14 @@ export function UpdatesStep({ projectId, onContinue }: UpdatesStepProps) {
   }, [projectId, toast, refreshProject]);
 
   useEffect(() => { void load(); }, [load]);
+  // Mises à jour préparées de nouveau, phrase traitée autrement : leur saisie ne doit pas bloquer la suite.
+  useEffect(() => {
+    if (!state || !isReady(state)) return;
+    draftStore.prune(projectId, new Set([
+      ...state.modified.map(m => textDraftKey(m.reviewArticleId)),
+      ...state.added.flatMap(a => a.phrases.filter(p => p.status === 'a_verifier').map(p => phraseDraftKey(p.id))),
+    ]));
+  }, [state, projectId]);
   usePolling(load, UPDATES_POLL_MS, state !== null && isPreparing(state));
 
   const run: Run = async (work, onError) => {
@@ -92,7 +101,7 @@ export function UpdatesStep({ projectId, onContinue }: UpdatesStepProps) {
       if (err instanceof ApiError && err.code === 'UPDATES_WOULD_BE_ERASED') { setErasing(err.message); return; }
       toast.error(getErrorMessage(err));
     });
-    if (ok) { setErasing(null); setSelected(null); refreshProject?.(); }
+    if (ok) { draftStore.clearProject(projectId); setErasing(null); setSelected(null); refreshProject?.(); }
   };
 
   if (failed && !state) return <Alert tone="danger">Les mises à jour n'ont pas pu être chargées. Rechargez la page.</Alert>;
@@ -276,7 +285,7 @@ function Item({ title, current, badge, onClick }: { title: string; current: bool
 interface PaneProps<T> { article: T; state: UpdatesState; projectId: string; busy: boolean; run: Run }
 
 /** Base publiée : les mises à jour se lisent, elles ne se traitent plus. */
-const PUBLISHED_NOTE = 'Votre base est publiée : ces mises à jour ne se modifient plus.';
+const PUBLISHED_NOTE = 'La création de votre base est déjà lancée : ces mises à jour ne se modifient plus.';
 
 function articleTag(a: Pick<ModifiedArticle, 'audience' | 'usage'>) {
   return `${a.audience ?? ALL_AUDIENCES} · ${USAGE_LABEL[a.usage]}`;
@@ -305,8 +314,9 @@ function TagPanel({ article, state, projectId, busy, run }: { article: ModifiedA
 }
 
 function ModifiedPane({ article: a, state, projectId, busy, run }: PaneProps<ModifiedArticle>) {
-  const [editing, setEditing] = useState(false);
-  const [html, setHtml] = useState(a.editableHtml);
+  const draftKey = textDraftKey(a.reviewArticleId);
+  const [editing, setEditing] = useState(() => draftStore.has(draftKey));
+  const { text: html, write, drop, restored } = useDraftText({ key: draftKey, projectId, articleId: a.reviewArticleId, title: a.title }, a.editableHtml);
   const [error, setError] = useState<string | null>(null);
   const titleId = useId();
   const editorLabel = useId();
@@ -335,12 +345,13 @@ function ModifiedPane({ article: a, state, projectId, busy, run }: PaneProps<Mod
       {editing ? (
         <div className="rv-editor">
           <span id={editorLabel} className="sr-only">Texte proposé</span>
-          <RichTextEditor value={html} onChange={v => { setHtml(v); setError(null); }} toolbar={a.kind === 'faq' ? 'faq' : 'review'} labelledBy={editorLabel} />
+          {restored && <p className="rv-small rv-muted" role="status">{RESTORED_NOTICE}</p>}
+          <RichTextEditor value={html} onChange={v => { write(v); setError(null); }} toolbar={a.kind === 'faq' ? 'faq' : 'review'} labelledBy={editorLabel} />
           {error && <p className="field-error" role="alert">{error}</p>}
           <div className="rv-row rv-row--end">
-            <Button variant="ghost" size="md" onClick={() => { setEditing(false); setHtml(a.editableHtml); }}>Annuler</Button>
+            <Button variant="ghost" size="md" onClick={() => { drop(); setEditing(false); }}>Annuler</Button>
             <Button variant="primary" size="md" loading={busy} onClick={async () => {
-              if (await run(() => onboardingApi.saveUpdateText(projectId, a.id, html), err => setError(getErrorMessage(err)))) setEditing(false);
+              if (await run(() => onboardingApi.saveUpdateText(projectId, a.id, html), err => setError(getErrorMessage(err)))) { draftStore.clear(draftKey); setEditing(false); }
             }}>Enregistrer et accepter</Button>
           </div>
         </div>
@@ -373,7 +384,7 @@ function ModifiedPane({ article: a, state, projectId, busy, run }: PaneProps<Mod
             </button>
           ) : <span />}
           <div className="rv-row">
-            <Button variant="ghost" size="md" disabled={busy} onClick={() => { setHtml(a.editableHtml); setEditing(true); }}>Modifier</Button>
+            <Button variant="ghost" size="md" disabled={busy} onClick={() => { drop(); setEditing(true); }}>Modifier</Button>
             {a.status !== 'refusee' && (
               <Button variant="secondary" size="md" disabled={busy} onClick={() => { void run(() => onboardingApi.refuseUpdate(projectId, a.id)); }}>Refuser</Button>
             )}
@@ -455,7 +466,7 @@ function NewPane({ article: a, state, projectId, busy, run }: PaneProps<NewArtic
 
       <div className="rv-text">
         <ArticleText html={a.html} phrases={phrases}
-          renderPhrase={p => <PhraseBubble phrase={p} busy={busy} onCheck={(text) => checkPhrase(projectId, state.planId!, p.id, text, run)} />} />
+          renderPhrase={p => <PhraseBubble phrase={p} of={{ projectId, articleId: a.reviewArticleId, title: a.title }} busy={busy} onCheck={(text) => checkPhrase(projectId, state.planId!, p.id, text, run)} />} />
       </div>
       {a.answers.length > 0 && (
         <p className="rv-small rv-muted">Reprend {a.answers.map(x => answerLine(x)).join(' ; ')}.</p>
@@ -507,10 +518,11 @@ async function checkPhrase(projectId: string, planId: string, phraseId: string, 
 const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 
 /** Une phrase à vérifier d'un nouvel article (comme US 5.2) : « C'est juste », « Modifier », les sources. */
-function PhraseBubble({ phrase: p, busy, onCheck }: { phrase: ReviewPhrase; busy: boolean; onCheck: (text: string | null) => Promise<boolean> }) {
-  const [editing, setEditing] = useState(false);
+function PhraseBubble({ phrase: p, of, busy, onCheck }: { phrase: ReviewPhrase; of: { projectId: string; articleId: string; title: string }; busy: boolean; onCheck: (text: string | null) => Promise<boolean> }) {
+  const draftKey = phraseDraftKey(p.id);
+  const [editing, setEditing] = useState(() => draftStore.has(draftKey));
   const [sources, setSources] = useState(false);
-  const [text, setText] = useState(p.text);
+  const { text, write, drop } = useDraftText({ key: draftKey, ...of }, p.text);
   const [error, setError] = useState<string | null>(null);
   const fieldId = useId();
   return (
@@ -520,13 +532,13 @@ function PhraseBubble({ phrase: p, busy, onCheck }: { phrase: ReviewPhrase; busy
         <form className="rv-bubble__form" onSubmit={async e => {
           e.preventDefault();
           if (text.trim() === '') { setError('La phrase corrigée est vide.'); return; }
-          if (await onCheck(text.trim())) setEditing(false);
+          if (await onCheck(text.trim())) { draftStore.clear(draftKey); setEditing(false); }
         }}>
           <TextArea id={fieldId} label="Phrase à corriger" value={text} rows={3} maxLength={2000} autoFocus error={error ?? undefined}
-            onChange={e => { setText(e.target.value); setError(null); }} />
+            onChange={e => { write(e.target.value); setError(null); }} />
           <div className="rv-row">
             <Button type="submit" variant="primary" size="md" loading={busy}>Enregistrer</Button>
-            <Button type="button" variant="ghost" size="md" onClick={() => setEditing(false)}>Annuler</Button>
+            <Button type="button" variant="ghost" size="md" onClick={() => { drop(); setEditing(false); }}>Annuler</Button>
           </div>
         </form>
       ) : (

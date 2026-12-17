@@ -1,4 +1,4 @@
-/* Étape 5 « Relisez vos articles » (lot 5a, maquette Relecture.dc.html). Tokens CX seulement. */
+/* Étape 5 « Vérifiez vos articles » (lot 5a, maquette Relecture.dc.html). Tokens CX seulement. */
 .rv { display: flex; flex-direction: column; gap: var(--space-6); }
 
 .rv-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; }
@@ -131,17 +131,18 @@
 .rv-grid .field { margin: 0; }
 @media (max-width: 600px) { .rv-grid { grid-template-columns: 1fr; } }
 
-/* ── Lot 5b : bandeau de publication (US 6.1, maquette Relecture) ── */
-/* Bandeau de publication : une seule ligne (titre et phrase courte), puis le bouton. */
-.rv-pub { margin: 0; font-size: 14px; line-height: 20px; }
-.rv-pub__title { font-weight: 600; color: var(--ink); }
-.rv-pub__text { color: var(--ink-muted); }
-.rv-pub__blocked { color: var(--warning); }
-/* Le bandeau reste collé en bas de l'écran, sur une ligne. */
-.actionbar:has(.rv-pub) { padding-top: 12px; padding-bottom: 12px; }
-/* La liste et l'article gardent sous eux une marge égale à la hauteur du bandeau (--rv-bar-h,
-   mesurée par PublicationBar) : en fin de défilement, rien ne reste caché dessous. */
-.rv-list, .rv-detail { margin-bottom: var(--rv-bar-h, 0px); }
+/* ── KD-69 : l'article vérifié, puis le suivant ; la liste suit l'article ouvert ── */
+.rv-detail { scroll-margin-top: var(--space-4); }
+.rv-article__title:focus { outline: none; }
+.rv-done {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: var(--space-4);
+  padding: 12px var(--space-4); border-radius: var(--radius-md); background: var(--success-soft); color: var(--ink); font-size: 14px; line-height: 20px;
+}
+.rv-done__text { display: flex; align-items: center; gap: 10px; min-width: 0; font-weight: 600; }
+.rv-done__text svg { flex: none; color: var(--success); }
+@media (min-width: 801px) {
+  .rv-layout > .rv-list { position: sticky; top: var(--space-4); max-height: calc(100vh - 140px); overflow-y: auto; }
+}
 
 /* ── Lot 5b : écran de fin (US 6.2, maquette Fin) ── */
 .rv-fin { display: flex; flex-direction: column; gap: var(--space-6); max-width: 760px; margin: 0 auto; }
@@ -157,9 +158,10 @@
 .rv-fin__summary-body { flex: 1 1 300px; display: flex; flex-direction: column; gap: var(--space-2); }
 .rv-fin__summary-title { font-weight: 600; }
 .rv-fin__chips { display: flex; gap: var(--space-2); flex-wrap: wrap; }
-.rv-chip { padding: 4px 12px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; }
+.rv-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; }
 .rv-chip--success { background: var(--success-soft); color: var(--success); }
 .rv-chip--warning { background: var(--warning-soft); color: var(--warning); }
+.rv-chip--outline { border: 1px solid var(--line); color: var(--ink-muted); }
 .rv-fin__h2 { margin: 0; font-size: 18px; line-height: 26px; font-weight: 600; }
 .rv-fin__field { display: flex; flex-direction: column; gap: 6px; }
 .rv-fin__row { display: flex; gap: var(--space-2); flex-wrap: wrap; }

@@ -1,0 +1,94 @@
+{
+  "planId": "0d0b70ed-d86c-4f17-8895-2f7129202be3",
+  "buildId": null,
+  "signals": {
+    "notReviewed": 2,
+    "toComplete": 1,
+    "reviewed": 36,
+    "writing": 0,
+    "total": 39
+  },
+  "launch": {
+    "allowed": false,
+    "code": "ALREADY_PUBLISHED",
+    "message": "Votre base est déjà créée : retrouvez ses contenus dans « Articles »."
+  },
+  "choice": {
+    "articles": {
+      "total": 39,
+      "verified": 36,
+      "toVerify": 2,
+      "kept": 0,
+      "empty": 1,
+      "publishable": 38,
+      "incomplete": 0,
+      "clients": 38
+    },
+    "faqs": {
+      "total": 0,
+      "verified": 0,
+      "toVerify": 0,
+      "kept": 0,
+      "empty": 0,
+      "publishable": 0,
+      "incomplete": 0,
+      "clients": 0
+    },
+    "canPublish": true,
+    "stamp": "89c5e5e491bc365a82b2421e507ec856e53fc4768530bf6ee0e2d38544c6db8a"
+  },
+  "creation": {
+    "creationId": "81f657e9-f0ef-4e67-ba5e-e162b6ba661c",
+    "status": "succeeded",
+    "progress": {
+      "faqs": 0,
+      "images": 5,
+      "articles": 39,
+      "synonyms": 0,
+      "published": 38,
+      "categories": 4,
+      "synonymsExisting": 0
+    },
+    "errorCode": null,
+    "createdAt": "2026-12-17T05:17:44.724Z",
+    "startedAt": "2026-12-17T05:17:44.729Z",
+    "finishedAt": "2026-12-17T05:17:45.021Z"
+  },
+  "summary": {
+    "reviewed": 36,
+    "notReviewed": 2,
+    "toComplete": 1,
+    "total": 39,
+    "replaced": 0,
+    "faqs": 0,
+    "tagsSkipped": false,
+    "next": "publish",
+    "tally": {
+      "faqs": {
+        "kept": 0,
+        "empty": 0,
+        "total": 0,
+        "clients": 0,
+        "toVerify": 0,
+        "verified": 0,
+        "incomplete": 0,
+        "publishable": 0
+      },
+      "articles": {
+        "kept": 0,
+        "empty": 1,
+        "total": 39,
+        "clients": 38,
+        "toVerify": 2,
+        "verified": 36,
+        "incomplete": 0,
+        "publishable": 38
+      }
+    }
+  },
+  "result": {
+    "faqs": 0,
+    "failed": [],
+    "articles": 38
+  }
+}

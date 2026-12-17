@@ -117,7 +117,7 @@ export function ImportModal({ onClose, onCompleted }: ImportModalProps) {
               Convertissez un document existant (<strong>PDF</strong>, <strong>DOCX</strong> ou <strong>PPTX</strong>)
               en articles brouillons dans votre base. Les articles seront créés
               dans une catégorie temporaire <strong>« Imports »</strong>,
-              prêts à être relus et publiés.
+              à relire puis à publier.
             </p>
 
             <div

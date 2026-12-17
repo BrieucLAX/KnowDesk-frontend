@@ -1,6 +1,6 @@
 import React from 'react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
+import { cleanup, render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 
 vi.mock('../../api/onboardingApi', () => ({
   onboardingApi: {
@@ -39,6 +39,7 @@ import BASE_PROJECT from '../../fixtures/base/projet-parcours-base.json';
 import IMPORTED from '../../fixtures/base/base-importee.json';
 import PLAN from '../../fixtures/base/plan-base-importee.json';
 import REVIEW from '../../fixtures/base/relecture-base-importee.json';
+import { publication } from '../../fixtures';
 import PUBLISHED from '../../fixtures/base/publication-base-importee.json';
 import RESET_REFUSED from '../../fixtures/base/parcours-changement-refuse.json';
 
@@ -248,8 +249,8 @@ describe('retours du porteur du 10/12', () => {
     api.getPublication.mockResolvedValue({ ...clone<PublicationState>(PUBLISHED), creation: null, summary: null,
       launch: { allowed: true, code: null, message: null } } as unknown as PublicationState);
     render(<ReviewView projectId="p1" planId={REVIEW.planId} fallback={null} onGoToClarify={() => {}} onOpenPlan={() => {}} />);
-    expect(await screen.findByText('0 article relu sur 24 · 0 question relue sur 15')).toBeInTheDocument();
-    expect(screen.getByText(/24 articles non relus seront signalés/)).toBeInTheDocument();
+    expect(await screen.findByText('0 article vérifié sur 24 · 0 FAQ vérifiée sur 15')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Choisir la suite' })).toBeEnabled();
     const list = screen.getByRole('complementary', { name: 'Articles' });
     fireEvent.click(within(list).getByRole('button', { name: /^Lire sa facture/ }));
     const link = await screen.findByRole('link', { name: 'Tarifs 2026' });
@@ -290,12 +291,46 @@ describe('US 5 et 6 (KD-25, KD-26) : relecture et publication', () => {
     await waitFor(() => expect(api.updateReviewArticle).toHaveBeenCalledWith('p1', REVIEW.planId, expect.any(String), { audience: 'Collectivités' }));
   });
 
-  it('base publiée : les questions rejoignent la FAQ, publiées à l\'ouverture de la base', async () => {
+  it('envoyée en relecture : articles et FAQ comptés à part', async () => {
     api.getReview.mockResolvedValue(clone<ReviewState>(REVIEW));
     api.getPublication.mockResolvedValue(clone<PublicationState>(PUBLISHED));
     const onHead = vi.fn();
     render(<ReviewView projectId="p1" planId={REVIEW.planId} fallback={null} onGoToClarify={() => {}} onOpenPlan={() => {}} onHead={onHead} />);
-    expect(await screen.findByText(/15 questions rejoignent votre FAQ/)).toBeInTheDocument();
-    await waitFor(() => expect(onHead).toHaveBeenCalledWith(expect.objectContaining({ lead: expect.stringContaining('24 articles') })));
+    expect(await screen.findByText('24 articles à vérifier')).toBeInTheDocument();
+    expect(screen.getByText('15 FAQ à vérifier')).toBeInTheDocument();
+    await waitFor(() => expect(onHead).toHaveBeenCalledWith({ title: 'Votre base est en relecture', lead: expect.stringContaining('les 24 articles et les 15 FAQ') }));
+  });
+});
+
+describe('KD-79 : l\'écran de choix, quitté puis retrouvé (parcours 1)', () => {
+  const REVIEWING = { ...BASE_PROJECT, status: 'relecture', currentStep: 3, completedSteps: 2 };
+  beforeEach(() => {
+    localStorage.clear();
+    api.getReview.mockResolvedValue(clone<ReviewState>(REVIEW));
+    api.getPublication.mockResolvedValue(publication.choiceFaqs());
+  });
+  afterEach(() => localStorage.clear());
+
+  it('« Choisir la suite » mène à l\'étape Publication, qui montre le choix ; revenir sur le projet la rouvre ; rien n\'est envoyé', async () => {
+    const { onTabChange } = renderPage(REVIEWING, 'relecture');
+    fireEvent.click(await screen.findByRole('button', { name: 'Choisir la suite' }));
+    expect(onTabChange).toHaveBeenCalledWith('publication');
+    cleanup();
+    renderPage(REVIEWING, 'publication');
+    expect(await screen.findByRole('radio', { name: /Les faire relire/ })).toBeChecked();
+    expect(screen.getByRole('heading', { level: 1, name: 'Vos 24 articles et 15 FAQ sont prêts. Que voulez-vous en faire ?' })).toBeInTheDocument();
+    cleanup();
+    const back = renderPage(REVIEWING, null);
+    await waitFor(() => expect(back.onTabChange).toHaveBeenCalledWith('publication'));
+    expect(api.publish).not.toHaveBeenCalled();
+  });
+
+  it('revenu aux articles, puis parti : le projet s\'ouvre sur la relecture', async () => {
+    localStorage.setItem(`knowdesk.onboarding.choice.${(REVIEWING as unknown as OnboardingProject).id}`, '1');
+    renderPage(REVIEWING, 'relecture');
+    await screen.findByRole('button', { name: 'Choisir la suite' });
+    cleanup();
+    const back = renderPage(REVIEWING, null);
+    await waitFor(() => expect(back.onTabChange).toHaveBeenCalledWith('relecture'));
   });
 });

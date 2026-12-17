@@ -50,6 +50,7 @@ import {
 import { McpDraftBadge } from '../../articles/components/McpDraftMarks';
 import { readMcpDraft } from '../../articles/lib/mcpDraft';
 import { ReviewBanner } from './ReviewBanner';
+import { OnboardingResultMessage } from '../../articles/components/OnboardingResultMessage';
 import { Lock, Plus } from 'lucide-react';
 
 interface KnowledgePageProps {
@@ -427,12 +428,15 @@ export function KnowledgePage({ onOpenArticle, onNewArticle }: KnowledgePageProp
         onReload={() => setReloadCounter(c => c + 1)}
         onStatusChanged={refreshReview}
         reviewBanner={(
+          <>
+          <OnboardingResultMessage />
           <ReviewBanner
             page="article" version={bannerVersion + reloadCounter}
             // Le nombre du bouton est celui de l'onglet sans autre filtre : on les retire.
             onShow={() => { setFilter('in_review'); setSelectedCatId(null); setSearchQuery(''); setActiveTags([]); }}
             onPublished={refreshReview}
           />
+          </>
         )}
         categories={categories}
         filter={filter}

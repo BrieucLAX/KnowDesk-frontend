@@ -1,0 +1,86 @@
+{
+  "planId": "693e6b88-7ba0-4601-903a-a1f55cfbecb0",
+  "buildId": "fab77c5b-6123-49b8-b23d-27e7f1846942",
+  "signals": {
+    "notReviewed": 8,
+    "toComplete": 1,
+    "reviewed": 0,
+    "writing": 0,
+    "total": 9
+  },
+  "launch": {
+    "allowed": true
+  },
+  "choice": {
+    "articles": {
+      "total": 9,
+      "verified": 0,
+      "toVerify": 8,
+      "kept": 0,
+      "empty": 1,
+      "publishable": 8,
+      "incomplete": 0,
+      "clients": 7
+    },
+    "faqs": {
+      "total": 0,
+      "verified": 0,
+      "toVerify": 0,
+      "kept": 0,
+      "empty": 0,
+      "publishable": 0,
+      "incomplete": 0,
+      "clients": 0
+    },
+    "canPublish": true,
+    "stamp": "6127f4871e53bb543ea4e94cd93e9f98a2f9c193410433731555677c7d54ae8f"
+  },
+  "creation": {
+    "creationId": "b3215790-4e30-48ed-87b1-e30441c907c7",
+    "status": "failed",
+    "progress": {
+      "faqs": 0,
+      "images": 0,
+      "articles": 3,
+      "synonyms": 0,
+      "categories": 3,
+      "synonymsExisting": 0
+    },
+    "errorCode": "creation_failed",
+    "createdAt": "2026-12-17T05:17:46.002Z",
+    "startedAt": "2026-12-17T05:17:46.006Z",
+    "finishedAt": "2026-12-17T05:17:46.019Z"
+  },
+  "summary": {
+    "total": 9,
+    "replaced": 0,
+    "reviewed": 0,
+    "toComplete": 1,
+    "notReviewed": 8,
+    "tagsSkipped": false,
+    "next": "publish",
+    "tally": {
+      "faqs": {
+        "kept": 0,
+        "empty": 0,
+        "total": 0,
+        "clients": 0,
+        "toVerify": 0,
+        "verified": 0,
+        "incomplete": 0,
+        "publishable": 0
+      },
+      "articles": {
+        "kept": 0,
+        "empty": 1,
+        "total": 9,
+        "clients": 7,
+        "toVerify": 8,
+        "verified": 0,
+        "incomplete": 0,
+        "publishable": 8
+      }
+    }
+  },
+  "result": null
+}

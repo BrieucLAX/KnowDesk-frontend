@@ -166,6 +166,11 @@ import PUB_INITIAL from './publication-etat-initial.response.json';
 import PUB_LAUNCHED from './publication-lancee.response.json';
 import PUB_DONE from './publication-reussie.response.json';
 import PUB_FAILED from './publication-en-echec.response.json';
+import PUB_ONLINE from './publication-publiee.response.json';
+import PUB_PARTIAL from './publication-echec-partiel.response.json';
+import PUB_PUBLISH_FAILED from './publication-publier-en-echec.response.json';
+import CHOICE_39 from './choix/choix-39-articles.json';
+import CHOICE_FAQS from './choix/choix-articles-et-faq.json';
 import PUB_SENT from './publication-invitations-envoyees.response.json';
 import PUB_INVALID from './publication-adresse-invalide.response.json';
 import type { InvitationsResult, PublicationState } from '../lib/publication';
@@ -178,6 +183,13 @@ export const publication = {
   launched:    withPlan<PublicationState>(PUB_LAUNCHED),
   done:        withPlan<PublicationState>(PUB_DONE),
   failed:      withPlan<PublicationState>(PUB_FAILED),
+  /** KD-79 : publiée tout de suite ; trois articles refusés ; création interrompue avant de publier. */
+  online:        withPlan<PublicationState>(PUB_ONLINE),
+  partial:       withPlan<PublicationState>(PUB_PARTIAL),
+  publishFailed: withPlan<PublicationState>(PUB_PUBLISH_FAILED),
+  /** Parcours 1 : 39 articles dont 2 à vérifier et 1 vide ; 24 articles et 15 FAQ tous vérifiés. */
+  choice39:      withPlan<PublicationState>(CHOICE_39),
+  choiceFaqs:    withPlan<PublicationState>(CHOICE_FAQS),
   sent:        () => JSON.parse(JSON.stringify(PUB_SENT)) as InvitationsResult,
   invalid:     () => JSON.parse(JSON.stringify(PUB_INVALID)) as InvitationsResult,
 };

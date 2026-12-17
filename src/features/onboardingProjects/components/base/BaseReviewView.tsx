@@ -42,7 +42,7 @@ const anchorOf = (id: string) => `obp-base-${id.toLowerCase()}`;
  * Relecture de la nouvelle base, sur le modèle de la page validée par l'experte : chaque fiche
  * dans l'ordre, chaque modification à sa place avec le titre de sa section, les sections
  * inchangées repliées à leur place, un avis par modification et par convention, un commentaire
- * possible sur n'importe quelle section, et « n sur N relues » en tête.
+ * possible sur n'importe quelle section, et « n sur N vérifiées » en tête.
  */
 export function BaseReviewView({ base, cardTitles, decisions = new Map(), editable, review, outdatedCardIds = NO_CARDS, onGoToClarify }: BaseReviewViewProps) {
   const sheets = useMemo(() => sheetViews(base), [base]);

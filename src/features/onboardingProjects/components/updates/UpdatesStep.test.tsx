@@ -17,7 +17,7 @@ import { mockViewportWidth } from '../../../../test/matchMedia';
 import { readSources } from '../../../../test/readSources';
 import { UpdatesStep } from './UpdatesStep';
 import { UpdatesPublication } from './UpdatesPublication';
-import { progressLabel, publicationBanner, type UpdatesState } from '../../lib/updates';
+import { progressLabel, type UpdatesState } from '../../lib/updates';
 import type { PublicationState } from '../../lib/publication';
 import BEFORE_ANSWERS from '../../fixtures/base-updates/updates-avant-reponses.json';
 import READY from '../../fixtures/base-updates/updates-pretes.json';
@@ -221,7 +221,7 @@ describe('relecture indépendante', () => {
     renderStep(state);
     await screen.findByRole('complementary', { name: 'Mises à jour' });
     open('Tarifs 2026');
-    expect(screen.getByText('Votre base est publiée : ces mises à jour ne se modifient plus.')).toBeInTheDocument();
+    expect(screen.getByText('La création de votre base est déjà lancée : ces mises à jour ne se modifient plus.')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Accepter' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Refuser' })).not.toBeInTheDocument();
     open('Délai de remboursement d\'un trop-perçu');
@@ -238,32 +238,35 @@ describe('relecture indépendante', () => {
 });
 
 describe('KD-31 : publication', () => {
-  it('le bandeau dit ce qui est mis à jour, ajouté et non traité ; la publication n\'est jamais bloquée', async () => {
+  it('l\'écran de choix : mises à jour décidées = vérifiées, non traitée = à vérifier, le reste repris tel quel ; jamais bloqué', async () => {
     api.getUpdates.mockResolvedValue(clone(BEFORE_PUBLICATION));
     api.getPublication.mockResolvedValue(clone<PublicationState>(PUBLICATION_BEFORE));
-    render(<ActionBarHost><UpdatesPublication projectId="p1" knowledgeEnabled onGoToUpdates={() => {}} /></ActionBarHost>);
-    const text = publicationBanner(BEFORE_PUBLICATION.summary!);
-    expect(text).toBe('2 articles mis à jour, 1 nouvel article, 2 mises à jour non traitées (non appliquées).');
-    expect(await screen.findByText(text)).toBeInTheDocument();
-    const button = screen.getByRole('button', { name: 'Publier pour relecture' });
-    expect(button).toBeEnabled();
+    const onGoToUpdates = vi.fn();
+    const onHead = vi.fn();
+    render(<ActionBarHost><UpdatesPublication projectId="p1" knowledgeEnabled onGoToUpdates={onGoToUpdates} onHead={onHead} /></ActionBarHost>);
+    expect(await screen.findByText('4 articles vérifiés')).toBeInTheDocument();
+    expect(screen.getByText('20 repris tels quels')).toBeInTheDocument();
+    expect(screen.getByText('1 à vérifier')).toBeInTheDocument();
+    expect(screen.getByText('15 FAQ reprises telles quelles')).toBeInTheDocument();
+    expect(screen.getByText(/mises à jour non traitées : non appliquées/)).toBeInTheDocument();
+    expect(onHead).toHaveBeenLastCalledWith(expect.objectContaining({ title: 'Vos 25 articles et 15 FAQ sont prêts. Que voulez-vous en faire ?' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Revoir l\'article restant' }));
+    expect(onGoToUpdates).toHaveBeenCalled();
     api.publish.mockResolvedValue(clone(PUBLICATION_DONE));
-    fireEvent.click(button);
-    await waitFor(() => expect(api.publish).toHaveBeenCalledWith('p1', BEFORE_PUBLICATION.planId));
+    fireEvent.click(screen.getByRole('button', { name: 'Envoyer en relecture' }));
+    await waitFor(() => expect(api.publish).toHaveBeenCalledWith('p1', BEFORE_PUBLICATION.planId, { next: 'review' }));
+    expect(await screen.findByRole('heading', { name: 'Invitez vos relecteurs' })).toBeInTheDocument();
+    // Point 5 : « Aller à ma base » une seule fois au plus.
+    expect(screen.queryAllByRole('button', { name: 'Aller à ma base' }).length).toBeLessThan(2);
   });
 
-  it('publiée : le bilan dit ce qui est signalé aux relecteurs', async () => {
+  it('une base créée avant KD-79 garde les pastilles de ses mises à jour', async () => {
     api.getUpdates.mockResolvedValue(clone(BEFORE_PUBLICATION));
-    api.getPublication.mockResolvedValue(clone<PublicationState>(PUBLICATION_DONE));
+    const done = clone<PublicationState>(PUBLICATION_DONE);
+    api.getPublication.mockResolvedValue({ ...done, summary: { ...done.summary!, tally: null } });
     render(<ActionBarHost><UpdatesPublication projectId="p1" knowledgeEnabled onOpenKnowledge={() => {}} onGoToUpdates={() => {}} /></ActionBarHost>);
-    expect(await screen.findByText('Bilan de vos mises à jour')).toBeInTheDocument();
-    expect(screen.getByText('2 articles mis à jour · signalés')).toBeInTheDocument();
-    expect(screen.getByText('1 nouvel article · signalé')).toBeInTheDocument();
-    // Retours du 11/12, point 4 : les articles repris tels quels, sans les questions de FAQ, dites à part.
+    expect(await screen.findByText('2 articles mis à jour · signalés')).toBeInTheDocument();
     expect(screen.getByText('22 articles repris tels quels')).toBeInTheDocument();
-    expect(screen.getByText(/15 questions rejoignent votre FAQ/)).toBeInTheDocument();
-    // Point 5 : « Aller à ma base » une seule fois.
-    expect(screen.getAllByRole('button', { name: 'Aller à ma base' })).toHaveLength(1);
   });
 });
 

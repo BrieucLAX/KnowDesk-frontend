@@ -158,8 +158,8 @@ describe('fichiers non lus', () => {
 
   it('un doublon nomme le fichier gardé', () => {
     expect(unreadReasonLabel('duplicate_file: même contenu que jeu.zip/cr_comite.docx'))
-      .toBe('doublon, non relu : même contenu que jeu.zip/cr_comite.docx');
-    expect(unreadReasonLabel('duplicate_file')).toBe('doublon d\'un autre fichier, non relu');
+      .toBe('doublon, pas analysé : même contenu que jeu.zip/cr_comite.docx');
+    expect(unreadReasonLabel('duplicate_file')).toBe('doublon d\'un autre fichier, pas analysé');
   });
 
   it('seuls les fichiers en échec, dans l\'ordre de l\'inventaire', () => {

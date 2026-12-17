@@ -1,0 +1,112 @@
+{
+  "planId": "590c1d9d-4bcd-42e4-b01f-f9c6d99efa9f",
+  "buildId": "846f481a-d23d-469b-80d2-98424cc562ea",
+  "signals": {
+    "notReviewed": 8,
+    "toComplete": 1,
+    "reviewed": 0,
+    "writing": 0,
+    "total": 9
+  },
+  "launch": {
+    "allowed": false,
+    "code": "ALREADY_PUBLISHED",
+    "message": "Votre base est déjà créée : retrouvez ses contenus dans « Articles »."
+  },
+  "choice": {
+    "articles": {
+      "total": 9,
+      "verified": 0,
+      "toVerify": 8,
+      "kept": 0,
+      "empty": 1,
+      "publishable": 8,
+      "incomplete": 0,
+      "clients": 7
+    },
+    "faqs": {
+      "total": 0,
+      "verified": 0,
+      "toVerify": 0,
+      "kept": 0,
+      "empty": 0,
+      "publishable": 0,
+      "incomplete": 0,
+      "clients": 0
+    },
+    "canPublish": true,
+    "stamp": "42ca84c75756b4f6a8f935b014b22e69736e686fb55ac323abae6294ef7d7859"
+  },
+  "creation": {
+    "creationId": "229b2f6c-5e98-4afc-99d3-e2e3afc0ad82",
+    "status": "succeeded",
+    "progress": {
+      "faqs": 0,
+      "images": 0,
+      "articles": 9,
+      "synonyms": 0,
+      "published": 5,
+      "categories": 3,
+      "synonymsExisting": 0
+    },
+    "errorCode": null,
+    "createdAt": "2026-12-17T05:17:45.759Z",
+    "startedAt": "2026-12-17T05:17:45.763Z",
+    "finishedAt": "2026-12-17T05:17:45.815Z"
+  },
+  "summary": {
+    "total": 9,
+    "replaced": 0,
+    "reviewed": 0,
+    "toComplete": 1,
+    "notReviewed": 8,
+    "tagsSkipped": false,
+    "next": "publish",
+    "tally": {
+      "faqs": {
+        "kept": 0,
+        "empty": 0,
+        "total": 0,
+        "clients": 0,
+        "toVerify": 0,
+        "verified": 0,
+        "incomplete": 0,
+        "publishable": 0
+      },
+      "articles": {
+        "kept": 0,
+        "empty": 1,
+        "total": 9,
+        "clients": 7,
+        "toVerify": 8,
+        "verified": 0,
+        "incomplete": 0,
+        "publishable": 8
+      }
+    }
+  },
+  "result": {
+    "faqs": 0,
+    "failed": [
+      {
+        "id": "c288e62b-3815-45ac-be5e-f688087175af",
+        "kind": "article",
+        "title": "Quel est le délai de mise en service ?",
+        "message": "Le serveur a rencontré une erreur. Réessayez dans quelques instants."
+      },
+      {
+        "id": "5e60a4a4-b3f8-407c-bd97-ff9f84c8c109",
+        "kind": "article",
+        "title": "Quels moyens de paiement sont acceptés ?",
+        "message": "Le serveur a rencontré une erreur. Réessayez dans quelques instants."
+      },
+      {
+        "id": "57d5ff98-6c44-455c-8169-fc1eca29ee8d",
+        "kind": "article",
+        "title": "Comment résilier mon contrat ?",
+        "message": "Le serveur a rencontré une erreur. Réessayez dans quelques instants."
+      }
+    ],
+    "articles": 5
+  }
+}

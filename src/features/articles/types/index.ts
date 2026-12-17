@@ -5,7 +5,7 @@ import type { MissingPart, StateMark, ToCompletePassage } from '../lib/states';
 /** Un article non archivé a un seul état (KD-80, `lib/states.ts`). */
 export type ArticleStatus  = 'draft' | 'in_review' | 'validated' | 'published' | 'archived';
 
-/** Ce qui est signalé aux relecteurs (lot 5b) ; null : relu par le chargé qualité. */
+/** Ce qui est signalé aux relecteurs (lot 5b) ; null : vérifié pendant l'onboarding, ou validé depuis. */
 export type ArticleReviewSignal = 'non_relu' | 'a_completer';
 
 /**
