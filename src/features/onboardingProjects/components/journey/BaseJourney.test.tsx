@@ -298,7 +298,7 @@ describe('US 5 et 6 (KD-25, KD-26) : relecture et publication', () => {
     render(<ReviewView projectId="p1" planId={REVIEW.planId} fallback={null} onGoToClarify={() => {}} onOpenPlan={() => {}} onHead={onHead} />);
     expect(await screen.findByText('24 articles à vérifier')).toBeInTheDocument();
     expect(screen.getByText('15 FAQ à vérifier')).toBeInTheDocument();
-    await waitFor(() => expect(onHead).toHaveBeenCalledWith({ title: 'Votre base est en relecture', lead: expect.stringContaining('les 24 articles et 15 FAQ') }));
+    await waitFor(() => expect(onHead).toHaveBeenCalledWith({ title: 'Votre base est en relecture', lead: expect.stringContaining('les 24 articles et les 15 FAQ') }));
   });
 });
 

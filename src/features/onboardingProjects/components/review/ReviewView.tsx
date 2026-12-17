@@ -140,6 +140,16 @@ export function ReviewView({ projectId, planId, fallback, knowledgeEnabled = fal
   }, [load, toast]);
   usePolling(load, REVIEW_POLL_MS, review?.writing === true);
 
+  // Article supprimé, phrase traitée autrement : leur saisie ne doit pas bloquer la suite.
+  useEffect(() => {
+    if (!review) return;
+    const articles = Object.values(review.articles);
+    draftStore.prune(projectId, new Set([
+      ...articles.map(a => textDraftKey(a.id)),
+      ...articles.flatMap(a => a.phrases.filter(p => p.status === 'a_verifier').map(p => phraseDraftKey(p.id))),
+    ]));
+  }, [review, projectId]);
+
   /** Ouvre un article de la liste ; `focus` : l'écran l'a choisi, la lecture reprend en haut. */
   const open = useCallback((id: string, focus = false) => {
     setSelected(id);

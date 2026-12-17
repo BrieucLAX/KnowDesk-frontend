@@ -1,4 +1,4 @@
-import { both, chips, choiceTitle, type Chip, type EndingChoice, type EndingTallies, type NextStep, type PublicationResult } from './ending';
+import { chips, choiceTitle, the, type Chip, type EndingChoice, type EndingTallies, type NextStep, type PublicationResult } from './ending';
 
 /**
  * La création de la base à la fin de l'onboarding et l'écran qui suit « Envoyer en relecture » (lot 5b,
@@ -78,7 +78,7 @@ export function summaryChips(s: PublicationSummary): Chip[] {
 export const FIN_TITLE = 'Votre base est en relecture';
 export const finLead = (s: Pick<PublicationSummary, 'total' | 'faqs'>) => {
   const faqs = s.faqs ?? 0;
-  return `Vos relecteurs peuvent lire, commenter et modifier ${s.total + faqs > 1 ? `les ${both(s.total, faqs)}` : 'son contenu'} ; `
+  return `Vos relecteurs peuvent lire, commenter et modifier ${the(s.total, faqs)} ; `
     + 'vous êtes prévenu à chaque commentaire. Vos conseillers ne voient encore rien.';
 };
 const ONLINE = { title: 'Votre base est en ligne', lead: 'Vos conseillers voient les contenus publiés.' };

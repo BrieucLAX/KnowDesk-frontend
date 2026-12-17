@@ -6,7 +6,7 @@ import { useToast } from '../../../../shared/lib/useToast';
 import { getErrorMessage } from '../../../../shared/lib/apiErrors';
 import { cn } from '../../../../shared/lib/cn';
 import { onboardingApi } from '../../api/onboardingApi';
-import { FAILED_HINT, failedTitle, resultText } from '../../lib/ending';
+import { failedHint, failedTitle, resultText } from '../../lib/ending';
 import {
   alreadyMembersMessage, invalidMessage, NEXT_STEPS, REVIEW_LINK_NOTICE, reviewLink, summaryChips, type PublicationState,
 } from '../../lib/publication';
@@ -40,7 +40,7 @@ function OnlineScreen({ state, knowledgeEnabled, onOpenKnowledge }: FinProps) {
       {result.failed.length > 0 && (
         <section className="rv-fin__card" aria-label="Contenus non publiés">
           <h2 className="rv-fin__h2">{failedTitle(result.failed.length)}</h2>
-          <p className="rv-fin__muted">{FAILED_HINT}</p>
+          <p className="rv-fin__muted">{failedHint(result.failed.length)}</p>
           <ul className="bulk-publish__failures end__failures">
             {result.failed.map(f => <li key={f.id}><strong>{f.title}</strong><span>{f.message}</span></li>)}
           </ul>

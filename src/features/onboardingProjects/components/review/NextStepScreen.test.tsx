@@ -181,7 +181,10 @@ describe('Les phrases', () => {
     const one = { articles: a({ total: 1, toVerify: 1, publishable: 1, clients: 1 }), faqs: none };
     expect(choiceTitle(one)).toBe('Votre article est prêt. Que voulez-vous en faire ?');
     expect(reviewLeftLabel(one)).toBe('Revoir l\'article restant');
-    expect(reviewLines(one)[0]).toBe('L\'article passe « En relecture ».');
+    expect(reviewLines(one).slice(0, 2)).toEqual(['L\'article passe « En relecture ».', 'Ni vos conseillers ni vos clients ne le voient pour l\'instant.']);
+    const mixed = { articles: a({ total: 1, toVerify: 1, publishable: 1 }), faqs: a({ total: 12, toVerify: 2, publishable: 12 }) };
+    expect(choiceTitle(mixed)).toBe('Votre article et vos 12 FAQ sont prêts. Que voulez-vous en faire ?');
+    expect(reviewLeftLabel(mixed)).toBe('Revoir l\'article et les 2 FAQ restants');
     expect(publishLines(one)).toEqual(['1 article est visible par vos conseillers, et aussi par vos clients.', '1 article n\'a pas été vérifié.']);
     const faqs = { articles: none, faqs: a({ total: 2, toVerify: 2, publishable: 2, incomplete: 1 }) };
     expect(choiceTitle(faqs)).toBe('Vos 2 FAQ sont prêtes. Que voulez-vous en faire ?');

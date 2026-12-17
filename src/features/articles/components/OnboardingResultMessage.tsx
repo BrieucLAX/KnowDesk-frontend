@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Alert } from '../../../shared/components/ui/Alert';
 import { Modal } from '../../../shared/components/ui/Modal';
 import { Button } from '../../../shared/components/ui/Button';
-import { FAILED_HINT, failedTitle, resultText } from '../../onboardingProjects/lib/ending';
+import { failedHint, failedTitle, resultText } from '../../onboardingProjects/lib/ending';
 import { onboardingResult } from '../lib/onboardingResult';
 import './publication.css';
 
@@ -25,7 +25,7 @@ export function OnboardingResultMessage() {
       {failed.length > 0 && !closed && (
         <Modal title={failedTitle(failed.length)} size="lg" onClose={() => setClosed(true)} showCloseButton={false}
           footer={<Button variant="primary" size="md" onClick={() => setClosed(true)}>Fermer</Button>}>
-          <p className="bulk-publish__text">{FAILED_HINT}</p>
+          <p className="bulk-publish__text">{failedHint(failed.length)}</p>
           <ul className="bulk-publish__failures">
             {failed.map(f => <li key={f.id}><strong>{f.title}</strong><span>{f.message}</span></li>)}
           </ul>

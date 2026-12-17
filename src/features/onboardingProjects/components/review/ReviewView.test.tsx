@@ -182,6 +182,23 @@ describe('US 5.1 – Suivre la relecture article par article', () => {
     expect(await screen.findByRole('radiogroup', { name: 'Que voulez-vous faire de votre base ?' })).toBeInTheDocument();
   });
 
+  it('KD-69 une saisie dont l\'article est supprimé ne bloque pas la suite', async () => {
+    const without = reviews.initial();
+    const id = idOf(without, RESILIER);
+    delete without.articles[id];
+    for (const c of without.categories) c.articles = c.articles.filter(i => i.id !== id);
+    api.deleteReviewArticle.mockResolvedValue(without);
+    show();
+    await open(RESILIER);
+    fireEvent.click(within(article()).getByRole('button', { name: 'Modifier l\'article' }));
+    fireEvent.change(within(article()).getByLabelText('Texte de l\'article'), { target: { value: '<p>En cours</p>' } });
+    expect(draftStore.articles('p1')).toHaveLength(1);
+    fireEvent.click(within(article()).getByRole('button', { name: 'Autres actions sur l\'article' }));
+    fireEvent.click(await screen.findByRole('menuitem', { name: 'Supprimer l\'article' }));
+    fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Supprimer l\'article' }));
+    await waitFor(() => expect(draftStore.articles('p1')).toEqual([]));
+  });
+
   it('KD-69 une saisie non enregistrée n\'est jamais perdue : ni en changeant d\'article, ni en quittant l\'écran ; l\'article ne se vérifie pas par-dessus', async () => {
     const { unmount } = show();
     await open(DELAI);

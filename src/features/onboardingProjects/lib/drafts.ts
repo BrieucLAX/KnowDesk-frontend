@@ -30,6 +30,12 @@ export const draftStore = {
     for (const [k, d] of drafts) if (d.projectId === projectId) drafts.delete(k);
     changed();
   },
+  /** Oublie les saisies dont l'article ou la phrase n'existe plus à l'écran : rien ne permettrait plus de les finir. */
+  prune(projectId: string, kept: ReadonlySet<string>): void {
+    let gone = false;
+    for (const [k, d] of drafts) if (d.projectId === projectId && d.articleId && !kept.has(k)) gone = drafts.delete(k) || gone;
+    if (gone) changed();
+  },
   /** Les articles qui ont une saisie en attente (un article pas encore créé n'en est pas un). */
   articles(projectId: string): Array<{ id: string; title: string }> {
     const found = new Map<string, string>();

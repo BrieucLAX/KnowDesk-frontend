@@ -1,4 +1,4 @@
-import React, { useContext, useRef, useState } from 'react';
+import React, { useContext, useEffect, useRef, useState } from 'react';
 import { Check, Eye, Loader2, PenLine, TriangleAlert } from 'lucide-react';
 import { ActionBarContent } from '../../../../shared/components/ui/ActionBar';
 import { Alert } from '../../../../shared/components/ui/Alert';
@@ -51,6 +51,9 @@ export function NextStepScreen({ projectId, planId, state, onState, onReviewLeft
   const [confirming, setConfirming] = useState(false);
   const [busy, setBusy] = useState(false);
   const sent = useRef(false);
+  /** Une réponse qui arrive après avoir quitté l'écran n'emmène personne ailleurs. */
+  const here = useRef(true);
+  useEffect(() => { here.current = true; return () => { here.current = false; }; }, []);
   const pending = usePendingArticles(projectId);
   const { choice, creation, summary } = state;
   const active = isPublicationActive(creation);
@@ -59,6 +62,7 @@ export function NextStepScreen({ projectId, planId, state, onState, onReviewLeft
 
   usePolling(async () => {
     const s = await onboardingApi.getPublication(projectId, planId);
+    if (!here.current) return;
     if (s.creation?.status === 'succeeded') {
       refreshProject?.();
       // Publiée : la page Articles s'ouvre avec le résultat.

@@ -73,6 +73,14 @@ export function UpdatesStep({ projectId, onContinue }: UpdatesStepProps) {
   }, [projectId, toast, refreshProject]);
 
   useEffect(() => { void load(); }, [load]);
+  // Mises à jour préparées de nouveau, phrase traitée autrement : leur saisie ne doit pas bloquer la suite.
+  useEffect(() => {
+    if (!state || !isReady(state)) return;
+    draftStore.prune(projectId, new Set([
+      ...state.modified.map(m => textDraftKey(m.reviewArticleId)),
+      ...state.added.flatMap(a => a.phrases.filter(p => p.status === 'a_verifier').map(p => phraseDraftKey(p.id))),
+    ]));
+  }, [state, projectId]);
   usePolling(load, UPDATES_POLL_MS, state !== null && isPreparing(state));
 
   const run: Run = async (work, onError) => {
@@ -93,7 +101,7 @@ export function UpdatesStep({ projectId, onContinue }: UpdatesStepProps) {
       if (err instanceof ApiError && err.code === 'UPDATES_WOULD_BE_ERASED') { setErasing(err.message); return; }
       toast.error(getErrorMessage(err));
     });
-    if (ok) { setErasing(null); setSelected(null); refreshProject?.(); }
+    if (ok) { draftStore.clearProject(projectId); setErasing(null); setSelected(null); refreshProject?.(); }
   };
 
   if (failed && !state) return <Alert tone="danger">Les mises à jour n'ont pas pu être chargées. Rechargez la page.</Alert>;
@@ -277,7 +285,7 @@ function Item({ title, current, badge, onClick }: { title: string; current: bool
 interface PaneProps<T> { article: T; state: UpdatesState; projectId: string; busy: boolean; run: Run }
 
 /** Base publiée : les mises à jour se lisent, elles ne se traitent plus. */
-const PUBLISHED_NOTE = 'Votre base est publiée : ces mises à jour ne se modifient plus.';
+const PUBLISHED_NOTE = 'La création de votre base est déjà lancée : ces mises à jour ne se modifient plus.';
 
 function articleTag(a: Pick<ModifiedArticle, 'audience' | 'usage'>) {
   return `${a.audience ?? ALL_AUDIENCES} · ${USAGE_LABEL[a.usage]}`;

@@ -221,7 +221,7 @@ describe('relecture indépendante', () => {
     renderStep(state);
     await screen.findByRole('complementary', { name: 'Mises à jour' });
     open('Tarifs 2026');
-    expect(screen.getByText('Votre base est publiée : ces mises à jour ne se modifient plus.')).toBeInTheDocument();
+    expect(screen.getByText('La création de votre base est déjà lancée : ces mises à jour ne se modifient plus.')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Accepter' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Refuser' })).not.toBeInTheDocument();
     open('Délai de remboursement d\'un trop-perçu');

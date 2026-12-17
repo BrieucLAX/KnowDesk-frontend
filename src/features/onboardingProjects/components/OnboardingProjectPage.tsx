@@ -149,12 +149,11 @@ export function OnboardingProjectPage({
 
   // KD-79 : l'écran de choix est l'étape « Publication » (parcours 1 et 3), ou s'ouvre sur l'étape
   // « Relecture et publication » (parcours 2). Le quitter sans choisir : on le retrouve en revenant.
-  const choosable = project?.status === 'relecture';
   const ownStep = steps.some(s => s.id === 'publication');
-  const atChoice = choosable && (ownStep ? tab === 'publication' : tab === 'relecture' && choiceOpen);
+  const atChoice = ownStep ? tab === 'publication' : tab === 'relecture' && choiceOpen;
   useEffect(() => {
     if (!project || (requested !== null && requested !== tab)) return;
-    choiceMemory.write(project.id, atChoice);
+    choiceMemory.write(project.id, atChoice && project.status === 'relecture');
     if (!atChoice) setChoiceOpen(false);
   }, [project, requested, tab, atChoice]);
   const choice = useMemo(() => ({

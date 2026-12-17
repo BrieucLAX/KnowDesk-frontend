@@ -37,11 +37,18 @@ export function both(articles: number, faqs: number): string {
   const parts = [...(articles > 0 || faqs === 0 ? [count('article', articles)] : []), ...(faqs > 0 ? [count('faq', faqs)] : [])];
   return parts.join(' et ');
 }
-/** « Les 38 articles et les 12 FAQ », « L'article et la FAQ ». */
-function theBoth(articles: number, faqs: number): string {
-  const the = (kind: Kind, n: number) => (n > 1 ? `les ${count(kind, n)}` : kind === 'faq' ? 'la FAQ' : 'l\'article');
-  const text = [...(articles > 0 ? [the('article', articles)] : []), ...(faqs > 0 ? [the('faq', faqs)] : [])].join(' et ');
-  return text.charAt(0).toUpperCase() + text.slice(1);
+/** « les 38 articles et les 12 FAQ », « l'article et la FAQ ». */
+export function the(articles: number, faqs: number): string {
+  const one = (kind: Kind, n: number) => (n > 1 ? `les ${count(kind, n)}` : kind === 'faq' ? 'la FAQ' : 'l\'article');
+  return [...(articles > 0 ? [one('article', articles)] : []), ...(faqs > 0 ? [one('faq', faqs)] : [])].join(' et ');
+}
+const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+const theBoth = (articles: number, faqs: number) => capital(the(articles, faqs));
+/** « vos 39 articles et 12 FAQ », « votre article et vos 12 FAQ ». */
+function your(articles: number, faqs: number): string {
+  if (articles !== 1 && faqs !== 1) return `vos ${both(articles, faqs)}`;
+  const one = (kind: Kind, n: number) => (n > 1 ? `vos ${count(kind, n)}` : kind === 'faq' ? 'votre FAQ' : 'votre article');
+  return [...(articles > 0 ? [one('article', articles)] : []), ...(faqs > 0 ? [one('faq', faqs)] : [])].join(' et ');
 }
 
 // ── L'écran de choix ─────────────────────────────────────────
@@ -49,9 +56,8 @@ function theBoth(articles: number, faqs: number): string {
 /** « Vos 39 articles et 12 FAQ sont prêts. Que voulez-vous en faire ? » */
 export function choiceTitle({ articles: a, faqs: f }: EndingTallies): string {
   const n = a.total + f.total;
-  const what = n === 1 ? (f.total === 1 ? 'Votre FAQ est prête' : 'Votre article est prêt')
-    : `Vos ${both(a.total, f.total)} sont ${a.total === 0 ? 'prêtes' : 'prêts'}`;
-  return `${what}. Que voulez-vous en faire ?`;
+  const ready = `prêt${a.total === 0 ? 'e' : ''}${s(n)}`;
+  return `${capital(your(a.total, f.total))} ${n > 1 ? 'sont' : 'est'} ${ready}. Que voulez-vous en faire ?`;
 }
 
 export interface Chip { key: string; tone: 'success' | 'warning' | 'outline'; label: string }
@@ -74,8 +80,8 @@ export const leftOf = (t: EndingTally) => t.toVerify + t.empty;
 export function reviewLeftLabel({ articles, faqs }: EndingTallies): string | null {
   const [a, f] = [leftOf(articles), leftOf(faqs)];
   if (a + f === 0) return null;
-  if (a + f === 1) return f === 1 ? 'Revoir la FAQ restante' : 'Revoir l\'article restant';
-  return `Revoir les ${both(a, f)} ${a === 0 ? 'restantes' : 'restants'}`;
+  const what = a === 1 || f === 1 ? the(a, f) : `les ${both(a, f)}`;
+  return `Revoir ${what} restant${a === 0 ? 'e' : ''}${s(a + f)}`;
 }
 
 const list = (parts: string[]) => (parts.length < 2 ? parts.join('') : `${parts.slice(0, -1).join(', ')} et ${parts[parts.length - 1]}`);
@@ -93,7 +99,7 @@ export function reviewLines({ articles: a, faqs: f }: EndingTallies): string[] {
   const feminine = a.total === 0 || (leftOf(a) === 0 && leftOf(f) > 0);
   return [
     `${theBoth(a.total, f.total)} ${n > 1 ? 'passent' : 'passe'} « En relecture ».`,
-    'Ni vos conseillers ni vos clients ne les voient pour l\'instant.',
+    `Ni vos conseillers ni vos clients ne ${n > 1 ? 'les' : a.total === 0 ? 'la' : 'le'} voient pour l'instant.`,
     ...(flagged.length > 0 ? [`${list(flagged)} ${flaggedCount > 1 ? 'sont' : 'est'} ${feminine ? `signalée${s(flaggedCount)}` : `signalé${s(flaggedCount)}`} à vos relecteurs.`] : []),
     'Vous publiez ensuite à votre rythme, un par un ou en lot.',
   ];
@@ -150,7 +156,9 @@ export function resultText(r: PublicationResult, tally: EndingTallies | null): s
   return `${done}.${empty === 0 ? '' : ` ${both(tally!.articles.empty, tally!.faqs.empty)} vide${s(empty)} ${empty > 1 ? 'restent' : 'reste'} en relecture.`}`;
 }
 export const failedTitle = (n: number) => `${n} ${n > 1 ? 'contenus n\'ont pas été publiés' : 'contenu n\'a pas été publié'}`;
-export const FAILED_HINT = 'Ils restent en relecture. Corrigez-les si besoin, puis publiez-les depuis « Articles ».';
+export const failedHint = (n: number) => (n > 1
+  ? 'Ils restent en relecture. Corrigez-les si besoin, puis publiez-les depuis leur liste.'
+  : 'Il reste en relecture. Corrigez-le si besoin, puis publiez-le depuis sa liste.');
 
 // ── Où la personne s'est arrêtée ─────────────────────────────
 
