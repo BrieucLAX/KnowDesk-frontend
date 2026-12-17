@@ -1,6 +1,6 @@
 import React from 'react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
+import { act, render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 
 vi.mock('../../api/onboardingApi', () => ({
   onboardingApi: {
@@ -19,14 +19,15 @@ vi.mock('../../../editor/components/RichTextEditor', () => ({
 
 import { onboardingApi } from '../../api/onboardingApi';
 import { ApiError } from '../../../../shared/lib/apiClient';
-import { ReviewView } from './ReviewView';
+import { NEXT_ARTICLE_MS, ReviewView } from './ReviewView';
 import { REVIEW_POLL_MS, type ReviewState } from '../../lib/review';
+import { draftStore } from '../../lib/drafts';
 import { advisorsRefusals, publication, refusals, reopen, reviews } from '../../fixtures';
 
 /**
- * Étape 5 « Relisez vos articles » (lot 5a) : les scénarios d'acceptance de US 5.1 à 5.5, sur les
+ * Étape 5 « Vérifiez vos articles » (lot 5a) : les scénarios d'acceptance de US 5.1 à 5.5, sur les
  * réponses réelles du back local (fixtures/review-*.response.json, 2026-11-29). Quand aucune réponse
- * enregistrée ne correspond à une écriture (marquer comme relu, déplacer, supprimer), la réponse
+ * enregistrée ne correspond à une écriture (marquer comme vérifié, déplacer, supprimer), la réponse
  * simulée est la relecture réelle modifiée comme le back la rend, compteurs recomptés comme lui.
  */
 const api = vi.mocked(onboardingApi);
@@ -58,7 +59,7 @@ const open = async (title: string) => {
 };
 const idOf = (r: ReviewState, title: string) => Object.values(r.articles).find(a => a.title === title)!.id;
 
-/** La relecture avec un article passé à « Relu » (« Marquer comme relu »), compteurs recomptés. */
+/** La relecture avec un article passé à « Vérifié » (« Marquer comme vérifié »), compteurs recomptés. */
 function markedReviewed(r: ReviewState, title: string): ReviewState {
   const id = idOf(r, title);
   r.articles[id] = { ...r.articles[id], status: 'relu', reviewedAt: '2026-11-29T16:00:00.000Z' };
@@ -83,18 +84,18 @@ beforeEach(() => {
   // Lot 5b : la publication (le bandeau) ; son écran a ses tests (`Publication.test.tsx`).
   api.getPublication.mockResolvedValue(publication.initial());
 });
-afterEach(() => { vi.clearAllMocks(); });
+afterEach(() => { vi.useRealTimers(); draftStore.clearProject('p1'); vi.clearAllMocks(); });
 
 describe('US 5.1 – Suivre la relecture article par article', () => {
   it('progression en articles, catégories avec leur avancement, badge de statut par article ; aucune phrase technique', async () => {
     show();
-    expect(await screen.findByText('0 article relu sur 9')).toBeInTheDocument();
-    expect(screen.getByRole('progressbar', { name: 'Articles relus' })).toHaveAttribute('aria-valuemax', '9');
+    expect(await screen.findByText('0 article vérifié sur 9')).toBeInTheDocument();
+    expect(screen.getByRole('progressbar', { name: 'Articles vérifiés' })).toHaveAttribute('aria-valuemax', '9');
     expect(category('Votre contrat')).toHaveTextContent('0 / 3');
     expect(category('Contrat et tarifs')).toHaveTextContent('0 / 5');
-    expect(item(DELAI)).toHaveTextContent('1 à vérifier');
-    expect(item(PARRAINER)).toHaveTextContent('À rédiger');
-    expect(item(RESILIER)).toHaveTextContent('À relire');
+    expect(item(DELAI)).toHaveTextContent('1 phrase à vérifier');
+    expect(item(PARRAINER)).toHaveTextContent('Vide');
+    expect(item(RESILIER)).toHaveTextContent('À vérifier');
     // L'article s'affiche à droite : le premier qui reste à traiter.
     expect(screen.getByRole('heading', { level: 2, name: RESILIER })).toBeInTheDocument();
     expect(item(RESILIER)).toHaveAttribute('aria-current', 'true');
@@ -112,27 +113,102 @@ describe('US 5.1 – Suivre la relecture article par article', () => {
     expect(item(RESILIER)).toBeInTheDocument();
   });
 
-  it('un article passe à « Relu » : sa dernière phrase traitée, sa catégorie et la progression gagnent 1', async () => {
+  it('un article passe à « Vérifié » : sa dernière phrase traitée, sa catégorie et la progression gagnent 1', async () => {
     api.validatePhrase.mockResolvedValue(reviews.validated());
     show();
     await open(DELAI);
     fireEvent.click(within(article()).getByRole('button', { name: 'C\'est juste' }));
-    await waitFor(() => expect(item(DELAI)).toHaveTextContent('Relu'));
+    await waitFor(() => expect(item(DELAI)).toHaveTextContent('Vérifié'));
     const initial = reviews.initial();
     expect(api.validatePhrase).toHaveBeenCalledWith('p1', PLAN_ID, initial.articles[idOf(initial, DELAI)].phrases[0].id);
     expect(category('Contrat et tarifs')).toHaveTextContent('1 / 5');
-    expect(screen.getByText('1 article relu sur 9')).toBeInTheDocument();
+    expect(screen.getByText('1 article vérifié sur 9')).toBeInTheDocument();
   });
 
-  it('marquer comme relu : un article « À relire » passe à « Relu »', async () => {
+  it('marquer comme vérifié : l\'article passe à « Vérifié », le suivant de la liste s\'ouvre (KD-69)', async () => {
     api.markReviewed.mockResolvedValue(markedReviewed(reviews.initial(), RESILIER));
     show();
     await open(RESILIER);
-    fireEvent.click(within(article()).getByRole('button', { name: 'Marquer comme relu' }));
-    await waitFor(() => expect(within(article()).getByText('Relu')).toBeInTheDocument());
+    fireEvent.click(within(article()).getByRole('button', { name: 'Marquer comme vérifié' }));
+    const order = within(list()).getAllByRole('button').map(b => b.textContent ?? '');
+    const next = order[order.findIndex(t => t.startsWith(RESILIER)) + 1];
+    await waitFor(() => expect(within(list()).getByRole('button', { current: true })).toHaveTextContent(next));
+    expect(screen.getByText(`« ${RESILIER} » est vérifié.`)).toBeInTheDocument();
     expect(api.markReviewed).toHaveBeenCalledWith('p1', PLAN_ID, idOf(reviews.initial(), RESILIER));
-    expect(item(RESILIER)).toHaveTextContent('Relu');
-    expect(within(article()).queryByRole('button', { name: 'Marquer comme relu' })).not.toBeInTheDocument();
+    expect(item(RESILIER)).toHaveTextContent('Vérifié');
+  });
+
+  it('KD-69 dernière phrase traitée : l\'article reste affiché « Vérifié », puis le suivant s\'ouvre seul', async () => {
+    api.validatePhrase.mockResolvedValue(reviews.validated());
+    show();
+    await open(DELAI);
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    fireEvent.click(within(article()).getByRole('button', { name: 'C\'est juste' }));
+    expect(await screen.findByText(/Article vérifié\. Le suivant s'ouvre dans un instant\./)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: DELAI })).toBeInTheDocument();
+    expect(within(article()).getByText('Vérifié')).toBeInTheDocument();
+    act(() => { vi.advanceTimersByTime(NEXT_ARTICLE_MS + 50); });
+    expect(screen.queryByRole('heading', { level: 2, name: DELAI })).not.toBeInTheDocument();
+  });
+
+  it('KD-69 agir dans l\'article pendant ce temps : le suivant ne s\'ouvre plus tout seul', async () => {
+    api.validatePhrase.mockResolvedValue(reviews.validated());
+    show();
+    await open(DELAI);
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    fireEvent.click(within(article()).getByRole('button', { name: 'C\'est juste' }));
+    await screen.findByText(/Le suivant s'ouvre dans un instant/);
+    fireEvent.pointerDown(within(article()).getByRole('button', { name: 'Modifier l\'article' }));
+    act(() => { vi.advanceTimersByTime(NEXT_ARTICLE_MS * 2); });
+    expect(screen.getByRole('heading', { level: 2, name: DELAI })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Article suivant' }));
+    expect(screen.queryByRole('heading', { level: 2, name: DELAI })).not.toBeInTheDocument();
+  });
+
+  it('KD-69 au dernier : « Tous les articles sont vérifiés. » et « Choisir la suite » ouvre l\'écran de choix', async () => {
+    const all = publication.allReviewed();
+    const last = all.categories.flatMap(c => c.articles).slice(-1)[0];
+    const before = JSON.parse(JSON.stringify(all)) as ReviewState;
+    for (const c of before.categories) for (const i of c.articles) if (i.id === last.id) i.status = 'a_relire';
+    before.articles[last.id].status = 'a_relire';
+    api.getReview.mockResolvedValue(before);
+    api.markReviewed.mockResolvedValue(all);
+    show();
+    expect(await screen.findByRole('heading', { level: 2, name: last.title })).toBeInTheDocument();
+    fireEvent.click(within(article()).getByRole('button', { name: 'Marquer comme vérifié' }));
+    const notice = (await screen.findByText('Tous les articles sont vérifiés.')).closest<HTMLElement>('.rv-done')!;
+    expect(screen.getByRole('heading', { level: 2, name: last.title })).toBeInTheDocument();
+    fireEvent.click(within(notice).getByRole('button', { name: 'Choisir la suite' }));
+    expect(await screen.findByRole('radiogroup', { name: 'Que voulez-vous faire de votre base ?' })).toBeInTheDocument();
+  });
+
+  it('KD-69 une saisie non enregistrée n\'est jamais perdue : ni en changeant d\'article, ni en quittant l\'écran ; l\'article ne se vérifie pas par-dessus', async () => {
+    const { unmount } = show();
+    await open(DELAI);
+    const bubble = within(article()).getByRole('group', { name: /^Phrase à vérifier/ });
+    fireEvent.click(within(bubble).getByRole('button', { name: 'Modifier' }));
+    fireEvent.change(within(bubble).getByLabelText('Phrase à corriger'), { target: { value: 'Quinze jours ouvrés.' } });
+    fireEvent.click(within(article()).getByRole('button', { name: 'Marquer comme vérifié' }));
+    expect(api.markReviewed).not.toHaveBeenCalled();
+    await open(RESILIER);
+    await open(DELAI);
+    expect(within(article()).getByLabelText('Phrase à corriger')).toHaveValue('Quinze jours ouvrés.');
+    await open(RESILIER);
+    fireEvent.click(within(article()).getByRole('button', { name: 'Modifier l\'article' }));
+    fireEvent.change(within(article()).getByLabelText('Texte de l\'article'), { target: { value: '<p>En cours</p>' } });
+    unmount();
+    show();
+    await open(RESILIER);
+    expect(within(article()).getByLabelText('Texte de l\'article')).toHaveValue('<p>En cours</p>');
+    expect(within(article()).getByText('Votre texte pas encore enregistré a été gardé.')).toBeInTheDocument();
+    // L'écran de choix nomme ce qui attend et ne laisse pas continuer.
+    fireEvent.click(screen.getByRole('button', { name: 'Choisir la suite' }));
+    expect(await screen.findByText(/Une modification n'est pas enregistrée dans/)).toHaveTextContent(`« ${RESILIER} »`);
+    expect(screen.getByRole('button', { name: 'Envoyer en relecture' })).toBeDisabled();
+    fireEvent.click(screen.getByRole('button', { name: 'Revenir aux articles' }));
+    await open(RESILIER);
+    fireEvent.click(within(article()).getByRole('button', { name: 'Annuler' }));
+    expect(draftStore.articles('p1').map(a => a.title)).toEqual([DELAI]);
   });
 
   it('les réponses qu\'aucun article ne reprend : l\'encart seulement s\'il y en a, avec un lien vers chacune', async () => {
@@ -187,7 +263,7 @@ describe('US 5.2 – Vérifier une phrase', () => {
     expect(api.correctPhrase).toHaveBeenCalledWith('p1', PLAN_ID, initial.articles[idOf(initial, PAIEMENT)].phrases[0].id,
       'Le prélèvement, la carte et le virement sont acceptés.');
     expect(article().querySelector('mark')).toBeNull();
-    expect(item(PAIEMENT)).toHaveTextContent('Relu');
+    expect(item(PAIEMENT)).toHaveTextContent('Vérifié');
   });
 
   it('corriger puis Annuler : rien n\'est envoyé, la phrase reste à vérifier ; une phrase vide est refusée sans appel', async () => {
@@ -224,7 +300,7 @@ describe('US 5.3 – Modifier un article', () => {
     expect(within(article()).getByRole('button', { name: /Tous les publics · Clients et conseillers/ })).toBeInTheDocument();
     expect(within(article()).getByText('Rédigé par KnowDesk à partir de 1 document')).toBeInTheDocument();
     expect(within(article()).queryByText(/phrases? à vérifier/)).not.toBeInTheDocument();
-    expect(within(article()).queryByText('Relu')).not.toBeInTheDocument();
+    expect(within(article()).queryByText('Vérifié')).not.toBeInTheDocument();
     expect(within(article()).getByText('Sources : Grille_tarifaire_2026-09.pdf')).toBeInTheDocument();
     // Le titre lisible d'un document passe avant son nom de fichier.
     fireEvent.click(item(SOUSCRIRE));
@@ -352,7 +428,7 @@ describe('US 5.3 – Modifier un article', () => {
     dialog = await screen.findByRole('dialog', { name: 'Supprimer l\'article ?' });
     await waitFor(() => expect(dialog).toHaveTextContent(refusals.hasAnswers.message));
     fireEvent.click(within(dialog).getByRole('button', { name: 'Supprimer l\'article' }));
-    await waitFor(() => expect(screen.getByText('0 article relu sur 8')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText('0 article vérifié sur 8')).toBeInTheDocument());
     expect(api.deleteReviewArticle.mock.calls.map(c => c[3])).toEqual([false, true]);
     expect(within(list()).queryByRole('button', { name: new RegExp(`^${esc(DELAI)}`) })).not.toBeInTheDocument();
   });
@@ -395,18 +471,18 @@ describe('Partie réservée aux conseillers', () => {
 });
 
 describe('US 5.4 – Rédiger un article sans source', () => {
-  it('l\'article vide rappelle qu\'aucun passage ne répond et ce qu\'il doit couvrir, avec la mention « À compléter »', async () => {
+  it('l\'article vide rappelle qu\'aucun passage ne répond et ce qu\'il doit couvrir, avec le repère « Vide »', async () => {
     show();
     await open(PARRAINER);
     expect(within(article()).getByText('Aucun passage de vos documents ne répond à cette question. Rédigez la réponse vous-même, ou ajoutez un document qui en parle.')).toBeInTheDocument();
     expect(within(article()).getByText(/Les conditions du parrainage et ce que reçoit le parrain\./).closest('span')).toHaveTextContent('Cet article doit couvrir : Les conditions du parrainage');
-    expect(within(article()).getByText('S\'il reste vide, l\'article sera publié comme « À compléter » et signalé aux relecteurs.')).toBeInTheDocument();
-    expect(within(article()).getByText('À rédiger par vous')).toBeInTheDocument();
+    expect(within(article()).getByText('S\'il reste vide, l\'article ne sera pas publié : il sera dans votre base, en relecture, avec le repère « Vide ».')).toBeInTheDocument();
+    expect(within(article()).getByText('Vide')).toBeInTheDocument();
     expect(within(article()).queryByText(/Rédigé par KnowDesk/)).not.toBeInTheDocument();
     expect(within(article()).getByLabelText('Texte de l\'article')).toHaveAttribute('placeholder', 'Rédigez ici la réponse que les conseillers donneront au client.');
   });
 
-  it('rédiger un article sans source : texte saisi, « Enregistrer l\'article » ; il passe à « Relu »', async () => {
+  it('rédiger un article sans source : texte saisi, « Enregistrer l\'article » ; il passe à « Vérifié »', async () => {
     api.saveReviewText.mockResolvedValue(reviews.written());
     show();
     await open(PARRAINER);
@@ -415,10 +491,10 @@ describe('US 5.4 – Rédiger un article sans source', () => {
     expect(api.saveReviewText).not.toHaveBeenCalled();
     fireEvent.change(within(article()).getByLabelText('Texte de l\'article'), { target: { value: '<p>Le parrainage se fait depuis l\'espace client.</p>' } });
     fireEvent.click(within(article()).getByRole('button', { name: 'Enregistrer l\'article' }));
-    await waitFor(() => expect(item(PARRAINER)).toHaveTextContent('Relu'));
+    await waitFor(() => expect(item(PARRAINER)).toHaveTextContent('Vérifié'));
     expect(api.saveReviewText).toHaveBeenCalledWith('p1', PLAN_ID, idOf(reviews.initial(), PARRAINER), '<p>Le parrainage se fait depuis l\'espace client.</p>');
     expect(within(article()).getByText('Le parrainage se fait depuis l\'espace client.')).toBeInTheDocument();
-    expect(screen.getByText('1 article relu sur 9')).toBeInTheDocument();
+    expect(screen.getByText('1 article vérifié sur 9')).toBeInTheDocument();
   });
 
   it('« Ajouter un document à la place » mène à l\'étape 1', async () => {
@@ -438,7 +514,7 @@ describe('US 5.5 – Ajouter un article après la rédaction', () => {
     expect(api.addReviewArticle).not.toHaveBeenCalled();
   });
 
-  it('ajouter un article (titre, catégorie, public) : il apparaît « En rédaction » dans sa catégorie ; les autres restent ; on continue à relire ; puis « À relire »', async () => {
+  it('ajouter un article (titre, catégorie, public) : il apparaît « En rédaction » dans sa catégorie ; les autres restent ; on continue à relire ; puis « À vérifier »', async () => {
     const initial = reviews.initial();
     const adding = reviews.adding();
     api.addReviewArticle.mockResolvedValue(adding);
@@ -454,18 +530,18 @@ describe('US 5.5 – Ajouter un article après la rédaction', () => {
 
     expect(await screen.findByRole('heading', { name: 'Rédaction en cours' })).toBeInTheDocument();
     expect(api.addReviewArticle).toHaveBeenCalledWith('p1', PLAN_ID, { title: BON, covers: 'Les étapes', categoryId: tarifs.id, audience: 'Collectivités' });
-    expect(article()).toHaveTextContent(`Nous cherchons les sources et rédigeons « ${BON} ». Vous pouvez continuer à relire les autres articles.`);
+    expect(article()).toHaveTextContent(`Nous cherchons les sources et rédigeons « ${BON} ». Vous pouvez continuer à vérifier les autres articles.`);
     expect(item(BON)).toHaveTextContent('En rédaction');
     expect(category('Contrat et tarifs')).toHaveTextContent('0 / 6');
-    expect(screen.getByText('0 article relu sur 10')).toBeInTheDocument();
+    expect(screen.getByText('0 article vérifié sur 10')).toBeInTheDocument();
     // Les autres articles restent tels quels ; on continue à relire.
-    expect(item(DELAI)).toHaveTextContent('1 à vérifier');
+    expect(item(DELAI)).toHaveTextContent('1 phrase à vérifier');
     fireEvent.click(item(DELAI));
     expect(await screen.findByRole('heading', { level: 2, name: DELAI })).toBeInTheDocument();
 
-    // La relecture se relit tant qu'un article se rédige ; la rédaction finie, « À relire ».
+    // La relecture se relit tant qu'un article se rédige ; la rédaction finie, « À vérifier ».
     api.getReview.mockResolvedValue(reviews.added());
-    await waitFor(() => expect(item(BON)).toHaveTextContent('À relire'), { timeout: REVIEW_POLL_MS * 2 });
+    await waitFor(() => expect(item(BON)).toHaveTextContent('À vérifier'), { timeout: REVIEW_POLL_MS * 2 });
     fireEvent.click(item(BON));
     expect(await within(article()).findByText('Collectivités · Clients et conseillers')).toBeInTheDocument();
     expect(within(article()).getByText('Ajouté par vous')).toBeInTheDocument();
@@ -502,7 +578,7 @@ describe('« Revenir au plan » (réorganisation complète)', () => {
     show();
     fireEvent.click(await screen.findByRole('button', { name: 'Revenir au plan' }));
     fireEvent.click(within(screen.getByRole('dialog', { name: 'Revenir au plan ?' })).getByRole('button', { name: 'Revenir au plan' }));
-    const dialog = await screen.findByRole('dialog', { name: 'Effacer votre travail de relecture ?' });
+    const dialog = await screen.findByRole('dialog', { name: 'Effacer votre travail de vérification ?' });
     expect(dialog).toHaveTextContent(reopen.refusal.message);
     expect(onOpenPlan).not.toHaveBeenCalled();
     fireEvent.click(within(dialog).getByRole('button', { name: 'Effacer et revenir au plan' }));

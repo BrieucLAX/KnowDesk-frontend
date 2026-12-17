@@ -45,9 +45,9 @@ export const STEPS: readonly StepDef[] = [
     lead: 'Renommez, déplacez, fusionnez ou ajoutez des articles jusqu\'à ce que le plan vous convienne, puis validez-le : '
       + 'nous rédigeons ensuite les articles.',
     towards: 'le plan' },
-  { id: 'relecture', label: 'Relecture et publication', icon: PenLine, title: 'Relisez vos articles',
-    lead: 'Vérifiez les phrases surlignées et complétez les articles sans source. Vous pouvez publier à tout moment : '
-      + 'ce qui reste à faire sera signalé aux relecteurs.',
+  { id: 'relecture', label: 'Relecture et publication', icon: PenLine, title: 'Vérifiez vos articles',
+    lead: 'Vérifiez les phrases surlignées et complétez les articles vides. Vous pouvez continuer à tout moment : '
+      + 'vous choisirez ensuite de faire relire vos articles ou de les publier.',
     towards: 'la relecture' },
 ];
 
@@ -62,13 +62,13 @@ export const BASE_STEPS: readonly StepDef[] = [
     towards: 'la base existante' },
   { id: 'plan', label: 'Plan', icon: List, title: 'Le plan de votre base',
     lead: 'Le plan reprend la structure de votre base. Renommez, déplacez, fusionnez ou séparez des articles si besoin, '
-      + 'puis validez-le : vos articles passent en relecture tels quels.',
+      + 'puis validez-le : vous vérifierez ensuite vos articles, repris tels quels.',
     towards: 'le plan' },
-  { id: 'relecture', label: 'Relecture', icon: PenLine, title: 'Relisez vos articles',
-    lead: 'Vos articles sont repris mot pour mot. Relisez-les, ajustez leur public et leur usage, rédigez ceux que vous avez ajoutés.',
+  { id: 'relecture', label: 'Relecture', icon: PenLine, title: 'Vérifiez vos articles',
+    lead: 'Vos articles sont repris mot pour mot. Vérifiez-les, ajustez leur public et leur usage, rédigez ceux que vous avez ajoutés.',
     towards: 'la relecture' },
-  { id: 'publication', label: 'Publication', icon: Send, title: 'Publiez votre base',
-    lead: 'Publiez votre base pour relecture : vos équipes la lisent et la commentent avant que vous l\'ouvriez.',
+  { id: 'publication', label: 'Publication', icon: Send, title: 'Votre base est prête',
+    lead: 'Faites relire votre base par votre équipe, ou publiez-la tout de suite.',
     towards: 'la publication' },
 ];
 
@@ -94,8 +94,8 @@ export const BASE_DOCUMENTS_STEPS: readonly StepDef[] = [
   { id: 'mises_a_jour', label: 'Mises à jour', icon: RefreshCw, title: 'Les mises à jour de votre base',
     lead: 'Article par article, ce que vos documents et vos réponses changent dans votre base : acceptez, refusez ou modifiez chaque mise à jour.',
     towards: 'les mises à jour' },
-  { id: 'publication', label: 'Publication', icon: Send, title: 'Publiez votre base',
-    lead: 'Publiez votre base mise à jour pour relecture.', towards: 'la publication' },
+  { id: 'publication', label: 'Publication', icon: Send, title: 'Votre base est prête',
+    lead: 'Faites relire votre base mise à jour par votre équipe, ou publiez-la tout de suite.', towards: 'la publication' },
 ];
 
 /** Le parcours d'un projet : sans parcours (back d'avant KD-20), le parcours 2, celui de tous les projets d'avant. */

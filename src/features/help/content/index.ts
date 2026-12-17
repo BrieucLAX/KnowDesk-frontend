@@ -375,6 +375,39 @@ Quand un conseiller clique sur un lien interne dans un article, il ouvre directe
         `.trim(),
       },
       {
+        id:    'onboarding',
+        title: 'Créer votre base avec l\'onboarding',
+        modules: ['onboarding', 'knowledge'],
+        content: `
+## Créer votre base avec l'onboarding
+
+L'onboarding prépare votre base à partir de vos documents ou de votre base actuelle. Il est réservé aux administrateurs et aux managers.
+
+**Vérifier vos contenus**
+Dans la liste de gauche, chaque contenu est :
+- **À vérifier** : vous ne l'avez pas encore contrôlé. *2 phrases à vérifier* signale des phrases précises dans un article.
+- **Vérifié** : vous l'avez contrôlé.
+- **Vide** : il n'a pas de contenu.
+
+1. Ouvrez un article et relisez-le. Pour chaque phrase surlignée, cliquez sur **C'est juste** ou **Modifier**.
+2. Cliquez sur **Marquer comme vérifié** : l'article suivant s'ouvre. Ceux que vous avez sautés reviennent à la fin.
+
+Un article dont vous traitez la dernière phrase passe tout seul **Vérifié**. Si vous changez d'article pendant que vous écrivez, votre texte est gardé jusqu'à ce que vous rechargiez la page.
+
+Si vous mettez à jour une base existante avec vos documents, accepter, modifier ou refuser une mise à jour vaut vérification.
+
+**Choisir la suite**
+Cliquez sur **Choisir la suite**, même s'il reste des contenus à vérifier ou vides. Rien n'est publié tant que vous n'avez pas continué.
+- **Les faire relire par mon équipe** : tous les contenus passent **En relecture**. Vous invitez ensuite vos relecteurs.
+- **Les publier maintenant** : les contenus sont visibles par vos conseillers tout de suite, après une confirmation qui donne les nombres. Un contenu vide n'est pas publié, il reste **En relecture**.
+
+Vous pouvez quitter cet écran sans choisir : vous le retrouvez en revenant sur le projet, dans le même navigateur.
+
+**Dans votre base**
+Un contenu en relecture que vous n'avez pas vérifié porte le repère **Non vérifié**, pour les administrateurs, les managers et les relecteurs. Le repère disparaît quand le contenu est validé ou publié. L'**Historique** dit qui a vérifié un contenu pendant l'onboarding.
+        `.trim(),
+      },
+      {
         id:    'publish',
         title: 'Relire et publier un article',
         modules: ['knowledge'],
@@ -384,8 +417,8 @@ Quand un conseiller clique sur un lien interne dans un article, il ouvre directe
 Un article est toujours dans un seul de ces états :
 
 - **Brouillon** : en cours d'écriture. C'est l'état d'un article que vous venez de créer.
-- **En relecture** : prêt à être relu par votre équipe. Les articles préparés pendant l'onboarding arrivent dans cet état.
-- **Validé** : relu et approuvé par une personne de votre équipe, pas encore publié.
+- **En relecture** : prêt pour la relecture de votre équipe.[[if onboarding]] Les articles préparés pendant l'onboarding arrivent dans cet état, sauf si vous choisissez de les publier tout de suite.[[/if]]
+- **Validé** : approuvé par une personne de votre équipe, pas encore publié.
 - **Publié** : visible par vos conseillers et présent dans la recherche.
 
 Tant qu'un article n'est pas publié, seuls les administrateurs, les managers et les relecteurs le voient. Les conseillers ne voient que les articles publiés.
@@ -426,7 +459,8 @@ Après la publication d'un seul article, **Annuler** s'affiche pendant 10 second
 
 **Vide ou à compléter**
 - **Vide** : l'article n'a pas de titre ou pas de contenu. Il ne peut être ni validé, ni publié.
-- **Info à compléter** : le texte contient la mention *à compléter*. KnowDesk vous montre le passage avant de valider ou de publier ; vous pouvez revenir à l'article ou continuer quand même.
+- **Info à compléter** : le texte contient la mention *à compléter*. KnowDesk vous montre le passage avant de valider ou de publier ; vous pouvez revenir à l'article ou continuer quand même.[[if onboarding]]
+- **Non vérifié** : l'article vient de l'onboarding et la personne qui l'a fait ne l'a pas contrôlé. Le repère disparaît quand l'article est validé ou publié.[[/if]]
 
 **Modifier un article publié** (administrateurs et managers)
 L'article reste en ligne. Vos modifications sont visibles par vos conseillers dès que vous cliquez sur **Enregistrer**. **Publier les modifications** garde en plus une version dans l'historique.

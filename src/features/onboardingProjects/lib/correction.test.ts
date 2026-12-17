@@ -62,7 +62,7 @@ describe('libellés', () => {
   it('nomme les éléments sans leur code', () => {
     expect(itemLabel('M3')).toBe('Modification 3');
     expect(itemLabel('C1')).toBe('Convention 1');
-    expect(reviewProgressLabel(1, 12)).toBe('1 sur 12 relues');
+    expect(reviewProgressLabel(1, 12)).toBe('1 sur 12 vérifiées');
   });
 
   it('dit d\'où vient une modification : la réponse, sa date, la carte par son titre', () => {

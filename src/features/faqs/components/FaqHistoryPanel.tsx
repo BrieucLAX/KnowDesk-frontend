@@ -47,6 +47,7 @@ export function stateLine(e: FaqStateEntry): { icon: React.ReactNode; text: stri
     case 'published':      return { icon: <Check size={16} />,  text: e.withoutValidation ? 'a publié la FAQ sans validation' : 'a publié la FAQ' };
     case 'unpublished':    return { icon: <Undo2 size={16} />,  text: e.reason === 'annulation' ? 'a annulé la publication' : 'a repassé la FAQ en brouillon' };
     case 'deleted':        return { icon: <Trash2 size={16} />, text: 'a supprimé la FAQ' };
+    case 'verified':       return { icon: <Check size={16} />,  text: 'a vérifié la FAQ, pendant l\'onboarding' };
   }
 }
 

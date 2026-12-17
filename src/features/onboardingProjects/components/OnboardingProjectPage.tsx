@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { ParcoursHeader } from '../../../shared/components/layout/ParcoursHeader';
 import { Button }     from '../../../shared/components/ui/Button';
 import { Stepper }    from '../../../shared/components/ui/Stepper';
@@ -29,6 +29,7 @@ import { ImportedBaseView } from './journey/ImportedBaseView';
 import { UpdatesStep } from './updates/UpdatesStep';
 import { UpdatesPublication } from './updates/UpdatesPublication';
 import { ANALYSIS_POLL_MS } from '../lib/analysisStatus';
+import { ChoiceContext, choiceMemory } from '../lib/ending';
 import {
   COMING_STEPS, currentStepOf, journeyOf, nextStep, ProjectRefreshContext, RUNNING_STATUSES, stepOf, stepsOf, stepStates, type ProjectStep,
 } from '../lib/steps';
@@ -89,6 +90,7 @@ export function OnboardingProjectPage({
   const [rulesConfirmed, setRulesConfirmed] = useState(false);
   /** KD-20 (US 1) : « Changer de parcours » rouvre le choix ; un projet sans parcours l'affiche d'office. */
   const [choosing, setChoosing] = useState(false);
+  const [choiceOpen, setChoiceOpen] = useState(() => choiceMemory.read(projectId));
   const currentUserId = useAuthStore(s => s.session?.user.id ?? null);
   const isAdmin = useAuthStore(selectUserRole) === 'admin';
   const organization = useAuthStore(selectOrganization);
@@ -112,8 +114,9 @@ export function OnboardingProjectPage({
   useEffect(() => {
     setProject(null);
     setMissing(false);
+    setChoiceOpen(choiceMemory.read(projectId));
     void reload();
-  }, [reload]);
+  }, [reload, projectId]);
 
   // Changer d'étape relit le statut ; une analyse ou une rédaction en cours aussi, en attendant.
   const [shownOnce, setShownOnce] = useState<ProjectTab | null>(null);
@@ -135,13 +138,29 @@ export function OnboardingProjectPage({
   // Sans étape demandée (ou une étape d'un autre parcours), l'étape en cours du projet ; l'URL suit.
   const journey = project ? journeyOf(project) : 'documents';
   const steps = stepsOf(journey);
-  const tab: ProjectTab = requested !== null && (!project || steps.some(s => s.id === requested))
-    ? requested : (project ? currentStepOf(project) : 'documents');
+  const opening: ProjectTab = !project ? 'documents'
+    : choiceOpen && project.status === 'relecture' ? (steps.some(s => s.id === 'publication') ? 'publication' : 'relecture') : currentStepOf(project);
+  const tab: ProjectTab = requested !== null && (!project || steps.some(s => s.id === requested)) ? requested : opening;
   useEffect(() => {
     if (!project || journeyOf(project) === null) return;
-    if (requested === null || !stepsOf(journeyOf(project)).some(s => s.id === requested)) onTabChange(currentStepOf(project));
-  }, [requested, project, onTabChange]);
+    if (requested === null || !stepsOf(journeyOf(project)).some(s => s.id === requested)) onTabChange(opening);
+  }, [requested, project, opening, onTabChange]);
   const step = stepOf(tab, journey);
+
+  // KD-79 : l'écran de choix est l'étape « Publication » (parcours 1 et 3), ou s'ouvre sur l'étape
+  // « Relecture et publication » (parcours 2). Le quitter sans choisir : on le retrouve en revenant.
+  const choosable = project?.status === 'relecture';
+  const ownStep = steps.some(s => s.id === 'publication');
+  const atChoice = choosable && (ownStep ? tab === 'publication' : tab === 'relecture' && choiceOpen);
+  useEffect(() => {
+    if (!project || (requested !== null && requested !== tab)) return;
+    choiceMemory.write(project.id, atChoice);
+    if (!atChoice) setChoiceOpen(false);
+  }, [project, requested, tab, atChoice]);
+  const choice = useMemo(() => ({
+    open: atChoice,
+    setOpen: (open: boolean) => { if (ownStep) onTabChange(open ? 'publication' : 'relecture'); else setChoiceOpen(open); },
+  }), [atChoice, ownStep, onTabChange]);
 
   if (missing) {
     return <div className="obp-page"><ParcoursHeader back={back} title="Projet introuvable" /></div>;
@@ -262,6 +281,7 @@ export function OnboardingProjectPage({
       </div>
       <CurrentUserContext.Provider value={currentUserId}>
       <ProjectRefreshContext.Provider value={reload}>
+      <ChoiceContext.Provider value={choice}>
       <ActionBarHost fallback={fallback || null}>
       <div className="obp-tab" id="obp-step-panel" aria-label={step.label} role="region">
         {journey === 'base' && tab === 'base' && <BaseImportStep projectId={projectId} onContinue={() => goTo('plan')} />}
@@ -335,6 +355,7 @@ export function OnboardingProjectPage({
         </>}
       </div>
       </ActionBarHost>
+      </ChoiceContext.Provider>
       </ProjectRefreshContext.Provider>
       </CurrentUserContext.Provider>
 

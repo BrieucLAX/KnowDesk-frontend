@@ -13,7 +13,9 @@ const PRODUCTION = [
 const prod = { enabledModules: PRODUCTION };
 const all  = { enabledModules: undefined }; // organisation historique : tous les modules
 
-const ALL_IDS = HELP_CONTENT.flatMap(s => s.articles.map(a => a.id));
+const EVERY_ID = HELP_CONTENT.flatMap(s => s.articles.map(a => a.id));
+/** « Créer votre base avec l'onboarding » : seulement avec ce module, qu'une organisation historique n'a pas. */
+const ALL_IDS = EVERY_ID.filter(id => id !== 'onboarding');
 
 /** Articles masqués avec la valeur actuelle (décisions du PO du 2026-11-16). */
 const MASKED_ARTICLES = [
@@ -37,6 +39,13 @@ describe('aide filtrée selon les modules', () => {
     expect(ids(sections)).toEqual(ALL_IDS);
     expect(sections).toHaveLength(HELP_CONTENT.length);
     for (const a of sections.flatMap(s => s.articles)) expect(a.content, a.id).not.toMatch(/\[\[|\]\]/);
+  });
+
+  it('l\'onboarding est décrit seulement aux organisations qui l\'ont', () => {
+    expect(ids(visibleHelp(prod))).not.toContain('onboarding');
+    const help = visibleHelp({ enabledModules: [...PRODUCTION, 'onboarding'] }).flatMap(s => s.articles);
+    expect(help.find(a => a.id === 'onboarding')!.content).toContain('**Choisir la suite**');
+    expect(help.find(a => a.id === 'publish')!.content).toContain('**Non vérifié**');
   });
 
   it('valeur de production : aucun article ni rubrique masqué n\'est atteignable', () => {

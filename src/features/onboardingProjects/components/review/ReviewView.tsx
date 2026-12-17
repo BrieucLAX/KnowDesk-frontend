@@ -1,5 +1,5 @@
 import React, { useCallback, useContext, useEffect, useId, useRef, useState } from 'react';
-import { Check, ChevronDown, ChevronRight, Info, Loader2 } from 'lucide-react';
+import { ArrowRight, Check, ChevronDown, ChevronRight, Info, Loader2 } from 'lucide-react';
 import { Button } from '../../../../shared/components/ui/Button';
 import { Input } from '../../../../shared/components/ui/Input';
 import { Select } from '../../../../shared/components/ui/Select';
@@ -18,15 +18,19 @@ import { ProjectRefreshContext } from '../../lib/steps';
 import { ALL_AUDIENCES, ARTICLE_HAS_ANSWERS, TITLE_REQUIRED } from '../../lib/planBoard';
 import { unplacedAnswersTitle } from '../../lib/build';
 import {
-  articleTag, categoryOf, EMPTY_TEXT_REQUIRED, firstArticle, isEmptyHtml, LEFT_EMPTY_NOTICE, NO_SOURCE_NOTICE, progressLabel,
+  articleTag, categoryOf, EMPTY_TEXT_REQUIRED, isEmptyHtml, LEFT_EMPTY_NOTICE, NO_SOURCE_NOTICE, progressLabel,
   REOPEN_NOTICE, REOPEN_NOTICE_IMPORTED, REVIEW_NOT_FOUND, REVIEW_POLL_MS, REVIEW_UNAVAILABLE, REVIEW_UNAVAILABLE_MESSAGE, REVIEW_WOULD_BE_ERASED, sourcePlace, sourcesLine, statusBadge, USAGE_HELP,
   USAGE_LABEL, WRITE_PLACEHOLDER, writtenBy, importedMention, ADDED_EMPTY_NOTICE,
   type ArticleUsage, type ReviewArticle, type ReviewPhrase, type ReviewState,
 } from '../../lib/review';
 import { TextArea } from '../TextArea';
 import { ActionBarContent } from '../../../../shared/components/ui/ActionBar';
-import { FIN_TITLE, finLead, PUBLICATION_UNAVAILABLE, PUBLICATION_UNAVAILABLE_MESSAGE, type PublicationState } from '../../lib/publication';
-import { PublicationBar, PublishedScreen } from './Publication';
+import { draftStore, newArticleDraftKey, phraseDraftKey, RESTORED_NOTICE, textDraftKey, useDraftText, type DraftOf } from '../../lib/drafts';
+import { ChoiceContext } from '../../lib/ending';
+import { allVerifiedText, firstArticle, nextToVerify, reviewSections } from '../../lib/nextToVerify';
+import { endingHead, PUBLICATION_UNAVAILABLE, PUBLICATION_UNAVAILABLE_MESSAGE, type PublicationState } from '../../lib/publication';
+import { NextStepScreen } from './NextStepScreen';
+import { PublishedScreen } from './Publication';
 import { ArticleText, unplacedPhrases } from './ArticleText';
 import './review.css';
 
@@ -42,7 +46,7 @@ interface ReviewViewProps {
   onGoToDocuments?:  () => void;
   /** « Revenir au plan » réussi : l'étape 4. */
   onOpenPlan:        () => void;
-  /** Lot 5b : l'en-tête de la page une fois la base publiée (écran de fin) ; null : celui de l'étape. */
+  /** L'en-tête de la page : l'écran de choix, puis celui de la base créée ; null : celui de l'étape. */
   onHead?:           (head: { title: string; lead: string } | null) => void;
 }
 
@@ -55,12 +59,17 @@ export function reviewErrorMessage(err: unknown): string {
   return getErrorMessage(err);
 }
 
+/** Le temps de voir que l'article est vérifié, avant d'ouvrir le suivant (KD-69). */
+export const NEXT_ARTICLE_MS = 2500;
+const DRAFT_LEFT = 'Une modification n\'est pas enregistrée dans cet article. Enregistrez-la ou annulez-la avant de le marquer comme vérifié.';
+
 /**
- * Étape 5 « Relisez vos articles » (lot 5a, US 5.1 à 5.5, maquette Relecture.dc.html), sur une
+ * Étape 5 « Vérifiez vos articles » (lot 5a, US 5.1 à 5.5, maquette Relecture.dc.html), sur une
  * rédaction 0.4.0 : la liste des articles par catégorie à gauche, l'article à droite ; vérifier une
  * phrase, modifier l'article, rédiger un article sans source, public et usage, déplacer, supprimer,
  * ajouter un article, revenir au plan. Le back rend la relecture après chaque écriture ; rien n'est
- * calculé ici. « Créer la base de connaissance » reste dans la barre d'action.
+ * calculé ici. Un article vérifié mène au suivant (KD-69, `lib/nextToVerify`) ; « Choisir la suite »
+ * ouvre l'écran de fin (KD-79, `NextStepScreen`), à tout moment.
  */
 export function ReviewView({ projectId, planId, fallback, knowledgeEnabled = false, onOpenKnowledge, onGoToClarify, onGoToDocuments, onOpenPlan, onHead }: ReviewViewProps) {
   const toast = useToast();
@@ -75,8 +84,14 @@ export function ReviewView({ projectId, planId, fallback, knowledgeEnabled = fal
 
   /** Lot 5b : la publication (bandeau, lancement, bilan) ; `unavailable` : back d'avant la migration 71. */
   const [publication, setPublication] = useState<PublicationState | 'unavailable' | null>(null);
-  /** Hauteur du bandeau de publication collé en bas : marge réservée sous la liste et l'article. */
-  const [barHeight, setBarHeight] = useState(0);
+  /** KD-79 : l'écran de choix ; la page sait s'il est ouvert (étape, adresse), sinon l'écran lui-même. */
+  const page = useContext(ChoiceContext);
+  const [openHere, setOpenHere] = useState(false);
+  const choosing = page?.open ?? openHere;
+  const setChoosing = page?.setOpen ?? setOpenHere;
+  /** KD-69 : un article vient d'être vérifié ; `next` s'ouvre seul, sauf si la personne reste. */
+  const [done, setDone] = useState<{ id: string; title: string; next: string | null; wait: boolean } | null>(null);
+  const detail = useRef<HTMLDivElement>(null);
 
   const loadPublication = useCallback(async () => {
     try {
@@ -90,14 +105,24 @@ export function ReviewView({ projectId, planId, fallback, knowledgeEnabled = fal
 
   useEffect(() => {
     loadPublication().catch(err => toast.error(getErrorMessage(err)));
-  }, [loadPublication, toast]);
+    // L'écran de choix relit les nombres à chaque ouverture.
+  }, [loadPublication, toast, choosing]);
 
-  const published = publication !== null && publication !== 'unavailable' && publication.creation?.status === 'succeeded' && publication.summary !== null
-    ? publication.summary : null;
-  useEffect(() => {
-    onHead?.(published ? { title: FIN_TITLE, lead: finLead(published.total) } : null);
-  }, [onHead, published]);
+  const ending = publication === 'unavailable' ? null : publication;
+  const published = ending?.creation?.status === 'succeeded' && ending.summary !== null;
+  useEffect(() => { onHead?.(endingHead(ending, choosing)); }, [onHead, ending, choosing]);
   useEffect(() => () => onHead?.(null), [onHead]);
+
+  const shownIdOf = (r: ReviewState | null) => (r === null ? null : selected !== null && r.articles[selected] ? selected : firstArticle(r));
+  /** La liste suit l'article ouvert ; elle seule défile, jamais la page. */
+  const followed = useCallback((el: HTMLButtonElement | null) => {
+    const aside = el?.closest<HTMLElement>('.rv-list');
+    if (!el || !aside) return;
+    const [item, box] = [el.getBoundingClientRect(), aside.getBoundingClientRect()];
+    if (item.top < box.top) aside.scrollTop -= box.top - item.top;
+    else if (item.bottom > box.bottom) aside.scrollTop += item.bottom - box.bottom;
+  }, []);
+  const stay = () => setDone(d => (d?.wait ? { ...d, wait: false } : d));
 
   const load = useCallback(async () => {
     try {
@@ -115,10 +140,38 @@ export function ReviewView({ projectId, planId, fallback, knowledgeEnabled = fal
   }, [load, toast]);
   usePolling(load, REVIEW_POLL_MS, review?.writing === true);
 
+  /** Ouvre un article de la liste ; `focus` : l'écran l'a choisi, la lecture reprend en haut. */
+  const open = useCallback((id: string, focus = false) => {
+    setSelected(id);
+    setAdding(false);
+    setDone(null);
+    if (focus) requestAnimationFrame(() => {
+      detail.current?.scrollIntoView?.({ block: 'start', behavior: 'smooth' });
+      detail.current?.querySelector<HTMLElement>('.rv-article__title')?.focus({ preventScroll: true });
+    });
+  }, []);
+
+  // Vérifié par sa dernière phrase ou son texte enregistré : le voir, puis passer au suivant.
+  useEffect(() => {
+    if (!done?.wait || !done.next) return;
+    const t = setTimeout(() => open(done.next!, true), NEXT_ARTICLE_MS);
+    return () => clearTimeout(t);
+  }, [done, open]);
+
   const run: Run = async (work, onError) => {
     setBusy(true);
+    setDone(null);
     try {
-      setReview(await work());
+      const before = review;
+      const after = await work();
+      setReview(after);
+      // KD-69 : l'article affiché vient de passer « Vérifié ».
+      const current = shownIdOf(before);
+      const article = current ? after.articles[current] : undefined;
+      if (before && article && article.status === 'relu' && before.articles[article.id]?.status !== 'relu') {
+        setSelected(article.id);
+        setDone({ id: article.id, title: article.title, next: nextToVerify(after, article.id), wait: true });
+      }
       void loadPublication().catch(() => {});
       return true;
     } catch (err) {
@@ -131,11 +184,21 @@ export function ReviewView({ projectId, planId, fallback, knowledgeEnabled = fal
     }
   };
 
+  /** « Marquer comme vérifié » : le suivant s'ouvre tout de suite, jamais par-dessus une saisie en attente. */
+  const mark = async (article: ReviewArticle) => {
+    if (draftStore.articles(projectId).some(d => d.id === article.id)) { toast.error(DRAFT_LEFT); return; }
+    let after: ReviewState | null = null;
+    const ok = await run(async () => (after = await onboardingApi.markReviewed(projectId, planId, article.id)));
+    const next = ok && after ? nextToVerify(after, article.id) : null;
+    if (next) { open(next, true); setDone({ id: article.id, title: article.title, next: null, wait: false }); }
+  };
+
   const reopen = async (reset: boolean) => {
     setBusy(true);
     try {
       await onboardingApi.reopenPlan(projectId, planId, reset);
       setReopening(null);
+      draftStore.clearProject(projectId);
       refreshProject?.();
       onOpenPlan();
     } catch (err) {
@@ -155,34 +218,30 @@ export function ReviewView({ projectId, planId, fallback, knowledgeEnabled = fal
     );
   }
   if (published) {
-    return <PublishedScreen projectId={projectId} summary={published} knowledgeEnabled={knowledgeEnabled} onOpenKnowledge={onOpenKnowledge} />;
+    return <PublishedScreen projectId={projectId} state={ending!} knowledgeEnabled={knowledgeEnabled} onOpenKnowledge={onOpenKnowledge} />;
   }
-  if (review === null) return <Skeleton className="obp-skeleton-block" />;
+  if (review === null || (choosing && publication === null)) return <Skeleton className="obp-skeleton-block" />;
+  // Une création lancée (ou interrompue) se montre là aussi, même sans être passé par l'écran de choix.
+  if (ending && (choosing || ending.creation)) {
+    return (
+      <NextStepScreen projectId={projectId} planId={planId} state={ending} onState={setPublication}
+        onReviewLeft={() => setChoosing(false)} onOpenKnowledge={knowledgeEnabled ? onOpenKnowledge : undefined} />
+    );
+  }
 
-  const shownId = selected !== null && review.articles[selected] ? selected : firstArticle(review);
+  const shownId = shownIdOf(review);
   const article = shownId ? review.articles[shownId] ?? null : null;
   const currentCat = shownId ? categoryOf(review, shownId) : null;
-  // KD-20 : les FAQ d'une base importée se relisent dans une section « FAQ » de la liste.
-  const isFaq = (item: { kind?: string }) => review.imported === true && item.kind === 'faq';
-  const faqItems = review.categories.flatMap(c => c.articles.filter(isFaq));
-  const sections = [
-    ...review.categories.map(c => {
-      const items = c.articles.filter(item => !isFaq(item));
-      return { key: c.id, name: c.name, articles: items, total: items.length, reviewed: items.filter(i => i.status === 'relu').length };
-    }).filter(c => c.total > 0 || !review.imported),
-    ...(faqItems.length > 0 ? [{
-      key: 'faq', name: 'FAQ', articles: faqItems, total: faqItems.length, reviewed: faqItems.filter(i => i.status === 'relu').length,
-    }] : []),
-  ];
+  const sections = reviewSections(review);
   const { reviewed, total } = review.summary;
   const unplaced = review.unplacedAnswers ?? [];
 
   return (
-    <div className="rv" style={barHeight > 0 ? { '--rv-bar-h': `${barHeight}px` } as React.CSSProperties : undefined}>
+    <div className="rv">
       <div className="rv-top">
         <button type="button" className="rv-back" disabled={busy} onClick={() => setReopening({ erase: null })}>Revenir au plan</button>
         <div className="rv-progress">
-          <div role="progressbar" aria-valuenow={reviewed} aria-valuemin={0} aria-valuemax={total} aria-label="Articles relus" className="rv-progress__bar">
+          <div role="progressbar" aria-valuenow={reviewed} aria-valuemin={0} aria-valuemax={total} aria-label="Articles vérifiés" className="rv-progress__bar">
             <div className="rv-progress__fill" style={{ width: `${total === 0 ? 0 : Math.round((reviewed / total) * 100)}%` }} />
           </div>
           <span className="rv-progress__label">{progressLabel(review.summary)}</span>
@@ -211,7 +270,7 @@ export function ReviewView({ projectId, planId, fallback, knowledgeEnabled = fal
                 <h3 id={headId} className="rv-cat__head">
                   <span className="rv-cat__name">{c.name}</span>
                   <span className="rv-cat__meta">
-                    <span aria-label={`${c.reviewed} relus sur ${c.total}`}>{c.reviewed} / {c.total}</span>
+                    <span aria-label={`${c.verified} ${c.key === 'faq' ? 'vérifiées' : 'vérifiés'} sur ${c.total}`}>{c.verified} / {c.total}</span>
                   </span>
                 </h3>
                 <ul className="rv-cat__items">
@@ -222,8 +281,8 @@ export function ReviewView({ projectId, planId, fallback, knowledgeEnabled = fal
                     return (
                       <li key={item.id}>
                         <button
-                          type="button" className={cn('rv-item', current && 'rv-item--current')} aria-current={current ? 'true' : undefined}
-                          onClick={() => { setSelected(item.id); setAdding(false); }}
+                          type="button" ref={current ? followed : undefined} className={cn('rv-item', current && 'rv-item--current')} aria-current={current ? 'true' : undefined}
+                          onClick={() => open(item.id)}
                         >
                           <span className="rv-item__title">{item.title}</span>
                           <span className={cn('rv-badge', `rv-badge--${badge.tone}`)}>{badge.label}</span>
@@ -235,13 +294,18 @@ export function ReviewView({ projectId, planId, fallback, knowledgeEnabled = fal
               </div>
             );
           })}
-          <button type="button" className="rv-add" onClick={() => setAdding(true)}>+ Ajouter un article</button>
+          <button type="button" className="rv-add" onClick={() => { setAdding(true); setDone(null); }}>+ Ajouter un article</button>
         </aside>
 
-        <div className="rv-detail">
+        {/* Agir dans l'article, c'est y rester : le suivant ne s'ouvre plus tout seul. */}
+        <div className="rv-detail" ref={detail} onFocusCapture={stay} onPointerDownCapture={stay}>
+          {done && !adding && (
+            <VerifiedNotice done={done} current={shownId} allText={allVerifiedText(review)} onNext={id => open(id, true)}
+              onContinue={() => setChoosing(true)} />
+          )}
           {adding ? (
             <AddArticle
-              review={review} busy={busy} defaultCategory={currentCat?.id ?? review.categories[0]?.id ?? ''}
+              draftKey={newArticleDraftKey(planId)} projectId={projectId} review={review} busy={busy} defaultCategory={currentCat?.id ?? review.categories[0]?.id ?? ''}
               onCancel={() => setAdding(false)}
               onAdd={async body => {
                 const before = new Set(Object.keys(review.articles));
@@ -251,30 +315,31 @@ export function ReviewView({ projectId, planId, fallback, knowledgeEnabled = fal
                   created = Object.keys(next.articles).find(id => !before.has(id)) ?? null;
                   return next;
                 });
-                if (ok) { setAdding(false); if (created) setSelected(created); }
+                if (ok) { draftStore.clear(newArticleDraftKey(planId)); if (created) open(created); else setAdding(false); }
               }}
             />
           ) : article ? (
             <ArticlePane
               key={article.id} article={article} review={review} categoryName={categoryOf(review, article.id)?.name ?? ''}
               projectId={projectId} planId={planId} busy={busy} run={run} onGoToDocuments={onGoToDocuments}
-              onOpenArticle={id => { setSelected(id); setAdding(false); }}
+              onOpenArticle={id => open(id)} onMark={() => { void mark(article); }}
             />
           ) : (
-            <p className="rv-muted">Aucun article à relire.</p>
+            <p className="rv-muted">Aucun article à vérifier.</p>
           )}
         </div>
       </div>
 
       {publication === 'unavailable' ? (
         <ActionBarContent note={<span role="status">{PUBLICATION_UNAVAILABLE_MESSAGE}</span>}>
-          <Button variant="primary" size="md" disabled>Publier pour relecture</Button>
+          <Button variant="primary" size="md" disabled>Choisir la suite</Button>
         </ActionBarContent>
-      ) : publication !== null && (
-        <PublicationBar
-          projectId={projectId} planId={planId} state={publication} onState={setPublication}
-          signals={review.publication ?? publication.signals} onHeight={setBarHeight}
-        />
+      ) : (
+        <ActionBarContent note="Vous pouvez continuer même s'il reste des contenus à vérifier ou vides.">
+          <Button variant="primary" size="md" disabled={busy} onClick={() => setChoosing(true)}>
+            Choisir la suite<ArrowRight size={16} aria-hidden="true" />
+          </Button>
+        </ActionBarContent>
       )}
 
       {reopening !== null && (reopening.erase === null ? (
@@ -292,7 +357,7 @@ export function ReviewView({ projectId, planId, fallback, knowledgeEnabled = fal
       ) : (
         // Le back dit ce qui sera effacé : ce travail est perdu, d'où le rouge (sans corbeille : aucun objet supprimé).
         <ConfirmDialog
-          title="Effacer votre travail de relecture ?"
+          title="Effacer votre travail de vérification ?"
           description={reopening.erase}
           confirmLabel="Effacer et revenir au plan"
           cancelLabel="Annuler"
@@ -302,6 +367,24 @@ export function ReviewView({ projectId, planId, fallback, knowledgeEnabled = fal
           onCancel={() => setReopening(null)}
         />
       ))}
+    </div>
+  );
+}
+
+/** « Article vérifié », puis le suivant ; au dernier, l'action pour continuer (KD-69). */
+function VerifiedNotice({ done, current, allText, onNext, onContinue }: {
+  done: { id: string; title: string; next: string | null; wait: boolean }; current: string | null; allText: string;
+  onNext: (id: string) => void; onContinue: () => void;
+}) {
+  const here = done.id === current;
+  return (
+    <div className="rv-done" role="status">
+      <span className="rv-done__text">
+        <Check size={20} aria-hidden="true" />
+        {!here ? `« ${done.title} » est vérifié.` : done.next ? `Article vérifié.${done.wait ? ' Le suivant s\'ouvre dans un instant.' : ''}` : allText}
+      </span>
+      {here && done.next && <Button variant="secondary" size="md" onClick={() => onNext(done.next!)}>Article suivant</Button>}
+      {here && !done.next && <Button variant="primary" size="md" onClick={onContinue}>Choisir la suite</Button>}
     </div>
   );
 }
@@ -319,11 +402,16 @@ interface PaneProps {
   onGoToDocuments?: () => void;
   /** KD-20 : un lien vers une autre page de la base importée ouvre son article. */
   onOpenArticle?: (articleId: string) => void;
+  /** « Marquer comme vérifié ». */
+  onMark: () => void;
 }
 
-function ArticlePane({ article: a, review, categoryName, projectId, planId, busy, run, onGoToDocuments, onOpenArticle }: PaneProps) {
+function ArticlePane({ article: a, review, categoryName, projectId, planId, busy, run, onGoToDocuments, onOpenArticle, onMark }: PaneProps) {
   const toast = useToast();
-  const [editing, setEditing] = useState(false);
+  // Une saisie laissée en attente rouvre l'éditeur avec son texte (KD-69).
+  const draftKey = textDraftKey(a.id);
+  const draft = { key: draftKey, projectId, articleId: a.id, title: a.title };
+  const [editing, setEditing] = useState(() => draftStore.has(draftKey));
   const [panel, setPanel] = useState<'usage' | 'move' | null>(null);
   const [removing, setRemoving] = useState<{ message: string | null } | null>(null);
   const titleId = useId();
@@ -333,6 +421,12 @@ function ArticlePane({ article: a, review, categoryName, projectId, planId, busy
   const sources = sourcesLine(a);
   const stray = unplacedPhrases(a.html, a.phrases);
   const canMark = a.status === 'a_relire' || a.status === 'a_verifier';
+
+  const saveText: Save = async (html, onError) => {
+    if (!await run(() => onboardingApi.saveReviewText(projectId, planId, a.id, html), onError)) return;
+    draftStore.clear(draftKey);
+    setEditing(false);
+  };
 
   const remove = async (confirm: boolean) => {
     const ok = await run(() => onboardingApi.deleteReviewArticle(projectId, planId, a.id, confirm), err => {
@@ -363,7 +457,7 @@ function ArticlePane({ article: a, review, categoryName, projectId, planId, busy
               {articleTag(a)}<ChevronDown size={14} aria-hidden="true" />
             </button>
           </div>
-          <h2 className="rv-article__title" id={titleId}>{a.title}</h2>
+          <h2 className="rv-article__title" id={titleId} tabIndex={-1}>{a.title}</h2>
           {(mention || a.origin === 'utilisateur') && (
             <span className="rv-article__origin">
               {mention && <KnowDeskMention>{mention}</KnowDeskMention>}
@@ -372,8 +466,8 @@ function ArticlePane({ article: a, review, categoryName, projectId, planId, busy
           )}
         </div>
         <div className="rv-article__actions">
-          {a.status === 'relu' && <span className="rv-badge rv-badge--success rv-badge--lg"><Check size={14} aria-hidden="true" />Relu</span>}
-          {toWrite && <span className="rv-badge rv-badge--warning rv-badge--lg">À rédiger par vous</span>}
+          {a.status === 'relu' && <span className="rv-badge rv-badge--success rv-badge--lg"><Check size={14} aria-hidden="true" />Vérifié</span>}
+          {toWrite && <span className="rv-badge rv-badge--warning rv-badge--lg">Vide</span>}
           {!toWrite && !writing && !editing && (
             <Button variant="secondary" size="md" onClick={() => setEditing(true)}>Modifier l'article</Button>
           )}
@@ -397,16 +491,14 @@ function ArticlePane({ article: a, review, categoryName, projectId, planId, busy
         <section className="rv-writing" aria-live="polite">
           <Loader2 size={32} aria-hidden="true" className="rv-writing__icon" />
           <h3 className="rv-writing__title">Rédaction en cours</h3>
-          <p className="rv-muted">Nous cherchons les sources et rédigeons « {a.title} ». Vous pouvez continuer à relire les autres articles.</p>
+          <p className="rv-muted">Nous cherchons les sources et rédigeons « {a.title} ». Vous pouvez continuer à vérifier les autres articles.</p>
         </section>
       ) : toWrite ? (
-        <WriteArticle article={a} busy={busy} onGoToDocuments={onGoToDocuments}
-          onSave={(html, onError) => run(() => onboardingApi.saveReviewText(projectId, planId, a.id, html), onError)} />
+        <WriteArticle article={a} busy={busy} draft={draft} onGoToDocuments={onGoToDocuments}
+          onSave={saveText} />
       ) : editing ? (
-        <EditArticle article={a} busy={busy} onCancel={() => setEditing(false)}
-          onSave={async (html, onError) => {
-            if (await run(() => onboardingApi.saveReviewText(projectId, planId, a.id, html), onError)) setEditing(false);
-          }} />
+        <EditArticle article={a} busy={busy} draft={draft} onCancel={() => { draftStore.clear(draftKey); setEditing(false); }}
+          onSave={saveText} />
       ) : (
         <>
           <ArticleText
@@ -415,20 +507,20 @@ function ArticlePane({ article: a, review, categoryName, projectId, planId, busy
               const target = Object.values(review.articles).find(x => x.id !== a.id && (x.pageKeys ?? []).includes(key));
               if (target) onOpenArticle?.(target.id);
             } : undefined}
-            renderPhrase={p => <PhraseBubble phrase={p} busy={busy} projectId={projectId} planId={planId} run={run} />}
+            renderPhrase={p => <PhraseBubble phrase={p} articleId={a.id} articleTitle={a.title} busy={busy} projectId={projectId} planId={planId} run={run} />}
           />
           {stray.map(p => (
             <div key={p.id} className="rv-stray">
               <p><mark className="rv-verify">{p.text}</mark></p>
-              <PhraseBubble phrase={p} busy={busy} projectId={projectId} planId={planId} run={run} />
+              <PhraseBubble phrase={p} articleId={a.id} articleTitle={a.title} busy={busy} projectId={projectId} planId={planId} run={run} />
             </div>
           ))}
           {(sources || canMark) && (
             <div className="rv-article__foot">
               {sources ? <p className="rv-sources">{sources}</p> : <span />}
               {canMark && (
-                <Button variant="secondary" size="md" disabled={busy} onClick={() => { void run(() => onboardingApi.markReviewed(projectId, planId, a.id)); }}>
-                  Marquer comme relu
+                <Button variant="secondary" size="md" disabled={busy} onClick={onMark}>
+                  Marquer comme vérifié
                 </Button>
               )}
             </div>
@@ -456,10 +548,13 @@ function ArticlePane({ article: a, review, categoryName, projectId, planId, busy
 
 const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 
-function PhraseBubble({ phrase: p, busy, projectId, planId, run }: { phrase: ReviewPhrase; busy: boolean; projectId: string; planId: string; run: Run }) {
+function PhraseBubble({ phrase: p, articleId, articleTitle, busy, projectId, planId, run }: {
+  phrase: ReviewPhrase; articleId: string; articleTitle: string; busy: boolean; projectId: string; planId: string; run: Run;
+}) {
+  const draftKey = phraseDraftKey(p.id);
   const [showSources, setShowSources] = useState(false);
-  const [editing, setEditing] = useState(false);
-  const [text, setText] = useState(p.text);
+  const [editing, setEditing] = useState(() => draftStore.has(draftKey));
+  const { text, write, drop } = useDraftText({ key: draftKey, projectId, articleId, title: articleTitle }, p.text);
   const [error, setError] = useState<string | null>(null);
   const fieldId = useId();
   const sourcesId = useId();
@@ -471,13 +566,16 @@ function PhraseBubble({ phrase: p, busy, projectId, planId, run }: { phrase: Rev
         <form className="rv-bubble__form" onSubmit={e => {
           e.preventDefault();
           if (text.trim() === '') { setError('La phrase corrigée est vide.'); return; }
-          void run(() => onboardingApi.correctPhrase(projectId, planId, p.id, text.trim()), err => setError(reviewErrorMessage(err)));
+          void run(() => onboardingApi.correctPhrase(projectId, planId, p.id, text.trim()), err => setError(reviewErrorMessage(err)))
+            .then(ok => { if (ok) draftStore.clear(draftKey); });
         }}>
           <TextArea id={fieldId} label="Phrase à corriger" value={text} rows={3} maxLength={2000} autoFocus error={error ?? undefined}
-            onChange={e => { setText(e.target.value); setError(null); }} />
+            onChange={e => {
+              write(e.target.value); setError(null);
+            }} />
           <div className="rv-row">
             <Button type="submit" variant="primary" size="md" loading={busy}>Enregistrer</Button>
-            <Button type="button" variant="ghost" size="md" onClick={() => { setEditing(false); setText(p.text); setError(null); }}>Annuler</Button>
+            <Button type="button" variant="ghost" size="md" onClick={() => { drop(); setEditing(false); setError(null); }}>Annuler</Button>
           </div>
         </form>
       ) : (
@@ -506,16 +604,16 @@ function PhraseBubble({ phrase: p, busy, projectId, planId, run }: { phrase: Rev
 // ── Modifier l'article (US 5.3) et rédiger un article sans source (US 5.4) ──
 
 type Save = (html: string, onError: (err: unknown) => void) => void | Promise<unknown>;
-
-function EditArticle({ article, busy, onSave, onCancel }: { article: ReviewArticle; busy: boolean; onSave: Save; onCancel: () => void }) {
-  const [html, setHtml] = useState(article.html);
+function EditArticle({ article, busy, draft, onSave, onCancel }: { article: ReviewArticle; busy: boolean; draft: DraftOf; onSave: Save; onCancel: () => void }) {
+  const { text: html, write, restored } = useDraftText(draft, article.html);
   const [error, setError] = useState<string | null>(null);
   const labelId = useId();
   return (
     <div className="rv-editor">
       <span id={labelId} className="sr-only">Texte de l'article</span>
+      {restored && <p className="rv-small rv-muted" role="status">{RESTORED_NOTICE}</p>}
       {/* KD-20 : une question de FAQ n'a pas d'encadré « Réservé aux conseillers ». */}
-      <RichTextEditor value={html} onChange={v => { setHtml(v); setError(null); }} toolbar={article.kind === 'faq' ? 'faq' : 'review'} labelledBy={labelId} />
+      <RichTextEditor value={html} onChange={v => { write(v); setError(null); }} toolbar={article.kind === 'faq' ? 'faq' : 'review'} labelledBy={labelId} />
       {error && <p className="field-error" role="alert">{error}</p>}
       <div className="rv-row rv-row--end">
         <Button variant="ghost" size="md" onClick={onCancel}>Annuler</Button>
@@ -525,8 +623,8 @@ function EditArticle({ article, busy, onSave, onCancel }: { article: ReviewArtic
   );
 }
 
-function WriteArticle({ article, busy, onSave, onGoToDocuments }: { article: ReviewArticle; busy: boolean; onSave: Save; onGoToDocuments?: () => void }) {
-  const [html, setHtml] = useState('');
+function WriteArticle({ article, busy, draft, onSave, onGoToDocuments }: { article: ReviewArticle; busy: boolean; draft: DraftOf; onSave: Save; onGoToDocuments?: () => void }) {
+  const { text: html, write, restored } = useDraftText(draft, '');
   const [error, setError] = useState<string | null>(null);
   const labelId = useId();
   return (
@@ -540,7 +638,8 @@ function WriteArticle({ article, busy, onSave, onGoToDocuments }: { article: Rev
       </div>
       <div className="rv-editor">
         <span id={labelId} className="sr-only">Texte de l'article</span>
-        <RichTextEditor value={html} onChange={v => { setHtml(v); setError(null); }} toolbar={article.kind === 'faq' ? 'faq' : 'review'} labelledBy={labelId} placeholder={WRITE_PLACEHOLDER} />
+        {restored && <p className="rv-small rv-muted" role="status">{RESTORED_NOTICE}</p>}
+        <RichTextEditor value={html} onChange={v => { write(v); setError(null); }} toolbar={article.kind === 'faq' ? 'faq' : 'review'} labelledBy={labelId} placeholder={WRITE_PLACEHOLDER} />
         {error && <p className="field-error" role="alert">{error}</p>}
       </div>
       <div className="rv-row rv-row--between">
@@ -635,13 +734,19 @@ function MovePanel({ options, busy, onMove, onClose }: {
 
 // ── Ajouter un article (US 5.5) ───────────────────────────────
 
-function AddArticle({ review, busy, defaultCategory, onAdd, onCancel }: {
-  review: ReviewState; busy: boolean; defaultCategory: string; onCancel: () => void;
+function AddArticle({ draftKey, projectId, review, busy, defaultCategory, onAdd, onCancel }: {
+  draftKey: string; projectId: string; review: ReviewState; busy: boolean; defaultCategory: string; onCancel: () => void;
   onAdd: (body: { title: string; covers: string | null; categoryId: string; audience: string | null }) => void | Promise<void>;
 }) {
   const base = useId();
-  const [title, setTitle] = useState('');
-  const [covers, setCovers] = useState('');
+  // Titre et contenu attendu gardés si un autre article s'ouvre avant « Ajouter ».
+  const [kept] = useState(() => JSON.parse(draftStore.get(draftKey) ?? '{}') as { title?: string; covers?: string });
+  const [title, setTitle] = useState(kept.title ?? '');
+  const [covers, setCovers] = useState(kept.covers ?? '');
+  const keep = (next: { title: string; covers: string }) => {
+    if (next.title === '' && next.covers === '') draftStore.clear(draftKey);
+    else draftStore.set(draftKey, { value: JSON.stringify(next), projectId, articleId: null, title: next.title });
+  };
   const [categoryId, setCategoryId] = useState(defaultCategory);
   const [audience, setAudience] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -654,10 +759,10 @@ function AddArticle({ review, busy, defaultCategory, onAdd, onCancel }: {
       <h2 id={`${base}-h`} className="rv-article__title">Nouvel article</h2>
       <Input id={`${base}-titre`} label="Titre, formulé comme la question du client" value={title} maxLength={200} autoFocus
         placeholder="Par exemple : Comment résilier mon contrat ?" error={error ?? undefined}
-        onChange={e => { setTitle(e.target.value); setError(null); }} />
+        onChange={e => { setTitle(e.target.value); keep({ title: e.target.value, covers }); setError(null); }} />
       {!review.imported && (
         <TextArea id={`${base}-couvrir`} label="Ce que l'article doit couvrir (facultatif)" value={covers} maxLength={2000}
-          onChange={e => setCovers(e.target.value)} />
+          onChange={e => { setCovers(e.target.value); keep({ title, covers: e.target.value }); }} />
       )}
       <div className="rv-grid">
         <div className="field">
@@ -678,7 +783,7 @@ function AddArticle({ review, busy, defaultCategory, onAdd, onCancel }: {
         ? 'L\'article est créé vide : vous rédigerez son texte ici.'
         : 'Nous cherchons les passages de vos documents qui y répondent, puis nous rédigeons cet article. Cela prend quelques secondes.'}</p>
       <div className="rv-row rv-row--end">
-        <Button type="button" variant="ghost" size="md" onClick={onCancel}>Annuler</Button>
+        <Button type="button" variant="ghost" size="md" onClick={() => { draftStore.clear(draftKey); onCancel(); }}>Annuler</Button>
         <Button type="submit" variant="primary" size="md" loading={busy}>{review.imported ? 'Ajouter l\'article' : 'Ajouter et rédiger'}</Button>
       </div>
     </form>

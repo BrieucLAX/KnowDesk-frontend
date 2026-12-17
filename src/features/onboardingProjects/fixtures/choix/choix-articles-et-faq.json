@@ -1,0 +1,41 @@
+{
+  "planId": "f24a1b71-598b-463d-abb8-1ede96d4a298",
+  "buildId": null,
+  "signals": {
+    "notReviewed": 0,
+    "toComplete": 0,
+    "reviewed": 24,
+    "writing": 0,
+    "total": 24
+  },
+  "launch": {
+    "allowed": true
+  },
+  "choice": {
+    "articles": {
+      "total": 24,
+      "verified": 24,
+      "toVerify": 0,
+      "kept": 0,
+      "empty": 0,
+      "publishable": 24,
+      "incomplete": 0,
+      "clients": 24
+    },
+    "faqs": {
+      "total": 15,
+      "verified": 15,
+      "toVerify": 0,
+      "kept": 0,
+      "empty": 0,
+      "publishable": 15,
+      "incomplete": 0,
+      "clients": 15
+    },
+    "canPublish": true,
+    "stamp": "e127c326850a5ae69b567f7dd74769f7cfeb138c415c937260ee35184e56e6ff"
+  },
+  "creation": null,
+  "summary": null,
+  "result": null
+}

@@ -23,7 +23,7 @@ export const ESSENTIEL_MAX_SENTENCES = 3;
 export const ESSENTIEL_TEXT = {
   title:     'L\'essentiel',
   written:   'Rédigé par KnowDesk à partir du texte de l\'article',
-  reviewed:  'Relu',
+  reviewed:  'Vérifié',
   toReview:  'À revoir',
   toReviewNote: (version?: number) => `L'article a changé depuis cette relecture${version ? ` (version ${version})` : ''}. Vérifiez que le résumé est toujours juste.`,
   pending:   'KnowDesk rédige le résumé de cette version…',

@@ -11,7 +11,9 @@ export interface PublishedArticle { id: string; title?: string; status: ArticleS
 /** Une ligne de l'historique d'un article (`GET /articles/:id/history`). */
 export interface TimelineEntry {
   id:   string;
-  type: 'created' | 'sent_to_review' | 'validated' | 'returned_to_review' | 'published' | 'unpublished' | 'restored' | 'archived' | 'unarchived';
+  type: 'created' | 'sent_to_review' | 'validated' | 'returned_to_review' | 'published' | 'unpublished' | 'restored' | 'archived' | 'unarchived'
+    /** Contrôlé pendant l'onboarding (KD-79) : une trace, pas un état. */
+    | 'verified';
   at:   string;
   by:   string;
   withoutValidation: boolean;

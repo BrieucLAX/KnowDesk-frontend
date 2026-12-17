@@ -3,6 +3,7 @@ import type { QuestionAnswer, QuestionsState } from '../lib/questions';
 import type { UpdatesState } from '../lib/updates';
 import type { AiLog } from '../lib/aiLog';
 import type { InvitationsResult, PublicationState, ReviewerInvitation } from '../lib/publication';
+import type { NextStep } from '../lib/ending';
 import type { ContextSectionKey, ContextSheet, DocumentRule, OfferInput } from '../lib/context';
 import type {
   AnalysisQuota, DocumentPatch, DocumentTypeDef, ImportSummary, Journey,
@@ -232,7 +233,7 @@ export const onboardingApi = {
   /** « Modifier » une phrase : la phrase corrigée remplace l'ancienne. */
   correctPhrase: (projectId: string, planId: string, phraseId: string, text: string) =>
     apiClient.post<ReviewState>(`${BASE}/projects/${projectId}/plans/${planId}/review/phrases/${phraseId}/correct`, { text }),
-  /** « Marquer comme relu ». */
+  /** « Marquer comme vérifié ». */
   markReviewed: (projectId: string, planId: string, articleId: string) =>
     apiClient.post<ReviewState>(`${BASE}/projects/${projectId}/plans/${planId}/review/articles/${articleId}/reviewed`, {}),
   /** « Modifier l'article » et « Enregistrer l'article » : le HTML, nettoyé par le back. */
@@ -272,13 +273,13 @@ export const onboardingApi = {
   /** « Écarter » un nouvel article. */
   discardNewArticle: (projectId: string, updateId: string) => apiClient.post<UpdatesState>(`${BASE}/projects/${projectId}/updates/${updateId}/discard`, {}),
 
-  // ── Publication pour relecture (lot 5b, US 6.1 et 6.2) ──
-  /** Le bandeau, le lancement, la dernière publication et son bilan ; 503 PUBLICATION_UNAVAILABLE avant la migration 71. */
+  // ── Fin de l'onboarding : faire relire ou publier (KD-79), invitations (US 6.2) ──
+  /** Les nombres du choix, le lancement, la dernière création, son bilan et son résultat ; 503 PUBLICATION_UNAVAILABLE avant la migration 71. */
   getPublication: (projectId: string, planId: string) =>
     apiClient.get<PublicationState>(`${BASE}/projects/${projectId}/plans/${planId}/publication`),
-  /** « Publier pour relecture » (ou « Reprendre la publication ») : 202. */
-  publish: (projectId: string, planId: string) =>
-    apiClient.post<PublicationState>(`${BASE}/projects/${projectId}/plans/${planId}/publication`, {}),
+  /** « Envoyer en relecture », « Publier maintenant » ou la reprise : 202 ; 409 PUBLICATION_CHANGED si les contenus ont changé depuis l'écran (`stamp`). */
+  publish: (projectId: string, planId: string, body: { next: NextStep; stamp?: string }) =>
+    apiClient.post<PublicationState>(`${BASE}/projects/${projectId}/plans/${planId}/publication`, body),
   /** « Envoyer les invitations » : adresses séparées par des virgules. */
   inviteReviewers: (projectId: string, emails: string) =>
     apiClient.post<InvitationsResult>(`${BASE}/projects/${projectId}/reviewers/invitations`, { emails }),

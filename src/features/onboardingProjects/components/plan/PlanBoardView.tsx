@@ -228,7 +228,7 @@ export function PlanBoardView({ projectId, planId, onLead, onValidated, onOpenAr
         </ActionBarContent>
       ) : (
         <ActionBarContent note={board.reviewStatus === 'valide'
-          ? (imported ? 'Le plan est validé : vos articles sont prêts à relire.' : 'Le plan est validé : la rédaction des articles est lancée.')
+          ? (imported ? 'Le plan est validé : vos articles sont prêts à vérifier.' : 'Le plan est validé : la rédaction des articles est lancée.')
           : board.launch.message}
         >
           {board.reviewStatus === 'valide' && (

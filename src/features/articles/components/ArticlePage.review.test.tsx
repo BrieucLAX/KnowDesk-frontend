@@ -61,11 +61,11 @@ describe('ArticlePage : article en relecture (lot 5b, US 6.2, réponses réelles
     expect(screen.queryByText('En relecture', { selector: '.badge' })).toBeNull();
   });
 
-  it('article non relu : « Signalé aux relecteurs : pas encore relu par le chargé qualité. »', async () => {
+  it('article non vérifié : « Cet article n\'a pas été vérifié pendant l\'onboarding. »', async () => {
     mockArticle(detail(NOT_REVIEWED, '<p>La souscription en ligne prend 5 jours.</p>'));
     render(<ArticlePage articleId={NOT_REVIEWED.id} />);
-    expect(await screen.findByText('Signalé aux relecteurs : pas encore relu par le chargé qualité.')).toBeTruthy();
-    expect(screen.getByText('Non relu', { selector: '.badge' })).toBeTruthy();
+    expect(await screen.findByText('Cet article n\'a pas été vérifié pendant l\'onboarding.')).toBeTruthy();
+    expect(screen.getByText('Non vérifié', { selector: '.badge' })).toBeTruthy();
   });
 
   it('commentaires : liste, texte vide refusé sans appel, ajout', async () => {
@@ -89,13 +89,13 @@ describe('ArticlePage : article en relecture (lot 5b, US 6.2, réponses réelles
     vi.mocked(apiClient.patch).mockResolvedValueOnce({} as never);
     render(<ArticlePage articleId={NOT_REVIEWED.id} />);
     fireEvent.click(await screen.findByRole('button', { name: 'Modifier cet article' }));
-    fireEvent.change(screen.getByLabelText('Titre'), { target: { value: 'Comment souscrire en ligne ? (relu)' } });
+    fireEvent.change(screen.getByLabelText('Titre'), { target: { value: 'Comment souscrire en ligne ? (corrigé)' } });
     fireEvent.click(screen.getByRole('button', { name: 'Enregistrer' }));
     await waitFor(() => expect(apiClient.patch).toHaveBeenCalledTimes(1));
     const [path, body] = vi.mocked(apiClient.patch).mock.calls[0] as [string, Record<string, unknown>];
     expect(path).toBe(`/articles/${NOT_REVIEWED.id}`);
     expect(Object.keys(body).sort()).toEqual(['content', 'title']);
-    expect(body.title).toBe('Comment souscrire en ligne ? (relu)');
+    expect(body.title).toBe('Comment souscrire en ligne ? (corrigé)');
     expect((body.content as { html: string }).html).toContain('La souscription en ligne prend 5 jours.');
   });
 

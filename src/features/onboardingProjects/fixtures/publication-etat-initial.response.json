@@ -1,6 +1,6 @@
 {
-  "planId": "90d94c40-116b-49a0-bc84-4785c037b4e6",
-  "buildId": "b3bc7e81-594d-42ac-b9e0-70a6c028f629",
+  "planId": "a6fff947-ff4d-48e7-b78f-ba7bf6411989",
+  "buildId": "769b3a6e-d859-4841-b1be-1b309c6edf4b",
   "signals": {
     "notReviewed": 8,
     "toComplete": 1,
@@ -11,6 +11,31 @@
   "launch": {
     "allowed": true
   },
+  "choice": {
+    "articles": {
+      "total": 9,
+      "verified": 0,
+      "toVerify": 8,
+      "kept": 0,
+      "empty": 1,
+      "publishable": 8,
+      "incomplete": 0,
+      "clients": 7
+    },
+    "faqs": {
+      "total": 0,
+      "verified": 0,
+      "toVerify": 0,
+      "kept": 0,
+      "empty": 0,
+      "publishable": 0,
+      "incomplete": 0,
+      "clients": 0
+    },
+    "canPublish": true,
+    "stamp": "9778c8187d981096af4cb577ed434b7aab037b0c18472c63b4acc3dd5d919334"
+  },
   "creation": null,
-  "summary": null
+  "summary": null,
+  "result": null
 }

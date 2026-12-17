@@ -1,0 +1,94 @@
+{
+  "planId": "f24a1b71-598b-463d-abb8-1ede96d4a298",
+  "buildId": null,
+  "signals": {
+    "notReviewed": 0,
+    "toComplete": 0,
+    "reviewed": 24,
+    "writing": 0,
+    "total": 24
+  },
+  "launch": {
+    "allowed": false,
+    "code": "ALREADY_PUBLISHED",
+    "message": "Votre base est déjà créée : retrouvez ses contenus dans « Articles »."
+  },
+  "choice": {
+    "articles": {
+      "total": 24,
+      "verified": 24,
+      "toVerify": 0,
+      "kept": 0,
+      "empty": 0,
+      "publishable": 24,
+      "incomplete": 0,
+      "clients": 24
+    },
+    "faqs": {
+      "total": 15,
+      "verified": 15,
+      "toVerify": 0,
+      "kept": 0,
+      "empty": 0,
+      "publishable": 15,
+      "incomplete": 0,
+      "clients": 15
+    },
+    "canPublish": true,
+    "stamp": "e127c326850a5ae69b567f7dd74769f7cfeb138c415c937260ee35184e56e6ff"
+  },
+  "creation": {
+    "creationId": "cb0e8735-cf1a-4c9b-83ec-df75823dc20f",
+    "status": "succeeded",
+    "progress": {
+      "faqs": 15,
+      "images": 5,
+      "articles": 24,
+      "synonyms": 0,
+      "published": 39,
+      "categories": 4,
+      "synonymsExisting": 0
+    },
+    "errorCode": null,
+    "createdAt": "2026-12-17T05:17:45.191Z",
+    "startedAt": "2026-12-17T05:17:45.196Z",
+    "finishedAt": "2026-12-17T05:17:45.453Z"
+  },
+  "summary": {
+    "reviewed": 24,
+    "notReviewed": 0,
+    "toComplete": 0,
+    "total": 24,
+    "replaced": 0,
+    "faqs": 15,
+    "tagsSkipped": false,
+    "next": "publish",
+    "tally": {
+      "faqs": {
+        "kept": 0,
+        "empty": 0,
+        "total": 15,
+        "clients": 15,
+        "toVerify": 0,
+        "verified": 15,
+        "incomplete": 0,
+        "publishable": 15
+      },
+      "articles": {
+        "kept": 0,
+        "empty": 0,
+        "total": 24,
+        "clients": 24,
+        "toVerify": 0,
+        "verified": 24,
+        "incomplete": 0,
+        "publishable": 24
+      }
+    }
+  },
+  "result": {
+    "faqs": 15,
+    "failed": [],
+    "articles": 24
+  }
+}

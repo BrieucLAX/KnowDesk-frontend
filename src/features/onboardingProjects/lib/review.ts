@@ -121,29 +121,29 @@ export const ADVISORS_TITLE = 'Réservé aux conseillers';
 export const EMPTY_TEXT_REQUIRED = 'Rédigez le texte de l\'article avant de l\'enregistrer.';
 export const ADDED_EMPTY_NOTICE = 'Cet article a été ajouté vide : rédigez son texte.';
 export const NO_SOURCE_NOTICE = 'Aucun passage de vos documents ne répond à cette question. Rédigez la réponse vous-même, ou ajoutez un document qui en parle.';
-export const LEFT_EMPTY_NOTICE = 'S\'il reste vide, l\'article sera publié comme « À compléter » et signalé aux relecteurs.';
+export const LEFT_EMPTY_NOTICE = 'S\'il reste vide, l\'article ne sera pas publié : il sera dans votre base, en relecture, avec le repère « Vide ».';
 /** KD-20 : une base importée n'est jamais rédigée ; ses articles repassent en relecture tels quels. */
-export const REOPEN_NOTICE_IMPORTED = 'Le plan redeviendra modifiable. Quand vous le validerez de nouveau, vos articles repasseront en relecture tels qu\'ils sont dans le plan.';
+export const REOPEN_NOTICE_IMPORTED = 'Le plan redeviendra modifiable. Quand vous le validerez de nouveau, vos articles seront de nouveau à vérifier, tels qu\'ils sont dans le plan.';
 export const REOPEN_NOTICE = 'Le plan redeviendra modifiable. Quand vous le validerez de nouveau, tous les articles seront rédigés à nouveau.';
 export const WRITE_PLACEHOLDER = 'Rédigez ici la réponse que les conseillers donneront au client.';
 
 const plural = (n: number, one: string, many: string) => `${n} ${n > 1 ? many : one}`;
 
-/** « 26 articles relus sur 34 » (US 5.1). */
+/** « 26 articles vérifiés sur 34 » (US 5.1, KD-79). */
 export const progressLabel = (s: ReviewState['summary']) =>
-  `${plural(s.reviewed, 'article relu', 'articles relus')} sur ${s.total}`
-  + (s.faqs ? ` · ${plural(s.faqs.reviewed, 'question relue', 'questions relues')} sur ${s.faqs.total}` : '');
+  `${plural(s.reviewed, 'article vérifié', 'articles vérifiés')} sur ${s.total}`
+  + (s.faqs ? ` · ${plural(s.faqs.reviewed, 'FAQ vérifiée', 'FAQ vérifiées')} sur ${s.faqs.total}` : '');
 
 export type BadgeTone = 'warning' | 'info' | 'success' | 'outline';
 
-/** Le badge d'un article dans la liste (maquette Relecture : « 1 à vérifier », « En rédaction »…). */
+/** Le badge d'un article dans la liste : « À vérifier » pour l'article, « 2 phrases à vérifier » pour ce qu'il contient. */
 export function statusBadge(a: Pick<ReviewArticleItem, 'status' | 'phrasesLeft'>): { label: string; tone: BadgeTone } {
   switch (a.status) {
-    case 'a_verifier':   return { label: `${a.phrasesLeft} à vérifier`, tone: 'warning' };
-    case 'a_rediger':    return { label: 'À rédiger', tone: 'warning' };
+    case 'a_verifier':   return { label: plural(a.phrasesLeft, 'phrase à vérifier', 'phrases à vérifier'), tone: 'warning' };
+    case 'a_rediger':    return { label: 'Vide', tone: 'warning' };
     case 'en_redaction': return { label: 'En rédaction', tone: 'info' };
-    case 'relu':         return { label: 'Relu', tone: 'success' };
-    default:             return { label: 'À relire', tone: 'outline' };
+    case 'relu':         return { label: 'Vérifié', tone: 'success' };
+    default:             return { label: 'À vérifier', tone: 'outline' };
   }
 }
 
@@ -183,12 +183,6 @@ export function writtenBy(a: Pick<ReviewArticle, 'sourceDocuments' | 'modifiedBy
   if (n === 0 || a.html === '' || a.status === 'en_redaction') return null;
   const base = `Rédigé par KnowDesk à partir de ${n > 1 ? `${n} documents` : '1 document'}`;
   return a.modifiedByUser ? `${base} · modifié par vous` : base;
-}
-
-/** L'article montré à l'ouverture : le premier qui reste à traiter, sinon le premier. */
-export function firstArticle(state: ReviewState): string | null {
-  const items = state.categories.flatMap(c => c.articles);
-  return (items.find(a => a.status !== 'relu') ?? items[0])?.id ?? null;
 }
 
 /** La catégorie d'un article de la liste. */

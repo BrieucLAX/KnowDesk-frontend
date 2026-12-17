@@ -1,6 +1,6 @@
 {
-  "planId": "c9b58fa8-3c02-42e5-a3a5-fa6d20b2b2ff",
-  "buildId": "358adbc1-4550-4cde-9a19-8612e2fc1fa1",
+  "planId": "ded14571-aa34-43e2-8d43-346fa481efd6",
+  "buildId": "7d21bf52-97b1-404d-b4e9-bc9f1a3b2ef7",
   "signals": {
     "notReviewed": 7,
     "toComplete": 1,
@@ -11,10 +11,34 @@
   "launch": {
     "allowed": false,
     "code": "ALREADY_PUBLISHED",
-    "message": "Votre base est déjà publiée pour relecture."
+    "message": "Votre base est déjà créée : retrouvez ses contenus dans « Articles »."
+  },
+  "choice": {
+    "articles": {
+      "total": 9,
+      "verified": 1,
+      "toVerify": 7,
+      "kept": 0,
+      "empty": 1,
+      "publishable": 8,
+      "incomplete": 0,
+      "clients": 7
+    },
+    "faqs": {
+      "total": 0,
+      "verified": 0,
+      "toVerify": 0,
+      "kept": 0,
+      "empty": 0,
+      "publishable": 0,
+      "incomplete": 0,
+      "clients": 0
+    },
+    "canPublish": true,
+    "stamp": "7f5b4c07c64a64b08f75809c6a7ce0dc7d9083b06a154331fc303a0c698a3083"
   },
   "creation": {
-    "creationId": "28a2339d-c628-4b30-b952-2927f243f7c8",
+    "creationId": "29083a26-d915-4872-927b-f961f4376267",
     "status": "succeeded",
     "progress": {
       "faqs": 0,
@@ -25,9 +49,9 @@
       "synonymsExisting": 0
     },
     "errorCode": null,
-    "createdAt": "2026-11-29T17:04:48.810Z",
-    "startedAt": "2026-11-29T17:04:48.819Z",
-    "finishedAt": "2026-11-29T17:04:48.926Z"
+    "createdAt": "2026-12-17T05:17:43.343Z",
+    "startedAt": "2026-12-17T05:17:43.351Z",
+    "finishedAt": "2026-12-17T05:17:43.406Z"
   },
   "summary": {
     "total": 9,
@@ -35,6 +59,30 @@
     "reviewed": 1,
     "toComplete": 1,
     "notReviewed": 7,
-    "tagsSkipped": false
-  }
+    "tagsSkipped": false,
+    "next": "review",
+    "tally": {
+      "faqs": {
+        "kept": 0,
+        "empty": 0,
+        "total": 0,
+        "clients": 0,
+        "toVerify": 0,
+        "verified": 0,
+        "incomplete": 0,
+        "publishable": 0
+      },
+      "articles": {
+        "kept": 0,
+        "empty": 1,
+        "total": 9,
+        "clients": 7,
+        "toVerify": 7,
+        "verified": 1,
+        "incomplete": 0,
+        "publishable": 8
+      }
+    }
+  },
+  "result": null
 }

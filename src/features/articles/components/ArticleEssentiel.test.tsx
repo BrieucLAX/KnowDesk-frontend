@@ -26,10 +26,10 @@ describe('« L\'essentiel » dans l\'app web (KD-49)', () => {
   it('conseiller : le texte seul, sans mention ni bouton', () => {
     const { container } = render(<ArticleEssentiel articleId="a1" essentiel={{ text: TEXT }} canEdit={false} />);
     expect(screen.getByText(TEXT)).toBeTruthy();
-    expect(container.textContent).not.toMatch(/KnowDesk|Relu|Modifier/);
+    expect(container.textContent).not.toMatch(/KnowDesk|Vérifié|Modifier/);
   });
 
-  it('modifié à la main : PUT, puis « Relu » ; plus de 3 phrases refusé sans appel', async () => {
+  it('modifié à la main : PUT, puis « Vérifié » ; plus de 3 phrases refusé sans appel', async () => {
     const put = vi.spyOn(apiClient, 'put').mockResolvedValue({ ...RELU, text: 'Annulation avant expédition.' });
     render(<ArticleEssentiel articleId="a1" essentiel={KNOWDESK} canEdit />);
     fireEvent.click(screen.getByRole('button', { name: 'Modifier' }));
@@ -41,15 +41,15 @@ describe('« L\'essentiel » dans l\'app web (KD-49)', () => {
     expect(put).not.toHaveBeenCalled();
     fireEvent.change(box, { target: { value: 'Annulation avant expédition.' } });
     fireEvent.click(screen.getByRole('button', { name: 'Enregistrer' }));
-    await waitFor(() => expect(screen.getByText('Relu')).toBeTruthy());
+    await waitFor(() => expect(screen.getByText('Vérifié')).toBeTruthy());
     expect(put).toHaveBeenCalledWith('/articles/a1/essentiel', { text: 'Annulation avant expédition.' });
     expect(screen.getByText('Annulation avant expédition.')).toBeTruthy();
   });
 
-  it('relu gardé après une nouvelle version : « Relu » et « À revoir » ; « Garder ce résumé » le réenregistre tel quel', async () => {
+  it('relu gardé après une nouvelle version : « Vérifié » et « À revoir » ; « Garder ce résumé » le réenregistre tel quel', async () => {
     const put = vi.spyOn(apiClient, 'put').mockResolvedValue({ ...RELU, articleVersion: 5 });
     render(<ArticleEssentiel articleId="a1" essentiel={{ ...RELU, state: 'a_revoir', articleVersion: 3 }} canEdit />);
-    expect(screen.getByText('Relu')).toBeTruthy();
+    expect(screen.getByText('Vérifié')).toBeTruthy();
     expect(screen.getByText('À revoir')).toBeTruthy();
     expect(screen.getByText(/L'article a changé depuis cette relecture \(version 3\)/)).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Garder ce résumé' }));

@@ -946,7 +946,7 @@ export function unreadReasonLabel(error: string | null): string {
   const [code, ...rest] = (error ?? '').split(':');
   if (code.trim() === DUPLICATE) {
     const detail = rest.join(':').trim();
-    return detail ? `doublon, non relu : ${detail}` : 'doublon d\'un autre fichier, non relu';
+    return detail ? `doublon, pas analysé : ${detail}` : 'doublon d\'un autre fichier, pas analysé';
   }
   return UNREAD_REASONS[code.trim()] ?? 'document illisible';
 }

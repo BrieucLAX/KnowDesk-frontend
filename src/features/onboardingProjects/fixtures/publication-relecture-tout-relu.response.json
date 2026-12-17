@@ -1,6 +1,7 @@
 {
-  "planId": "ef436120-e2fe-40b0-b0c9-6c471996dd3f",
-  "buildId": "9ce6a115-192e-4b9b-b691-7bb2b3765940",
+  "planId": "a66bff50-d5f2-43c8-9028-7f3f1fa9099d",
+  "buildId": "15d4ae2f-49ab-4f8a-bfcf-8c898cbab695",
+  "imported": false,
   "summary": {
     "reviewed": 9,
     "total": 9
@@ -21,92 +22,131 @@
   ],
   "categories": [
     {
-      "id": "479300ed-282f-4b60-8209-e86a7f8e475a",
+      "id": "efd12920-4877-4d11-91ea-9cc3cc7813ad",
       "name": "Votre contrat",
       "position": 0,
       "reviewed": 3,
       "total": 3,
       "articles": [
         {
-          "id": "f6873367-90ec-4ce5-a9d3-12301b3be3d3",
+          "id": "9ccc09d0-b590-4725-87b6-23f0873c8a64",
           "title": "Comment résilier mon contrat ?",
           "status": "relu",
-          "phrasesLeft": 0
+          "phrasesLeft": 0,
+          "kind": "article"
         },
         {
-          "id": "6d67ece8-c2cd-43e0-88fa-bc135690f143",
+          "id": "9c501071-a712-49e3-aa78-071ed31b8581",
           "title": "Quels moyens de paiement sont acceptés ?",
           "status": "relu",
-          "phrasesLeft": 1
+          "phrasesLeft": 1,
+          "kind": "article"
         },
         {
-          "id": "66215ced-5e11-45d0-b62f-6f618102e572",
+          "id": "f3fcdef1-69a4-4c46-9d40-b4c7ca46826f",
           "title": "Comment parrainer un proche ?",
           "status": "relu",
-          "phrasesLeft": 0
+          "phrasesLeft": 0,
+          "kind": "article"
         }
       ]
     },
     {
-      "id": "11b6a38d-357a-4931-afe4-386892a1f569",
+      "id": "a76af760-1211-44c8-a9ce-e3af0e3aeb34",
       "name": "Contrat et tarifs",
       "position": 1,
       "reviewed": 5,
       "total": 5,
       "articles": [
         {
-          "id": "bec35484-b754-4fa7-b099-f8d68f35568d",
+          "id": "81cc9f58-99ad-47b4-9d65-32c6e6a95743",
           "title": "Quel est le délai de mise en service ?",
           "status": "relu",
-          "phrasesLeft": 1
+          "phrasesLeft": 1,
+          "kind": "article"
         },
         {
-          "id": "71930e02-03ff-4ae4-a674-c283aa5aa621",
+          "id": "e225c16f-1cbd-4e81-9cec-04c4bc28b360",
           "title": "De combien de jours le client dispose-t-il pour se rétracter ?",
           "status": "relu",
-          "phrasesLeft": 0
+          "phrasesLeft": 0,
+          "kind": "article"
         },
         {
-          "id": "1e183bfe-32b2-4968-be9e-ea666afae29c",
+          "id": "7a099cf7-d007-4797-a57d-31792bf502c1",
           "title": "Combien de temps dure l'offre de bienvenue ?",
           "status": "relu",
-          "phrasesLeft": 0
+          "phrasesLeft": 0,
+          "kind": "article"
         },
         {
-          "id": "91d929b5-49d3-4bc1-9dea-be0d6536bdf7",
+          "id": "e76357f9-f8e1-4130-b55f-3e493be07cdd",
           "title": "Que comprend l'offre Pro pour les professionnels ?",
           "status": "relu",
-          "phrasesLeft": 0
+          "phrasesLeft": 0,
+          "kind": "article"
         },
         {
-          "id": "ab41148f-76b2-4d35-bf3f-d5ef96dd2c05",
+          "id": "333b8870-313e-42c6-afb7-1cda0aa2093d",
           "title": "Comment souscrire en ligne ?",
           "status": "relu",
-          "phrasesLeft": 0
+          "phrasesLeft": 0,
+          "kind": "article"
         }
       ]
     },
     {
-      "id": "13477246-ec47-4949-8fc2-619481688160",
+      "id": "8fdbfdf2-c3f9-4c10-8df3-c27451da7976",
       "name": "Réclamations",
       "position": 2,
       "reviewed": 1,
       "total": 1,
       "articles": [
         {
-          "id": "f92d1445-5fa5-41dc-83a1-7cd5bd6b4263",
+          "id": "5e9eb180-c22b-453a-88ba-a6d240cdf622",
           "title": "Sous quel délai répond-on à une réclamation écrite ?",
           "status": "relu",
-          "phrasesLeft": 0
+          "phrasesLeft": 0,
+          "kind": "article"
         }
       ]
     }
   ],
   "articles": {
-    "f92d1445-5fa5-41dc-83a1-7cd5bd6b4263": {
-      "id": "f92d1445-5fa5-41dc-83a1-7cd5bd6b4263",
+    "9ccc09d0-b590-4725-87b6-23f0873c8a64": {
+      "id": "9ccc09d0-b590-4725-87b6-23f0873c8a64",
+      "title": "Comment résilier mon contrat ?",
+      "categoryId": "efd12920-4877-4d11-91ea-9cc3cc7813ad",
+      "status": "relu",
+      "origin": "base_existante",
+      "usage": "clients_conseillers",
+      "usageOrigin": "knowdesk",
+      "audience": null,
+      "html": "<p>La résiliation se demande par courrier ou depuis l'espace client.</p>",
+      "textOrigin": "knowdesk",
+      "covers": null,
+      "questions": [
+        "Comment résilier mon contrat ?"
+      ],
+      "emptyReason": null,
+      "sourceDocuments": [
+        {
+          "id": "doc_base",
+          "filename": "doc_base",
+          "title": null
+        }
+      ],
+      "phrases": [],
+      "phrasesLeft": 0,
+      "modifiedByUser": false,
+      "reviewedAt": "2026-12-17T05:17:43.059Z",
+      "kind": "article",
+      "cutByKnowdesk": false
+    },
+    "5e9eb180-c22b-453a-88ba-a6d240cdf622": {
+      "id": "5e9eb180-c22b-453a-88ba-a6d240cdf622",
       "title": "Sous quel délai répond-on à une réclamation écrite ?",
-      "categoryId": "13477246-ec47-4949-8fc2-619481688160",
+      "categoryId": "8fdbfdf2-c3f9-4c10-8df3-c27451da7976",
       "status": "relu",
       "origin": "redaction",
       "usage": "conseillers",
@@ -130,46 +170,20 @@
       "phrases": [],
       "phrasesLeft": 0,
       "modifiedByUser": false,
-      "reviewedAt": "2026-11-29T17:04:48.343Z"
+      "reviewedAt": "2026-12-17T05:17:43.087Z",
+      "kind": "article",
+      "cutByKnowdesk": false
     },
-    "f6873367-90ec-4ce5-a9d3-12301b3be3d3": {
-      "id": "f6873367-90ec-4ce5-a9d3-12301b3be3d3",
-      "title": "Comment résilier mon contrat ?",
-      "categoryId": "479300ed-282f-4b60-8209-e86a7f8e475a",
-      "status": "relu",
-      "origin": "base_existante",
-      "usage": "clients_conseillers",
-      "usageOrigin": "knowdesk",
-      "audience": null,
-      "html": "<p>La résiliation se demande par courrier ou depuis l'espace client.</p>",
-      "textOrigin": "knowdesk",
-      "covers": null,
-      "questions": [
-        "Comment résilier mon contrat ?"
-      ],
-      "emptyReason": null,
-      "sourceDocuments": [
-        {
-          "id": "doc_base",
-          "filename": "doc_base",
-          "title": null
-        }
-      ],
-      "phrases": [],
-      "phrasesLeft": 0,
-      "modifiedByUser": false,
-      "reviewedAt": "2026-11-29T17:04:48.271Z"
-    },
-    "bec35484-b754-4fa7-b099-f8d68f35568d": {
-      "id": "bec35484-b754-4fa7-b099-f8d68f35568d",
+    "81cc9f58-99ad-47b4-9d65-32c6e6a95743": {
+      "id": "81cc9f58-99ad-47b4-9d65-32c6e6a95743",
       "title": "Quel est le délai de mise en service ?",
-      "categoryId": "11b6a38d-357a-4931-afe4-386892a1f569",
+      "categoryId": "a76af760-1211-44c8-a9ce-e3af0e3aeb34",
       "status": "relu",
       "origin": "redaction",
       "usage": "clients_conseillers",
       "usageOrigin": "knowdesk",
       "audience": null,
-      "html": "<p><mark data-phrase-id=\"b19a14f3-f8b1-4854-98b9-0c8c23c9e079\">La mise en service prend 45 jours, et la résiliation se fait sous 15 jours.</mark></p><p>Remboursement sous 21 jours. Préavis de 60 jours avant une hausse.</p>",
+      "html": "<p><mark data-phrase-id=\"e7f6d410-13a7-4e09-9da2-26d0819387b7\">La mise en service prend 45 jours, et la résiliation se fait sous 15 jours.</mark></p><p>Remboursement sous 21 jours. Préavis de 60 jours avant une hausse.</p>",
       "textOrigin": "knowdesk",
       "covers": null,
       "questions": [
@@ -186,7 +200,7 @@
       ],
       "phrases": [
         {
-          "id": "b19a14f3-f8b1-4854-98b9-0c8c23c9e079",
+          "id": "e7f6d410-13a7-4e09-9da2-26d0819387b7",
           "text": "La mise en service prend 45 jours, et la résiliation se fait sous 15 jours.",
           "correctedText": null,
           "motive": "Cette phrase réunit deux passages de vos documents.",
@@ -215,18 +229,20 @@
       ],
       "phrasesLeft": 1,
       "modifiedByUser": false,
-      "reviewedAt": "2026-11-29T17:04:48.313Z"
+      "reviewedAt": "2026-12-17T05:17:43.073Z",
+      "kind": "article",
+      "cutByKnowdesk": false
     },
-    "6d67ece8-c2cd-43e0-88fa-bc135690f143": {
-      "id": "6d67ece8-c2cd-43e0-88fa-bc135690f143",
+    "9c501071-a712-49e3-aa78-071ed31b8581": {
+      "id": "9c501071-a712-49e3-aa78-071ed31b8581",
       "title": "Quels moyens de paiement sont acceptés ?",
-      "categoryId": "479300ed-282f-4b60-8209-e86a7f8e475a",
+      "categoryId": "efd12920-4877-4d11-91ea-9cc3cc7813ad",
       "status": "relu",
       "origin": "base_existante",
       "usage": "clients_conseillers",
       "usageOrigin": "knowdesk",
       "audience": null,
-      "html": "<p><mark data-phrase-id=\"13b11de2-b6ac-460e-afde-244cc29ae0f6\">Le prélèvement, la carte bancaire, le chèque et le virement sont acceptés.</mark></p><p>Le client dispose de 14 jours pour se rétracter. Plusieurs moyens de paiement sont acceptés.</p>",
+      "html": "<p><mark data-phrase-id=\"7c84f834-98a3-4a90-8f13-2a390eb3db6c\">Le prélèvement, la carte bancaire, le chèque et le virement sont acceptés.</mark></p><p>Le client dispose de 14 jours pour se rétracter.</p><p>Plusieurs moyens de paiement sont acceptés.</p>",
       "textOrigin": "knowdesk",
       "covers": null,
       "questions": [
@@ -247,7 +263,7 @@
       ],
       "phrases": [
         {
-          "id": "13b11de2-b6ac-460e-afde-244cc29ae0f6",
+          "id": "7c84f834-98a3-4a90-8f13-2a390eb3db6c",
           "text": "Le prélèvement, la carte bancaire, le chèque et le virement sont acceptés.",
           "correctedText": null,
           "motive": "Cette phrase a été mise à jour d'après votre réponse.",
@@ -268,12 +284,14 @@
       ],
       "phrasesLeft": 1,
       "modifiedByUser": false,
-      "reviewedAt": "2026-11-29T17:04:48.398Z"
+      "reviewedAt": "2026-12-17T05:17:43.116Z",
+      "kind": "article",
+      "cutByKnowdesk": false
     },
-    "71930e02-03ff-4ae4-a674-c283aa5aa621": {
-      "id": "71930e02-03ff-4ae4-a674-c283aa5aa621",
+    "e225c16f-1cbd-4e81-9cec-04c4bc28b360": {
+      "id": "e225c16f-1cbd-4e81-9cec-04c4bc28b360",
       "title": "De combien de jours le client dispose-t-il pour se rétracter ?",
-      "categoryId": "11b6a38d-357a-4931-afe4-386892a1f569",
+      "categoryId": "a76af760-1211-44c8-a9ce-e3af0e3aeb34",
       "status": "relu",
       "origin": "redaction",
       "usage": "clients_conseillers",
@@ -296,12 +314,14 @@
       "phrases": [],
       "phrasesLeft": 0,
       "modifiedByUser": false,
-      "reviewedAt": "2026-11-29T17:04:48.371Z"
+      "reviewedAt": "2026-12-17T05:17:43.101Z",
+      "kind": "article",
+      "cutByKnowdesk": false
     },
-    "1e183bfe-32b2-4968-be9e-ea666afae29c": {
-      "id": "1e183bfe-32b2-4968-be9e-ea666afae29c",
+    "7a099cf7-d007-4797-a57d-31792bf502c1": {
+      "id": "7a099cf7-d007-4797-a57d-31792bf502c1",
       "title": "Combien de temps dure l'offre de bienvenue ?",
-      "categoryId": "11b6a38d-357a-4931-afe4-386892a1f569",
+      "categoryId": "a76af760-1211-44c8-a9ce-e3af0e3aeb34",
       "status": "relu",
       "origin": "redaction",
       "usage": "clients_conseillers",
@@ -324,12 +344,14 @@
       "phrases": [],
       "phrasesLeft": 0,
       "modifiedByUser": false,
-      "reviewedAt": "2026-11-29T17:04:48.427Z"
+      "reviewedAt": "2026-12-17T05:17:43.135Z",
+      "kind": "article",
+      "cutByKnowdesk": false
     },
-    "66215ced-5e11-45d0-b62f-6f618102e572": {
-      "id": "66215ced-5e11-45d0-b62f-6f618102e572",
+    "f3fcdef1-69a4-4c46-9d40-b4c7ca46826f": {
+      "id": "f3fcdef1-69a4-4c46-9d40-b4c7ca46826f",
       "title": "Comment parrainer un proche ?",
-      "categoryId": "479300ed-282f-4b60-8209-e86a7f8e475a",
+      "categoryId": "efd12920-4877-4d11-91ea-9cc3cc7813ad",
       "status": "relu",
       "origin": "utilisateur",
       "usage": "clients_conseillers",
@@ -346,12 +368,14 @@
       "phrases": [],
       "phrasesLeft": 0,
       "modifiedByUser": true,
-      "reviewedAt": "2026-11-29T17:04:48.459Z"
+      "reviewedAt": "2026-12-17T05:17:43.150Z",
+      "kind": "article",
+      "cutByKnowdesk": false
     },
-    "91d929b5-49d3-4bc1-9dea-be0d6536bdf7": {
-      "id": "91d929b5-49d3-4bc1-9dea-be0d6536bdf7",
+    "e76357f9-f8e1-4130-b55f-3e493be07cdd": {
+      "id": "e76357f9-f8e1-4130-b55f-3e493be07cdd",
       "title": "Que comprend l'offre Pro pour les professionnels ?",
-      "categoryId": "11b6a38d-357a-4931-afe4-386892a1f569",
+      "categoryId": "a76af760-1211-44c8-a9ce-e3af0e3aeb34",
       "status": "relu",
       "origin": "redaction",
       "usage": "clients_conseillers",
@@ -374,12 +398,14 @@
       "phrases": [],
       "phrasesLeft": 0,
       "modifiedByUser": false,
-      "reviewedAt": "2026-11-29T17:04:48.492Z"
+      "reviewedAt": "2026-12-17T05:17:43.163Z",
+      "kind": "article",
+      "cutByKnowdesk": false
     },
-    "ab41148f-76b2-4d35-bf3f-d5ef96dd2c05": {
-      "id": "ab41148f-76b2-4d35-bf3f-d5ef96dd2c05",
+    "333b8870-313e-42c6-afb7-1cda0aa2093d": {
+      "id": "333b8870-313e-42c6-afb7-1cda0aa2093d",
       "title": "Comment souscrire en ligne ?",
-      "categoryId": "11b6a38d-357a-4931-afe4-386892a1f569",
+      "categoryId": "a76af760-1211-44c8-a9ce-e3af0e3aeb34",
       "status": "relu",
       "origin": "redaction",
       "usage": "clients_conseillers",
@@ -407,7 +433,9 @@
       "phrases": [],
       "phrasesLeft": 0,
       "modifiedByUser": false,
-      "reviewedAt": "2026-11-29T17:04:48.519Z"
+      "reviewedAt": "2026-12-17T05:17:43.175Z",
+      "kind": "article",
+      "cutByKnowdesk": false
     }
   }
 }

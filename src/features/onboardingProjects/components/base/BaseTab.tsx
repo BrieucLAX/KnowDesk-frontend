@@ -177,7 +177,7 @@ export function BaseTab({ project, onGoToClarify, onOpenValidation, onOpenKnowle
   if (loaded.state === 'none' && view === 'articles') {
     return (
       <EmptyState
-        title="Aucun article à relire pour l'instant"
+        title="Aucun article à vérifier pour l'instant"
         description="Les articles apparaissent ici une fois le plan préparé et les articles rédigés."
         ctaLabel="Aller au plan"
         onCta={() => onOpenView('plan')}

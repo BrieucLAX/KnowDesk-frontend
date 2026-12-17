@@ -1,0 +1,24 @@
+/* Fin de l'onboarding (KD-79, maquettes 10 et 10a) : les nombres, les deux choix, la confirmation. */
+.end { display: flex; flex-direction: column; gap: var(--space-6); max-width: 920px; width: 100%; margin: 0 auto; }
+.end__counts { display: flex; flex-direction: column; gap: var(--space-2); }
+.end__left { margin: 0; font-size: 14px; line-height: 20px; color: var(--ink-muted); }
+.end__link { padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--link); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.end__link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: var(--radius-sm); }
+.end__blocked { color: var(--warning); }
+
+.end__options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px; }
+.end__option {
+  display: flex; flex-direction: column; gap: 12px; padding: var(--space-6); cursor: pointer; font-size: 15px; line-height: 24px;
+  border: 1px solid var(--line-strong); border-radius: var(--radius-lg); background: var(--surface-raised); color: var(--ink);
+}
+.end__option--on { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+.end__option:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+.end__option--off { cursor: default; color: var(--ink-muted); background: var(--surface); }
+.end__option-title { display: flex; align-items: center; gap: 12px; }
+.end__option-title strong { font-size: 18px; line-height: 26px; font-weight: 600; }
+.end__option-title input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--primary); }
+.end__lines { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 20px; color: var(--ink-muted); }
+
+.end__confirm + .end__confirm { margin-top: var(--space-4); }
+.end__confirm-title { margin: 0 0 var(--space-2); font-size: 15px; line-height: 24px; font-weight: 600; color: var(--ink); }
+.end__failures { margin-bottom: 0; }

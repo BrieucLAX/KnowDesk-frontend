@@ -339,7 +339,7 @@ describe('Lot 5a : une rédaction 0.4.0 se relit article par article (étape 5)'
     vi.mocked(onboardingApi.getPlanBoard).mockResolvedValue(reopen.board());
 
     render(<BaseTabSteps initial="articles" project={project} onGoToClarify={() => {}} />);
-    expect(await screen.findByText('0 article relu sur 9')).toBeInTheDocument();
+    expect(await screen.findByText('0 article vérifié sur 9')).toBeInTheDocument();
     expect(onboardingApi.getReview).toHaveBeenCalledWith('p1', board.planId);
     expect(screen.queryByText(/Articles rédigés le/)).not.toBeInTheDocument();
     expect(screen.queryByText(/phrases? à vérifier ·/)).not.toBeInTheDocument();

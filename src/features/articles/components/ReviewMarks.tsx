@@ -5,7 +5,7 @@ import type { ArticleReview, ArticleStatus } from '../types';
 import { missingSentence, STATE_LABEL, stateMarkLabel, toCompleteLabel, type MissingPart, type StateMark } from '../lib/states';
 import './review.css';
 
-export const NOT_REVIEWED_SENTENCE = 'Signalé aux relecteurs : pas encore relu par le chargé qualité.';
+export const UNVERIFIED_SENTENCE = 'Cet article n\'a pas été vérifié pendant l\'onboarding.';
 export const HIDDEN_SENTENCE = 'Vos conseillers et vos clients ne voient pas encore cet article.';
 
 export const commentsLabel = (n: number) => `${n} commentaire${n > 1 ? 's' : ''}`;
@@ -30,21 +30,27 @@ interface MarksProps {
   review?:         ArticleReview | null;
   missing:         readonly MissingPart[];
   toCompleteCount: number;
+  /** Une FAQ non vérifiée pendant l'onboarding ; pour un article, `review.signal` le dit. */
+  unverified?:     boolean;
   /** Absent : sans le nombre de commentaires (page de lecture, qui les montre). */
   comments?:       boolean;
 }
 
-/** Les repères d'un article : « Vide », « N infos à compléter », « Non relu », commentaires. */
-export function ArticleMarks({ status, review, missing, toCompleteCount, comments = true }: MarksProps) {
+/** En relecture, et pas vérifié pendant l'onboarding ; un contenu vide a déjà son repère. */
+const isUnverified = ({ status, review, missing, unverified }: Pick<MarksProps, 'status' | 'review' | 'missing' | 'unverified'>) =>
+  status === 'in_review' && missing.length === 0 && (unverified === true || review?.signal === 'non_relu');
+
+/** Les repères d'un contenu : « Vide », « N infos à compléter », « Non vérifié » (KD-79), commentaires. */
+export function ArticleMarks({ status, review, missing, toCompleteCount, unverified, comments = true }: MarksProps) {
   const empty = missing.length > 0;
-  const notReviewed = status === 'in_review' && !empty && review?.signal === 'non_relu';
+  const notVerified = isUnverified({ status, review, missing, unverified });
   const count = comments && status !== 'published' ? review?.comments ?? 0 : 0;
-  if (!empty && toCompleteCount === 0 && !notReviewed && count === 0) return null;
+  if (!empty && toCompleteCount === 0 && !notVerified && count === 0) return null;
   return (
     <span className="review-badges">
       {empty && <Badge tone="warning" title={missingSentence(missing)}>Vide</Badge>}
       {toCompleteCount > 0 && <Badge tone="warning">{toCompleteLabel(toCompleteCount)}</Badge>}
-      {notReviewed && <Badge tone="warning">Non relu</Badge>}
+      {notVerified && <Badge tone="warning">Non vérifié</Badge>}
       {count > 0 && (
         <span className="review-badges__comments" aria-label={commentsLabel(count)}>
           <MessageSquare size={14} aria-hidden="true" />{count}
@@ -57,12 +63,12 @@ export function ArticleMarks({ status, review, missing, toCompleteCount, comment
 /** En haut d'un article en relecture ou validé : qui ne le voit pas encore, et ce qui est signalé. */
 export function ReviewState({ status, review, missing, toCompleteCount }: MarksProps) {
   if (status !== 'in_review' && status !== 'validated') return null;
-  const notReviewed = status === 'in_review' && missing.length === 0 && review?.signal === 'non_relu';
+  const notVerified = isUnverified({ status, review, missing });
   return (
     <div className="review-state" role="note">
       <ArticleMarks status={status} review={review} missing={missing} toCompleteCount={toCompleteCount} comments={false} />
       <p className="review-state__text">
-        {missing.length > 0 ? `Cet article est vide. ${missingSentence(missing)}` : notReviewed ? NOT_REVIEWED_SENTENCE : HIDDEN_SENTENCE}
+        {missing.length > 0 ? `Cet article est vide. ${missingSentence(missing)}` : notVerified ? UNVERIFIED_SENTENCE : HIDDEN_SENTENCE}
       </p>
     </div>
   );

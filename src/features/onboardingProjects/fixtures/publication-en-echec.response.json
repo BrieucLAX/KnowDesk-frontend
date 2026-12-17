@@ -1,6 +1,6 @@
 {
-  "planId": "07184747-0356-412c-8692-886334fc7208",
-  "buildId": "d9aee6c4-9753-422d-b823-a0c5c4559efc",
+  "planId": "381af0a2-772e-4073-945c-4bf0b1cfc387",
+  "buildId": "8b9b1336-4f9a-4da5-b924-fbfc8633376e",
   "signals": {
     "notReviewed": 8,
     "toComplete": 1,
@@ -11,8 +11,32 @@
   "launch": {
     "allowed": true
   },
+  "choice": {
+    "articles": {
+      "total": 9,
+      "verified": 0,
+      "toVerify": 8,
+      "kept": 0,
+      "empty": 1,
+      "publishable": 8,
+      "incomplete": 0,
+      "clients": 7
+    },
+    "faqs": {
+      "total": 0,
+      "verified": 0,
+      "toVerify": 0,
+      "kept": 0,
+      "empty": 0,
+      "publishable": 0,
+      "incomplete": 0,
+      "clients": 0
+    },
+    "canPublish": true,
+    "stamp": "55989dcc14c943116082413f97f66eaa66f01117bfc57058edd37bfd6b349843"
+  },
   "creation": {
-    "creationId": "d5e5081a-4d2a-40e7-9d13-9e38e8d453fb",
+    "creationId": "b6413fa4-19e7-4738-a614-a27f737f07ad",
     "status": "failed",
     "progress": {
       "faqs": 0,
@@ -23,9 +47,9 @@
       "synonymsExisting": 0
     },
     "errorCode": "creation_failed",
-    "createdAt": "2026-11-29T17:04:50.250Z",
-    "startedAt": "2026-11-29T17:04:50.259Z",
-    "finishedAt": "2026-11-29T17:04:50.293Z"
+    "createdAt": "2026-12-17T05:17:44.870Z",
+    "startedAt": "2026-12-17T05:17:44.875Z",
+    "finishedAt": "2026-12-17T05:17:44.897Z"
   },
   "summary": {
     "total": 9,
@@ -33,6 +57,30 @@
     "reviewed": 0,
     "toComplete": 1,
     "notReviewed": 8,
-    "tagsSkipped": false
-  }
+    "tagsSkipped": false,
+    "next": "review",
+    "tally": {
+      "faqs": {
+        "kept": 0,
+        "empty": 0,
+        "total": 0,
+        "clients": 0,
+        "toVerify": 0,
+        "verified": 0,
+        "incomplete": 0,
+        "publishable": 0
+      },
+      "articles": {
+        "kept": 0,
+        "empty": 1,
+        "total": 9,
+        "clients": 7,
+        "toVerify": 8,
+        "verified": 0,
+        "incomplete": 0,
+        "publishable": 8
+      }
+    }
+  },
+  "result": null
 }
