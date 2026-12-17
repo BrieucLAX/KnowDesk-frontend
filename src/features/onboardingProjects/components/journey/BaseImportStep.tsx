@@ -219,7 +219,7 @@ export function BaseImportStep({ projectId, onContinue, journey = 'base' }: Base
           )}
           {(summary.imagesNotKept?.length ?? 0) > 0 && (
             <SummaryList label={imagesNotKeptLine(summary.imagesNotKept!.length)} listLabel="Images non reprises"
-              help="Elles n'apparaissent pas dans les articles : ajoutez-les à la relecture si elles sont utiles.">
+              help="Elles n'apparaissent pas dans les articles : ajoutez-les à la vérification si elles sont utiles.">
               {summary.imagesNotKept!.map(i => (
                 <li key={`${i.page}-${i.target}`}><strong>{i.page}</strong> <span className="obp-muted bi-ignored__path">· {i.target}</span></li>
               ))}

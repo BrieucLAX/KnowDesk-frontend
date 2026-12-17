@@ -101,7 +101,7 @@ describe('US 1 (KD-21) : choisir son parcours', () => {
     await screen.findByRole('navigation', { name: 'Étapes du projet' });
     expect(stepNames()).toEqual([
       expect.stringContaining('Base existante'), expect.stringContaining('Plan'),
-      expect.stringContaining('Relecture'), expect.stringContaining('Publication'),
+      expect.stringContaining('Vérification'), expect.stringContaining('Publication'),
     ]);
   });
 
@@ -210,7 +210,7 @@ describe('US 4 (KD-24) : le plan repris de la base', () => {
     expect(within(faq).getByText('Comment ouvrir un abonnement ?')).toBeInTheDocument();
     expect(screen.queryByText(/Suggérer des articles/)).not.toBeInTheDocument();
     expect(screen.queryByText(/Passages non repris/)).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Valider le plan et passer à la relecture' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Valider le plan et passer à la vérification' }));
     await waitFor(() => expect(api.validatePlan).toHaveBeenCalledWith('p1', PLAN.planId));
     await waitFor(() => expect(onValidated).toHaveBeenCalled());
   });
@@ -238,7 +238,7 @@ describe('retours du porteur du 10/12', () => {
     expect(await screen.findByText('24 articles pour tous les publics · 15 questions')).toBeInTheDocument();
     await waitFor(() => expect(onLead).toHaveBeenCalledWith(
       '24 articles et 15 questions répartis en 4 catégories, repris de votre base. '
-      + 'Renommez, déplacez ou fusionnez-les si besoin, puis validez le plan pour passer à la relecture.',
+      + 'Renommez, déplacez ou fusionnez-les si besoin, puis validez le plan pour passer à la vérification.',
     ));
     expect(screen.getByRole('region', { name: /Service client/ })).toHaveTextContent('4 articles · 15 questions');
     expect(document.body.textContent).not.toMatch(/rédig/i);

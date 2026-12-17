@@ -51,6 +51,7 @@
 @media (max-width: 767px) {
   .bulk-action-bar { flex-wrap: wrap; justify-content: center; width: calc(100% - 32px); }
   .bulk-action-bar__actions { flex-wrap: wrap; justify-content: center; }
+  .bulk-action-bar__actions .btn { min-height: 44px; }
 }
 
 @keyframes bulk-bar-in {

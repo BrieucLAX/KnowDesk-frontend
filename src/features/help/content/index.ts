@@ -384,12 +384,12 @@ Quand un conseiller clique sur un lien interne dans un article, il ouvre directe
 L'onboarding prépare votre base à partir de vos documents ou de votre base actuelle. Il est réservé aux administrateurs et aux managers.
 
 **Vérifier vos contenus**
-Dans la liste de gauche, chaque contenu est :
+À l'étape **Vérification**, dans la liste de gauche, chaque contenu est :
 - **À vérifier** : vous ne l'avez pas encore contrôlé. *2 phrases à vérifier* signale des phrases précises dans un article.
 - **Vérifié** : vous l'avez contrôlé.
 - **Vide** : il n'a pas de contenu.
 
-1. Ouvrez un article et relisez-le. Pour chaque phrase surlignée, cliquez sur **C'est juste** ou **Modifier**.
+1. Ouvrez un article et lisez-le. Pour chaque phrase surlignée, cliquez sur **C'est juste** ou **Modifier**.
 2. Cliquez sur **Marquer comme vérifié** : l'article suivant s'ouvre. Ceux que vous avez sautés reviennent à la fin.
 
 Un article dont vous traitez la dernière phrase passe tout seul **Vérifié**. Si vous changez d'article pendant que vous écrivez, votre texte est gardé jusqu'à ce que vous rechargiez la page.

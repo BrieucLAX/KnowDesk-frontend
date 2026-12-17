@@ -118,8 +118,8 @@ describe('Page projet : structure d\'écran (lot 1 « Socle », règles transver
     const { onTabChange } = renderPage('documents');
     await screen.findByText('Elyra Énergie · Base de connaissance');
     const labels = within(steps()).getAllByRole('button').map(b => b.textContent);
-    expect(labels).toEqual(['Documents', 'Contexte métier', 'Questions', 'Plan', 'Relecture et publication']);
-    fireEvent.click(step(/^Relecture et publication/));
+    expect(labels).toEqual(['Documents', 'Contexte métier', 'Questions', 'Plan', 'Vérification et publication']);
+    fireEvent.click(step(/^Vérification et publication/));
     fireEvent.click(step(/^Questions/));
     expect(onTabChange.mock.calls).toEqual([['relecture'], ['audit']]);
   });

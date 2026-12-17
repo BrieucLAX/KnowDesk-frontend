@@ -4,7 +4,7 @@ import { currentStepOf, nextStep, stepStates, STEPS } from './steps';
 /** Parcours cible, lot 1 « Socle » : cinq étapes, statut de chaque étape lu dans le statut du projet. */
 describe('étapes du parcours', () => {
   it('cinq étapes dans l\'ordre de la cible ; l\'analyse n\'en est pas une', () => {
-    expect(STEPS.map(s => s.label)).toEqual(['Documents', 'Contexte métier', 'Questions', 'Plan', 'Relecture et publication']);
+    expect(STEPS.map(s => s.label)).toEqual(['Documents', 'Contexte métier', 'Questions', 'Plan', 'Vérification et publication']);
     expect(STEPS.map(s => s.title)).toEqual([
       'Importez vos documents', 'Votre contexte métier', 'Questions', 'Le plan de votre base', 'Vérifiez vos articles',
     ]);
@@ -13,7 +13,7 @@ describe('étapes du parcours', () => {
 
   it('chaque étape mène à la suivante (« Continuer vers … »), la dernière à rien', () => {
     expect(STEPS.map(s => nextStep(s.id)?.towards ?? null)).toEqual(
-      ['le contexte métier', 'les questions', 'le plan', 'la relecture', null],
+      ['le contexte métier', 'les questions', 'le plan', 'la vérification', null],
     );
   });
 

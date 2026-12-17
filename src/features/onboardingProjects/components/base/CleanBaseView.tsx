@@ -14,7 +14,7 @@ import { isUpToDateValidation } from '../knowledgeBase/KnowledgeBaseCreationView
 interface CleanBaseViewProps {
   projectId:    string;
   validationId: string;
-  /** Revenir à la relecture (onglet « Nouvelle base »). */
+  /** Revenir à la vérification (onglet « Nouvelle base »). */
   onBack:       () => void;
   /** « Créer la base de connaissance », proposé si cette version est la version validée à jour. */
   onCreateKnowledgeBase?: (validationId: string) => void;
@@ -78,7 +78,7 @@ export function CleanBaseView({ projectId, validationId, onBack, onCreateKnowled
     [validation],
   );
 
-  const back = <button type="button" className="obp-link" onClick={onBack}>Revenir à la relecture</button>;
+  const back = <button type="button" className="obp-link" onClick={onBack}>Revenir à la vérification</button>;
   if (failed) return hideBack ? null : <div className="obp-clean">{back}</div>;
   if (!validation) return <Skeleton className="obp-skeleton-block" />;
 

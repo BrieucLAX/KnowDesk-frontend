@@ -45,10 +45,10 @@ export const STEPS: readonly StepDef[] = [
     lead: 'Renommez, déplacez, fusionnez ou ajoutez des articles jusqu\'à ce que le plan vous convienne, puis validez-le : '
       + 'nous rédigeons ensuite les articles.',
     towards: 'le plan' },
-  { id: 'relecture', label: 'Relecture et publication', icon: PenLine, title: 'Vérifiez vos articles',
+  { id: 'relecture', label: 'Vérification et publication', icon: PenLine, title: 'Vérifiez vos articles',
     lead: 'Vérifiez les phrases surlignées et complétez les articles vides. Vous pouvez continuer à tout moment : '
       + 'vous choisirez ensuite de faire relire vos articles ou de les publier.',
-    towards: 'la relecture' },
+    towards: 'la vérification' },
 ];
 
 /**
@@ -64,9 +64,9 @@ export const BASE_STEPS: readonly StepDef[] = [
     lead: 'Le plan reprend la structure de votre base. Renommez, déplacez, fusionnez ou séparez des articles si besoin, '
       + 'puis validez-le : vous vérifierez ensuite vos articles, repris tels quels.',
     towards: 'le plan' },
-  { id: 'relecture', label: 'Relecture', icon: PenLine, title: 'Vérifiez vos articles',
+  { id: 'relecture', label: 'Vérification', icon: PenLine, title: 'Vérifiez vos articles',
     lead: 'Vos articles sont repris mot pour mot. Vérifiez-les, ajustez leur public et leur usage, rédigez ceux que vous avez ajoutés.',
-    towards: 'la relecture' },
+    towards: 'la vérification' },
   { id: 'publication', label: 'Publication', icon: Send, title: 'Votre base est prête',
     lead: 'Faites relire votre base par votre équipe, ou publiez-la tout de suite.',
     towards: 'la publication' },

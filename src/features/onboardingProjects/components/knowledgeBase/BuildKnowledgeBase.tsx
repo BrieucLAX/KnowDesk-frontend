@@ -253,7 +253,7 @@ export function BuildKnowledgeBase({ projectId, buildId, knowledgeEnabled, onOpe
               <summary id="obp-kb-build-more">
                 {plural(p.toVerify.length, 'phrase à vérifier reste', 'phrases à vérifier restent')} dans les articles
               </summary>
-              <p className="obp-muted">Elles seront publiées sans marque. Relisez-les dans {fromReview ? 'la liste des articles' : '« Articles rédigés »'} avant de créer la base.</p>
+              <p className="obp-muted">Elles seront publiées sans marque. Vérifiez-les dans {fromReview ? 'la liste des articles' : '« Articles rédigés »'} avant de créer la base.</p>
               <ul className="obp-kb__examples">
                 {p.toVerify.map((t, i) => <li key={`${i}-${t.text}`}><strong>{t.title}</strong> : « {t.text} »</li>)}
               </ul>

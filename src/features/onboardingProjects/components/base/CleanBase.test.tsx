@@ -203,8 +203,8 @@ describe('Version propre', () => {
     const back = vi.fn();
     const { container } = render(<CleanBaseView projectId="p1" validationId="v1" onBack={back} />);
     const head = await screen.findByText(/^Validée par Camille Martin le /);
-    expect(head).toHaveTextContent('Revenir à la relecture');
-    fireEvent.click(screen.getByRole('button', { name: 'Revenir à la relecture' }));
+    expect(head).toHaveTextContent('Revenir à la vérification');
+    fireEvent.click(screen.getByRole('button', { name: 'Revenir à la vérification' }));
     expect(back).toHaveBeenCalled();
 
     const toc = screen.getByRole('navigation', { name: 'Sommaire' });

@@ -131,7 +131,7 @@ export function CorrectionEntry({ projectId, analysisId, schemaVersion, cards, c
           {ready ? (
             <>
               <Button variant="secondary" size="md" loading={launching} onClick={() => setConfirm(true)}>Préparer à nouveau</Button>
-              <Button variant="primary" size="md" onClick={onOpenReview}>Relire la nouvelle base</Button>
+              <Button variant="primary" size="md" onClick={onOpenReview}>Vérifier la nouvelle base</Button>
             </>
           ) : (
             <Button variant="primary" size="md" loading={launching} onClick={launch}>Préparer la nouvelle base</Button>
@@ -140,14 +140,14 @@ export function CorrectionEntry({ projectId, analysisId, schemaVersion, cards, c
       )}
       {left.left > 0 && ready && (
         <p className="obp-muted">
-          <button type="button" className="obp-link icon-label" onClick={onOpenReview}>Relire la nouvelle base déjà prête<ArrowRight size={16} /></button>
+          <button type="button" className="obp-link icon-label" onClick={onOpenReview}>Vérifier la nouvelle base déjà prête<ArrowRight size={16} /></button>
         </p>
       )}
 
       {confirm && (
         <ConfirmDialog
           title="Préparer à nouveau la nouvelle base ?"
-          description="Une nouvelle version sera préparée avec vos réponses actuelles. La relecture de la version actuelle restera consultable, mais ne se modifiera plus."
+          description="Une nouvelle version sera préparée avec vos réponses actuelles. La vérification de la version actuelle restera consultable, mais ne se modifiera plus."
           confirmLabel="Préparer à nouveau"
           cancelLabel="Annuler"
           variant="primary"
