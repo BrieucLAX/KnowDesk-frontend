@@ -588,3 +588,52 @@ describe('DocumentsTab (étape 1, lot 2a)', () => {
     });
   });
 });
+
+// KD-1 lot 1 : réponses réelles du back local (tests/integration/onboarding-emails.test.ts, KD_EMAIL_FIXTURES_DIR).
+import BACK_CLASSIFIED from '../fixtures/emails/back/documents-email-classes.json';
+import BACK_UPLOAD from '../fixtures/emails/back/upload-eml-html.json';
+import BACK_REMOVED from '../fixtures/emails/back/documents-email-retire.json';
+import BACK_TYPES from '../fixtures/emails/back/document-types-8.json';
+
+describe('DocumentsTab, e-mails, réponses réelles du back (KD-1 lot 1)', () => {
+  beforeEach(() => {
+    vi.mocked(onboardingApi.getNotice).mockResolvedValue(accepted);
+    vi.mocked(onboardingApi.listDocumentTypes).mockResolvedValue(BACK_TYPES as unknown as typeof DEFAULT_DOCUMENT_TYPES[number][]);
+  });
+
+  it('un e-mail classé « Communications internes », sa date d\'envoi, ses deux pièces jointes et leurs dates', async () => {
+    vi.mocked(onboardingApi.listDocuments).mockResolvedValue(BACK_CLASSIFIED as unknown as OnboardingDocument[]);
+    render(<DocumentsTab project={project} onChanged={() => {}} />);
+    const email = await screen.findByRole('listitem', { name: 'Nouvelle grille tarifaire 2027' });
+    expect(within(group('Communications internes')).getByRole('listitem', { name: 'Nouvelle grille tarifaire 2027' })).toBe(email);
+    expect(email).toHaveTextContent('date d\'envoi de l\'e-mail');
+    expect((within(email).getByRole('combobox', { name: 'Usage' }) as HTMLSelectElement).value).toBe('interne');
+    const tarifs = group('Tarifs');
+    const items = within(tarifs).getAllByRole('listitem');
+    expect(items).toHaveLength(2);
+    for (const item of items) expect(item).toHaveTextContent('Pièce jointe de : Nouvelle grille tarifaire 2027');
+    expect(items.map(i => i.textContent).join(' ')).toMatch(/1er janv\. 2027 · trouvée dans le document/);
+    expect(items.map(i => i.textContent).join(' ')).toMatch(/15 déc\. 2026 · date d'envoi de l'e-mail/);
+  });
+
+  it('l\'e-mail retiré : ses pièces jointes restent, avec la mention', async () => {
+    vi.mocked(onboardingApi.listDocuments).mockResolvedValue(BACK_REMOVED as unknown as OnboardingDocument[]);
+    render(<DocumentsTab project={project} onChanged={() => {}} />);
+    for (const item of await screen.findAllByText('Pièce jointe de : Nouvelle grille tarifaire 2027')) expect(item).toBeInTheDocument();
+    expect(screen.getAllByText('Pièce jointe de : Nouvelle grille tarifaire 2027')).toHaveLength(2);
+  });
+
+  it('l\'import d\'un .eml : « 2 pièces jointes importées » et « outil.exe » nommé avec son e-mail', async () => {
+    vi.mocked(onboardingApi.listDocuments).mockResolvedValue([]);
+    const { data, meta } = BACK_UPLOAD as unknown as { data: OnboardingDocument[]; meta: { summary: ImportSummary } };
+    vi.mocked(onboardingApi.uploadDocuments).mockResolvedValue({ data, meta });
+    const { container } = render(<DocumentsTab project={project} onChanged={() => {}} />);
+    await screen.findByText('Aucun document pour l\'instant.');
+    pickFiles(container, ['Grille 2027.eml']);
+    expect(await screen.findByText('2 pièces jointes importées')).toBeInTheDocument();
+    const skipped = screen.getByRole('list', { name: 'Pièces jointes non importées' });
+    expect(within(skipped).getByRole('listitem')).toHaveTextContent(
+      'Pièce jointe non importée : « outil.exe » (e-mail « Nouvelle grille tarifaire 2027 ») · format non accepté',
+    );
+  });
+});
