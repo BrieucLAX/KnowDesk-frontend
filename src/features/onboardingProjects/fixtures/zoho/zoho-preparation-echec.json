@@ -1,0 +1,64 @@
+{
+  "import": {
+    "id": "8af53e99-07d4-450d-a3a5-00a3cb7ea1df",
+    "filename": "Zoho Desk · demo",
+    "status": "failed",
+    "errorCode": "import_not_supported",
+    "createdAt": "2026-12-18T15:36:50.337Z",
+    "finishedAt": "2026-12-18T15:36:50.359Z",
+    "summary": {
+      "pages": 42,
+      "images": 6,
+      "ignored": [],
+      "emptyPages": 0,
+      "indexPages": [
+        {
+          "title": "Questions fréquentes",
+          "text": "Les réponses ci-dessous peuvent être lues telles quelles à l'abonné."
+        }
+      ],
+      "attached": [],
+      "imagesNotKept": [
+        {
+          "target": "https://desk.zoho.eu/galleryDocuments/introuvable?inline=true",
+          "page": "Plan d'accès"
+        },
+        {
+          "target": "https://images.ondine-eau.example/plan-reseau.png",
+          "page": "Pose d’un compteur"
+        }
+      ]
+    },
+    "source": "zoho",
+    "message": "Les articles ont bien été lus dans Zoho Desk, mais leur préparation n'a pas abouti à cause d'un problème de notre côté. Reconnectez-vous à Zoho pour relancer l'import ; si le problème persiste, contactez votre interlocuteur KnowDesk."
+  },
+  "planId": null,
+  "counts": null,
+  "zendesk": null,
+  "zoho": {
+    "id": "8af53e99-07d4-450d-a3a5-00a3cb7ea1df",
+    "status": "done",
+    "errorCode": null,
+    "createdAt": "2026-12-18T15:36:50.302Z",
+    "message": null,
+    "organization": "demo",
+    "locale": null,
+    "counts": {
+      "categories": 1,
+      "sections": 8,
+      "articles": 40,
+      "agents": 3,
+      "byStatus": {
+        "draft": 1,
+        "review": 2,
+        "expired": 1,
+        "published": 35,
+        "unpublished": 1
+      },
+      "notTranslated": 0
+    },
+    "imagesNotFound": [],
+    "filesNotKept": []
+  },
+  "zohoAvailable": true
+}

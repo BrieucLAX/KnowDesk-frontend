@@ -1,0 +1,42 @@
+{
+  "import": {
+    "id": "a5c0896e-9365-41d7-ab61-9887ba1d1782",
+    "filename": "Zoho Desk · demo",
+    "status": "queued",
+    "errorCode": null,
+    "createdAt": "2026-12-18T15:36:48.857Z",
+    "finishedAt": null,
+    "summary": null,
+    "source": "zoho",
+    "message": null
+  },
+  "planId": null,
+  "counts": null,
+  "zendesk": null,
+  "zoho": {
+    "id": "a5c0896e-9365-41d7-ab61-9887ba1d1782",
+    "status": "done",
+    "errorCode": null,
+    "createdAt": "2026-12-18T15:36:48.794Z",
+    "message": null,
+    "organization": "demo",
+    "locale": null,
+    "counts": {
+      "categories": 2,
+      "sections": 9,
+      "articles": 41,
+      "agents": 4,
+      "byStatus": {
+        "draft": 1,
+        "review": 2,
+        "expired": 1,
+        "published": 36,
+        "unpublished": 1
+      },
+      "notTranslated": 0
+    },
+    "imagesNotFound": [],
+    "filesNotKept": []
+  },
+  "zohoAvailable": true
+}

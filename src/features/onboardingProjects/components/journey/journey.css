@@ -56,3 +56,9 @@
 .zd__row { display: flex; gap: 8px; }
 .zd__preview { display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); max-width: 520px; }
 .zd__counts { margin: 0; font-size: 15px; }
+
+/* KD-82 : Zoho Desk, catégories racines à importer. */
+.zo__roots { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; border: 0; }
+.zo__roots legend { margin-bottom: 4px; }
+.zo__root { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink); cursor: pointer; }
+.zo__root input { width: 16px; height: 16px; accent-color: var(--brand-600); }

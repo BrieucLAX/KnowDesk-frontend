@@ -18,6 +18,8 @@ import { useStatusSignal } from '../../lib/steps';
 import type { OnboardingNotice } from '../../types';
 import { NoticeGate, NoticeReminder } from '../NoticeGate';
 import { ZendeskImport } from './ZendeskImport';
+import { ZohoImport } from './ZohoImport';
+import { ZOHO_IMPORT_FAILED_MESSAGE, zohoReportLine } from '../../lib/zoho';
 import './journey.css';
 
 interface BaseImportStepProps {
@@ -47,10 +49,11 @@ export function BaseImportStep({ projectId, onContinue, journey = 'base' }: Base
   const [error, setError] = useState('');
   const [showIgnored, setShowIgnored] = useState(false);
   const [replacing, setReplacing] = useState<File | null>(null);
-  /** KD-27 : la source choisie, fichier ou Zendesk. */
-  const [source, setSource] = useState<'file' | 'zendesk'>('file');
-  /** KD-27 : « Importer depuis Zendesk » remplace une base importée : confirmé avant. */
+  /** KD-27 : la source choisie, fichier, Zendesk ou (KD-82) Zoho Desk. */
+  const [source, setSource] = useState<'file' | 'zendesk' | 'zoho'>('file');
+  /** KD-27 : « Importer depuis Zendesk » (ou Zoho Desk, KD-82) remplace une base importée : confirmé avant. */
   const [replacingZendesk, setReplacingZendesk] = useState<(() => void) | null>(null);
+  const [replaceSource, setReplaceSource] = useState<'Zendesk' | 'Zoho Desk'>('Zendesk');
 
   const load = useCallback(async () => {
     try {
@@ -71,8 +74,15 @@ export function BaseImportStep({ projectId, onContinue, journey = 'base' }: Base
 
   const current = state !== null && state !== 'unavailable' ? state.import : null;
   const zendesk = state !== null && state !== 'unavailable' ? state.zendesk ?? null : null;
-  // KD-27 : la récupération Zendesk qui tourne, puis l'import ordinaire qu'elle devient.
-  const fetching = zendesk !== null && (zendesk.status === 'queued' || zendesk.status === 'running');
+  const zoho = state !== null && state !== 'unavailable' ? state.zoho ?? null : null;
+  const zohoAvailable = state !== null && state !== 'unavailable' && state.zohoAvailable === true;
+  // KD-27, KD-82 : la récupération Zendesk ou Zoho qui tourne, puis l'import ordinaire qu'elle devient.
+  const fetchingZendesk = zendesk !== null && (zendesk.status === 'queued' || zendesk.status === 'running');
+  const fetchingZoho = zoho !== null && (zoho.status === 'queued' || zoho.status === 'running');
+  const fetching = fetchingZendesk || fetchingZoho;
+  // KD-82 : de retour de Zoho (connexion faite), le choix « Zoho Desk » s'ouvre de lui-même.
+  const zohoConnected = zoho?.status === 'connected';
+  useEffect(() => { if (zohoConnected && zohoAvailable) setSource('zoho'); }, [zohoConnected, zohoAvailable]);
   const running = fetching || (current !== null && (current.status === 'queued' || current.status === 'running'));
   usePolling(load, BASE_POLL_MS, running);
   // Retours du 11/12, point 9 : une fois l'import réussi, le formulaire Zendesk vide ne reste pas
@@ -157,18 +167,29 @@ export function BaseImportStep({ projectId, onContinue, journey = 'base' }: Base
 
   return (
     <>
-      {current?.status === 'failed' && !(zendesk?.status === 'failed') && (current.source === 'zendesk' ? (
+      {current?.status === 'failed' && !(zendesk?.status === 'failed') && !(zoho?.status === 'failed') && (current.source === 'zendesk' ? (
         // KD-27 : un import Zendesk ne parle jamais de fichier ; il dit de relancer l'import.
         <p className="obp-alert" role="alert">L'import depuis Zendesk n'a pas abouti. {current.message ?? ZENDESK_IMPORT_FAILED_MESSAGE}</p>
+      ) : current.source === 'zoho' ? (
+        <p className="obp-alert" role="alert">L'import depuis Zoho Desk n'a pas abouti. {current.message ?? ZOHO_IMPORT_FAILED_MESSAGE}</p>
       ) : (
         <p className="obp-alert" role="alert">{current.errorCode === 'page_too_large' ? PAGE_TOO_LARGE_MESSAGE : IMPORT_FAILED_MESSAGE}</p>
       ))}
       {zendesk?.status === 'failed' && (
         <p className="obp-alert" role="alert">L'import depuis Zendesk n'a pas abouti. {zendesk.message}</p>
       )}
-      {fetching && (
+      {zoho?.status === 'failed' && (
+        <p className="obp-alert" role="alert">L'import depuis Zoho Desk n'a pas abouti. {zoho.message}</p>
+      )}
+      {fetchingZendesk && (
         <p className="bi-progress" role="status" aria-live="polite">
           Import depuis « {zendesk!.subdomain}.zendesk.com » en cours : KnowDesk lit les articles publiés, leurs images et leurs pièces jointes.
+        </p>
+      )}
+      {fetchingZoho && (
+        <p className="bi-progress" role="status" aria-live="polite">
+          Import depuis Zoho Desk{zoho!.organization ? ` (« ${zoho!.organization} »)` : ''} en cours : KnowDesk lit vos articles et leurs images.
+          Cela peut prendre quelques minutes ; vous pouvez quitter cette page.
         </p>
       )}
 
@@ -212,6 +233,15 @@ export function BaseImportStep({ projectId, onContinue, journey = 'base' }: Base
               {summary.attached!.map((p, i) => <li key={i}><strong>{p.article}</strong> <span className="obp-muted">· « {p.excerpt} »</span></li>)}
             </SummaryList>
           )}
+          {current?.source === 'zoho' && zoho?.status === 'done' && zohoReportLine(zoho) && (
+            <p className="bi-summary__line">{zohoReportLine(zoho)}.</p>
+          )}
+          {current?.source === 'zoho' && (zoho?.filesNotKept.length ?? 0) > 0 && (
+            <SummaryList label={zoho!.filesNotKept.length > 1 ? `${zoho!.filesNotKept.length} pièces jointes non importées` : '1 pièce jointe non importée'}
+              listLabel="Pièces jointes non importées" help="Les pièces jointes des articles Zoho Desk ne sont pas reprises : ajoutez-les pendant la vérification si elles sont utiles.">
+              {zoho!.filesNotKept.map((f, k) => <li key={k}><strong>{f.article}</strong> <span className="obp-muted">· {f.name}</span></li>)}
+            </SummaryList>
+          )}
           {(zendesk?.filesNotKept.length ?? 0) > 0 && current?.source === 'zendesk' && (
             <SummaryList label={filesNotKeptLine(zendesk!.filesNotKept.length)} listLabel="Pièces jointes non reprises">
               {zendesk!.filesNotKept.map((f, i) => <li key={i}><strong>{f.article}</strong> <span className="obp-muted">· {f.name}</span></li>)}
@@ -235,10 +265,19 @@ export function BaseImportStep({ projectId, onContinue, journey = 'base' }: Base
               onClick={() => setSource('file')}>Déposer un fichier</button>
             <button type="button" role="radio" aria-checked={source === 'zendesk'} className={cn('bi-source', source === 'zendesk' && 'bi-source--on')}
               onClick={() => setSource('zendesk')}>Importer depuis Zendesk</button>
+            {zohoAvailable && (
+              <button type="button" role="radio" aria-checked={source === 'zoho'} className={cn('bi-source', source === 'zoho' && 'bi-source--on')}
+                onClick={() => setSource('zoho')}>Importer depuis Zoho Desk</button>
+            )}
           </div>
-          {source === 'file' ? dropzone : !running && (
+          {source === 'file' ? dropzone : source === 'zoho' && zohoAvailable ? !running && (
+            <ZohoImport projectId={projectId} connection={zoho} replacing={current?.status === 'succeeded'}
+              onConfirmReplace={run => { setReplaceSource('Zoho Desk'); setReplacingZendesk(() => run); }}
+              onReload={() => { load().catch(err => toast.error(getErrorMessage(err))); }}
+              onState={next => { setError(''); setState(next); }} />
+          ) : !running && (
             <ZendeskImport projectId={projectId} replacing={current?.status === 'succeeded'}
-              onConfirmReplace={run => setReplacingZendesk(() => run)}
+              onConfirmReplace={run => { setReplaceSource('Zendesk'); setReplacingZendesk(() => run); }}
               onStarted={next => { setError(''); setState(next); }} />
           )}
           <NoticeReminder notice={notice} />
@@ -263,8 +302,8 @@ export function BaseImportStep({ projectId, onContinue, journey = 'base' }: Base
         <ConfirmDialog
           title="Remplacer votre base ?"
           description={withDocuments
-            ? 'La base importée sera remplacée par le contenu de votre centre d\'aide Zendesk.'
-            : 'La base importée et son plan, avec vos modifications, seront remplacés par le contenu de votre centre d\'aide Zendesk.'}
+            ? `La base importée sera remplacée par le contenu de votre ${replaceSource === 'Zendesk' ? 'centre d\'aide Zendesk' : 'base Zoho Desk'}.`
+            : `La base importée et son plan, avec vos modifications, seront remplacés par le contenu de votre ${replaceSource === 'Zendesk' ? 'centre d\'aide Zendesk' : 'base Zoho Desk'}.`}
           confirmLabel="Remplacer"
           cancelLabel="Annuler"
           variant="danger"

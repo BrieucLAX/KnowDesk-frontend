@@ -1,0 +1,19 @@
+{
+  "import": null,
+  "planId": null,
+  "counts": null,
+  "zendesk": null,
+  "zoho": {
+    "id": "bdbe43b5-748f-4ef5-8587-39a6de9ff417",
+    "status": "connected",
+    "errorCode": null,
+    "createdAt": "2026-12-18T15:36:48.032Z",
+    "message": null,
+    "organization": null,
+    "locale": null,
+    "counts": null,
+    "imagesNotFound": [],
+    "filesNotKept": []
+  },
+  "zohoAvailable": true
+}

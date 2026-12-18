@@ -1,0 +1,7 @@
+{
+  "data": null,
+  "error": {
+    "code": "ZOHO_LINK_EXPIRED",
+    "message": "Le lien de connexion a expiré (10 minutes). Recommencez la connexion à Zoho."
+  }
+}

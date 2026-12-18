@@ -1,0 +1,7 @@
+{
+  "data": null,
+  "error": {
+    "code": "ZOHO_STATE_INVALID",
+    "message": "Ce lien de connexion n'est pas valable. Recommencez la connexion à Zoho depuis votre projet."
+  }
+}

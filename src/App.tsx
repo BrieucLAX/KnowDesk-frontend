@@ -2,6 +2,8 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { LoginPage }        from './features/auth/components/LoginPage';
 import { ConsentPage }      from './features/mcp/components/ConsentPage';
+import { ZohoReturnPage }   from './features/onboardingProjects/components/zoho/ZohoReturnPage';
+import { ZOHO_RETURN_PATH } from './features/onboardingProjects/lib/zoho';
 import { VerifyEmailPage }  from './features/auth/components/VerifyEmailPage';
 import { PrivacyPage }      from './features/privacy/PrivacyPage';
 import { EmailVerificationBanner } from './features/auth/components/EmailVerificationBanner';
@@ -194,6 +196,7 @@ function isSpecialPath(pathname: string, search: string): boolean {
   if (pathname === '/verify-email')      return true;
   if (pathname === '/privacy')           return true;
   if (pathname === '/oauth/consent')     return true;
+  if (pathname === ZOHO_RETURN_PATH)     return true;
   if (search.includes('superadmin'))     return true;
   if (search.includes('api-docs'))       return true;
   return false;
@@ -484,6 +487,14 @@ if (!isLoggedIn && !bootValidated) {
 if (window.location.pathname === '/oauth/consent') {
   return isLoggedIn
     ? <><ImpersonateBanner /><ConsentPage /></>
+    : <LoginPage onLoginSuccess={setSession} />;
+}
+
+// KD-82 : retour de Zoho (`/onboarding/zoho/retour?code=…&state=…`), hors de la navigation de l'app ;
+// sans session, la connexion d'abord, puis retour ici avec la même adresse (chemin spécial).
+if (location.pathname === ZOHO_RETURN_PATH) {
+  return isLoggedIn
+    ? <><ImpersonateBanner /><ZohoReturnPage /></>
     : <LoginPage onLoginSuccess={setSession} />;
 }
 

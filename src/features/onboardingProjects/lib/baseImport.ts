@@ -1,3 +1,5 @@
+import type { ZohoImport } from './zoho';
+
 /**
  * KD-20, parcours 1 « Intégrer ma base existante » (US 2, KD-22) : l'import d'une base en
  * Markdown, tel que le back le rend (`GET …/projects/:id/base`). Rien n'est calculé ici que les
@@ -23,8 +25,8 @@ export interface BaseImportSummary {
 }
 
 export interface BaseImport {
-  /** KD-27 : `zendesk` pour un import fait depuis un centre d'aide Zendesk. Absent : back d'avant. */
-  source?:    'file' | 'zendesk';
+  /** KD-27 : `zendesk` pour un import fait depuis un centre d'aide Zendesk ; KD-82 : `zoho`. Absent : back d'avant. */
+  source?:    'file' | 'zendesk' | 'zoho';
   id:         string;
   filename:   string;
   status:     BaseImportStatus;
@@ -66,6 +68,10 @@ export interface BaseImportState {
   import: BaseImport | null;
   /** KD-27 : absent avant le lot 2 ; null sans récupération Zendesk. */
   zendesk?: ZendeskImport | null;
+  /** KD-82 : la connexion à Zoho Desk du projet ; absent : back d'avant ; null : aucune. */
+  zoho?: ZohoImport | null;
+  /** KD-82 : l'option Zoho Desk se montre (application déclarée sur le serveur). Absent : non. */
+  zohoAvailable?: boolean;
   /** Le plan repris de la base, une fois l'import réussi. */
   planId: string | null;
   /** KD-20, lot 3a : les nombres de la base importée (aperçu du parcours 3) ; absent : back d'avant. */
@@ -99,7 +105,7 @@ const n = (count: number, one: string, many: string) => `${count} ${count > 1 ? 
 /** « N pages importées · N images · N fichiers ignorés » (KD-22) ; « N articles importés » depuis Zendesk (KD-27). */
 export function baseSummaryLine(s: BaseImportSummary, source: BaseImport['source'] = 'file'): string {
   return [
-    source === 'zendesk' ? n(s.pages, 'article importé', 'articles importés') : n(s.pages, 'page importée', 'pages importées'),
+    source === 'zendesk' || source === 'zoho' ? n(s.pages, 'article importé', 'articles importés') : n(s.pages, 'page importée', 'pages importées'),
     n(s.images, 'image', 'images'),
     n(s.ignored.length, 'fichier ignoré', 'fichiers ignorés'),
   ].join(' · ');
