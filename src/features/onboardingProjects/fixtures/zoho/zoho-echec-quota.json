@@ -1,0 +1,19 @@
+{
+  "import": null,
+  "planId": null,
+  "counts": null,
+  "zendesk": null,
+  "zoho": {
+    "id": "e0b6457e-6cf4-42fc-b018-f48b523f6019",
+    "status": "failed",
+    "errorCode": "zoho_quota_exhausted",
+    "createdAt": "2026-12-18T15:36:49.191Z",
+    "message": "Le quota d'appels de votre Zoho Desk pour aujourd'hui est presque épuisé : KnowDesk s'est arrêté pour ne pas bloquer vos autres outils. Réessayez demain.",
+    "organization": "demo",
+    "locale": null,
+    "counts": null,
+    "imagesNotFound": [],
+    "filesNotKept": []
+  },
+  "zohoAvailable": true
+}

@@ -1,0 +1,21 @@
+{
+  "zohoId": "c6c60167-8737-4780-9c5e-e0985a0b0070",
+  "organizations": [
+    {
+      "id": "20001234",
+      "name": "demo"
+    },
+    {
+      "id": "20009999",
+      "name": "autre"
+    }
+  ],
+  "orgId": null,
+  "rootCategories": [],
+  "locales": [],
+  "quota": {
+    "needed": 0,
+    "remaining": 4896,
+    "reserve": 50
+  }
+}

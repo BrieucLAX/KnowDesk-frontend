@@ -1,0 +1,49 @@
+{
+  "zohoId": "07d9dce2-b05d-4ff7-ba86-9e68168ff094",
+  "organizations": [
+    {
+      "id": "20001234",
+      "name": "demo"
+    }
+  ],
+  "orgId": "20001234",
+  "rootCategories": [
+    {
+      "id": "5000000000001",
+      "name": "Base de connaissances",
+      "sections": 11,
+      "articles": 40,
+      "byStatus": {
+        "published": 35,
+        "draft": 1,
+        "review": 2,
+        "expired": 1,
+        "unpublished": 1
+      },
+      "agents": 3
+    },
+    {
+      "id": "5000000000002",
+      "name": "Base interne",
+      "sections": 1,
+      "articles": 1,
+      "byStatus": {
+        "published": 1,
+        "draft": 0,
+        "review": 0,
+        "expired": 0,
+        "unpublished": 0
+      },
+      "agents": 1
+    }
+  ],
+  "locales": [
+    "en",
+    "fr"
+  ],
+  "quota": {
+    "needed": 97,
+    "remaining": 4888,
+    "reserve": 50
+  }
+}

@@ -21,6 +21,7 @@ import type { BuildComment, BuildContent, BuildsMeta, OnboardingBuild } from '..
 import type { PlanEditOp, PlanEditsState } from '../lib/planEdits';
 import type { PlanBoard } from '../lib/planBoard';
 import type { BaseImportState, ZendeskCredentialsInput, ZendeskPreview } from '../lib/baseImport';
+import type { ZohoCallbackResult, ZohoPreview } from '../lib/zoho';
 import type { ReviewArticle, ReviewState } from '../lib/review';
 import type { KnowledgeBaseCreation, KnowledgeBasePreview, LatestKnowledgeBaseCreation,
   BuildKnowledgeBaseCreation, BuildKnowledgeBasePreview, BuildKnowledgeBaseState } from '../lib/knowledgeBase';
@@ -66,6 +67,22 @@ export const onboardingApi = {
   /** KD-27 : l'import depuis Zendesk part (202) ; les identifiants ne reviennent jamais. */
   startZendesk: (projectId: string, body: ZendeskCredentialsInput & { locale: string }) =>
     apiClient.post<BaseImportState>(`${BASE}/projects/${projectId}/base/zendesk`, body),
+
+  /** KD-82 : « Se connecter avec Zoho » : l'adresse d'autorisation de Zoho et le `state` à retenir. 503 ZOHO_UNAVAILABLE. */
+  connectZoho: (projectId: string) =>
+    apiClient.post<{ authorizeUrl: string; state: string; expiresInSeconds: number }>(`${BASE}/projects/${projectId}/base/zoho/connect`, {}),
+  /** KD-82 : le retour de Zoho, relayé par la page de retour ; 400 ZOHO_STATE_INVALID, 410 ZOHO_LINK_EXPIRED. */
+  zohoCallback: (projectId: string, body: { state: string; code?: string; error?: string; location?: string; accountsServer?: string }) =>
+    apiClient.post<ZohoCallbackResult>(`${BASE}/projects/${projectId}/base/zoho/callback`, body),
+  /** KD-82 : l'aperçu (organisations, catégories et leurs nombres, langues, quota). */
+  previewZoho: (projectId: string, body: { zohoId: string; orgId?: string }) =>
+    apiClient.post<ZohoPreview>(`${BASE}/projects/${projectId}/base/zoho/preview`, body),
+  /** KD-82 : l'import part (202). `locale` null : la langue d'origine de chaque article. */
+  startZoho: (projectId: string, body: { zohoId: string; orgId: string; rootCategoryIds: string[]; locale: string | null }) =>
+    apiClient.post<BaseImportState>(`${BASE}/projects/${projectId}/base/zoho`, body),
+  /** KD-82 : la connexion (ou l'import en cours) s'arrête ; l'accès est retiré chez Zoho. */
+  cancelZoho: (projectId: string, zohoId: string) =>
+    apiClient.post<BaseImportState>(`${BASE}/projects/${projectId}/base/zoho/cancel`, { zohoId }),
 
   uploadDocuments: (projectId: string, files: File[]) => {
     const form = new FormData();

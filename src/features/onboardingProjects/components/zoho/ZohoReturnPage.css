@@ -1,0 +1,45 @@
+/* KD-82 : page de retour de Zoho, centrée, sans navigation de l'app (comme le consentement MCP). */
+
+.zr-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6) var(--space-4);
+  background: var(--surface);
+}
+
+.zr-card {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-8);
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.zr-icon--ok { color: var(--success); }
+.zr-icon--problem { color: var(--warning); }
+
+.zr-title {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.3;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.zr-title:focus { outline: none; }
+
+.zr-text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.zr-actions { display: flex; gap: var(--space-2); flex-wrap: wrap; }
