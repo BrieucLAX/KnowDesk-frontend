@@ -5,6 +5,8 @@
  * l'interface (génériques, règle transverse 3) et les phrases imposées par les US.
  */
 
+import { formatDocumentDate } from './documents';
+
 /** Audits à questions : une analyse plus ancienne se consulte avec l'affichage d'avant, en lecture
  * seule. 0.17.0 (lot 3) et 0.18.0 (lot « contrat d'analyse commun » : une question « incomplet » peut
  * proposer la valeur que ses documents donnent, et une réponse à préciser revient avec son texte). */
@@ -15,7 +17,16 @@ export type QuestionType = 'contradiction' | 'sans_date' | 'erreur_probable' | '
 export type SettledCategory = 'remplace_plus_recent' | 'remplace_prioritaire';
 export type QuestionCategory = QuestionType | SettledCategory;
 export type QuestionStatus = 'a_repondre' | 'reglee_auto' | 'repondue';
-export type RuleKind = 'priorite_type' | 'plus_recent' | 'demander' | 'date_manquante' | 'meme_date';
+/**
+ * KD-1 lot 2 (e-mails internes, type « Communications internes ») : `annonce_email` (réglée, un e-mail
+ * plus récent annonce clairement un changement), `annonce_a_confirmer` (à répondre, un e-mail plus
+ * récent donne une autre valeur sans l'annoncer), `message_cite` (à répondre, l'information n'est que
+ * dans un message cité ou transféré), `dernier_message` (réglée, le dernier message d'un fil l'emporte
+ * sur ceux qu'il cite).
+ */
+export type RuleKind =
+  | 'priorite_type' | 'plus_recent' | 'demander' | 'date_manquante' | 'meme_date'
+  | 'annonce_email' | 'annonce_a_confirmer' | 'message_cite' | 'dernier_message';
 
 export interface QuestionQuote {
   documentId:   string;
@@ -43,12 +54,25 @@ export interface QuestionValue {
   fromBase?:    boolean;
 }
 
+/** KD-1 lot 2 : l'annonce d'un changement par un e-mail interne (règle `annonce_email`). */
+export interface RuleAnnouncement {
+  documentId:  string;
+  /** « AAAA-MM-JJ » : date d'envoi de l'e-mail. */
+  sentOn:      string;
+  /** La phrase de l'annonce, mot pour mot. */
+  quote:       string;
+  /** « AAAA-MM-JJ » : date d'effet à venir ; null, le changement vaut dès l'envoi. */
+  effectiveOn: string | null;
+}
+
 export interface QuestionRule {
   kind:                  RuleKind;
   documentType:          string;
   documentTypeName:      string;
   otherDocumentType:     string | null;
   otherDocumentTypeName: string | null;
+  /** KD-1 lot 2 : seulement pour `annonce_email` ; null ailleurs, absent d'un back plus ancien. */
+  announcement?:         RuleAnnouncement | null;
 }
 
 export type QuestionAnswer = { kind: 'value'; valueId: string } | { kind: 'text'; text: string };
@@ -220,6 +244,10 @@ export function ruleLine(q: Pick<Question, 'rule' | 'status'>): string | null {
       return `${r.documentTypeName} · pour ce type de document, vous avez choisi « Le plus récent fait foi », mais un des documents n'a pas de date`;
     case 'meme_date':
       return `${r.documentTypeName} · pour ce type de document, vous avez choisi « Le plus récent fait foi », mais les documents portent la même date`;
+    case 'annonce_a_confirmer':
+      return 'Un e-mail plus récent donne une autre information, sans annoncer clairement un changement.';
+    case 'message_cite':
+      return 'Cette information n\'est que dans un message cité ou transféré d\'un e-mail : elle ne remplace rien d\'office.';
     default:
       return null;
   }
@@ -243,7 +271,26 @@ export function ruleApplied(q: Question): string | null {
     return `les ${r.documentTypeName} sont prioritaires sur les ${r.otherDocumentTypeName}.`;
   }
   if (r.kind === 'plus_recent') return `pour les ${r.documentTypeName}, vous avez choisi « Le plus récent fait foi ».`;
+  if (r.kind === 'annonce_email') return 'un e-mail interne qui annonce clairement un changement l\'emporte s\'il est plus récent.';
+  if (r.kind === 'dernier_message') return 'dans un même fil d\'e-mails, le dernier message l\'emporte sur les messages qu\'il cite.';
   return null;
+}
+
+/**
+ * KD-1 lot 2 : l'annonce d'une question réglée par un e-mail interne (`annonce_email`), telle que la
+ * fiche la montre : la date d'envoi, la phrase mot pour mot, et la date d'effet si elle est à venir.
+ * null pour toute autre règle, ou sans `announcement`.
+ */
+export function announcementLines(q: Pick<Question, 'rule'>): { sent: string; quote: string; effective: string | null } | null {
+  const a = q.rule?.kind === 'annonce_email' ? q.rule.announcement : null;
+  if (!a) return null;
+  return {
+    sent:      `Changement annoncé par e-mail le ${formatDocumentDate(a.sentOn)}`,
+    quote:     `« ${a.quote} »`,
+    effective: a.effectiveOn
+      ? `S'applique à partir du ${formatDocumentDate(a.effectiveOn)} ; la valeur actuelle reste écrite jusque-là.`
+      : null,
+  };
 }
 
 export const retainedValue = (q: Question): QuestionValue | null =>
@@ -256,7 +303,8 @@ export function decisionReminder(q: Question): string {
   const kept = retainedValue(q);
   const set = discardedValues(q);
   const others = set.map(inSentence).join(', ');
-  const why = q.rule?.kind === 'plus_recent' ? 'plus récent que' : 'prioritaire sur';
+  const recent = q.rule?.kind === 'plus_recent' || q.rule?.kind === 'annonce_email' || q.rule?.kind === 'dernier_message';
+  const why = recent ? 'plus récent que' : 'prioritaire sur';
   return `KnowDesk a retenu ${kept ? inSentence(kept) : 'un document'}, ${why} ${others || 'les autres documents'}. `
     + 'Choisissez une autre réponse si cette règle ne s\'applique pas ici.';
 }

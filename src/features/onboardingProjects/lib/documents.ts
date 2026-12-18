@@ -171,6 +171,7 @@ export const ATTACHMENT_REASON_LABEL: Readonly<Record<UnsupportedReason, string>
   nombre:      'trop de pièces jointes dans cet e-mail (20 au plus)',
   taille:      'pièce jointe trop lourde (50 Mo au plus)',
   imbrication: 'e-mail ou archive joint à un e-mail joint, non ouvert',
+  vide:        'pièce jointe vide',
 };
 
 /**

@@ -116,13 +116,14 @@ describe('phrases', () => {
   });
 
   it('KD-1 lot 1 : une pièce jointe non importée est nommée avec son e-mail et sa raison, une phrase par raison', () => {
-    const at = (filename: string, reason?: 'format' | 'nombre' | 'taille' | 'imbrication') =>
+    const at = (filename: string, reason?: 'format' | 'nombre' | 'taille' | 'imbrication' | 'vide') =>
       ({ filename, attachedTo: 'Nouvelle grille tarifaire 2027', ...(reason && { reason }) });
     const summary: ImportSummary = {
       ...empty,
       unsupported: [
         { filename: 'notes.csv' },
         at('tarifs.exe', 'format'), at('annexe-21.pdf', 'nombre'), at('video.mp4', 'taille'), at('transfert.eml', 'imbrication'),
+        at('vide.pdf', 'vide'),
         at('sans-raison.bin'),
       ],
     };
@@ -133,6 +134,7 @@ describe('phrases', () => {
       'Pièce jointe non importée : « annexe-21.pdf » (e-mail « Nouvelle grille tarifaire 2027 ») · trop de pièces jointes dans cet e-mail (20 au plus)',
       'Pièce jointe non importée : « video.mp4 » (e-mail « Nouvelle grille tarifaire 2027 ») · pièce jointe trop lourde (50 Mo au plus)',
       'Pièce jointe non importée : « transfert.eml » (e-mail « Nouvelle grille tarifaire 2027 ») · e-mail ou archive joint à un e-mail joint, non ouvert',
+      'Pièce jointe non importée : « vide.pdf » (e-mail « Nouvelle grille tarifaire 2027 ») · pièce jointe vide',
       'Pièce jointe non importée : « sans-raison.bin » (e-mail « Nouvelle grille tarifaire 2027 ») · format non accepté',
     ]);
     expect(skippedAttachments({ ...empty, unsupported: [{ filename: 'notes.csv' }] })).toEqual([]);

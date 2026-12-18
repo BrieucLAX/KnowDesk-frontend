@@ -145,8 +145,8 @@ export interface ImportSummary {
   attachments?: number;
 }
 
-/** Pourquoi un fichier n'a pas été importé (KD-1 lot 1). */
-export type UnsupportedReason = 'format' | 'nombre' | 'taille' | 'imbrication';
+/** Pourquoi un fichier n'a pas été importé (KD-1 lot 1 ; `vide` : pièce jointe vide, lot 2). */
+export type UnsupportedReason = 'format' | 'nombre' | 'taille' | 'imbrication' | 'vide';
 
 /** Ce que l'utilisateur corrige sur un document (PATCH, au moins un champ). */
 export interface DocumentPatch {

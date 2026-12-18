@@ -86,6 +86,8 @@ export const OFFERS_HELP = 'Listez les offres, produits ou services que vos cons
 export const RANKING_HELP_TOP    = 'Un type placé plus haut l\'emporte, même si son document est plus ancien.';
 export const RANKING_HELP_BOTTOM = 'Un type en bas de la liste reste utile : son contenu est repris tant qu\'aucun document mieux classé ne dit le contraire.';
 export const RANKING_HELP_UNDATED = 'Pour un document sans date, nous vous poserons la question à l\'étape Questions.';
+/** KD-1 lot 2 : l'exception des e-mails internes, à la fin de l'aide de l'ordre, mot pour mot. */
+export const RANKING_HELP_EMAIL = 'Exception : un e-mail interne qui annonce clairement un changement l\'emporte s\'il est plus récent.';
 
 export const RULE_LABEL: Record<DocumentRule, string> = {
   plus_recent: 'Le plus récent fait foi',

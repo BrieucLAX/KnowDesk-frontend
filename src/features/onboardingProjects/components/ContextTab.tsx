@@ -20,7 +20,7 @@ import { cn } from '../../../shared/lib/cn';
 import { onboardingApi } from '../api/onboardingApi';
 import {
   audiencesSummary, CONTEXT_SECTIONS, documentsCountLabel, isPrefilling, offerParts, offersSummary, OFFERS_HELP,
-  PREFILL_POLL_MS, progressLabel, RANKING_HELP_BOTTOM, RANKING_HELP_TOP, RANKING_HELP_UNDATED, RULE_LABEL,
+  PREFILL_POLL_MS, progressLabel, RANKING_HELP_BOTTOM, RANKING_HELP_EMAIL, RANKING_HELP_TOP, RANKING_HELP_UNDATED, RULE_LABEL,
   sectionMention, sourceLabel,
   type ContextAudience, type ContextOffer, type ContextSectionKey, type ContextSectionStatus, type ContextSheet,
   type ContextSource, type DocumentRule,
@@ -569,7 +569,7 @@ function RankingSection({ types, compact, baseKey, onMove, onRule, footer }: {
     <div className="obp-context-body">
       <p className="obp-context-help">
         Quand deux documents ne disent pas la même chose, lequel fait foi ? Classez vos types de document du plus fiable au
-        moins fiable. {RANKING_HELP_TOP} {RANKING_HELP_BOTTOM}
+        moins fiable. {RANKING_HELP_TOP} {RANKING_HELP_BOTTOM} {RANKING_HELP_EMAIL}
       </p>
       <ol className="obp-context-ranking" aria-label="Ordre de vos types de document">
         {sorted.map((t, i) => (

@@ -4,7 +4,7 @@ import { Button } from '../../../../shared/components/ui/Button';
 import { Badge } from '../../../../shared/components/ui/StatusBadge';
 import { KnowDeskBadge } from '../../../../shared/components/ui/Origin';
 import {
-  answerText, decisionReminder, discardedValues, retainedValue, ruleApplied, sameRuleDocuments, SETTLED_LABEL,
+  announcementLines, answerText, decisionReminder, discardedValues, retainedValue, ruleApplied, sameRuleDocuments, SETTLED_LABEL,
   valueSource, type Question, type QuestionAnswer, type SettledCategory,
 } from '../../lib/questions';
 import { ExtractToggle, ValueChoices } from './ValueChoices';
@@ -27,12 +27,15 @@ interface SettledSheetProps {
  * La fiche d'une question réglée par KnowDesk (US 3.3, maquette Carte, vue « auto ») : badge prune,
  * valeur écartée barrée et valeur retenue, chacune avec « Voir l'extrait », la règle appliquée et les
  * autres documents traités de la même façon ; « Changer la réponse », « Modifier mes règles ».
+ * KD-1 lot 2 : réglée par l'annonce d'un e-mail interne, la date d'envoi, la phrase de l'annonce et,
+ * s'il y en a une, la date d'effet.
  * Une réponse changée par l'utilisateur s'affiche en pétrole clair, « Réponse modifiée par vous ».
  */
 export function SettledSheet({ question: q, all, readOnly, saving, onChange, onRules, onBack, onRestore }: SettledSheetProps) {
   const kept = retainedValue(q);
   const set = discardedValues(q);
   const applied = ruleApplied(q);
+  const announced = announcementLines(q);
   const same = sameRuleDocuments(q, all);
   const changed = q.answerOrigin === 'utilisateur';
   const titleId = `q-titre-${q.id}`;
@@ -69,6 +72,13 @@ export function SettledSheet({ question: q, all, readOnly, saving, onChange, onR
         <Info size={18} aria-hidden="true" className="obp-qs-info__icon" />
         <div>
           {applied && <p><strong>Règle appliquée :</strong> {applied}</p>}
+          {announced && (
+            <>
+              <p>{announced.sent}</p>
+              <blockquote className="obp-qs-announce">{announced.quote}</blockquote>
+              {announced.effective && <p>{announced.effective}</p>}
+            </>
+          )}
           {same.length > 0 && (
             <p>{listOf(same)}, qui {same.length > 1 ? 'reprenaient' : 'reprenait'} la même valeur, {same.length > 1 ? 'sont traités' : 'est traité'} de la même façon.</p>
           )}

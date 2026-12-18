@@ -14,7 +14,7 @@ export function PrivacyPage() {
       <header className="privacy-page__header">
         <h1 className="privacy-page__title">Politique de confidentialité</h1>
         <p className="privacy-page__subtitle">
-          Dernière mise à jour : 14 décembre 2026
+          Dernière mise à jour : 18 décembre 2026
         </p>
       </header>
 
@@ -139,8 +139,9 @@ export function PrivacyPage() {
       <section className="privacy-page__section">
         <h2>4. Documents déposés pour créer ou mettre à jour une base</h2>
         <p>
-          Vous pouvez déposer des documents dans un projet, ou importer une base
-          existante : fichiers Markdown, export Notion ou centre d'aide Zendesk.
+          Vous pouvez déposer des documents dans un projet, dont des e-mails
+          (.eml, .msg), ou importer une base existante : fichiers Markdown,
+          export Notion, centre d'aide Zendesk ou Zoho Desk.
         </p>
         <p>Ce que nous gardons, et où :</p>
         <ul>
@@ -148,6 +149,15 @@ export function PrivacyPage() {
             <strong>Vos fichiers</strong> (documents déposés, fichier de la base
             importée) : dans un espace de stockage privé chez Cloudflare R2, sans
             adresse publique.
+          </li>
+          <li>
+            <strong>E-mails déposés</strong> : le fichier de l'e-mail, avec ce
+            qu'il contient : l'expéditeur, les destinataires et leurs adresses,
+            les signatures et les messages cités ou transférés, qui sont des
+            données de personnes qui n'utilisent pas forcément KnowDesk. Un
+            e-mail Outlook (.msg) est gardé au format .eml, sans le contenu de ses
+            pièces jointes ; chaque pièce jointe d'un format accepté est gardée
+            comme un document à part.
           </li>
           <li>
             <strong>Ce que nous en tirons</strong> (texte importé, analyse,
@@ -161,21 +171,27 @@ export function PrivacyPage() {
             connexion pour qui la connaît.
           </li>
           <li>
-            <strong>Identifiants Zendesk</strong> : gardés chiffrés pendant
-            l'import, puis effacés dès qu'il se termine, réussi ou non. Nous
-            gardons l'adresse de votre centre d'aide et le bilan de l'import.
+            <strong>Accès Zendesk et Zoho Desk</strong> : l'identifiant et la clé
+            secrète Zendesk, ou l'autorisation Zoho, sont gardés chiffrés pendant
+            l'import, puis effacés dès qu'il se termine, réussi ou non ;
+            l'autorisation Zoho est aussi révoquée auprès de Zoho. Nous gardons le
+            nom ou l'adresse de votre centre d'aide et le bilan de l'import.
             L'aperçu avant l'import n'enregistre rien.
           </li>
         </ul>
         <p>
           Pour l'analyse, le texte de vos documents, et leurs images quand il
           faut les lire, sont envoyés à Mistral AI. Les fichiers temporaires de
-          l'analyse sont effacés à sa fin.
+          l'analyse sont effacés à sa fin. Pour un e-mail, KnowDesk retire avant
+          l'envoi l'expéditeur, les destinataires et les signatures qu'il
+          reconnaît. Une signature qu'il ne reconnaît pas, un prénom ou un nom
+          écrit dans le corps d'un message, ainsi que les adresses et numéros
+          cités dans le corps, restent dans le texte envoyé.
         </p>
         <p>Combien de temps :</p>
         <ul>
           <li>
-            <strong>Documents déposés et fichier d'une base importée</strong> :
+            <strong>Documents déposés (e-mails et pièces jointes compris) et fichier d'une base importée</strong> :
             effacés automatiquement 30 jours après la validation ou la
             publication de votre base, et au plus tard 90 jours après la dernière
             analyse du projet. Ce qu'aucune analyse n'a lu est effacé 90 jours
