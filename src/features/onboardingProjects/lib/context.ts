@@ -87,7 +87,12 @@ export const RANKING_HELP_TOP    = 'Un type placé plus haut l\'emporte, même s
 export const RANKING_HELP_BOTTOM = 'Un type en bas de la liste reste utile : son contenu est repris tant qu\'aucun document mieux classé ne dit le contraire.';
 export const RANKING_HELP_UNDATED = 'Pour un document sans date, nous vous poserons la question à l\'étape Questions.';
 /** KD-1 lot 2 : l'exception des e-mails internes, à la fin de l'aide de l'ordre, mot pour mot. */
-export const RANKING_HELP_EMAIL = 'Exception : un e-mail interne qui annonce clairement un changement l\'emporte s\'il est plus récent.';
+/**
+ * KD-1 (lot 2 et finitions) : l'exception des e-mails internes, telle que le pipeline l'applique : une
+ * annonce claire l'emporte sur les types placés après « Communications internes », et sur ceux placés
+ * avant s'il est plus récent ; sans annonce claire, l'e-mail ne remplace rien sans demander.
+ */
+export const RANKING_HELP_EMAIL = 'Exception pour les e-mails internes : un e-mail qui annonce clairement un changement l\'emporte sur les types placés après lui, et sur ceux placés avant lui s\'il est plus récent. Un e-mail qui n\'annonce pas clairement un changement ne remplace rien sans vous le demander.';
 
 export const RULE_LABEL: Record<DocumentRule, string> = {
   plus_recent: 'Le plus récent fait foi',

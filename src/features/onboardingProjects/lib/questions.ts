@@ -57,8 +57,8 @@ export interface QuestionValue {
 /** KD-1 lot 2 : l'annonce d'un changement par un e-mail interne (règle `annonce_email`). */
 export interface RuleAnnouncement {
   documentId:  string;
-  /** « AAAA-MM-JJ » : date d'envoi de l'e-mail. */
-  sentOn:      string;
+  /** « AAAA-MM-JJ » : date d'envoi de l'e-mail ; null quand l'e-mail l'emporte par son rang sans date (finitions de KD-1). */
+  sentOn:      string | null;
   /** La phrase de l'annonce, mot pour mot. */
   quote:       string;
   /** « AAAA-MM-JJ » : date d'effet à venir ; null, le changement vaut dès l'envoi. */
@@ -233,8 +233,21 @@ export function valueSource(v: Pick<QuestionValue, 'documentName' | 'date' | 'fr
   return when ? `${v.documentName} · ${when}` : `${v.documentName} · sans date`;
 }
 
+/**
+ * Finitions de KD-1 : un e-mail interne est-il plus récent que les autres documents de la question ?
+ * Seulement si toutes les dates sont connues et que celle d'un e-mail interne dépasse les autres.
+ */
+function emailIsMoreRecent(values: Pick<QuestionValue, 'documentType' | 'date'>[]): boolean {
+  const emails = values.filter(v => v.documentType === 'communications_internes');
+  const others = values.filter(v => v.documentType !== 'communications_internes');
+  if (emails.length === 0 || values.some(v => !v.date)) return false;
+  if (others.length === 0) return true; // deux e-mails internes : le plus récent est nommé tel
+  const newest = emails.map(v => v.date!).sort().reverse()[0];
+  return others.every(v => v.date! < newest);
+}
+
 /** La ligne qui rappelle la règle de l'étape 2 qui a conduit à la question (US 3.2). */
-export function ruleLine(q: Pick<Question, 'rule' | 'status'>): string | null {
+export function ruleLine(q: Pick<Question, 'rule' | 'status'> & { values?: Pick<QuestionValue, 'documentType' | 'date'>[] }): string | null {
   const r = q.rule;
   if (!r) return null;
   switch (r.kind) {
@@ -245,7 +258,11 @@ export function ruleLine(q: Pick<Question, 'rule' | 'status'>): string | null {
     case 'meme_date':
       return `${r.documentTypeName} · pour ce type de document, vous avez choisi « Le plus récent fait foi », mais les documents portent la même date`;
     case 'annonce_a_confirmer':
-      return 'Un e-mail plus récent donne une autre information, sans annoncer clairement un changement.';
+      // Finitions de KD-1 : « plus récent » seulement quand c'est vrai (une date peut manquer, la base
+      // n'en a pas, et l'e-mail peut être plus ancien qu'un document classé après lui).
+      return emailIsMoreRecent(q.values ?? [])
+        ? 'Un e-mail plus récent donne une autre information, sans annoncer clairement un changement.'
+        : 'Un e-mail interne donne une autre information, sans annoncer clairement un changement.';
     case 'message_cite':
       return 'Cette information n\'est que dans un message cité ou transféré d\'un e-mail : elle ne remplace rien d\'office.';
     default:
@@ -277,15 +294,16 @@ export function ruleApplied(q: Question): string | null {
 }
 
 /**
- * KD-1 lot 2 : l'annonce d'une question réglée par un e-mail interne (`annonce_email`), telle que la
- * fiche la montre : la date d'envoi, la phrase mot pour mot, et la date d'effet si elle est à venir.
- * null pour toute autre règle, ou sans `announcement`.
+ * KD-1 : l'annonce d'une question réglée par un e-mail interne (`annonce_email`, ou `priorite_type`
+ * quand l'e-mail l'emporte par son rang en annonçant clairement le changement), telle que la fiche la
+ * montre : la date d'envoi si elle est connue, la phrase mot pour mot, et la date d'effet si elle est à
+ * venir. null sans `announcement`.
  */
 export function announcementLines(q: Pick<Question, 'rule'>): { sent: string; quote: string; effective: string | null } | null {
-  const a = q.rule?.kind === 'annonce_email' ? q.rule.announcement : null;
+  const a = q.rule && (q.rule.kind === 'annonce_email' || q.rule.kind === 'priorite_type') ? q.rule.announcement : null;
   if (!a) return null;
   return {
-    sent:      `Changement annoncé par e-mail le ${formatDocumentDate(a.sentOn)}`,
+    sent:      a.sentOn ? `Changement annoncé par e-mail le ${formatDocumentDate(a.sentOn)}` : 'Changement annoncé par e-mail',
     quote:     `« ${a.quote} »`,
     effective: a.effectiveOn
       ? `S'applique à partir du ${formatDocumentDate(a.effectiveOn)} ; la valeur actuelle reste écrite jusque-là.`

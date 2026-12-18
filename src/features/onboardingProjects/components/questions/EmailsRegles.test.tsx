@@ -100,3 +100,39 @@ describe('KD-1 lot 2 : dernier_message (absent de l\'analyse enregistrée)', () 
     expect(ruleLine(q)).toBeNull();
   });
 });
+
+describe('KD-1, finitions : e-mail interne face à un type classé après lui, base comprise', () => {
+  const byKind = (kind: string) => (STATE.questions as Question[]).find(q => q.rule?.kind === kind)!;
+
+  it('la ligne ne dit « plus récent » que si c\'est vrai : date manquante (la base n\'en a pas) ou e-mail plus ancien', () => {
+    const vague = byKind('annonce_a_confirmer');
+    expect(ruleLine(vague)).toBe('Un e-mail plus récent donne une autre information, sans annoncer clairement un changement.');
+    const neutral = 'Un e-mail interne donne une autre information, sans annoncer clairement un changement.';
+    const withoutDate = { ...vague, values: vague.values.map(v => (v.documentType === 'communications_internes' ? v : { ...v, date: null })) };
+    expect(ruleLine(withoutDate)).toBe(neutral);
+    const older = { ...vague, values: vague.values.map(v => (v.documentType === 'communications_internes' ? { ...v, date: '2020-01-01' } : v)) };
+    expect(ruleLine(older)).toBe(neutral);
+  });
+
+  it('une annonce claire gagnée par le rang, sans date d\'envoi : la fiche montre l\'annonce, sans date', async () => {
+    const price = (STATE.questions as Question[]).find(q => q.title === PRICE)!;
+    const byRank: Question = {
+      ...price,
+      category: 'remplace_prioritaire',
+      rule: { ...price.rule!, kind: 'priorite_type', otherDocumentType: 'base_faq', otherDocumentTypeName: 'Votre base existante',
+        announcement: { ...price.rule!.announcement!, sentOn: null } },
+    };
+    vi.mocked(onboardingApi.getQuestions).mockResolvedValue({ ...STATE, questions: STATE.questions.map(q => (q.id === price.id ? byRank : q)) } as QuestionsState);
+    render(
+      <ActionBarHost>
+        <QuestionsStep projectId="p1" analysisId={STATE.analysisId} onModifyRules={() => {}} planAction={() => null} />
+      </ActionBarHost>,
+    );
+    const nav = await screen.findByRole('complementary', { name: 'Liste des questions' });
+    const sheet = await open(nav, 'Remplacé par une information prioritaire', 0, PRICE);
+    expect(text(sheet)).toContain('Règle appliquée : les Communications internes sont prioritaires sur votre base existante.');
+    expect(within(sheet).getByText('Changement annoncé par e-mail')).toBeTruthy();
+    expect(within(sheet).getByText('« À compter du 1er février 2027, l\'abonnement Ondine Essentielle passe à 52,00 € par mois. »')).toBeTruthy();
+    expect(ruleApplied(byRank)).toBe('les Communications internes sont prioritaires sur votre base existante.');
+  });
+});

@@ -1,5 +1,5 @@
 {
-  "analysisId": "f2cbf802-37a5-4afa-95fb-422df075a20e",
+  "analysisId": "57e9b4e1-ed34-42ef-8bf4-327136098ce9",
   "schemaVersion": "0.18.0",
   "arbitrable": true,
   "summary": {
@@ -11,7 +11,7 @@
   },
   "questions": [
     {
-      "id": "e9c552ec-a9b6-47ec-8abc-810995a73f4d",
+      "id": "5fa3f9e3-95fb-4810-8f09-dc4e4ba8cdba",
       "key": "q_53f773d27dbc7ee3",
       "cardId": "card_53f773d27dbc7ee3",
       "type": "contradiction",
@@ -106,7 +106,7 @@
       ]
     },
     {
-      "id": "53807094-b1c3-4222-ae23-372ed5935da0",
+      "id": "75130c77-e505-4994-bf7b-7654a4a15b93",
       "key": "q_ae0ed8912b588fe7",
       "cardId": "card_ae0ed8912b588fe7",
       "type": "contradiction",
@@ -187,7 +187,7 @@
       ]
     },
     {
-      "id": "035eddb8-af32-4ba6-8d0f-36c053fdd5fb",
+      "id": "e10e7e35-bfae-4c5e-9ddc-f0eb6bf68b37",
       "key": "q_23af1a1d3993f4dd",
       "cardId": "card_23af1a1d3993f4dd",
       "type": "contradiction",
@@ -273,7 +273,7 @@
       ]
     },
     {
-      "id": "d00b2f80-37ad-42bc-bc10-f5d98362583e",
+      "id": "cbd2558a-6eea-4ce4-8991-e0bf2e862826",
       "key": "q_13d22107b7a016a7",
       "cardId": "card_13d22107b7a016a7",
       "type": "contradiction",
@@ -346,7 +346,7 @@
       ]
     },
     {
-      "id": "e1d43c16-8e88-45b6-a88b-221353d2983c",
+      "id": "e48e3421-bd59-4071-a710-df1db563f766",
       "key": "q_b72ecdcf20fa1751",
       "cardId": "card_b72ecdcf20fa1751",
       "type": "incomplet",
@@ -381,7 +381,7 @@
       ]
     },
     {
-      "id": "acc01803-8066-448d-ace1-cbffeb98cd4a",
+      "id": "c053e852-79b2-4663-8d13-6f3ae2a9ba21",
       "key": "q_9415cc208add0386",
       "cardId": "card_9415cc208add0386",
       "type": "contradiction",
