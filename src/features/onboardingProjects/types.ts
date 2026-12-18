@@ -50,19 +50,25 @@ export interface OnboardingProject extends OnboardingProjectSummary {
   unmeasuredDocuments?: number;
 }
 
-/** `zip` : anciennes lignes seulement (lot 2a : une archive est développée en documents, jamais stockée). */
-export type OnboardingFormat = 'pdf' | 'docx' | 'pptx' | 'xlsx' | 'md' | 'zip';
+/**
+ * `zip` : anciennes lignes seulement (lot 2a : une archive est développée en documents, jamais stockée).
+ * `eml`, `msg` (KD-1 lot 1) : un e-mail, dont les pièces jointes deviennent des documents séparés.
+ */
+export type OnboardingFormat = 'pdf' | 'docx' | 'pptx' | 'xlsx' | 'md' | 'zip' | 'eml' | 'msg';
 
-/** Les 7 types de document (contrat lot 2a, section 1), dans l'ordre de leur rang par défaut. */
+/** Les 8 types de document (contrat lot 2a, section 1 ; KD-1 lot 1 : « Communications internes »), dans l'ordre de leur rang par défaut. */
 export type DocumentTypeKey =
   | 'conditions_contrats' | 'tarifs' | 'descriptions_offres' | 'procedures_internes'
-  | 'supports_formation' | 'communications_clients' | 'base_faq';
+  | 'communications_internes' | 'supports_formation' | 'communications_clients' | 'base_faq';
 
 export type DocumentUsage = 'client' | 'interne';
 /** Qui a posé la valeur : KnowDesk (classement) ou l'utilisateur (jamais écrasée ensuite). */
 export type ValueOrigin = 'knowdesk' | 'utilisateur';
-/** `titre` : dans le nom du fichier ; `corps` : dans le texte (avec sa page) ; `aucune` : cherchée, rien trouvé. */
-export type DateOrigin = 'titre' | 'corps' | 'utilisateur' | 'aucune';
+/**
+ * `titre` : dans le nom du fichier ; `corps` : dans le texte (avec sa page) ; `aucune` : cherchée, rien trouvé ;
+ * `envoi` (KD-1 lot 1) : la date d'envoi d'un e-mail.
+ */
+export type DateOrigin = 'titre' | 'corps' | 'utilisateur' | 'aucune' | 'envoi';
 export type DocumentState = 'lu' | 'illisible';
 export type ClassificationStatus = 'en_attente' | 'en_cours' | 'termine' | 'echec';
 
@@ -105,6 +111,12 @@ export interface OnboardingDocument {
    * `ferme` une fois le bandeau fermé ; null ou absent sinon.
    */
   baseHint?: 'propose' | 'ferme' | null;
+  /**
+   * KD-1 lot 1 : l'e-mail dont ce document est une pièce jointe ; null (ou absent) pour un document
+   * déposé tel quel. `subject` est un texte prêt (« E-mail sans objet » au besoin) ; `documentId`
+   * vaut null quand l'e-mail a été retiré (la mention reste).
+   */
+  attachedTo?: { documentId: string | null; subject: string } | null;
 }
 
 /** Un type de document du projet (`GET …/document-types`), trié par rang. */
@@ -122,10 +134,19 @@ export interface ImportSummary {
   /** Documents créés, illisibles compris. */
   created:     number;
   duplicates:  Array<{ filename: string; reason: 'nom' | 'contenu'; duplicateOf: string }>;
-  unreadable:  Array<{ id: string; filename: string }>;
-  /** Membres d'archive d'un format non accepté, ignorés. */
-  unsupported: Array<{ filename: string }>;
+  /** `attachedTo` (KD-1 lot 1) : objet de l'e-mail dont ce document illisible est une pièce jointe. */
+  unreadable:  Array<{ id: string; filename: string; attachedTo?: string }>;
+  /**
+   * Membres d'archive d'un format non accepté, ignorés. KD-1 lot 1 : avec `attachedTo` (objet de
+   * l'e-mail), une pièce jointe non importée, et sa raison.
+   */
+  unsupported: Array<{ filename: string; attachedTo?: string; reason?: UnsupportedReason }>;
+  /** KD-1 lot 1 : pièces jointes d'e-mails devenues des documents dans cet envoi. */
+  attachments?: number;
 }
+
+/** Pourquoi un fichier n'a pas été importé (KD-1 lot 1). */
+export type UnsupportedReason = 'format' | 'nombre' | 'taille' | 'imbrication';
 
 /** Ce que l'utilisateur corrige sur un document (PATCH, au moins un champ). */
 export interface DocumentPatch {

@@ -84,6 +84,7 @@
 .obp-doclist__heading { display: flex; flex-direction: column; gap: 2px; }
 .obp-doclist__title { margin: 0; font-size: 18px; line-height: 26px; font-weight: 600; color: var(--ink); }
 .obp-doclist__summary { margin: 0; font-size: 13px; color: var(--ink-muted); }
+.obp-doclist__skipped { margin: 0; padding: 0; list-style: none; font-size: 13px; line-height: 20px; color: var(--ink-muted); overflow-wrap: anywhere; }
 .obp-doclist__help { margin: 0; font-size: 13px; line-height: 20px; color: var(--ink-muted); }
 .obp-doclist__classifying { margin: 0; font-size: 13px; color: var(--ink-muted); }
 

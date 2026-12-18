@@ -1,11 +1,15 @@
 import type { OnboardingLimits } from '../types';
 import { formatBytes } from './format';
 
-/** Formats lus par le pipeline, comme ONBOARDING_FORMATS côté back (lot 2a : Excel) ; `zip` : une archive, développée en documents par le back. */
-export const ACCEPTED_EXTENSIONS = ['pdf', 'docx', 'pptx', 'xlsx', 'md', 'zip'] as const;
+/**
+ * Formats lus par le pipeline, comme ONBOARDING_FORMATS côté back (lot 2a : Excel) ; `zip` : une archive,
+ * développée en documents par le back ; `eml`, `msg` (KD-1 lot 1) : un e-mail, ses pièces jointes
+ * deviennent des documents séparés.
+ */
+export const ACCEPTED_EXTENSIONS = ['pdf', 'docx', 'pptx', 'xlsx', 'md', 'eml', 'msg', 'zip'] as const;
 
-/** Les formats acceptés, en clair (message d'erreur et aide de la zone d'import ; maquette Documents, contrat lot 2a). */
-export const ACCEPTED_FORMATS_TEXT = 'PDF, Word, PowerPoint, Excel, Markdown ou archive .zip';
+/** Les formats acceptés, en clair (message d'erreur et aide de la zone d'import ; contrat lot 2a, KD-1 lot 1). */
+export const ACCEPTED_FORMATS_TEXT = 'PDF, Word, PowerPoint, Excel, Markdown, e-mails (.eml, .msg) ou archive .zip';
 export const ACCEPT_ATTRIBUTE = ACCEPTED_EXTENSIONS.map(e => `.${e}`).join(',');
 
 const quote = (names: string[]) => names.map(n => `« ${n} »`).join(', ');

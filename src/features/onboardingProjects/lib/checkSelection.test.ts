@@ -23,9 +23,13 @@ describe('checkSelection', () => {
     expect(checkSelection([file('Tableau_comparatif_gamme_2026.xlsx'), file('b.XLSX')], limits)).toBeNull();
   });
 
+  it('KD-1 lot 1 : accepte des e-mails .eml et .msg, majuscules comprises', () => {
+    expect(checkSelection([file('Nouvelle grille tarifaire 2027.eml'), file('Relance.MSG'), file('b.EML'), file('c.msg')], limits)).toBeNull();
+  });
+
   it('US 1.1 : refuse un .exe avec un message qui liste les formats acceptés', () => {
     expect(checkSelection([file('setup.exe')], limits)).toBe(
-      'Format non pris en charge : « setup.exe ». Formats acceptés : PDF, Word, PowerPoint, Excel, Markdown ou archive .zip.',
+      'Format non pris en charge : « setup.exe ». Formats acceptés : PDF, Word, PowerPoint, Excel, Markdown, e-mails (.eml, .msg) ou archive .zip.',
     );
   });
 
@@ -40,7 +44,7 @@ describe('checkSelection', () => {
 
   it('nomme les fichiers refusés', () => {
     expect(checkSelection([file('a.pdf'), file('base.csv')], limits)).toBe(
-      'Format non pris en charge : « base.csv ». Formats acceptés : PDF, Word, PowerPoint, Excel, Markdown ou archive .zip.',
+      'Format non pris en charge : « base.csv ». Formats acceptés : PDF, Word, PowerPoint, Excel, Markdown, e-mails (.eml, .msg) ou archive .zip.',
     );
     expect(checkSelection([file('vide.pdf', 0)], limits)).toContain('« vide.pdf »');
     expect(checkSelection([file('gros.pdf', 51 * MB)], limits)).toBe('Un fichier pèse 50 Mo au plus : « gros.pdf ».');

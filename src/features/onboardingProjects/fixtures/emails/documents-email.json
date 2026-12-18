@@ -1,0 +1,83 @@
+{
+  "data": [
+    {
+      "id": "5b0e2c1a-7d4f-4e8a-9c31-0e1f2a3b4c01",
+      "filename": "Nouvelle grille tarifaire 2027.eml",
+      "format": "eml",
+      "sizeBytes": 48213,
+      "sha256": "5b0e2c1a7d4f4e8a9c310e1f2a3b4c015b0e2c1a7d4f4e8a9c310e1f2a3b4c01",
+      "textChars": 1800,
+      "locked": false,
+      "createdAt": "2026-12-18T09:12:04.000Z",
+      "title": "Nouvelle grille tarifaire 2027",
+      "documentType": "communications_internes",
+      "typeOrigin": "knowdesk",
+      "usage": "interne",
+      "usageOrigin": "knowdesk",
+      "toVerify": false,
+      "date": "2026-12-03",
+      "dateOrigin": "envoi",
+      "datePage": null,
+      "state": "lu",
+      "classificationStatus": "termine",
+      "base": null,
+      "baseHint": null,
+      "attachedTo": null
+    },
+    {
+      "id": "5b0e2c1a-7d4f-4e8a-9c31-0e1f2a3b4c02",
+      "filename": "Grille tarifaire Ondine Eau 2027.pdf",
+      "format": "pdf",
+      "sizeBytes": 182340,
+      "sha256": "5b0e2c1a7d4f4e8a9c310e1f2a3b4c025b0e2c1a7d4f4e8a9c310e1f2a3b4c02",
+      "textChars": 1800,
+      "locked": false,
+      "createdAt": "2026-12-18T09:12:04.000Z",
+      "title": "Grille tarifaire Ondine Eau 2027",
+      "documentType": "tarifs",
+      "typeOrigin": "knowdesk",
+      "usage": "client",
+      "usageOrigin": "knowdesk",
+      "toVerify": false,
+      "date": "2027-01-01",
+      "dateOrigin": "corps",
+      "datePage": 1,
+      "state": "lu",
+      "classificationStatus": "termine",
+      "base": null,
+      "baseHint": null,
+      "attachedTo": {
+        "documentId": "5b0e2c1a-7d4f-4e8a-9c31-0e1f2a3b4c01",
+        "subject": "Nouvelle grille tarifaire 2027"
+      }
+    },
+    {
+      "id": "5b0e2c1a-7d4f-4e8a-9c31-0e1f2a3b4c03",
+      "filename": "Simulation hausse abonnement 2027.xlsx",
+      "format": "xlsx",
+      "sizeBytes": 23710,
+      "sha256": "5b0e2c1a7d4f4e8a9c310e1f2a3b4c035b0e2c1a7d4f4e8a9c310e1f2a3b4c03",
+      "textChars": 1800,
+      "locked": false,
+      "createdAt": "2026-12-18T09:12:04.000Z",
+      "title": "Simulation hausse abonnement 2027",
+      "documentType": "tarifs",
+      "typeOrigin": "knowdesk",
+      "usage": "interne",
+      "usageOrigin": "knowdesk",
+      "toVerify": false,
+      "date": null,
+      "dateOrigin": "aucune",
+      "datePage": null,
+      "state": "lu",
+      "classificationStatus": "termine",
+      "base": null,
+      "baseHint": null,
+      "attachedTo": {
+        "documentId": "5b0e2c1a-7d4f-4e8a-9c31-0e1f2a3b4c01",
+        "subject": "Nouvelle grille tarifaire 2027"
+      }
+    }
+  ],
+  "error": null
+}

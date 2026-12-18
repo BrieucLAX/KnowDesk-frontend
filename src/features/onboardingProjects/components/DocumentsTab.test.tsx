@@ -16,6 +16,9 @@ import { ToastContainer } from '../../../shared/components/ui/ToastContainer';
 import { makeDocument } from './documentsTestUtils';
 import { CLASSIFICATION_POLL_MS, DEFAULT_DOCUMENT_TYPES, USAGE_HELP } from '../lib/documents';
 import type { DocumentPatch, ImportSummary, OnboardingDocument, OnboardingProject } from '../types';
+// KD-1 lot 1 : écrites à la main d'après le contrat du back (jeu fictif « Ondine Eau »).
+import EMAIL_DOCUMENTS from '../fixtures/emails/documents-email.json';
+import EMAIL_UPLOAD from '../fixtures/emails/upload-email.response.json';
 
 const MB = 1024 * 1024;
 const project: OnboardingProject = {
@@ -81,12 +84,12 @@ describe('DocumentsTab (étape 1, lot 2a)', () => {
 
   // ── Écran et textes de la maquette ─────────────────────────────
 
-  it('« Ce qui est utile » liste les 7 types ; la mention KnowDesk et l\'aide d\'usage, mot pour mot', async () => {
+  it('« Ce qui est utile » liste les 8 types ; la mention KnowDesk et l\'aide d\'usage, mot pour mot', async () => {
     render(<DocumentsTab project={project} onChanged={() => {}} />);
     const useful = await screen.findByRole('region', { name: 'Ce qui est utile' });
     expect(within(useful).getAllByRole('listitem').map(li => li.textContent)).toEqual([
       'Conditions générales et contrats', 'Tarifs', 'Descriptions d\'offres', 'Procédures internes',
-      'Supports de formation', 'Communications aux clients', 'Base ou FAQ existante',
+      'Communications internes', 'Supports de formation', 'Communications aux clients', 'Base ou FAQ existante',
     ]);
     expect(screen.getByRole('heading', { name: '2 documents classés' })).toBeInTheDocument();
     const mention = screen.getByText('Types, usages et dates proposés par KnowDesk · modifiables');
@@ -96,7 +99,7 @@ describe('DocumentsTab (étape 1, lot 2a)', () => {
     expect(screen.queryByText(/Besoin d'aide/)).not.toBeInTheDocument();
   });
 
-  it('les types se lisent dans GET …/document-types ; à défaut, la liste figée des 7 libellés', async () => {
+  it('les types se lisent dans GET …/document-types ; à défaut, la liste figée des 8 libellés', async () => {
     vi.mocked(onboardingApi.listDocumentTypes).mockRejectedValue(new ApiError('NOT_FOUND', 'x', 404));
     render(<DocumentsTab project={project} onChanged={() => {}} />);
     const select = within(await screen.findByRole('listitem', { name: 'Conditions générales de vente' }))
@@ -160,7 +163,7 @@ describe('DocumentsTab (étape 1, lot 2a)', () => {
     const { container } = render(<DocumentsTab project={project} onChanged={() => {}} />);
     await screen.findByRole('heading', { name: '2 documents classés' });
     pickFiles(container, ['setup.exe']);
-    expect(screen.getByRole('alert')).toHaveTextContent('Formats acceptés : PDF, Word, PowerPoint, Excel, Markdown ou archive .zip.');
+    expect(screen.getByRole('alert')).toHaveTextContent('Formats acceptés : PDF, Word, PowerPoint, Excel, Markdown, e-mails (.eml, .msg) ou archive .zip.');
     expect(onboardingApi.uploadDocuments).not.toHaveBeenCalled();
   });
 
@@ -174,6 +177,92 @@ describe('DocumentsTab (étape 1, lot 2a)', () => {
     pickFiles(container, ['Tableau_comparatif_gamme_2026.xlsx']);
     expect(await screen.findByRole('listitem', { name: 'Tableau comparatif gamme 2026' })).toBeInTheDocument();
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+
+  // ── KD-1 lot 1 : e-mails ────────────────────────────────────────
+
+  it('KD-1 lot 1 : un e-mail et ses pièces jointes ; « Communications internes », date d\'envoi, « Pièce jointe de : … »', async () => {
+    vi.mocked(onboardingApi.listDocuments).mockResolvedValue(EMAIL_DOCUMENTS.data as unknown as OnboardingDocument[]);
+    render(<DocumentsTab project={project} onChanged={() => {}} />);
+    const email = await screen.findByRole('listitem', { name: 'Nouvelle grille tarifaire 2027' });
+    expect(within(group('Communications internes')).getByRole('listitem', { name: 'Nouvelle grille tarifaire 2027' })).toBe(email);
+    expect(within(email).getByText('Nouvelle grille tarifaire 2027.eml')).toBeInTheDocument();
+    expect(within(email).queryByText(/Pièce jointe de/)).not.toBeInTheDocument();
+    expect(within(email).getByText(/^3 déc\. 2026$/).parentElement).toHaveTextContent('3 déc. 2026 · date d\'envoi de l\'e-mail · Modifier');
+    expect((within(email).getByRole('combobox', { name: 'Usage' }) as HTMLSelectElement).value).toBe('interne');
+    expect((within(email).getByRole('combobox', { name: 'Type de document' }) as HTMLSelectElement).value).toBe('communications_internes');
+
+    for (const name of ['Grille tarifaire Ondine Eau 2027', 'Simulation hausse abonnement 2027']) {
+      const attachment = within(group('Tarifs')).getByRole('listitem', { name });
+      expect(within(attachment).getByText('Pièce jointe de : Nouvelle grille tarifaire 2027')).toBeInTheDocument();
+    }
+  });
+
+  it('KD-1 lot 1 : la date d\'envoi d\'un e-mail se modifie comme les autres', async () => {
+    const docs = EMAIL_DOCUMENTS.data as unknown as OnboardingDocument[];
+    vi.mocked(onboardingApi.listDocuments).mockResolvedValue(docs);
+    patchLikeBack(docs);
+    render(<DocumentsTab project={project} onChanged={() => {}} />);
+    const email = await screen.findByRole('listitem', { name: 'Nouvelle grille tarifaire 2027' });
+    fireEvent.click(within(email).getByRole('button', { name: 'Modifier la date de Nouvelle grille tarifaire 2027' }));
+    fireEvent.change(within(email).getByLabelText('Date du document'), { target: { value: '2026-12-04' } });
+    fireEvent.click(within(email).getByRole('button', { name: 'Enregistrer' }));
+    await waitFor(() => expect(onboardingApi.updateDocument).toHaveBeenCalledWith('p1', docs[0].id, { date: '2026-12-04' }));
+    expect(await within(email).findByText('4 déc. 2026')).toBeInTheDocument();
+    expect(within(email).queryByText(/date d'envoi/)).not.toBeInTheDocument();
+  });
+
+  it('KD-1 lot 1 : une pièce jointe dont l\'e-mail a été retiré garde « Pièce jointe de : … »', async () => {
+    const [, pdf] = EMAIL_DOCUMENTS.data as unknown as OnboardingDocument[];
+    vi.mocked(onboardingApi.listDocuments).mockResolvedValue([{ ...pdf, attachedTo: { documentId: null, subject: 'E-mail sans objet' } }]);
+    render(<DocumentsTab project={project} onChanged={() => {}} />);
+    const item = await screen.findByRole('listitem', { name: 'Grille tarifaire Ondine Eau 2027' });
+    expect(within(item).getByText('Pièce jointe de : E-mail sans objet')).toBeInTheDocument();
+  });
+
+  it('KD-1 lot 1 : importer un .eml → « 2 pièces jointes importées » et la pièce jointe non importée, nommée avec son e-mail', async () => {
+    vi.mocked(onboardingApi.listDocuments).mockResolvedValue([]);
+    const { data, meta } = EMAIL_UPLOAD as unknown as { data: OnboardingDocument[]; meta: { summary: ImportSummary } };
+    vi.mocked(onboardingApi.uploadDocuments).mockResolvedValue({ data, meta });
+    const { container } = render(<DocumentsTab project={project} onChanged={() => {}} />);
+    await screen.findByText('Aucun document pour l\'instant.');
+    pickFiles(container, ['Nouvelle grille tarifaire 2027.eml']);
+    expect(await screen.findByText('2 pièces jointes importées')).toBeInTheDocument();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    const skipped = screen.getByRole('list', { name: 'Pièces jointes non importées' });
+    expect(within(skipped).getAllByRole('listitem').map(li => li.textContent)).toEqual([
+      'Pièce jointe non importée : « installateur-releve.exe » (e-mail « Nouvelle grille tarifaire 2027 ») · format non accepté',
+    ]);
+    // Pendant le classement, la pièce jointe dit déjà son e-mail.
+    const pending = group('En cours de classement');
+    expect(within(pending).getByRole('listitem', { name: 'Grille tarifaire Ondine Eau 2027.pdf' }))
+      .toHaveTextContent('Pièce jointe de : Nouvelle grille tarifaire 2027');
+  });
+
+  it('KD-1 lot 1 : une pièce jointe illisible est comptée dans la synthèse et dit son e-mail dans « Documents illisibles »', async () => {
+    vi.mocked(onboardingApi.listDocuments).mockResolvedValue([]);
+    const unreadable = makeDocument({
+      id: 'pj', filename: 'releve-scanne.pdf', state: 'illisible', documentType: null, usage: null, dateOrigin: null,
+      attachedTo: { documentId: 'e1', subject: 'Relevé de compteur' },
+    });
+    const summary: ImportSummary = {
+      received: 1, created: 2, attachments: 1, duplicates: [],
+      unreadable: [{ id: 'pj', filename: 'releve-scanne.pdf', attachedTo: 'Relevé de compteur' }], unsupported: [],
+    };
+    vi.mocked(onboardingApi.uploadDocuments).mockResolvedValue({
+      data: [makeDocument({ id: 'e1', filename: 'releve.msg', format: 'msg', title: 'Relevé de compteur' }), unreadable],
+      meta: { summary },
+    });
+    const { container } = render(<DocumentsTab project={project} onChanged={() => {}} />);
+    await screen.findByText('Aucun document pour l\'instant.');
+    pickFiles(container, ['releve.msg']);
+    const line = await screen.findByText(/pièce jointe importée/);
+    expect(line).toHaveTextContent('1 document illisible · 1 pièce jointe importée');
+    fireEvent.click(within(line).getByRole('button', { name: '1 document illisible' }));
+    const item = screen.getByRole('listitem', { name: 'releve-scanne.pdf' });
+    expect(item).toHaveFocus();
+    expect(within(item).getByText('Pièce jointe de : Relevé de compteur')).toBeInTheDocument();
+    expect(screen.queryByRole('list', { name: 'Pièces jointes non importées' })).not.toBeInTheDocument();
   });
 
   it('US 1.1 : consentement déjà donné → il n\'est pas redemandé à l\'import suivant', async () => {

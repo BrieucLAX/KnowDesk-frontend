@@ -93,7 +93,7 @@ export const onboardingApi = {
   /** Type (même valeur = confirmation), usage ou date posés par l'utilisateur. 409 DOCUMENT_UNREADABLE. */
   updateDocument:  (projectId: string, documentId: string, patch: DocumentPatch) =>
     apiClient.patch<OnboardingDocument>(`${BASE}/projects/${projectId}/documents/${documentId}`, patch),
-  /** Les 7 types du projet, triés par rang. */
+  /** Les 8 types du projet, triés par rang. */
   /** Relance le classement d'un document (lot 2b) : rendu `en_attente`. */
   reclassifyDocument: (projectId: string, documentId: string) =>
     apiClient.post<OnboardingDocument>(`${BASE}/projects/${projectId}/documents/${documentId}/classification`, {}),
