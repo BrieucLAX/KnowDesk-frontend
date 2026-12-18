@@ -49,7 +49,7 @@ describe('Politique de confidentialité', () => {
     for (const part of ['joindre un fichier PDF ou Word à une demande qu\'elle crée', 'avec son nom et sa taille, dans un espace de stockage privé chez Cloudflare R2, dans l\'Union européenne',
       'seuls les membres de votre organisation qui traitent les demandes le téléchargent, par un lien valable 5 minutes',
       'Il est effacé automatiquement 90 jours après la clôture de la demande, qui reste, sans le fichier.',
-      'Pièces jointes des demandes : 90 jours après la clôture de la demande, suppression automatique.', 'Dernière mise à jour : 14 décembre 2026']) expect(t).toContain(part);
+      'Pièces jointes des demandes : 90 jours après la clôture de la demande, suppression automatique.', 'Dernière mise à jour : 18 décembre 2026']) expect(t).toContain(part);
     // Même durée que le back (`REQUEST_ATTACHMENT_RETENTION_DAYS`), recopiée dans `ATTACHMENT_RETENTION_DAYS`.
     expect(t.match(/(\d+) jours après la clôture/g)).toEqual([`${ATTACHMENT_RETENTION_DAYS} jours après la clôture`, `${ATTACHMENT_RETENTION_DAYS} jours après la clôture`]);
   });
@@ -58,6 +58,21 @@ describe('Politique de confidentialité', () => {
     const t = text();
     for (const part of ['son texte, partie réservée aux conseillers comprise, est envoyé à Mistral AI pour rédiger son résumé de 3 phrases au plus',
       'ni le titre, ni le nom de votre organisation', 'résumé des articles publiés']) expect(t).toContain(part);
+  });
+
+  it('e-mails déposés et accès Zoho Desk (KD-1, KD-82) : ce qui est gardé, ce qui part chez Mistral AI, combien de temps', () => {
+    const t = text();
+    for (const part of [
+      'Vous pouvez déposer des documents dans un projet, dont des e-mails (.eml, .msg), ou importer une base existante : fichiers Markdown, export Notion, centre d\'aide Zendesk ou Zoho Desk.',
+      'E-mails déposés : le fichier de l\'e-mail, avec ce qu\'il contient : l\'expéditeur, les destinataires et leurs adresses, les signatures et les messages cités ou transférés, qui sont des données de personnes qui n\'utilisent pas forcément KnowDesk. Un e-mail Outlook (.msg) est gardé au format .eml, sans le contenu de ses pièces jointes ; chaque pièce jointe d\'un format accepté est gardée comme un document à part.',
+      'Accès Zendesk et Zoho Desk : l\'identifiant et la clé secrète Zendesk, ou l\'autorisation Zoho, sont gardés chiffrés pendant l\'import, puis effacés dès qu\'il se termine, réussi ou non ; l\'autorisation Zoho est aussi révoquée auprès de Zoho. Nous gardons le nom ou l\'adresse de votre centre d\'aide et le bilan de l\'import. L\'aperçu avant l\'import n\'enregistre rien.',
+      'Les fichiers temporaires de l\'analyse sont effacés à sa fin. Pour un e-mail, KnowDesk retire avant l\'envoi l\'expéditeur, les destinataires et les signatures qu\'il reconnaît. Une signature qu\'il ne reconnaît pas, un prénom ou un nom écrit dans le corps d\'un message, ainsi que les adresses et numéros cités dans le corps, restent dans le texte envoyé.',
+      'Documents déposés (e-mails et pièces jointes compris) et fichier d\'une base importée : effacés automatiquement 30 jours après la validation',
+    ]) expect(t).toContain(part);
+    expect(t).not.toContain('Identifiants Zendesk');
+    // « E-mails déposés » suit « Vos fichiers ».
+    const items = [...render(<PrivacyPage />).container.querySelectorAll('li > strong')].map(s => s.textContent);
+    expect(items.indexOf('E-mails déposés')).toBe(items.indexOf('Vos fichiers') + 1);
   });
 
   it('sections numérotées de 1 à 11, renvois à jour', () => {

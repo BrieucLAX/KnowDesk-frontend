@@ -4,7 +4,7 @@ import { Alert } from '../../../shared/components/ui/Alert';
 import { Button } from '../../../shared/components/ui/Button';
 import { Select } from '../../../shared/components/ui/Select';
 import { Badge } from '../../../shared/components/ui/StatusBadge';
-import { BASE_HINT_TEXT, dateLine, displayName, isPending, USAGE_LABEL } from '../lib/documents';
+import { attachedToLine, BASE_HINT_TEXT, dateLine, displayName, isPending, USAGE_LABEL } from '../lib/documents';
 import type { DocumentPatch, DocumentTypeDef, DocumentTypeKey, DocumentUsage, OnboardingDocument } from '../types';
 
 interface DocumentItemProps {
@@ -37,7 +37,7 @@ export function RemoveButton({ document: d, onRemove }: Pick<DocumentItemProps, 
 }
 
 /**
- * Un document lu (US 1.2, 1.3) : titre lisible et nom du fichier, badge « À vérifier » et
+ * Un document lu (US 1.2, 1.3) : titre lisible et nom du fichier, « Pièce jointe de : … » (KD-1 lot 1), badge « À vérifier » et
  * « Confirmer le type », ligne de date et sélecteur sur place, menus Usage et Type de document.
  * Pendant son classement, seuls le nom et « Classement en cours… » s'affichent.
  */
@@ -66,6 +66,7 @@ export function DocumentItem({ document: d, types, onUpdate, onRemove, onReclass
   };
 
   const line = dateLine(d);
+  const attached = attachedToLine(d);
 
   return (
     <li className="obp-doc-item" id={`obp-doc-${d.id}`} aria-label={name} tabIndex={-1}>
@@ -88,6 +89,8 @@ export function DocumentItem({ document: d, types, onUpdate, onRemove, onReclass
           )}
         </span>
         {d.title?.trim() && <span className="obp-doc-item__file">{d.filename}</span>}
+        {/* KD-1 lot 1 : une pièce jointe dit son e-mail, même retiré. */}
+        {attached && <span className="obp-doc-item__file">{attached}</span>}
         {d.locked && <span className="obp-doc-item__file">Utilisé par une analyse</span>}
 
         {pending ? (

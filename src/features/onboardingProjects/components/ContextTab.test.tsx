@@ -276,6 +276,10 @@ describe('US 2.2 : classer les types de document par priorité', () => {
     expect(docs).toHaveTextContent(RANKING_HELP_TOP);
     expect(docs).toHaveTextContent(RANKING_HELP_BOTTOM);
     expect(within(docs).getByText(RANKING_HELP_UNDATED)).toBeInTheDocument();
+    // KD-1 lot 2 : l'exception des e-mails internes, à la fin de l'aide, mot pour mot.
+    expect(docs.querySelector('.obp-context-help')?.textContent?.endsWith(
+      `${RANKING_HELP_BOTTOM} Exception pour les e-mails internes : un e-mail qui annonce clairement un changement l'emporte sur les types placés après lui, et sur ceux placés avant lui s'il est plus récent. Un e-mail qui n'annonce pas clairement un changement ne remplace rien sans vous le demander.`,
+    )).toBe(true);
     const rule = within(docs).getByLabelText('Entre deux documents « Tarifs »') as HTMLSelectElement;
     expect([...rule.options].map(o => o.text)).toEqual(['Le plus récent fait foi', 'Me demander à chaque fois']);
     expect(within(docs).queryByText(/ne fait jamais foi/)).toBeNull();

@@ -45,7 +45,7 @@ describe('UploadZone', () => {
   });
 
   it('affiche l\'erreur du back (415 UNSUPPORTED_FORMAT) : rien n\'a été importé', async () => {
-    const message = 'Format non pris en charge : « a.pdf ». Formats acceptés : PDF, Word, PowerPoint, Excel, Markdown ou archive .zip.';
+    const message = 'Format non pris en charge : « a.pdf ». Formats acceptés : PDF, Word, PowerPoint, Excel, Markdown, e-mails (.eml, .msg) ou archive .zip.';
     vi.mocked(onboardingApi.uploadDocuments).mockRejectedValue(new ApiError('UNSUPPORTED_FORMAT', message, 415));
     const { container } = render(<UploadZone project={project} onUploaded={() => {}} onNoticeRequired={() => {}} />);
     pick(container, ['a.pdf']);
@@ -56,7 +56,7 @@ describe('UploadZone', () => {
     const { container } = render(<UploadZone project={project} onUploaded={() => {}} onNoticeRequired={() => {}} />);
     pick(container, ['setup.exe']);
     expect(screen.getByRole('alert')).toHaveTextContent(
-      'Format non pris en charge : « setup.exe ». Formats acceptés : PDF, Word, PowerPoint, Excel, Markdown ou archive .zip.');
+      'Format non pris en charge : « setup.exe ». Formats acceptés : PDF, Word, PowerPoint, Excel, Markdown, e-mails (.eml, .msg) ou archive .zip.');
     expect(onboardingApi.uploadDocuments).not.toHaveBeenCalled();
   });
 
@@ -65,7 +65,7 @@ describe('UploadZone', () => {
     const onUploaded = vi.fn();
     const { container } = render(<UploadZone project={project} onUploaded={onUploaded} onNoticeRequired={() => {}} />);
     expect(screen.getByText('Déposez vos fichiers ici ou cliquez pour les choisir')).toBeInTheDocument();
-    expect(screen.getByText('PDF, Word, PowerPoint, Excel, Markdown ou archive .zip')).toBeInTheDocument();
+    expect(screen.getByText('PDF, Word, PowerPoint, Excel, Markdown, e-mails (.eml, .msg) ou archive .zip')).toBeInTheDocument();
     expect(screen.queryByText(/Notion/)).not.toBeInTheDocument();
     expect(container.querySelector('input[type="file"]')).toHaveAttribute('accept', expect.stringContaining('.xlsx'));
     pick(container, ['gamme.xlsx']);

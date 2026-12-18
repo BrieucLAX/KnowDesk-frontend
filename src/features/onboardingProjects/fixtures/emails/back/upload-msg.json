@@ -1,0 +1,93 @@
+{
+  "data": [
+    {
+      "id": "211d76fa-b0c2-4715-ad0d-74db461f63e8",
+      "filename": "Procédure.msg",
+      "format": "msg",
+      "sizeBytes": 2474,
+      "sha256": "bf13d00012b88eea5d7acbb93a5a5ddb51c4dd6fcc627ffd15db322ed5bf7bf9",
+      "textChars": 109,
+      "locked": false,
+      "createdAt": "2026-12-18T17:34:02.911Z",
+      "title": "Procédure de remboursement – décembre",
+      "documentType": null,
+      "typeOrigin": null,
+      "usage": null,
+      "usageOrigin": null,
+      "toVerify": false,
+      "date": "2026-12-15",
+      "dateOrigin": "envoi",
+      "datePage": null,
+      "state": "lu",
+      "classificationStatus": "en_attente",
+      "base": null,
+      "baseHint": null,
+      "attachedTo": null
+    },
+    {
+      "id": "dcc431b5-5581-4818-a6e3-6b42d723d9f8",
+      "filename": "Procédure remboursement.pdf",
+      "format": "pdf",
+      "sizeBytes": 731,
+      "sha256": "53b5bbfc3addb369b96ba65aeb839fee91d0725c2927f86fe9f954c3de828986",
+      "textChars": 40,
+      "locked": false,
+      "createdAt": "2026-12-18T17:34:02.911Z",
+      "title": null,
+      "documentType": null,
+      "typeOrigin": null,
+      "usage": null,
+      "usageOrigin": null,
+      "toVerify": false,
+      "date": "2026-12-15",
+      "dateOrigin": "envoi",
+      "datePage": null,
+      "state": "lu",
+      "classificationStatus": "en_attente",
+      "base": null,
+      "baseHint": null,
+      "attachedTo": {
+        "documentId": "211d76fa-b0c2-4715-ad0d-74db461f63e8",
+        "subject": "Procédure de remboursement – décembre"
+      }
+    },
+    {
+      "id": "ddb67984-dac4-4a63-98d3-0c072ac681e8",
+      "filename": "Délais 2027.xlsx",
+      "format": "xlsx",
+      "sizeBytes": 3333,
+      "sha256": "35ab2eb4a52f3ea67a1c1e38c6ccfddaebc1d0a9cb1eec95e7c3b5ad4c0064fe",
+      "textChars": 47,
+      "locked": false,
+      "createdAt": "2026-12-18T17:34:02.911Z",
+      "title": null,
+      "documentType": null,
+      "typeOrigin": null,
+      "usage": null,
+      "usageOrigin": null,
+      "toVerify": false,
+      "date": "2026-12-15",
+      "dateOrigin": "envoi",
+      "datePage": null,
+      "state": "lu",
+      "classificationStatus": "en_attente",
+      "base": null,
+      "baseHint": null,
+      "attachedTo": {
+        "documentId": "211d76fa-b0c2-4715-ad0d-74db461f63e8",
+        "subject": "Procédure de remboursement – décembre"
+      }
+    }
+  ],
+  "error": null,
+  "meta": {
+    "summary": {
+      "received": 3,
+      "created": 3,
+      "duplicates": [],
+      "unreadable": [],
+      "unsupported": [],
+      "attachments": 2
+    }
+  }
+}

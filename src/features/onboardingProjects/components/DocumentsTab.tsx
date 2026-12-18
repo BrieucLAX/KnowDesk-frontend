@@ -11,8 +11,8 @@ import { getErrorMessage } from '../../../shared/lib/apiErrors';
 import { usePolling } from '../../../shared/lib/usePolling';
 import { onboardingApi } from '../api/onboardingApi';
 import {
-  actionNote, attentionSentence, CLASSIFICATION_POLL_MS, displayName, documentsCount, documentsView,
-  LIST_MENTION, sortedTypes, summaryParts,
+  actionNote, attachedToLine, attentionSentence, CLASSIFICATION_POLL_MS, displayName, documentsCount, documentsView,
+  LIST_MENTION, skippedAttachments, sortedTypes, summaryParts,
 } from '../lib/documents';
 import { DocumentItem, RemoveButton } from './DocumentItem';
 import { NoticeGate, NoticeReminder } from './NoticeGate';
@@ -185,6 +185,7 @@ export function DocumentsTab({ project, onChanged, onContinue, onPublishAsIs, on
 
   const attention = attentionSentence(view.toVerify, view.withoutDate);
   const parts = summaryParts(summary);
+  const skipped = skippedAttachments(summary);
   const total = view.readable.length;
 
   const item = (d: OnboardingDocument) => (
@@ -233,6 +234,13 @@ export function DocumentsTab({ project, onChanged, onContinue, onPublishAsIs, on
           )}
         </div>
 
+        {/* KD-1 lot 1 : chaque pièce jointe non importée, nommée avec son e-mail et sa raison ; aucun repli. */}
+        {skipped.length > 0 && (
+          <ul className="obp-doclist__skipped" role="list" aria-label="Pièces jointes non importées">
+            {skipped.map((text, i) => <li key={i}>{text}</li>)}
+          </ul>
+        )}
+
         {total > 0 && (
           <p className="obp-doclist__help">
             L'usage indique si un document peut servir à répondre aux clients. Le contenu d'un document <strong>interne</strong> ne
@@ -279,6 +287,7 @@ export function DocumentsTab({ project, onChanged, onContinue, onPublishAsIs, on
                 <li key={d.id} id={`obp-doc-${d.id}`} tabIndex={-1} className="obp-doc-item" aria-label={d.filename}>
                   <div className="obp-doc-item__main">
                     <span className="obp-doc-item__title">{d.filename}</span>
+                    {attachedToLine(d) && <span className="obp-doc-item__file">{attachedToLine(d)}</span>}
                   </div>
                   <div className="obp-doc-item__controls">
                     <RemoveButton document={d} onRemove={() => setRemoving(d)} />

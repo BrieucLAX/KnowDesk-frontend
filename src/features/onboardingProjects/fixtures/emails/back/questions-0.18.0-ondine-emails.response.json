@@ -1,0 +1,457 @@
+{
+  "analysisId": "57e9b4e1-ed34-42ef-8bf4-327136098ce9",
+  "schemaVersion": "0.18.0",
+  "arbitrable": true,
+  "summary": {
+    "settled": 3,
+    "waiting": 3,
+    "answered": 0,
+    "requiredLeft": 2,
+    "userAnswers": 0
+  },
+  "questions": [
+    {
+      "id": "5fa3f9e3-95fb-4810-8f09-dc4e4ba8cdba",
+      "key": "q_53f773d27dbc7ee3",
+      "cardId": "card_53f773d27dbc7ee3",
+      "type": "contradiction",
+      "category": "remplace_plus_recent",
+      "status": "reglee_auto",
+      "initialStatus": "reglee_auto",
+      "required": true,
+      "title": "Prix de l'abonnement Ondine Essentielle",
+      "question": "Quel est le montant actuel de l'abonnement Ondine Essentielle ?",
+      "example": "Avant le 1er février 2027 : 48 € par mois. À partir du 1er février 2027 : 52 € par mois.",
+      "values": [
+        {
+          "id": "g1",
+          "label": "48 €",
+          "documentId": "doc_grille_tarifaire_2026_docx_56ac40ef",
+          "documentName": "Grille tarifaire 2026.docx",
+          "documentType": "tarifs",
+          "date": "2026-09-01",
+          "fromBase": false,
+          "quotes": [
+            {
+              "documentId": "doc_grille_tarifaire_2026_docx_56ac40ef",
+              "documentName": "Grille tarifaire 2026.docx",
+              "location": "Grille tarifaire Ondine Eau – 1er septembre 2026",
+              "excerpt": "| Ondine Essentielle | 48,00 € |",
+              "imageId": null,
+              "fromBase": false
+            },
+            {
+              "documentId": "doc_mod_le_bienvenue_eml_0b3acb0d",
+              "documentName": "Modèle bienvenue.eml",
+              "location": "Modèle à envoyer : bienvenue chez Ondine",
+              "excerpt": "Votre abonnement Essentielle est de 48,00 € par mois.",
+              "imageId": null,
+              "fromBase": false
+            }
+          ]
+        },
+        {
+          "id": "g2",
+          "label": "52 €/mois",
+          "documentId": "doc_hausse_abonnement_essentielle_eml_b5d6d351",
+          "documentName": "Hausse abonnement Essentielle.eml",
+          "documentType": "communications_internes",
+          "date": "2026-12-15",
+          "fromBase": false,
+          "quotes": [
+            {
+              "documentId": "doc_hausse_abonnement_essentielle_eml_b5d6d351",
+              "documentName": "Hausse abonnement Essentielle.eml",
+              "location": "Hausse de l'abonnement Essentielle",
+              "excerpt": "À compter du 1er février 2027, l'abonnement Ondine Essentielle passe à 52,00 € par mois.",
+              "imageId": null,
+              "fromBase": false
+            }
+          ]
+        }
+      ],
+      "contextQuotes": [],
+      "freeTextAction": "other_answer",
+      "rule": {
+        "kind": "annonce_email",
+        "documentType": "communications_internes",
+        "documentTypeName": "Communications internes",
+        "otherDocumentType": "tarifs",
+        "otherDocumentTypeName": "Tarifs",
+        "announcement": {
+          "documentId": "doc_hausse_abonnement_essentielle_eml_b5d6d351",
+          "sentOn": "2026-12-15",
+          "quote": "À compter du 1er février 2027, l'abonnement Ondine Essentielle passe à 52,00 € par mois.",
+          "effectiveOn": "2027-02-01"
+        }
+      },
+      "resolution": {
+        "retainedValueId": "g2",
+        "discardedValueIds": [
+          "g1"
+        ]
+      },
+      "sameRuleQuestionIds": [],
+      "answer": {
+        "kind": "value",
+        "valueId": "g2"
+      },
+      "unclearAnswer": null,
+      "answerOrigin": "knowdesk",
+      "answeredAt": null,
+      "documentIds": [
+        "doc_grille_tarifaire_2026_docx_56ac40ef",
+        "doc_hausse_abonnement_essentielle_eml_b5d6d351",
+        "doc_mod_le_bienvenue_eml_0b3acb0d"
+      ]
+    },
+    {
+      "id": "75130c77-e505-4994-bf7b-7654a4a15b93",
+      "key": "q_ae0ed8912b588fe7",
+      "cardId": "card_ae0ed8912b588fe7",
+      "type": "contradiction",
+      "category": "remplace_prioritaire",
+      "status": "reglee_auto",
+      "initialStatus": "reglee_auto",
+      "required": true,
+      "title": "Deux documents donnent des informations différentes",
+      "question": "Quel est le montant du dépôt de garantie pour les nouveaux contrats ?",
+      "example": "Dans un cas : 25 €. Dans un autre cas : 30 €.",
+      "values": [
+        {
+          "id": "g1",
+          "label": "25 €",
+          "documentId": "doc_grille_tarifaire_2026_docx_56ac40ef",
+          "documentName": "Grille tarifaire 2026.docx",
+          "documentType": "tarifs",
+          "date": "2026-09-01",
+          "fromBase": false,
+          "quotes": [
+            {
+              "documentId": "doc_grille_tarifaire_2026_docx_56ac40ef",
+              "documentName": "Grille tarifaire 2026.docx",
+              "location": "Grille tarifaire Ondine Eau – 1er septembre 2026",
+              "excerpt": "| Dépôt de garantie | 25 € |",
+              "imageId": null,
+              "fromBase": false
+            }
+          ]
+        },
+        {
+          "id": "g2",
+          "label": "30 €",
+          "documentId": "doc_d_p_t_de_garantie_eml_988f8270",
+          "documentName": "Dépôt de garantie.eml",
+          "documentType": "communications_internes",
+          "date": "2025-05-01",
+          "fromBase": false,
+          "quotes": [
+            {
+              "documentId": "doc_d_p_t_de_garantie_eml_988f8270",
+              "documentName": "Dépôt de garantie.eml",
+              "location": "Dépôt de garantie",
+              "excerpt": "À compter de ce jour, le dépôt de garantie passe à 30 € pour les nouveaux contrats.",
+              "imageId": null,
+              "fromBase": false
+            }
+          ]
+        }
+      ],
+      "contextQuotes": [],
+      "freeTextAction": "other_answer",
+      "rule": {
+        "kind": "priorite_type",
+        "documentType": "tarifs",
+        "documentTypeName": "Tarifs",
+        "otherDocumentType": "communications_internes",
+        "otherDocumentTypeName": "Communications internes",
+        "announcement": null
+      },
+      "resolution": {
+        "retainedValueId": "g1",
+        "discardedValueIds": [
+          "g2"
+        ]
+      },
+      "sameRuleQuestionIds": [],
+      "answer": {
+        "kind": "value",
+        "valueId": "g1"
+      },
+      "unclearAnswer": null,
+      "answerOrigin": "knowdesk",
+      "answeredAt": null,
+      "documentIds": [
+        "doc_d_p_t_de_garantie_eml_988f8270",
+        "doc_grille_tarifaire_2026_docx_56ac40ef"
+      ]
+    },
+    {
+      "id": "e10e7e35-bfae-4c5e-9ddc-f0eb6bf68b37",
+      "key": "q_23af1a1d3993f4dd",
+      "cardId": "card_23af1a1d3993f4dd",
+      "type": "contradiction",
+      "category": "remplace_plus_recent",
+      "status": "reglee_auto",
+      "initialStatus": "reglee_auto",
+      "required": true,
+      "title": "Deux documents donnent des informations différentes",
+      "question": "Quel est le plafond de remboursement sans validation d'un responsable ?",
+      "example": "Dans un cas : 100 €. Dans un autre cas : 150 €.",
+      "values": [
+        {
+          "id": "A",
+          "label": "100 €",
+          "documentId": "doc_proc_dure_remboursement_docx_ec9af2d0",
+          "documentName": "Procédure remboursement.docx",
+          "documentType": "procedures_internes",
+          "date": "2026-06-01",
+          "fromBase": false,
+          "quotes": [
+            {
+              "documentId": "doc_proc_dure_remboursement_docx_ec9af2d0",
+              "documentName": "Procédure remboursement.docx",
+              "location": "Procédure : remboursement d'un trop-perçu",
+              "excerpt": "Le plafond de remboursement sans validation d'un responsable est de 100 €.",
+              "imageId": null,
+              "fromBase": false
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "label": "150 €",
+          "documentId": "doc_plafond_de_remboursement_eml_db2843f4",
+          "documentName": "Plafond de remboursement.eml",
+          "documentType": "communications_internes",
+          "date": "2026-12-01",
+          "fromBase": false,
+          "quotes": [
+            {
+              "documentId": "doc_plafond_de_remboursement_eml_db2843f4",
+              "documentName": "Plafond de remboursement.eml",
+              "location": "Plafond de remboursement",
+              "excerpt": "Nouvelle règle : le plafond de remboursement sans validation d'un responsable passe de 100 € à 150 €, avec effet immédiat.",
+              "imageId": null,
+              "fromBase": false
+            }
+          ]
+        }
+      ],
+      "contextQuotes": [],
+      "freeTextAction": "other_answer",
+      "rule": {
+        "kind": "annonce_email",
+        "documentType": "communications_internes",
+        "documentTypeName": "Communications internes",
+        "otherDocumentType": "procedures_internes",
+        "otherDocumentTypeName": "Procédures internes",
+        "announcement": {
+          "documentId": "doc_plafond_de_remboursement_eml_db2843f4",
+          "sentOn": "2026-12-01",
+          "quote": "Nouvelle règle : le plafond de remboursement sans validation d'un responsable passe de 100 € à 150 €, avec effet immédiat.",
+          "effectiveOn": null
+        }
+      },
+      "resolution": {
+        "retainedValueId": "B",
+        "discardedValueIds": [
+          "A"
+        ]
+      },
+      "sameRuleQuestionIds": [],
+      "answer": {
+        "kind": "value",
+        "valueId": "B"
+      },
+      "unclearAnswer": null,
+      "answerOrigin": "knowdesk",
+      "answeredAt": null,
+      "documentIds": [
+        "doc_plafond_de_remboursement_eml_db2843f4",
+        "doc_proc_dure_remboursement_docx_ec9af2d0"
+      ]
+    },
+    {
+      "id": "cbd2558a-6eea-4ce4-8991-e0bf2e862826",
+      "key": "q_13d22107b7a016a7",
+      "cardId": "card_13d22107b7a016a7",
+      "type": "contradiction",
+      "category": "contradiction",
+      "status": "a_repondre",
+      "initialStatus": "a_repondre",
+      "required": true,
+      "title": "Délai de remboursement d'un trop-perçu",
+      "question": "Quel est le délai de remboursement d'un trop-perçu par virement ?",
+      "example": "Dans un cas : 15 jours. Dans un autre cas : 10 jours.",
+      "values": [
+        {
+          "id": "g1",
+          "label": "15 jours",
+          "documentId": "doc_proc_dure_remboursement_docx_ec9af2d0",
+          "documentName": "Procédure remboursement.docx",
+          "documentType": "procedures_internes",
+          "date": "2026-06-01",
+          "fromBase": false,
+          "quotes": [
+            {
+              "documentId": "doc_proc_dure_remboursement_docx_ec9af2d0",
+              "documentName": "Procédure remboursement.docx",
+              "location": "Procédure : remboursement d'un trop-perçu",
+              "excerpt": "Le remboursement d'un trop-perçu se fait par virement sous 15 jours.",
+              "imageId": null,
+              "fromBase": false
+            }
+          ]
+        },
+        {
+          "id": "g2",
+          "label": "10 jours",
+          "documentId": "doc_re_d_lai_de_remboursement_eml_36e1e877",
+          "documentName": "RE Délai de remboursement.eml",
+          "documentType": "communications_internes",
+          "date": "2026-12-08",
+          "fromBase": false,
+          "quotes": [
+            {
+              "documentId": "doc_re_d_lai_de_remboursement_eml_36e1e877",
+              "documentName": "RE Délai de remboursement.eml",
+              "location": "RE: Délai de remboursement › Message cité 1",
+              "excerpt": "Le délai de remboursement d'un trop-perçu passe à 10 jours.",
+              "imageId": null,
+              "fromBase": false
+            }
+          ]
+        }
+      ],
+      "contextQuotes": [],
+      "freeTextAction": "other_answer",
+      "rule": {
+        "kind": "message_cite",
+        "documentType": "communications_internes",
+        "documentTypeName": "Communications internes",
+        "otherDocumentType": null,
+        "otherDocumentTypeName": null,
+        "announcement": null
+      },
+      "resolution": null,
+      "sameRuleQuestionIds": [],
+      "answer": null,
+      "unclearAnswer": null,
+      "answerOrigin": null,
+      "answeredAt": null,
+      "documentIds": [
+        "doc_proc_dure_remboursement_docx_ec9af2d0",
+        "doc_re_d_lai_de_remboursement_eml_36e1e877"
+      ]
+    },
+    {
+      "id": "e48e3421-bd59-4071-a710-df1db563f766",
+      "key": "q_b72ecdcf20fa1751",
+      "cardId": "card_b72ecdcf20fa1751",
+      "type": "incomplet",
+      "category": "incomplet",
+      "status": "a_repondre",
+      "initialStatus": "a_repondre",
+      "required": false,
+      "title": "Communication sur la hausse de l'abonnement Essentielle",
+      "question": "Que dire aux clients sur la hausse de l'abonnement Ondine Essentielle ?",
+      "example": null,
+      "values": [],
+      "contextQuotes": [
+        {
+          "documentId": "doc_hausse_abonnement_essentielle_eml_b5d6d351",
+          "documentName": "Hausse abonnement Essentielle.eml",
+          "location": "Hausse de l'abonnement Essentielle",
+          "excerpt": "En interne : cette hausse finance le nouveau logiciel de facturation, n'en parlez pas aux clients.",
+          "imageId": null,
+          "fromBase": false
+        }
+      ],
+      "freeTextAction": "complete",
+      "rule": null,
+      "resolution": null,
+      "sameRuleQuestionIds": [],
+      "answer": null,
+      "unclearAnswer": null,
+      "answerOrigin": null,
+      "answeredAt": null,
+      "documentIds": [
+        "doc_hausse_abonnement_essentielle_eml_b5d6d351"
+      ]
+    },
+    {
+      "id": "c053e852-79b2-4663-8d13-6f3ae2a9ba21",
+      "key": "q_9415cc208add0386",
+      "cardId": "card_9415cc208add0386",
+      "type": "contradiction",
+      "category": "contradiction",
+      "status": "a_repondre",
+      "initialStatus": "a_repondre",
+      "required": true,
+      "title": "Écart entre documents",
+      "question": "Quel est le montant des frais de relance pour un impayé ?",
+      "example": "Dans un cas : 5 €. Dans un autre cas : 7 €.",
+      "values": [
+        {
+          "id": "g1",
+          "label": "5 €",
+          "documentId": "doc_conditions_g_n_rales_2026_docx_31a6fec6",
+          "documentName": "Conditions générales 2026.docx",
+          "documentType": "conditions_contrats",
+          "date": "2026-01-01",
+          "fromBase": false,
+          "quotes": [
+            {
+              "documentId": "doc_conditions_g_n_rales_2026_docx_31a6fec6",
+              "documentName": "Conditions générales 2026.docx",
+              "location": "Conditions générales de vente Ondine Eau",
+              "excerpt": "Chaque courrier de relance pour impayé donne lieu à des frais de 5 €.",
+              "imageId": null,
+              "fromBase": false
+            }
+          ]
+        },
+        {
+          "id": "g2",
+          "label": "7 €",
+          "documentId": "doc_frais_de_relance_eml_a0d0e97f",
+          "documentName": "Frais de relance.eml",
+          "documentType": "communications_internes",
+          "date": "2026-12-10",
+          "fromBase": false,
+          "quotes": [
+            {
+              "documentId": "doc_frais_de_relance_eml_a0d0e97f",
+              "documentName": "Frais de relance.eml",
+              "location": "Frais de relance",
+              "excerpt": "les frais de relance pourraient passer à 7 € l'an prochain",
+              "imageId": null,
+              "fromBase": false
+            }
+          ]
+        }
+      ],
+      "contextQuotes": [],
+      "freeTextAction": "other_answer",
+      "rule": {
+        "kind": "annonce_a_confirmer",
+        "documentType": "communications_internes",
+        "documentTypeName": "Communications internes",
+        "otherDocumentType": "conditions_contrats",
+        "otherDocumentTypeName": "Conditions générales et contrats",
+        "announcement": null
+      },
+      "resolution": null,
+      "sameRuleQuestionIds": [],
+      "answer": null,
+      "unclearAnswer": null,
+      "answerOrigin": null,
+      "answeredAt": null,
+      "documentIds": [
+        "doc_conditions_g_n_rales_2026_docx_31a6fec6",
+        "doc_frais_de_relance_eml_a0d0e97f"
+      ]
+    }
+  ]
+}

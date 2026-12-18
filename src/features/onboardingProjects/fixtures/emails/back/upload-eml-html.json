@@ -1,0 +1,99 @@
+{
+  "data": [
+    {
+      "id": "af495746-cc11-4b64-aada-b94f7764fa5c",
+      "filename": "Grille 2027.eml",
+      "format": "eml",
+      "sizeBytes": 7817,
+      "sha256": "99deb3fcf79a2f6e84d1251eeced4449cb82579e935a2fbfb8e218dad6848dee",
+      "textChars": 37,
+      "locked": false,
+      "createdAt": "2026-12-18T17:34:02.238Z",
+      "title": "Nouvelle grille tarifaire 2027",
+      "documentType": null,
+      "typeOrigin": null,
+      "usage": null,
+      "usageOrigin": null,
+      "toVerify": false,
+      "date": "2026-12-15",
+      "dateOrigin": "envoi",
+      "datePage": null,
+      "state": "lu",
+      "classificationStatus": "en_attente",
+      "base": null,
+      "baseHint": null,
+      "attachedTo": null
+    },
+    {
+      "id": "c75b24c5-e1fc-4fac-a04d-ebc313eb575c",
+      "filename": "Grille tarifaire 2027.pdf",
+      "format": "pdf",
+      "sizeBytes": 741,
+      "sha256": "ec5818899b6de34d406daf66ca35078a0553b40fff58d8f2cc5950764aede11d",
+      "textChars": 50,
+      "locked": false,
+      "createdAt": "2026-12-18T17:34:02.238Z",
+      "title": null,
+      "documentType": null,
+      "typeOrigin": null,
+      "usage": null,
+      "usageOrigin": null,
+      "toVerify": false,
+      "date": "2026-12-15",
+      "dateOrigin": "envoi",
+      "datePage": null,
+      "state": "lu",
+      "classificationStatus": "en_attente",
+      "base": null,
+      "baseHint": null,
+      "attachedTo": {
+        "documentId": "af495746-cc11-4b64-aada-b94f7764fa5c",
+        "subject": "Nouvelle grille tarifaire 2027"
+      }
+    },
+    {
+      "id": "ab41fd13-54e5-47c3-a078-4752ce28cd02",
+      "filename": "Comparatif 2027.xlsx",
+      "format": "xlsx",
+      "sizeBytes": 3333,
+      "sha256": "35ab2eb4a52f3ea67a1c1e38c6ccfddaebc1d0a9cb1eec95e7c3b5ad4c0064fe",
+      "textChars": 47,
+      "locked": false,
+      "createdAt": "2026-12-18T17:34:02.238Z",
+      "title": null,
+      "documentType": null,
+      "typeOrigin": null,
+      "usage": null,
+      "usageOrigin": null,
+      "toVerify": false,
+      "date": "2026-12-15",
+      "dateOrigin": "envoi",
+      "datePage": null,
+      "state": "lu",
+      "classificationStatus": "en_attente",
+      "base": null,
+      "baseHint": null,
+      "attachedTo": {
+        "documentId": "af495746-cc11-4b64-aada-b94f7764fa5c",
+        "subject": "Nouvelle grille tarifaire 2027"
+      }
+    }
+  ],
+  "error": null,
+  "meta": {
+    "summary": {
+      "received": 4,
+      "created": 3,
+      "duplicates": [],
+      "unreadable": [],
+      "unsupported": [
+        {
+          "filename": "outil.exe",
+          "attachedTo": "Nouvelle grille tarifaire 2027",
+          "reason": "format"
+        }
+      ],
+      "attachments": 2
+    }
+  }
+}

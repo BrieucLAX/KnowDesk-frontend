@@ -72,7 +72,8 @@ describe('KD-32 : une base déposée au parcours 2', () => {
     const item = await screen.findByRole('listitem', { name: /FAQ abonnés/ });
     await waitFor(() => expect(onboardingApi.listDocumentTypes).toHaveBeenCalled());
     const options = within(within(item).getByRole('combobox', { name: 'Type de document' })).getAllByRole('option').map(o => o.textContent);
-    expect(options).toHaveLength(6);
+    expect(options).toHaveLength(7);
+    expect(options).toContain('Communications internes');
     expect(options).not.toContain('Base ou FAQ existante');
   });
 

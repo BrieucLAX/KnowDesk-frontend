@@ -132,6 +132,8 @@
 .obp-qs-info { display: flex; gap: 12px; padding: 16px 20px; background: var(--info-soft); border-radius: 12px; font-size: 14px; color: var(--ink); }
 .obp-qs-info p { margin: 0 0 6px; }
 .obp-qs-info__icon { flex-shrink: 0; color: var(--info); margin-top: 2px; }
+/* KD-1 lot 2 : la phrase d'un e-mail qui annonce un changement, citée mot pour mot. */
+.obp-qs-announce { margin: 0 0 6px; padding-left: 12px; border-left: 3px solid var(--info); font-style: italic; }
 .obp-qs-link { padding: 0; background: none; border: none; font: inherit; color: var(--link); text-decoration: underline; cursor: pointer; }
 .obp-qs-check { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-weight: 600; cursor: pointer; }
 .obp-qs-check input { width: 18px; height: 18px; accent-color: var(--primary); }

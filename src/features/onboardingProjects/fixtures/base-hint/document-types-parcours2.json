@@ -25,15 +25,21 @@
       "internalRule": "plus_recent"
     },
     {
+      "key": "communications_internes",
+      "name": "Communications internes",
+      "rank": 5,
+      "internalRule": "plus_recent"
+    },
+    {
       "key": "supports_formation",
       "name": "Supports de formation",
-      "rank": 5,
+      "rank": 6,
       "internalRule": "plus_recent"
     },
     {
       "key": "communications_clients",
       "name": "Communications aux clients",
-      "rank": 6,
+      "rank": 7,
       "internalRule": "plus_recent"
     }
   ],
