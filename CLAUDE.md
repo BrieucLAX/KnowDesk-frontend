@@ -41,7 +41,7 @@ Réponds toujours en français à l'utilisateur.
 
 ## Stack
 
-- React 18, TypeScript, Vite 5. Zustand (`src/store/authStore.ts`, persisté en `localStorage`). Sentry si `VITE_SENTRY_DSN`.
+- React 18, TypeScript, Vite 8. Zustand (`src/store/authStore.ts`, persisté en `localStorage`). Sentry si `VITE_SENTRY_DSN`.
 - Tests : vitest + jsdom + Testing Library, co-localisés (`x.test.ts` à côté de `x.ts`). Pas de CI : `npm run build` (qui lance `tsc`) et `npm test` doivent passer avant toute PR. `npm run lint` ne tourne pas (eslint absent, R5).
 - Dépôts voisins : `BrieucLAX/KnowDesk` (back), `BrieucLAX/KnowDesk-pipeline`, `BrieucLAX/KnowDesk-docs`.
 
